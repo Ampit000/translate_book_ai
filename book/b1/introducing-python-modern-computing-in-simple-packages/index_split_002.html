@@ -1,0 +1,1834 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+  <head>
+    <title>Introducing Python</title>
+    <meta name="generator" content="pdftohtml 0.36"/>
+    <meta name="date" content="2015-02-20T19:42:15+00:00"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<p class="calibre1"><b class="calibre3">print</b>("Today's weather:", description)</p>
+<p class="calibre1">And here is the module ( <i class="calibre4">report.py</i>):</p>
+<p class="calibre1"><b class="calibre3">def</b> get_description():   <i class="calibre4"># see the docstring below? </i></p>
+<p class="calibre1"> <i class="calibre4">"""Return random weather, just like the pros""" </i></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">random</b> <b class="calibre3">import</b> choice</p>
+<p class="calibre1"><b class="calibre3">110  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p133"></a>    possibilities = ['rain', 'snow', 'sleet', 'fog', 'sun', 'who knows']</p>
+<p class="calibre1"><b class="calibre3">return</b> choice(possibilities)</p>
+<p class="calibre1">If you have these two files in the same directory and instruct Python to run  <i class="calibre4">weatherman.py</i> as the main program, it will access the report module and run its get_descrip tion() function. We wrote this version of get_description() to return a random result from a list of strings, so that’s what the main program will get back and print: $ <b class="calibre3">python weatherman.py</b></p>
+<p class="calibre1">Today's weather: who knows</p>
+<p class="calibre1">$ <b class="calibre3">python weatherman.py</b></p>
+<p class="calibre1">Today's weather: sun</p>
+<p class="calibre1">$ <b class="calibre3">python weatherman.py</b></p>
+<p class="calibre1">Today's weather: sleet</p>
+<p class="calibre1">We used imports in two different places:</p>
+<p class="calibre1">• The main program  <i class="calibre4">weatherman.py</i> imported the module report. </p>
+<p class="calibre1">• In the module file  <i class="calibre4">report.py</i>, the get_description() function imported the choice function from Python’s standard random module. </p>
+<p class="calibre1">We also used imports in two different ways:</p>
+<p class="calibre1">• The main program called import report and then ran report.get_descrip</p>
+<p class="calibre1">tion(). </p>
+<p class="calibre1">• The get_description() function in  <i class="calibre4">report.py</i> called from random import</p>
+<p class="calibre1">choice and then ran choice(possibilities). </p>
+<p class="calibre1">In the first case, we imported the entire report module but needed to use report. as a prefix to get_description(). After this import statement, everything in  <i class="calibre4">report.py</i> is available to the main program, as long as we tack report. before its name. By  <i class="calibre4">qualify-ing</i> the contents of a module with the module’s name, we avoid any nasty naming conflicts. There could be a get_description() function in some other module, and we would not call it by mistake. </p>
+<p class="calibre1">In the second case, we’re within a function and know that nothing else named choice is here, so we imported the choice() function from the random module directly. We could have written the function like the following snippet, which returns random results:</p>
+<p class="calibre1"><b class="calibre3">def</b> get_description():</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1">possibilities = ['rain', 'snow', 'sleet', 'fog', 'sun', 'who knows']</p>
+<p class="calibre1"><b class="calibre3">return</b> random.choice(possibilities)</p>
+<p class="calibre1">Like many aspects of programming, pick the style that seems the most clear to you. The module-qualified name (random.choice) is safer but requires a little more typing. </p>
+<p class="calibre1"><b class="calibre3">Modules and the import Statement  |  111</b></p>
+<p class="calibre1"><a id="p134"></a>These get_description() examples showed variations of  <i class="calibre4">what</i> to import, but but not <i class="calibre4">where</i> to do the importing—they all called import from inside the function. We could have imported random from outside the function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> get_description():</p>
+<p class="calibre1">...    possibilities = ['rain', 'snow', 'sleet', 'fog', 'sun', 'who knows']</p>
+<p class="calibre1">... <b class="calibre3">return</b> random.choice(possibilities)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; get_description()</p>
+<p class="calibre1">'who knows' </p>
+<p class="calibre1">&gt;&gt;&gt; get_description()</p>
+<p class="calibre1">'rain' </p>
+<p class="calibre1">You should consider importing from outside the function if the imported code might be used in more than one place, and from inside if you know its use will be limited. </p>
+<p class="calibre1">Some people prefer to put all their imports at the top of the file, just to make all the dependencies of their code explicit. Either way works. </p>
+<p class="calibre1"><b class="calibre3">Import a Module with Another Name</b></p>
+<p class="calibre1">In our main  <i class="calibre4">weatherman.py</i> program, we called import report. But what if you have another module with the same name or want to use a name that is more mnemonic or shorter? In such a situation, you can import using an  <i class="calibre4">alias</i>. Let’s use the alias wr: <b class="calibre3">import</b> <b class="calibre3">report</b> <b class="calibre3">as</b> <b class="calibre3">wr</b></p>
+<p class="calibre1">description = wr.get_description()</p>
+<p class="calibre1"><b class="calibre3">print</b>("Today's weather:", description)</p>
+<p class="calibre1"><b class="calibre3">Import Only What You Want from a Module</b></p>
+<p class="calibre1">With Python, you can import one or more parts of a module. Each part can keep its original name or you can give it an alias. First, let’s import get_description() from the report module with its original name:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">report</b> <b class="calibre3">import</b> get_description</p>
+<p class="calibre1">description = get_description()</p>
+<p class="calibre1"><b class="calibre3">print</b>("Today's weather:", description)</p>
+<p class="calibre1">Now, import it as do_it:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">report</b> <b class="calibre3">import</b> get_description <b class="calibre3">as</b> do_it</p>
+<p class="calibre1">description = do_it()</p>
+<p class="calibre1"><b class="calibre3">print</b>("Today's weather:", description)</p>
+<p class="calibre1"><b class="calibre3">112  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p135"></a><b class="calibre3">Module Search Path</b></p>
+<p class="calibre1">Where does Python look for files to import? It uses a list of directory names and ZIP</p>
+<p class="calibre1">archive files stored in the standard sys module as the variable path. You can access and modify this list. Here’s the value of sys.path for Python 3.3 on my Mac:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">sys</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> place <b class="calibre3">in</b> sys.path:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(place)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">/Library/Frameworks/Python.framework/Versions/3.3/lib/python33.zip</p>
+<p class="calibre1">/Library/Frameworks/Python.framework/Versions/3.3/lib/python3.3</p>
+<p class="calibre1">/Library/Frameworks/Python.framework/Versions/3.3/lib/python3.3/plat-darwin</p>
+<p class="calibre1">/Library/Frameworks/Python.framework/Versions/3.3/lib/python3.3/lib-dynload</p>
+<p class="calibre1">/Library/Frameworks/Python.framework/Versions/3.3/lib/python3.3/site-packages</p>
+<p class="calibre1">That initial blank output line is the empty string '', which stands for the current directory. If '' is first in sys.path, Python looks in the current directory first when you try to import something: import report looks for report.py. </p>
+<p class="calibre1">The first match will be used. This means that if you define a module named random and it’s in the search path before the standard library, you won’t be able to access the standard library’s random now. </p>
+<p class="calibre1"><b class="calibre3">Packages</b></p>
+<p class="calibre1">We went from single lines of code, to multiline functions, to standalone programs, to multiple modules in the same directory. To allow Python applications to scale even more, you can organize modules into file hierarchies called  <i class="calibre4">packages</i>. </p>
+<p class="calibre1">Maybe we want different types of text forecasts: one for the next day and one for the next week. One way to structure this is to make a directory named sources, and create two modules within it:  <i class="calibre4">daily.py</i> and  <i class="calibre4">weekly.py</i>. Each has a function called forecast. The daily version returns a string, and the weekly version returns a list of seven strings. </p>
+<p class="calibre1">Here’s the main program and the two modules. (The enumerate() function takes apart a list and feeds each item of the list to the for loop, adding a number to each item as a little bonus.)</p>
+<p class="calibre1">Main program:  <i class="calibre4">boxes/weather.py</i>. </p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">sources</b> <b class="calibre3">import</b> daily, weekly</p>
+<p class="calibre1"><b class="calibre3">print</b>("Daily forecast:", daily.forecast())</p>
+<p class="calibre1"><b class="calibre3">print</b>("Weekly forecast:")</p>
+<p class="calibre1"><b class="calibre3">for</b> number, outlook <b class="calibre3">in</b> enumerate(weekly.forecast(), 1):</p>
+<p class="calibre1"><b class="calibre3">print</b>(number, outlook)</p>
+<p class="calibre1"><b class="calibre3">Packages  |  113</b></p>
+<p class="calibre1"><a id="p136"></a>Module 1:  <i class="calibre4">boxes/sources/daily.py</i>. </p>
+<p class="calibre1"><b class="calibre3">def</b> forecast():</p>
+<p class="calibre1">'fake daily forecast' </p>
+<p class="calibre1"><b class="calibre3">return</b> 'like yesterday' </p>
+<p class="calibre1">Module 2:  <i class="calibre4">boxes/sources/weekly.py</i>. </p>
+<p class="calibre1"><b class="calibre3">def</b> forecast():</p>
+<p class="calibre1"> <i class="calibre4">"""Fake weekly forecast""" </i></p>
+<p class="calibre1"><b class="calibre3">return</b> ['snow', 'more snow', 'sleet', </p>
+<p class="calibre1">'freezing rain', 'rain', 'fog', 'hail']</p>
+<p class="calibre1">You’ll need one more thing in the sources directory: a file named  <i class="calibre4">__init__.py</i>. This can be empty, but Python needs it to treat the directory containing it as a package. </p>
+<p class="calibre1">Run the main  <i class="calibre4">weather.py</i> program to see what happens:</p>
+<p class="calibre1">$ <b class="calibre3">python weather.py</b></p>
+<p class="calibre1">Daily forecast: like yesterday</p>
+<p class="calibre1">Weekly forecast:</p>
+<p class="calibre1">1 snow</p>
+<p class="calibre1">2 more snow</p>
+<p class="calibre1">3 sleet</p>
+<p class="calibre1">4 freezing rain</p>
+<p class="calibre1">5 rain</p>
+<p class="calibre1">6 fog</p>
+<p class="calibre1">7 hail</p>
+<p class="calibre1"><b class="calibre3">The Python Standard Library</b></p>
+<p class="calibre1">One of Python’s prominent claims is that it has “batteries included”—a large standard library of modules that perform many useful tasks, and are kept separate to avoid bloat-ing the core language. When you’re about to write some Python code, it’s often worthwhile to first check whether there’s a standard module that already does what you want. </p>
+<p class="calibre1">It’s surprising how often you encounter little gems in the standard library. Python also</p>
+<p class="calibre1"><a href="http://docs.python.org/3/library">provides authoritative documentation for the modules</a>, along with <a href="http://bit.ly/library-tour">a tutorial</a>. Doug Hellmann’s website <a href="http://bit.ly/py-motw"> <i class="calibre4">Python Module of the Week</i> </a>and his book <a href="http://bit.ly/py-libex"> <i class="calibre4">The Python Standard Li‐</i></a></p>
+<p class="calibre1"><a href="http://bit.ly/py-libex"> <i class="calibre4">brary by Example</i> (A</a>ddison-Wesley Professional) are also very useful guides. </p>
+<p class="calibre1">Upcoming chapters in this book feature many of the standard modules that are specific to the Web, systems, databases, and so on. In this section, I’ll talk about some standard modules that have generic uses. </p>
+<p class="calibre1"><b class="calibre3">Handle Missing Keys with setdefault() and defaultdict()</b></p>
+<p class="calibre1">You’ve seen that trying to access a dictionary with a nonexistent key raises an exception. Using the dictionary get() function to return a default value avoids an exception. </p>
+<p class="calibre1"><b class="calibre3">114  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p137"></a>The setdefault() function is like get(), but also assigns an item to the dictionary if the key is missing:</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table = {'Hydrogen': 1, 'Helium': 2}</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(periodic_table)</p>
+<p class="calibre1">{'Helium': 2, 'Hydrogen': 1}</p>
+<p class="calibre1">If the key was  <i class="calibre4">not</i> already in the dictionary, the new value is used:</p>
+<p class="calibre1">&gt;&gt;&gt; carbon = periodic_table.setdefault('Carbon', 12)</p>
+<p class="calibre1">&gt;&gt;&gt; carbon</p>
+<p class="calibre1">12</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table</p>
+<p class="calibre1">{'Helium': 2, 'Carbon': 12, 'Hydrogen': 1}</p>
+<p class="calibre1">If we try to assign a different default value to an  <i class="calibre4">existing</i> key, the original value is returned and nothing is changed:</p>
+<p class="calibre1">&gt;&gt;&gt; helium = periodic_table.setdefault('Helium', 947)</p>
+<p class="calibre1">&gt;&gt;&gt; helium</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table</p>
+<p class="calibre1">{'Helium': 2, 'Carbon': 12, 'Hydrogen': 1}</p>
+<p class="calibre1">defaultdict() is similar, but specifies the default value for any new key up front, when the dictionary is created. Its argument is a function. In this example, we pass the function int, which will be called as int() and return the integer 0:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> defaultdict</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table = defaultdict(int)</p>
+<p class="calibre1">Now, any missing value will be an integer (int), with the value 0:</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table['Hydrogen'] = 1</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table['Lead']</p>
+<p class="calibre1">0</p>
+<p class="calibre1">&gt;&gt;&gt; periodic_table</p>
+<p class="calibre1">defaultdict(&lt; <b class="calibre3">class</b> ' <b class="calibre3">int</b>'&gt;, {'Lead': 0, 'Hydrogen': 1})</p>
+<p class="calibre1">The argument to defaultdict() is a function that returns the value to be assigned to a missing key. In the following example, no_idea() is executed to return a value when needed:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> defaultdict</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> no_idea():</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'Huh?' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; bestiary = defaultdict(no_idea)</p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['A'] = 'Abominable Snowman' </p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['B'] = 'Basilisk' </p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['A']</p>
+<p class="calibre1">'Abominable Snowman' </p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['B']</p>
+<p class="calibre1"><b class="calibre3">The Python Standard Library  |  115</b></p>
+<p class="calibre1"><a id="p138"></a>'Basilisk' </p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['C']</p>
+<p class="calibre1">'Huh?' </p>
+<p class="calibre1">You can use the functions int(), list(), or dict() to return default empty values for those types: int() returns 0, list() returns an empty list ([]), and dict() returns an empty dictionary ({}). If you omit the argument, the initial value of a new key will be set to None. </p>
+<p class="calibre1">By the way, you can use lambda to define your default-making function right inside the call:</p>
+<p class="calibre1">&gt;&gt;&gt; bestiary = defaultdict(<b class="calibre3">lambda</b>: 'Huh?')</p>
+<p class="calibre1">&gt;&gt;&gt; bestiary['E']</p>
+<p class="calibre1">'Huh?' </p>
+<p class="calibre1">Using int is one way to make your own counter:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> defaultdict</p>
+<p class="calibre1">&gt;&gt;&gt; food_counter = defaultdict(int)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> food <b class="calibre3">in</b> ['spam', 'spam', 'eggs', 'spam']:</p>
+<p class="calibre1">...     food_counter[food] += 1</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> food, count <b class="calibre3">in</b> food_counter.items():</p>
+<p class="calibre1">... <b class="calibre3">print</b>(food, count)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">eggs 1</p>
+<p class="calibre1">spam 3</p>
+<p class="calibre1">In the preceding example, if food_counter had been a normal dictionary instead of a defaultdict, Python would have raised an exception every time we tried to increment the dictionary element food_counter[food] because it would not have been initialized. </p>
+<p class="calibre1">We would have needed to do some extra work, as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt; dict_counter = {}</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> food <b class="calibre3">in</b> ['spam', 'spam', 'eggs', 'spam']:</p>
+<p class="calibre1">... <b class="calibre3">if</b> <b class="calibre3">not</b> food <b class="calibre3">in</b> dict_counter:</p>
+<p class="calibre1">...         dict_counter[food] = 0</p>
+<p class="calibre1">...     dict_counter[food] += 1</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> food, count <b class="calibre3">in</b> dict_counter.items():</p>
+<p class="calibre1">... <b class="calibre3">print</b>(food, count)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">spam 3</p>
+<p class="calibre1">eggs 1</p>
+<p class="calibre1"><b class="calibre3">Count Items with Counter()</b></p>
+<p class="calibre1">Speaking of counters, the standard library has one that does the work of the previous example and more:</p>
+<p class="calibre1"><b class="calibre3">116  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p139"></a>&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> Counter</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast = ['spam', 'spam', 'eggs', 'spam']</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter = Counter(breakfast)</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter</p>
+<p class="calibre1">Counter({'spam': 3, 'eggs': 1})</p>
+<p class="calibre1">The most_common() function returns all elements in descending order, or just the top count elements if given a count:</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter.most_common()</p>
+<p class="calibre1">[('spam', 3), ('eggs', 1)]</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter.most_common(1)</p>
+<p class="calibre1">[('spam', 3)]</p>
+<p class="calibre1">You can combine counters. First, let’s see again what’s in breakfast_counter:</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter</p>
+<p class="calibre1">&gt;&gt;&gt; Counter({'spam': 3, 'eggs': 1})</p>
+<p class="calibre1">This time, we’ll make a new list called lunch, and a counter called lunch_counter:</p>
+<p class="calibre1">&gt;&gt;&gt; lunch = ['eggs', 'eggs', 'bacon']</p>
+<p class="calibre1">&gt;&gt;&gt; lunch_counter = Counter(lunch)</p>
+<p class="calibre1">&gt;&gt;&gt; lunch_counter</p>
+<p class="calibre1">Counter({'eggs': 2, 'bacon': 1})</p>
+<p class="calibre1">The first way we combine the two counters is by addition, using +:</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter + lunch_counter</p>
+<p class="calibre1">Counter({'spam': 3, 'eggs': 3, 'bacon': 1})</p>
+<p class="calibre1">As you might expect, you subtract one counter from another by using -. What’s for breakfast but not for lunch? </p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter - lunch_counter</p>
+<p class="calibre1">Counter({'spam': 3})</p>
+<p class="calibre1">Okay, now what can we have for lunch that we can’t have for breakfast? </p>
+<p class="calibre1">&gt;&gt;&gt; lunch_counter - breakfast_counter</p>
+<p class="calibre1">Counter({'bacon': 1, 'eggs': 1})</p>
+<p class="calibre1">Similar to sets in <a href="index_split_001.html#p91">Chapter 4</a>, you can get common items by using the intersection operator &amp;:</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter &amp; lunch_counter</p>
+<p class="calibre1">Counter({'eggs': 1})</p>
+<p class="calibre1">The intersection picked the common element ('eggs') with the lower count. This makes sense: breakfast only offered one egg, so that’s the common count. </p>
+<p class="calibre1">Finally, you can get all items by using the union operator |:</p>
+<p class="calibre1">&gt;&gt;&gt; breakfast_counter | lunch_counter</p>
+<p class="calibre1">Counter({'spam': 3, 'eggs': 2, 'bacon': 1})</p>
+<p class="calibre1"><b class="calibre3">The Python Standard Library  |  117</b></p>
+<p class="calibre1"><a id="p140"></a>The item 'eggs' was again common to both. Unlike addition, union didn’t add their counts, but picked the one with the larger count. </p>
+<p class="calibre1"><b class="calibre3">Order by Key with OrderedDict()</b></p>
+<p class="calibre1">Many of the code examples in the early chapters of this book demonstrate that the order of keys in a dictionary is not predictable: you might add keys a, b, and c in that order, but keys() might return c, a, b. Here’s a repurposed example from <a href="index_split_000.html#p23">Chapter 1:</a></p>
+<p class="calibre1">&gt;&gt;&gt; quotes = {</p>
+<p class="calibre1">...     'Moe': 'A wise guy, huh?', </p>
+<p class="calibre1">...     'Larry': 'Ow!', </p>
+<p class="calibre1">...     'Curly': 'Nyuk nyuk!', </p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> stooge <b class="calibre3">in</b> quotes:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(stooge)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Larry</p>
+<p class="calibre1">Curly</p>
+<p class="calibre1">Moe</p>
+<p class="calibre1">An OrderedDict() remembers the order of key addition and returns them in the same order from an iterator. Try creating an OrderedDict from a sequence of ( <i class="calibre4">key</i>,  <i class="calibre4">value</i>) tuples:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> OrderedDict</p>
+<p class="calibre1">&gt;&gt;&gt; quotes = OrderedDict([</p>
+<p class="calibre1">...     ('Moe', 'A wise guy, huh?'), </p>
+<p class="calibre1">...     ('Larry', 'Ow!'), </p>
+<p class="calibre1">...     ('Curly', 'Nyuk nyuk!'), </p>
+<p class="calibre1">...     ])</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> stooge <b class="calibre3">in</b> quotes:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(stooge)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Moe</p>
+<p class="calibre1">Larry</p>
+<p class="calibre1">Curly</p>
+<p class="calibre1"><b class="calibre3">Stack + Queue == deque</b></p>
+<p class="calibre1">A deque (pronounced  <i class="calibre4">deck</i>) is a double-ended queue, which has features of both a stack and a queue. It’s useful when you want to add and delete items from either end of a sequence. Here, we’ll work from both ends of a word to the middle to see if it’s a palindrome. The function popleft() removes the leftmost item from the deque and returns it; pop() removes the rightmost item and returns it. Together, they work from the ends toward the middle. As long as the end characters match, it keeps popping until it reaches the middle:</p>
+<p class="calibre1"><b class="calibre3">118  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p141"></a>&gt;&gt;&gt; <b class="calibre3">def</b> palindrome(word):</p>
+<p class="calibre1">... <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> deque</p>
+<p class="calibre1">...     dq = deque(word)</p>
+<p class="calibre1">... <b class="calibre3">while</b> len(dq) &gt; 1:</p>
+<p class="calibre1">... <b class="calibre3">if</b> dq.popleft() != dq.pop():</p>
+<p class="calibre1">... <b class="calibre3">return</b> False</p>
+<p class="calibre1">... <b class="calibre3">return</b> True</p>
+<p class="calibre1">... </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; palindrome('a')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; palindrome('racecar')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; palindrome('')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; palindrome('radar')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; palindrome('halibut')</p>
+<p class="calibre1">False</p>
+<p class="calibre1">I used this as a simple illustration of deques. If you really wanted a quick palindrome checker, it would be a lot simpler to just compare a string with its reverse. Python doesn’t have a reverse() function for strings, but it does have a way to reverse a string with a slice, as illustrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> another_palindrome(word):</p>
+<p class="calibre1">... <b class="calibre3">return</b> word == word[::-1]</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; another_palindrome('radar')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; another_palindrome('halibut')</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">Iterate over Code Structures with itertools</b></p>
+<p class="calibre1"><a href="http://bit.ly/py-itertools">itertools </a>contains special-purpose iterator functions. Each returns one item at a time when called within a for … in loop, and remembers its state between calls. </p>
+<p class="calibre1">chain() runs through its arguments as though they were a single iterable:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">itertools</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> item <b class="calibre3">in</b> itertools.chain([1, 2], ['a', 'b']):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(item)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">a</p>
+<p class="calibre1">b</p>
+<p class="calibre1">cycle() is an infinite iterator, cycling through its arguments:</p>
+<p class="calibre1"><b class="calibre3">The Python Standard Library  |  119</b></p>
+<p class="calibre1"><a id="p142"></a>&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">itertools</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> item <b class="calibre3">in</b> itertools.cycle([1, 2]):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(item)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">. </p>
+<p class="calibre1">. </p>
+<p class="calibre1">. </p>
+<p class="calibre1">…and so on. </p>
+<p class="calibre1">accumulate() calculates accumulated values. By default, it calculates the sum:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">itertools</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> item <b class="calibre3">in</b> itertools.accumulate([1, 2, 3, 4]):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(item)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">3</p>
+<p class="calibre1">6</p>
+<p class="calibre1">10</p>
+<p class="calibre1">You can provide a function as the second argument to accumulate(), and it will be used instead of addition. The function should take two arguments and return a single result. </p>
+<p class="calibre1">This example calculates an accumulated product:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">itertools</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> multiply(a, b):</p>
+<p class="calibre1">... <b class="calibre3">return</b> a * b</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> item <b class="calibre3">in</b> itertools.accumulate([1, 2, 3, 4], multiply):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(item)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">6</p>
+<p class="calibre1">24</p>
+<p class="calibre1">The itertools module has many more functions, notably some for combinations and</p>
+<p class="calibre1">permutations that can be time savers when the need arises. </p>
+<p class="calibre1"><b class="calibre3">Print Nicely with pprint()</b></p>
+<p class="calibre1">All of our examples have used print() (or just the variable name, in the interactive interpreter) to print things. Sometimes, the results are hard to read. We need a  <i class="calibre4">pretty</i> <i class="calibre4">printer</i> such as pprint():</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">pprint</b> <b class="calibre3">import</b> pprint</p>
+<p class="calibre1">&gt;&gt;&gt; quotes = OrderedDict([</p>
+<p class="calibre1"><b class="calibre3">120  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p143"></a>...     ('Moe', 'A wise guy, huh?'), </p>
+<p class="calibre1">...     ('Larry', 'Ow!'), </p>
+<p class="calibre1">...     ('Curly', 'Nyuk nyuk!'), </p>
+<p class="calibre1">...     ])</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Plain old print() just dumps things out there:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(quotes)</p>
+<p class="calibre1">OrderedDict([('Moe', 'A wise guy, huh?'), ('Larry', 'Ow!'), ('Curly', 'Nyuk nyuk!')]) However, pprint() tries to align elements for better readability:</p>
+<p class="calibre1">&gt;&gt;&gt; pprint(quotes)</p>
+<p class="calibre1">{'Moe': 'A wise guy, huh?', </p>
+<p class="calibre1">'Larry': 'Ow!', </p>
+<p class="calibre1">'Curly': 'Nyuk nyuk!'}</p>
+<p class="calibre1"><b class="calibre3">More Batteries: Get Other Python Code</b></p>
+<p class="calibre1">Sometimes, the standard library doesn’t have what you need, or doesn’t do it in quite the right way. There’s an entire world of open-source, third-party Python software. Good resources include:</p>
+<p class="calibre1">• <a href="http://pypi.python.org">PyPi</a> (also known as the Cheese Shop, after an old Monty Python skit)</p>
+<p class="calibre1">• <a href="https://github.com/Python">github</a></p>
+<p class="calibre1">• <a href="https://readthedocs.org/">readthedocs</a></p>
+<p class="calibre1">You can find many smaller code examples at <a href="http://code.activestate.com/recipes/langs/python/">activestate</a>. </p>
+<p class="calibre1">Almost all of the Python code in this book uses the standard Python installation on your computer, which includes all the built-ins and the standard library. External packages are featured in some places: I mentioned requests <a href="index_split_000.html#p23">in Chapter 1, and ha</a>ve more details in <a href="index_split_003.html#p244">“Beyond the Standard Library: Requests” on page 222. </a><a href="index_split_006.html#p407">Appendix D</a> shows how to install third-party Python software, along with many other nuts-and-bolts development</p>
+<p class="calibre1">details. </p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">5.1. Create a file called  <i class="calibre4">zoo.py</i>. In it, define a function called hours() that prints the string 'Open 9-5 daily'. Then, use the interactive interpreter to import the zoo module and call its hours() function. </p>
+<p class="calibre1">5.2. In the interactive interpreter, import the zoo module as menagerie and call its hours() function. </p>
+<p class="calibre1"><b class="calibre3">More Batteries: Get Other Python Code  |  121</b></p>
+<p class="calibre1"><a id="p144"></a>5.3. Staying in the interpreter, import the hours() function from zoo directly and call it. </p>
+<p class="calibre1">5.4. Import the hours() function as info and call it. </p>
+<p class="calibre1">5.5. Make a dictionary called plain with the key-value pairs 'a': 1, 'b': 2, and 'c': 3, and then print it. </p>
+<p class="calibre1">5.6. Make an OrderedDict called fancy from the same pairs listed in 5.5 and print it. </p>
+<p class="calibre1">Did it print in the same order as plain? </p>
+<p class="calibre1">5.7. Make a defaultdict called dict_of_lists and pass it the argument list. Make the list dict_of_lists['a'] and append the value 'something for a' to it in one</p>
+<p class="calibre1">assignment. Print dict_of_lists['a']. </p>
+<p class="calibre1"><b class="calibre3">122  |  Chapter 5: Py Boxes: Modules, Packages, and Programs</b></p>
+<p class="calibre1"><a id="p145"></a><b class="calibre3">CHAPTER 6</b></p>
+<p class="calibre1"><b class="calibre3">Oh Oh: Objects and Classes</b></p>
+<p class="calibre1">No object is mysterious. The mystery is your eye. </p>
+<p class="calibre1">— Elizabeth Bowen</p>
+<p class="calibre1">Take an object. Do something to it. Do something else to it. </p>
+<p class="calibre1">— Jasper Johns</p>
+<p class="calibre1">Up to this point, you’ve seen data structures such as strings and dictionaries, and code structures such as functions and modules. In this chapter, you’ll deal with custom data structures:  <i class="calibre4">objects</i>. </p>
+<p class="calibre1"><b class="calibre3">What Are Objects? </b></p>
+<p class="calibre1">As I mention in <a href="index_split_000.html#p37">Chapter 2</a>, everything in Python, from numbers to modules, is an object. </p>
+<p class="calibre1">However, Python hides most of the object machinery by means of special syntax. You can type num = 7 to create a object of type integer with the value 7, and assign an object reference to the name num. The only time you need to look inside objects is when you want to make your own or modify the behavior of existing objects. You’ll see how to do both in this chapter. </p>
+<p class="calibre1">An object contains both data (variables, called  <i class="calibre4">attributes</i>) and code (functions, called <i class="calibre4">methods</i>). It represents a unique instance of some concrete thing. For example, the integer object with the value 7 is an object that facilitates methods such as addition and multiplication, as is demonstra<a href="index_split_000.html#p41">ted in “Numbers” on page 19. </a>8 is a different object. This means there’s an Integer class in Python, to which both 7 and 8 belong. The strings 'cat' </p>
+<p class="calibre1">and 'duck' are also objects in Python, and have string methods that you’ve seen, such as capitalize() and replace(). </p>
+<p class="calibre1">When you create new objects no one has ever created before, you must create a class that indicates what they contain. </p>
+<p class="calibre1"><b class="calibre3">123</b></p>
+<p class="calibre1"><a id="p146"></a>Think of objects as nouns and their methods as verbs. An object represents an individual thing, and its methods define how it interacts with other things. </p>
+<p class="calibre1">Unlike modules, you can have multiple objects at the same time, each one with different values for its attributes. They’re like super data structures, with code thrown in. </p>
+<p class="calibre1"><b class="calibre3">Define a Class with class</b></p>
+<p class="calibre1">In <a href="index_split_000.html#p23">Chapter 1, I com</a>pare an object to a plastic box. A  <i class="calibre4">class</i> is like the mold that makes that box. For instance, a String is the built-in Python class that makes string objects such as 'cat' and 'duck'. Python has many other built-in classes to create the other standard data types, including lists, dictionaries, and so on. To create your own custom object in Python, you first need to define a class by using the class keyword. Let’s walk through a simple example. </p>
+<p class="calibre1">Suppose that you want to define objects to represent information about people. Each object will represent one person. You’ll first want to define a class called Person as the mold. In the examples that follow, we’ll try more than one version of this class as we build up from the simplest class to ones that actually do something useful. </p>
+<p class="calibre1">Our first try is the simplest possible class, an empty one:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Person</b>():</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">Just as with functions, we needed to say pass to indicate that this class was empty. This definition is the bare minimum to create an object. You create an object from a class by calling the class name as though it were a function:</p>
+<p class="calibre1">&gt;&gt;&gt; someone = Person()</p>
+<p class="calibre1">In this case, Person() creates an individual object from the Person class and assigns it the name someone. But, our Person class was empty, so the someone object that we create from it just sits there and can’t do anything else. You would never actually define such a class, and I’m only showing it here to build up to the next example. </p>
+<p class="calibre1">Let’s try again, this time including the special Python object initialization method __in it__:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Person</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self):</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">This is what you’ll see in real Python class definitions. I admit that the __init__() and self look strange. __init__() is the special Python name for a method that initializes <b class="calibre3">124  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p147"></a>an individual object from its class definition. 1 The self argument specifies that it refers to the individual object itself. </p>
+<p class="calibre1">When you define __init__() in a class definition, its first parameter should be self. </p>
+<p class="calibre1">Although self is not a reserved word in Python, it’s common usage. No one reading your code later (including you!) will need to guess what you meant if you use self. </p>
+<p class="calibre1">But even that second Person definition didn’t create an object that really did anything. </p>
+<p class="calibre1">The third try is the charm that really shows how to create a simple object in Python. </p>
+<p class="calibre1">This time, we’ll add the parameter name to the initialization method:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Person</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Now, we can create an object from the Person class by passing a string for the name parameter:</p>
+<p class="calibre1">&gt;&gt;&gt; hunter = Person('Elmer Fudd')</p>
+<p class="calibre1">Here’s what this line of code does:</p>
+<p class="calibre1">• Looks up the definition of the Person class</p>
+<p class="calibre1">•  <i class="calibre4">Instantiates</i> (creates) a new object in memory</p>
+<p class="calibre1">• Calls the object’s __init__ method, passing this newly-created object as self and the other argument ('Elmer Fudd') as name</p>
+<p class="calibre1">• Stores the value of name in the object</p>
+<p class="calibre1">• Returns the new object</p>
+<p class="calibre1">• Attaches the name hunter to the object</p>
+<p class="calibre1">This new object is like any other object in Python. You can use it as an element of a list, tuple, dictionary, or set. You can pass it to a function as an argument, or return it as a result. </p>
+<p class="calibre1">What about the name value that we passed in? It was saved with the object as an attribute. </p>
+<p class="calibre1">You can read and write it directly:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>('The mighty hunter: ', hunter.name)</p>
+<p class="calibre1">The mighty hunter: Elmer Fudd</p>
+<p class="calibre1">1. You’ll see many examples of double underscores in Python names; to save syllables, some people pronounce them as  <i class="calibre4">dunder</i>. </p>
+<p class="calibre1"><b class="calibre3">Define a Class with class  |  125</b></p>
+<p class="calibre1"><a id="p148"></a>Remember,  <i class="calibre4">inside</i> the Person class definition, you access the name attribute as self.name. When you create an actual object such as hunter, you refer to it as</p>
+<p class="calibre1">hunter.name. </p>
+<p class="calibre1">It is  <i class="calibre4">not</i> necessary to have an __init__ method in every class definition; it’s used to do anything that’s needed to distinguish this object from others created from the same class. </p>
+<p class="calibre1"><b class="calibre3">Inheritance</b></p>
+<p class="calibre1">When you’re trying to solve some coding problem, often you’ll find an existing class that creates objects that do almost what you need. What can you do? You could modify this old class, but you’ll make it more complicated, and you might break something that used to work. </p>
+<p class="calibre1">Of course, you could write a new class, cutting and pasting from the old one and merging your new code. But this means that you have more code to maintain, and the parts of the old and new classes that used to work the same might drift apart because they’re now in separate places. </p>
+<p class="calibre1">The solution is  <i class="calibre4">inheritance</i>: creating a new class from an existing class but with some additions or changes. It’s an excellent way to reuse code. When you use inheritance, the new class can automatically use all the code from the old class but without copying any of it. </p>
+<p class="calibre1">You define only what you need to add or change in the new class, and this overrides the behavior of the old class. The original class is called a  <i class="calibre4">parent</i>,  <i class="calibre4">superclass</i>, or  <i class="calibre4">base class</i>; the new class is called a  <i class="calibre4">child</i>,  <i class="calibre4">subclass</i>, or  <i class="calibre4">derived class</i>. These terms are interchangeable in object-oriented programming. </p>
+<p class="calibre1">So, let’s inherit something. We’ll define an empty class called Car. Next, define a subclass of Car called Yugo. You define a subclass by using the same class keyword but with the parent class name inside the parentheses (class Yugo(Car) below):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Car</b>():</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Yugo</b>(Car):</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">Next, create an object from each class:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car = Car()</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo = Yugo()</p>
+<p class="calibre1">A child class is a specialization of a parent class; in object-oriented lingo, Yugo  <i class="calibre4">is-a</i> Car. The object named give_me_a_yugo is an instance of class Yugo, but it also inherits <b class="calibre3">126  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p149"></a>whatever a Car can do. In this case, Car and Yugo are as useful as deckhands on a sub-marine, so let’s try new class definitions that actually do something:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Car</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm a Car!")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Yugo</b>(Car):</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">Finally, make one object from each class and call the exclaim method:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car = Car()</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo = Yugo()</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car.exclaim()</p>
+<p class="calibre1">I'm a Car! </p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo.exclaim()</p>
+<p class="calibre1">I'm a Car! </p>
+<p class="calibre1">Without doing anything special, Yugo inherited the exclaim() method from Car. In fact, Yugo says that it  <i class="calibre4">is</i> a Car, which might lead to an identity crisis. Let’s see what we can do about that. </p>
+<p class="calibre1"><b class="calibre3">Override a Method</b></p>
+<p class="calibre1">As you just saw, a new class initially inherits everything from its parent class. Moving forward, you’ll see how to replace or  <i class="calibre4">override</i> a parent method. Yugo should probably be different from Car in some way; otherwise, what’s the point of defining a new class? </p>
+<p class="calibre1">Let’s change how the exclaim() method works for a Yugo:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Car</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm a Car!")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Yugo</b>(Car):</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm a Yugo! Much like a Car, but more Yugo-ish.")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Now, make two objects from these classes:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car = Car()</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo = Yugo()</p>
+<p class="calibre1">What do they say? </p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car.exclaim()</p>
+<p class="calibre1">I'm a Car! </p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo.exclaim()</p>
+<p class="calibre1">I'm a Yugo! Much like a Car, but more Yugo-ish. </p>
+<p class="calibre1"><b class="calibre3">Override a Method  |  127</b></p>
+<p class="calibre1"><a id="p150"></a>In these examples, we overrode the exclaim() method. We can override any methods, including __init__(). Here’s another example that uses our earlier Person class. Let’s make subclasses that represent doctors (MDPerson) and lawyers (JDPerson):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Person</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">MDPerson</b>(Person):</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name):</p>
+<p class="calibre1">...         self.name = "Doctor " + name</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">JDPerson</b>(Person):</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name):</p>
+<p class="calibre1">...         self.name = name + ", Esquire" </p>
+<p class="calibre1">... </p>
+<p class="calibre1">In these cases, the initialization method __init__() takes the same arguments as the parent Person class but stores the value of name differently inside the object instance:</p>
+<p class="calibre1">&gt;&gt;&gt; person = Person('Fudd')</p>
+<p class="calibre1">&gt;&gt;&gt; doctor = MDPerson('Fudd')</p>
+<p class="calibre1">&gt;&gt;&gt; lawyer = JDPerson('Fudd')</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(person.name)</p>
+<p class="calibre1">Fudd</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(doctor.name)</p>
+<p class="calibre1">Doctor Fudd</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(lawyer.name)</p>
+<p class="calibre1">Fudd, Esquire</p>
+<p class="calibre1"><b class="calibre3">Add a Method</b></p>
+<p class="calibre1">The child class can also  <i class="calibre4">add</i> a method that was not present in its parent class. Going back to classes Car and Yugo, we’ll define the new method need_a_push() for class Yugo only:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Car</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm a Car!")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Yugo</b>(Car):</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm a Yugo! Much like a Car, but more Yugo-ish.")</p>
+<p class="calibre1">... <b class="calibre3">def</b> need_a_push(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("A little help here?")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Next, make a Car and a Yugo:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car = Car()</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo = Yugo()</p>
+<p class="calibre1"><b class="calibre3">128  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p151"></a>A Yugo object can react to a need_a_push() method call:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_yugo.need_a_push()</p>
+<p class="calibre1">A little help here? </p>
+<p class="calibre1">But a generic Car object cannot:</p>
+<p class="calibre1">&gt;&gt;&gt; give_me_a_car.need_a_push()</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">AttributeError</b>: 'Car' object has no attribute 'need_a_push' </p>
+<p class="calibre1">At this point, a Yugo can do something that a Car cannot, and the distinct personality of a Yugo can emerge. </p>
+<p class="calibre1"><b class="calibre3">Get Help from Your Parent with super</b></p>
+<p class="calibre1">We saw how the child class could add or override a method from the parent. What if it wanted to call that parent method? “I’m glad you asked,” says super(). We’ll define a new class called EmailPerson that represents a Person with an email address. First, our familiar Person definition:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Person</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Notice that the __init__() call in the following subclass has an additional email parameter:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">EmailPerson</b>(Person):</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, email):</p>
+<p class="calibre1">...         super().__init__(name)</p>
+<p class="calibre1">...         self.email = email</p>
+<p class="calibre1">When you define an __init__() method for your class, you’re replacing the __init__() method of its parent class, and the latter is not called automatically anymore. As a result, we need to call it explicitly. Here’s what’s happening:</p>
+<p class="calibre1">• The super() gets the definition of the parent class, Person. </p>
+<p class="calibre1">• The __init__() method calls the Person.__init__() method. It takes care of</p>
+<p class="calibre1">passing the self argument to the superclass, so you just need to give it any optional arguments. In our case, the only other argument Person() accepts is name. </p>
+<p class="calibre1">• The self.email = email line is the new code that makes this EmailPerson different from a Person. </p>
+<p class="calibre1">Moving on, let’s make one of these creatures:</p>
+<p class="calibre1">&gt;&gt;&gt; bob = EmailPerson('Bob Frapples', 'bob@frapples.com')</p>
+<p class="calibre1"><b class="calibre3">Get Help from Your Parent with super  |  129</b></p>
+<p class="calibre1"><a id="p152"></a>We should be able to access both the name and email attributes:</p>
+<p class="calibre1">&gt;&gt;&gt; bob.name</p>
+<p class="calibre1">'Bob Frapples' </p>
+<p class="calibre1">&gt;&gt;&gt; bob.email</p>
+<p class="calibre1">'bob@frapples.com' </p>
+<p class="calibre1">Why didn’t we just define our new class as follows? </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">EmailPerson</b>(Person):</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, email):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">...         self.email = email</p>
+<p class="calibre1">We could have done that, but it would have defeated our use of inheritance. We used super() to make Person do its work, the same as a plain Person object would. There’s another benefit: if the definition of Person changes in the future, using super() will ensure that the attributes and methods that EmailPerson inherits from Person will reflect the change. </p>
+<p class="calibre1">Use super() when the child is doing something its own way but still needs something from the parent (as in real life). </p>
+<p class="calibre1"><b class="calibre3">In self Defense</b></p>
+<p class="calibre1">One criticism of Python (besides the use of whitespace) is the need to include self as the first argument to instance methods (the kind of method you’ve seen in the previous examples). Python uses the self argument to find the right object’s attributes and methods. For an example, I’ll show how you would call an object’s method, and what Python actually does behind the scenes. </p>
+<p class="calibre1">Remember class Car from earlier examples? Let’s call its exclaim() method again:</p>
+<p class="calibre1">&gt;&gt;&gt; car = Car()</p>
+<p class="calibre1">&gt;&gt;&gt; car.exclaim()</p>
+<p class="calibre1">I'm a Car! </p>
+<p class="calibre1">Here’s what Python actually does, under the hood:</p>
+<p class="calibre1">• Look up the class (Car) of the object car. </p>
+<p class="calibre1">• Pass the object car to the exclaim() method of the Car class as the self parameter. </p>
+<p class="calibre1">Just for fun, you can even run it this way yourself and it will work the same as the normal (car.exclaim()) syntax:</p>
+<p class="calibre1">&gt;&gt;&gt; Car.exclaim(car)</p>
+<p class="calibre1">I'm a Car! </p>
+<p class="calibre1">However, there’s never a reason to use that lengthier style. </p>
+<p class="calibre1"><b class="calibre3">130  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p153"></a><b class="calibre3">Get and Set Attribute Values with Properties</b></p>
+<p class="calibre1">Some object-oriented languages support private object attributes that can’t be accessed directly from the outside; programmers often need to write  <i class="calibre4">getter</i> and  <i class="calibre4">setter</i> methods to read and write the values of such private attributes. </p>
+<p class="calibre1">Python doesn’t need getters or setters, because all attributes and methods are public, and you’re expected to behave yourself. If direct access to attributes makes you nervous, you can certainly write getters and setters. But be Pythonic—use  <i class="calibre4">properties</i>. </p>
+<p class="calibre1">In this example, we’ll define a Duck class with a single attribute called hidden_name. (In the next section, I’ll show you a better way to name attributes that you want to keep private.) We don’t want people to access this directly, so we’ll define two methods: a getter (get_name()) and a setter (set_name()). I’ve added a print() statement to each method to show when it’s being called. Finally, we define these methods as properties of the name attribute:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Duck</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, input_name):</p>
+<p class="calibre1">...         self.hidden_name = input_name</p>
+<p class="calibre1">... <b class="calibre3">def</b> get_name(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the getter')</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.hidden_name</p>
+<p class="calibre1">... <b class="calibre3">def</b> set_name(self, input_name):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the setter')</p>
+<p class="calibre1">...         self.hidden_name = input_name</p>
+<p class="calibre1">...     name = property(get_name, set_name)</p>
+<p class="calibre1">The new methods act as normal getters and setters until that last line; it defines the two methods as properties of the attribute called name. The first argument to property() is the getter method, and the second is the setter. Now, when you refer to the name of any Duck object, it actually calls the get_name() method to return it:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl = Duck('Howard')</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Howard' </p>
+<p class="calibre1">You can still call get_name() directly, too, like a normal getter method:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.get_name()</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Howard' </p>
+<p class="calibre1">When you assign a value to the name attribute, the set_name() method will be called:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name = 'Daffy' </p>
+<p class="calibre1">inside the setter</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Daffy' </p>
+<p class="calibre1"><b class="calibre3">Get and Set Attribute Values with Properties  |  131</b></p>
+<p class="calibre1"><a id="p154"></a><img src="index-154_1.png" class="calibre2"/></p>
+<p class="calibre1">You can still call the set_name() method directly:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.set_name('Daffy')</p>
+<p class="calibre1">inside the setter</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Daffy' </p>
+<p class="calibre1">Another way to define properties is with  <i class="calibre4">decorators</i>. In this next example, we’ll define two different methods, each called name() but preceded by different decorators:</p>
+<p class="calibre1">• @property, which goes before the getter method</p>
+<p class="calibre1">• @name.setter, which goes before the setter method</p>
+<p class="calibre1">Here’s how they actually look in the code:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Duck</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, input_name):</p>
+<p class="calibre1">...         self.hidden_name = input_name</p>
+<p class="calibre1">...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> name(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the getter')</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.hidden_name</p>
+<p class="calibre1">...     @name.setter</p>
+<p class="calibre1">... <b class="calibre3">def</b> name(self, input_name):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the setter')</p>
+<p class="calibre1">...         self.hidden_name = input_name</p>
+<p class="calibre1">You can still access name as though it were an attribute, but there are no visible get_name() or set_name() methods:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl = Duck('Howard')</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Howard' </p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name = 'Donald' </p>
+<p class="calibre1">inside the setter</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Donald' </p>
+<p class="calibre1">If anyone guessed that we called our attribute hidden_name, they could</p>
+<p class="calibre1">still read and write it directly as fowl.hidden_name. In the next sec‐</p>
+<p class="calibre1">tion, you’ll see how Python provides a special way to name private</p>
+<p class="calibre1">attributes. </p>
+<p class="calibre1">In both of the previous examples, we used the name property to refer to a single attribute (ours was called hidden_name) stored within the object. A property can refer to a  <i class="calibre4">com-132  |  Chapter 6: Oh Oh: Objects and Classes</i></p><i class="calibre4">
+<p class="calibre1"><a id="p155"></a> <i class="calibre4">puted value</i>, as well. Let’s define a Circle class that has a radius attribute and a computed diameter property:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Circle</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, radius):</p>
+<p class="calibre1">...         self.radius = radius</p>
+<p class="calibre1">...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> diameter(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 2 * self.radius</p>
+<p class="calibre1">... </p>
+<p class="calibre1">We create a Circle object with an initial value for its radius:</p>
+<p class="calibre1">&gt;&gt;&gt; c = Circle(5)</p>
+<p class="calibre1">&gt;&gt;&gt; c.radius</p>
+<p class="calibre1">5</p>
+<p class="calibre1">We can refer to diameter as if it were an attribute such as radius:</p>
+<p class="calibre1">&gt;&gt;&gt; c.diameter</p>
+<p class="calibre1">10</p>
+<p class="calibre1">Here’s the fun part: we can change the radius attribute at any time, and the diameter property will be computed from the current value of radius:</p>
+<p class="calibre1">&gt;&gt;&gt; c.radius = 7</p>
+<p class="calibre1">&gt;&gt;&gt; c.diameter</p>
+<p class="calibre1">14</p>
+<p class="calibre1">If you don’t specify a setter property for an attribute, you can’t set it from the outside. </p>
+<p class="calibre1">This is handy for read-only attributes:</p>
+<p class="calibre1">&gt;&gt;&gt; c.diameter = 20</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">AttributeError</b>: can't set attribute</p>
+<p class="calibre1">There’s one more big advantage of using a property over direct attribute access: if you ever change the definition of the attribute, you only need to fix the code within the class definition, not in all the callers. </p>
+<p class="calibre1"><b class="calibre3">Name Mangling for Privacy</b></p>
+<p class="calibre1">In the Duck class example in the previous section, we called our (not completely) hidden attribute hidden_name. Python has a naming convention for attributes that should not be visible outside of their class definition: begin by using with two underscores (__). </p>
+<p class="calibre1">Let’s rename hidden_name to __name, as demonstrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Duck</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, input_name):</p>
+<p class="calibre1">...         self.__name = input_name</p>
+<p class="calibre1"><b class="calibre3">Name Mangling for Privacy  |  133</b></p>
+<p class="calibre1"><a id="p156"></a>...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> name(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the getter')</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.__name</p>
+<p class="calibre1">...     @name.setter</p>
+<p class="calibre1">... <b class="calibre3">def</b> name(self, input_name):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside the setter')</p>
+<p class="calibre1">...         self.__name = input_name</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Take a moment to see if everything still works:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl = Duck('Howard')</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Howard' </p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name = 'Donald' </p>
+<p class="calibre1">inside the setter</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.name</p>
+<p class="calibre1">inside the getter</p>
+<p class="calibre1">'Donald' </p>
+<p class="calibre1">Looks good. And, you can’t access the __name attribute:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl.__name</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">AttributeError</b>: 'Duck' object has no attribute '__name' </p>
+<p class="calibre1">This naming convention doesn’t make it private, but Python does  <i class="calibre4">mangle</i> the name to make it unlikely for external code to stumble upon it. If you’re curious and promise not to tell everyone, here’s what it becomes:</p>
+<p class="calibre1">&gt;&gt;&gt; fowl._Duck__name</p>
+<p class="calibre1">'Donald' </p>
+<p class="calibre1">Notice that it didn’t print inside the getter. Although this isn’t perfect protection, name mangling discourages accidental or intentional direct access to the attribute. </p>
+<p class="calibre1"><b class="calibre3">Method Types</b></p>
+<p class="calibre1">Some data ( <i class="calibre4">attributes</i>) and functions ( <i class="calibre4">methods</i>) are part of the class itself, and some are part of the objects that are created from that class. </p>
+<p class="calibre1">When you see an initial self argument in methods within a class definition, it’s an <i class="calibre4">instance method</i>. These are the types of methods that you would normally write when creating your own classes. The first parameter of an instance method is self, and Python passes the object to the method when you call it. </p>
+<p class="calibre1">In contrast, a  <i class="calibre4">class method</i> affects the class as a whole. Any change you make to the class affects all of its objects. Within a class definition, a preceding @classmethod decorator <b class="calibre3">134  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p157"></a>indicates that that following function is a class method. Also, the first parameter to the method is the class itself. The Python tradition is to call the parameter cls, because class is a reserved word and can’t be used here. Let’s define a class method for A that counts how many object instances have been made from it:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">A</b>():</p>
+<p class="calibre1">...     count = 0</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self):</p>
+<p class="calibre1">...         A.count += 1</p>
+<p class="calibre1">... <b class="calibre3">def</b> exclaim(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I'm an A!")</p>
+<p class="calibre1">...     @classmethod</p>
+<p class="calibre1">... <b class="calibre3">def</b> kids(cls):</p>
+<p class="calibre1">... <b class="calibre3">print</b>("A has", cls.count, "little objects.")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; easy_a = A()</p>
+<p class="calibre1">&gt;&gt;&gt; breezy_a = A()</p>
+<p class="calibre1">&gt;&gt;&gt; wheezy_a = A()</p>
+<p class="calibre1">&gt;&gt;&gt; A.kids()</p>
+<p class="calibre1">A has 3 little objects. </p>
+<p class="calibre1">Notice that we referred to A.count (the class attribute) rather than self.count (which would be an object instance attribute). In the kids() method, we used cls.count, but we could just as well have used A.count. </p>
+<p class="calibre1">A third type of method in a class definition affects neither the class nor its objects; it’s just in there for convenience instead of floating around on its own. It’s a  <i class="calibre4">static method</i>, preceded by a @staticmethod decorator, with no initial self or class parameter. Here’s an example that serves as a commercial for the class CoyoteWeapon:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">CoyoteWeapon</b>():</p>
+<p class="calibre1">...     @staticmethod</p>
+<p class="calibre1">... <b class="calibre3">def</b> commercial():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('This CoyoteWeapon has been brought to you by Acme')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; CoyoteWeapon.commercial()</p>
+<p class="calibre1">This CoyoteWeapon has been brought to you by Acme</p>
+<p class="calibre1">Notice that we didn’t need to create an object from class CoyoteWeapon to access this method. Very class-y. </p>
+<p class="calibre1"><b class="calibre3">Duck Typing</b></p>
+<p class="calibre1">Python has a loose implementation of  <i class="calibre4">polymorphism</i>; this means that it applies the same operation to different objects, regardless of their class. </p>
+<p class="calibre1"><b class="calibre3">Duck Typing  |  135</b></p>
+<p class="calibre1"><a id="p158"></a>Let’s use the same __init__() initializer for all three Quote classes now, but add two new functions:</p>
+<p class="calibre1">• who() just returns the value of the saved person string</p>
+<p class="calibre1">• says() returns the saved words string with the specific punctuation</p>
+<p class="calibre1">And here they are in action:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Quote</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, person, words):</p>
+<p class="calibre1">...         self.person = person</p>
+<p class="calibre1">...         self.words = words</p>
+<p class="calibre1">... <b class="calibre3">def</b> who(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.person</p>
+<p class="calibre1">... <b class="calibre3">def</b> says(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.words + '.' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">QuestionQuote</b>(Quote):</p>
+<p class="calibre1">... <b class="calibre3">def</b> says(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.words + '?' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">ExclamationQuote</b>(Quote):</p>
+<p class="calibre1">... <b class="calibre3">def</b> says(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.words + '!' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">We didn’t change how QuestionQuote or ExclamationQuote were initialized, so we</p>
+<p class="calibre1">didn’t override their __init__() methods. Python then automatically calls the</p>
+<p class="calibre1">__init__() method of the parent class Quote to store the instance variables person and words. That’s why we can access self.words in objects created from the subclasses QuestionQuote and ExclamationQuote. </p>
+<p class="calibre1">Next up, let’s make some objects:</p>
+<p class="calibre1">&gt;&gt;&gt; hunter = Quote('Elmer Fudd', "I'm hunting wabbits")</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(hunter.who(), 'says:', hunter.says())</p>
+<p class="calibre1">Elmer Fudd says: I'm hunting wabbits. </p>
+<p class="calibre1">&gt;&gt;&gt; hunted1 = QuestionQuote('Bugs Bunny', "What's up, doc")</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(hunted1.who(), 'says:', hunted1.says())</p>
+<p class="calibre1">Bugs Bunny says: What's up, doc? </p>
+<p class="calibre1">&gt;&gt;&gt; hunted2 = ExclamationQuote('Daffy Duck', "It's rabbit season")</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(hunted2.who(), 'says:', hunted2.says())</p>
+<p class="calibre1">Daffy Duck says: It's rabbit season! </p>
+<p class="calibre1">Three different versions of the says() method provide different behavior for the three classes. This is traditional polymorphism in object-oriented languages. Python goes a little further and lets you run the who() and says() methods of  <i class="calibre4">any</i> objects that have <b class="calibre3">136  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p159"></a>them. Let’s define a class called BabblingBrook that has no relation to our previous woodsy hunter and huntees (descendants of the Quote class):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">BabblingBrook</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> who(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'Brook' </p>
+<p class="calibre1">... <b class="calibre3">def</b> says(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'Babble' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; brook = BabblingBrook()</p>
+<p class="calibre1">Now, run the who() and says() methods of various objects, one (brook) completely unrelated to the others:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> who_says(obj):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(obj.who(), 'says', obj.says())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; who_says(hunter)</p>
+<p class="calibre1">Elmer Fudd says I'm hunting wabbits. </p>
+<p class="calibre1">&gt;&gt;&gt; who_says(hunted1)</p>
+<p class="calibre1">Bugs Bunny says What's up, doc? </p>
+<p class="calibre1">&gt;&gt;&gt; who_says(hunted2)</p>
+<p class="calibre1">Daffy Duck says It's rabbit season! </p>
+<p class="calibre1">&gt;&gt;&gt; who_says(brook)</p>
+<p class="calibre1">Brook says Babble</p>
+<p class="calibre1">This behavior is sometimes called  <i class="calibre4">duck typing</i>, after the old saying:</p>
+<p class="calibre1">If it walks like a duck and quacks like a duck, it’s a duck. </p>
+<p class="calibre1">— A Wise Person</p>
+<p class="calibre1"><b class="calibre3">Special Methods</b></p>
+<p class="calibre1">You can now create and use basic objects, but now let’s go a bit deeper and do more. </p>
+<p class="calibre1">When you type something such as a = 3 + 8, how do the integer objects with values 3 and 8 know how to implement +? Also, how does a know how to use = to get the result? </p>
+<p class="calibre1">You can get at these operators by using Python’s  <i class="calibre4">special methods</i> (you might also see them called  <i class="calibre4">magic methods</i>). You don’t need Gandalf to perform any magic, and they’re not even complicated. </p>
+<p class="calibre1">The names of these methods begin and end with double underscores (__). You’ve already seen one: __init__ initializes a newly created object from its class definition and any arguments that were passed in. </p>
+<p class="calibre1">Suppose that you have a simple Word class, and you want an equals() method that</p>
+<p class="calibre1">compares two words but ignores case. That is, a Word containing the value 'ha' would be considered equal to one containing 'HA'. </p>
+<p class="calibre1"><b class="calibre3">Special Methods  |  137</b></p>
+<p class="calibre1"><a id="p160"></a>The example that follows is a first attempt, with a normal method we’re calling equals(). </p>
+<p class="calibre1">self.text is the text string that this Word object contains, and the equals() method compares it with the text string of word2 (another Word object):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Word</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, text):</p>
+<p class="calibre1">...        self.text = text</p>
+<p class="calibre1">... </p>
+<p class="calibre1">... <b class="calibre3">def</b> equals(self, word2):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.text.lower() == word2.text.lower()</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Then, make three Word objects from three different text strings:</p>
+<p class="calibre1">&gt;&gt;&gt; first = Word('ha')</p>
+<p class="calibre1">&gt;&gt;&gt; second = Word('HA')</p>
+<p class="calibre1">&gt;&gt;&gt; third = Word('eh')</p>
+<p class="calibre1">When strings 'ha' and 'HA' are compared to lowercase, they should be equal:</p>
+<p class="calibre1">&gt;&gt;&gt; first.equals(second)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">But the string 'eh' will not match 'ha':</p>
+<p class="calibre1">&gt;&gt;&gt; first.equals(third)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">We defined the method equals() to do this lowercase conversion and comparison. It would be nice to just say if first == second, just like Python’s built-in types. So, let’s do that. We change the equals() method to the special name __eq__() (you’ll see why in a moment):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Word</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, text):</p>
+<p class="calibre1">...         self.text = text</p>
+<p class="calibre1">... <b class="calibre3">def</b> __eq__(self, word2):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.text.lower() == word2.text.lower()</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Let’s see if it works:</p>
+<p class="calibre1">&gt;&gt;&gt; first = Word('ha')</p>
+<p class="calibre1">&gt;&gt;&gt; second = Word('HA')</p>
+<p class="calibre1">&gt;&gt;&gt; third = Word('eh')</p>
+<p class="calibre1">&gt;&gt;&gt; first == second</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; first == third</p>
+<p class="calibre1">False</p>
+<p class="calibre1">Magic! All we needed was the Python’s special method name for testing equality, </p>
+<p class="calibre1">__eq__(). T<a href="#p160">ables 6-1</a><a href="#p161"> and 6-2 list the names of the most useful magic methods. </a></p>
+<p class="calibre1"><b class="calibre3">138  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p161"></a> <i class="calibre4">Table 6-1. Magic methods for comparison</i></p>
+<p class="calibre1">__eq__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> ==  <i class="calibre4">other</i></p>
+<p class="calibre1">__ne__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> !=  <i class="calibre4">other</i></p>
+<p class="calibre1">__lt__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> &lt;  <i class="calibre4">other</i></p>
+<p class="calibre1">__gt__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> &gt;  <i class="calibre4">other</i></p>
+<p class="calibre1">__le__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> &lt;=  <i class="calibre4">other</i></p>
+<p class="calibre1">__ge__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> &gt;=  <i class="calibre4">other</i></p>
+<p class="calibre1"> <i class="calibre4">Table 6-2. Magic methods for math</i></p>
+<p class="calibre1">__add__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> +  <i class="calibre4">other</i></p>
+<p class="calibre1">__sub__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> -  <i class="calibre4">other</i></p>
+<p class="calibre1">__mul__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> *  <i class="calibre4">other</i></p>
+<p class="calibre1">__floordiv__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )  <i class="calibre4">self</i> //  <i class="calibre4">other</i></p>
+<p class="calibre1">__truediv__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> /  <i class="calibre4">other</i></p>
+<p class="calibre1">__mod__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> %  <i class="calibre4">other</i></p>
+<p class="calibre1">__pow__(  <i class="calibre4">self</i>,  <i class="calibre4">other</i> )</p>
+<p class="calibre1"> <i class="calibre4">self</i> **  <i class="calibre4">other</i></p>
+<p class="calibre1">You aren’t restricted to use the math operators such as + (magic method __add__()) and - (magic method __sub__()) with numbers. For instance, Python string objects use + for concatenation and * for duplication. There are many more, documented online at <a href="http://bit.ly/pydocs-smn">Special method names</a>. The most common among them are presented in <a href="#p161">Table 6-3</a>. </p>
+<p class="calibre1"> <i class="calibre4">Table 6-3. Other, miscel aneous magic methods</i></p>
+<p class="calibre1">__str__(  <i class="calibre4">self</i> )</p>
+<p class="calibre1">str(  <i class="calibre4">self</i> )</p>
+<p class="calibre1">__repr__(  <i class="calibre4">self</i> ) repr(  <i class="calibre4">self</i> )</p>
+<p class="calibre1">__len__(  <i class="calibre4">self</i> )</p>
+<p class="calibre1">len(  <i class="calibre4">self</i> )</p>
+<p class="calibre1">Besides __init__(), you might find yourself using __str__() the most in your own methods. It’s how you print your object. It’s used by print(), str(), and the string formatters that you can read about in <a href="#p167">Chapter 7. The in</a>teractive interpreter uses the __repr__() function to echo variables to output. If you fail to define either __str__() or __repr__(), you get Python’s default string version of your object:</p>
+<p class="calibre1">&gt;&gt;&gt; first = Word('ha')</p>
+<p class="calibre1">&gt;&gt;&gt; first</p>
+<p class="calibre1">&lt;__main__.Word object at 0x1006ba3d0&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(first)</p>
+<p class="calibre1">&lt;__main__.Word object at 0x1006ba3d0&gt; </p>
+<p class="calibre1">Let’s add both __str__() and __repr__() methods to the Word class to make it prettier: <b class="calibre3">Special Methods  |  139</b></p>
+<p class="calibre1"><a id="p162"></a>&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Word</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, text):</p>
+<p class="calibre1">...         self.text = text</p>
+<p class="calibre1">... <b class="calibre3">def</b> __eq__(self, word2):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.text.lower() == word2.text.lower()</p>
+<p class="calibre1">... <b class="calibre3">def</b> __str__(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.text</p>
+<p class="calibre1">... <b class="calibre3">def</b> __repr__(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'Word("'  self.text  '")' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; first = Word('ha')</p>
+<p class="calibre1">&gt;&gt;&gt; first           <i class="calibre4"># uses __repr__</i></p>
+<p class="calibre1">Word("ha")</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(first)    <i class="calibre4"># uses __str__</i></p>
+<p class="calibre1">ha</p>
+<p class="calibre1">T<a href="http://bit.ly/pydocs-smn">o explore even more special methods, check out the Python documentation</a>. </p>
+<p class="calibre1"><b class="calibre3">Composition</b></p>
+<p class="calibre1">Inheritance is a good technique to use when you want a child class to act like its parent class most of the time (when child  <i class="calibre4">is-a</i> parent). It’s tempting to build elaborate inheritance hierarchies, but sometimes  <i class="calibre4">composition</i> or  <i class="calibre4">aggregation</i> (when x  <i class="calibre4">has-a</i> y) make more sense. A duck  <i class="calibre4">is-a</i> bird, but  <i class="calibre4">has-a</i> tail. A tail is not a kind of duck, but part of a duck. In this next example, let’s make bill and tail objects and provide them to a new duck object:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Bill</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, description):</p>
+<p class="calibre1">...         self.description = description</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Tail</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, length):</p>
+<p class="calibre1">...         self.length = length</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Duck</b>():</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, bill, tail):</p>
+<p class="calibre1">...         self.bill = bill</p>
+<p class="calibre1">...         self.tail = tail</p>
+<p class="calibre1">... <b class="calibre3">def</b> about(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('This duck has a', bill.description, 'bill and a', </p>
+<p class="calibre1">tail.length, 'tail')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; tail = Tail('long')</p>
+<p class="calibre1">&gt;&gt;&gt; bill = Bill('wide orange')</p>
+<p class="calibre1">&gt;&gt;&gt; duck = Duck(bill, tail)</p>
+<p class="calibre1">&gt;&gt;&gt; duck.about()</p>
+<p class="calibre1">This duck has a wide orange bill <b class="calibre3">and</b> a long tail</p>
+<p class="calibre1"><b class="calibre3">140  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p163"></a><b class="calibre3">When to Use Classes and Objects versus Modules</b></p>
+<p class="calibre1">Here are some guidelines for deciding whether to put your code in a class or a module:</p>
+<p class="calibre1">• Objects are most useful when you need a number of individual instances that have similar behavior (methods), but differ in their internal states (attributes). </p>
+<p class="calibre1">• Classes support inheritance, modules don’t. </p>
+<p class="calibre1">• If you want only one of something, a module might be best. No matter how many</p>
+<p class="calibre1">times a Python module is referenced in a program, only one copy is loaded. (Java and C++ programmers: if you’re familiar with the book  <i class="calibre4">Design Patterns: Elements</i> <i class="calibre4">of Reusable Object-Oriented Software</i> by Erich Gamma, you can use a Python module as a  <i class="calibre4">singleton</i>.)</p>
+<p class="calibre1">• If you have a number of variables that contain multiple values and can be passed as arguments to multiple functions, it might be better to define them as classes. For example, you might use a dictionary with keys such as size and color to represent a color image. You could create a different dictionary for each image in your program, and pass them as arguments to functions such as scale() or transform(). </p>
+<p class="calibre1">This can get messy as you add keys and functions. It’s more coherent to define an Image class with attributes size or color and methods scale() and trans</p>
+<p class="calibre1">form(). Then, all the data and methods for a color image are defined in one place. </p>
+<p class="calibre1">• Use the simplest solution to the problem. A dictionary, list, or tuple is simpler, smaller, and faster than a module, which is usually simpler than a class. </p>
+<p class="calibre1">Guido’s advice:</p>
+<p class="calibre1">Avoid overengineering datastructures. Tuples are better than objects (try namedtuple too though). Prefer simple fields over getter/setter functions … Built-in datatypes are your friends. Use more numbers, strings, tuples, lists, sets, dicts. Also check out the collections library, esp. deque. </p>
+<p class="calibre1">— <a href="http://bit.ly/guido-vr">Guido van Rossum</a></p>
+<p class="calibre1"><b class="calibre3">Named Tuples</b></p>
+<p class="calibre1">Because Guido just mentioned them and I haven’t yet, this is a good place to talk about <i class="calibre4">named tuples</i>. A named tuple is a subclass of tuples with which you can access values by name (with  <i class="calibre4">.name</i>) as well as by position (with [  <i class="calibre4">offset</i> ]). </p>
+<p class="calibre1">Let’s take the example from the previous section and convert the Duck class to a named tuple, with bill and tail as simple string attributes. We’ll call the namedtuple function with two arguments:</p>
+<p class="calibre1">• The name</p>
+<p class="calibre1"><b class="calibre3">When to Use Classes and Objects versus Modules  |  141</b></p>
+<p class="calibre1"><a id="p164"></a>• A string of the field names, separated by spaces</p>
+<p class="calibre1">Named tuples are not automatically supplied with Python, so you need to load a module before using them. We do that in the first line of the following example:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> namedtuple</p>
+<p class="calibre1">&gt;&gt;&gt; Duck = namedtuple('Duck', 'bill tail')</p>
+<p class="calibre1">&gt;&gt;&gt; duck = Duck('wide orange', 'long')</p>
+<p class="calibre1">&gt;&gt;&gt; duck</p>
+<p class="calibre1">Duck(bill='wide orange', tail='long')</p>
+<p class="calibre1">&gt;&gt;&gt; duck.bill</p>
+<p class="calibre1">'wide orange' </p>
+<p class="calibre1">&gt;&gt;&gt; duck.tail</p>
+<p class="calibre1">'long' </p>
+<p class="calibre1">You can also make a named tuple from a dictionary:</p>
+<p class="calibre1">&gt;&gt;&gt; parts = {'bill': 'wide orange', 'tail': 'long'}</p>
+<p class="calibre1">&gt;&gt;&gt; duck2 = Duck(**parts)</p>
+<p class="calibre1">&gt;&gt;&gt; duck2</p>
+<p class="calibre1">Duck(bill='wide orange', tail='long')</p>
+<p class="calibre1">In the preceding code, take a look at **parts. This is a  <i class="calibre4">keyword argument</i>. It extracts the keys and values from the parts dictionary and supplies them as arguments to</p>
+<p class="calibre1">Duck(). It has the same effect as:</p>
+<p class="calibre1">&gt;&gt;&gt; duck2 = Duck(bill = 'wide orange', tail = 'long')</p>
+<p class="calibre1">Named tuples are immutable, but you can replace one or more fields and return another named tuple:</p>
+<p class="calibre1">&gt;&gt;&gt; duck3 = duck2._replace(tail='magnificent', bill='crushing')</p>
+<p class="calibre1">&gt;&gt;&gt; duck3</p>
+<p class="calibre1">Duck(bill='crushing', tail='magnificent')</p>
+<p class="calibre1">We could have defined duck as a dictionary:</p>
+<p class="calibre1">&gt;&gt;&gt; duck_dict = {'bill': 'wide orange', 'tail': 'long'}</p>
+<p class="calibre1">&gt;&gt;&gt; duck_dict</p>
+<p class="calibre1">{'tail': 'long', 'bill': 'wide orange'}</p>
+<p class="calibre1">You can add fields to a dictionary:</p>
+<p class="calibre1">&gt;&gt;&gt; duck_dict['color'] = 'green' </p>
+<p class="calibre1">&gt;&gt;&gt; duck_dict</p>
+<p class="calibre1">{'color': 'green', 'tail': 'long', 'bill': 'wide orange'}</p>
+<p class="calibre1">But not to a named tuple:</p>
+<p class="calibre1">&gt;&gt;&gt; duck.color = 'green' </p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">AttributeError</b>: 'dict' object has no attribute 'color' </p>
+<p class="calibre1">To recap, here are some of the pros of a named tuple:</p>
+<p class="calibre1"><b class="calibre3">142  |  Chapter 6: Oh Oh: Objects and Classes</b></p>
+<p class="calibre1"><a id="p165"></a>• It looks and acts like an immutable object. </p>
+<p class="calibre1">• It is more space- and time-efficient than objects. </p>
+<p class="calibre1">• You can access attributes by using dot notation instead of dictionary-style square brackets. </p>
+<p class="calibre1">• You can use it as a dictionary key. </p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">6.1. Make a class called Thing with no contents and print it. Then, create an object called example from this class and also print it. Are the printed values the same or different? </p>
+<p class="calibre1">6.2. Make a new class called Thing2 and assign the value 'abc' to a class attribute called letters. Print letters. </p>
+<p class="calibre1">6.3. Make yet another class called, of course, Thing3. This time, assign the value 'xyz' </p>
+<p class="calibre1">to an instance (object) attribute called letters. Print letters. Do you need to make an object from the class to do this? </p>
+<p class="calibre1">6.4. Make a class called Element, with instance attributes name, symbol, and number. </p>
+<p class="calibre1">Create an object of this class with the values 'Hydrogen', 'H', and 1. </p>
+<p class="calibre1">6.5. Make a dictionary with these keys and values: 'name': 'Hydrogen', 'symbol':</p>
+<p class="calibre1">'H', 'number': 1. Then, create an object called hydrogen from class Element using this dictionary. </p>
+<p class="calibre1">6.6. For the Element class, define a method called dump() that prints the values of the object’s attributes (name, symbol, and number). Create the hydrogen object from this new definition and use dump() to print its attributes. </p>
+<p class="calibre1">6.7. Call print(hydrogen). In the definition of Element, change the name of method dump to __str__, create a new hydrogen object, and call print(hydrogen) again. </p>
+<p class="calibre1">6.8. Modify Element to make the attributes name, symbol, and number private. Define a getter property for each to return its value. </p>
+<p class="calibre1">6.9. Define three classes: Bear, Rabbit, and Octothorpe. For each, define only one method: eats(). This should return 'berries' (Bear), 'clover' (Rabbit), or</p>
+<p class="calibre1">'campers' (Octothorpe). Create one object from each and print what it eats. </p>
+<p class="calibre1">6.10. Define these classes: Laser, Claw, and SmartPhone. Each has only one method: does(). This returns 'disintegrate' (Laser), 'crush' (Claw), or 'ring' (Smart</p>
+<p class="calibre1">Phone). Then, define the class Robot that has one instance (object) of each of these. </p>
+<p class="calibre1">Define a does() method for the Robot that prints what its component objects do. </p>
+<p class="calibre1"><b class="calibre3">Things to Do  |  143</b></p>
+<p class="calibre1"><a id="p166"></a>
+<a id="p167"></a><b class="calibre3">CHAPTER 7</b></p>
+<p class="calibre1"><b class="calibre3">Mangle Data Like a Pro</b></p>
+<p class="calibre1">In this chapter, you’ll learn many techniques for taming data. Most of them concern these built-in Python data types:</p>
+<p class="calibre1"> <i class="calibre4">strings</i></p>
+<p class="calibre1">Sequences of  <i class="calibre4">Unicode</i> characters, used for text data. </p>
+<p class="calibre1"> <i class="calibre4">bytes and bytearrays</i></p>
+<p class="calibre1">Sequences of eight-bit integers, used for binary data. </p>
+<p class="calibre1"><b class="calibre3">Text Strings</b></p>
+<p class="calibre1">Text is the most familiar type of data to most readers, so we’ll begin with some of the powerful features of text strings in Python. </p>
+<p class="calibre1"><b class="calibre3">Unicode</b></p>
+<p class="calibre1">All of the text examples in this book thus far have been plain old ASCII. ASCII was defined in the 1960s, when computers were the size of refrigerators and only slightly better at performing computations. The basic unit of computer storage is the  <i class="calibre4">byte</i>, which can store 256 unique values in its eight  <i class="calibre4">bits</i>. For various reasons, ASCII only used 7 bits (128 unique values): 26 uppercase letters, 26 lowercase letters, 10 digits, some punctuation symbols, some spacing characters, and some nonprinting control codes. </p>
+<p class="calibre1">Unfortunately, the world has more letters than ASCII provides. You could have a hot dog at a diner, but never a Gewürztraminer1 at a café. Many attempts have been made to add more letters and symbols, and you’ll see them at times. Just a couple of those include:</p>
+<p class="calibre1">1. This wine has an umlaut in Germany, but loses it in France. </p>
+<p class="calibre1"><b class="calibre3">145</b></p>
+<p class="calibre1"><a id="p168"></a>•  <i class="calibre4">Latin-1</i>, or  <i class="calibre4">ISO 8859-1</i></p>
+<p class="calibre1">• Windows code page  <i class="calibre4">1252</i></p>
+<p class="calibre1">Each of these uses all eight bits, but even that’s not enough, especially when you need non-European languages.  <i class="calibre4">Unicode</i> is an ongoing international standard to define the characters of all the world’s languages, plus symbols from mathematics and other fields. </p>
+<p class="calibre1">Unicode provides a unique number for every character, no matter what the platform, no matter what the program, no matter what the language. </p>
+<p class="calibre1">— The Unicode Consortium</p>
+<p class="calibre1">The <a href="http://www.unicode.org/charts">Unicode Code Charts page</a> has links to all the currently defined character sets with images. The latest version (6.2) defines over 110,000 characters, each with a unique name and identification number. The characters are divided into eight-bit sets called <i class="calibre4">planes</i>. The first 256 planes are the  <i class="calibre4">basic multilingual planes</i><a href="http://bit.ly/unicode-plane">. See the Wikipedia page</a></p>
+<p class="calibre1"><a href="http://bit.ly/unicode-plane">about Unicode planes for details. </a></p>
+<p class="calibre1"><b class="calibre3">Python 3 Unicode strings</b></p>
+<p class="calibre1">Python 3 strings are Unicode strings, not byte arrays. This is the single largest change from Python 2, which distinguished between normal byte strings and Unicode character strings. </p>
+<p class="calibre1">If you know the Unicode ID or name for a character, you can use it in a Python string. </p>
+<p class="calibre1">Here are some examples:</p>
+<p class="calibre1">• A \u followed by  <i class="calibre4">four</i> hex numbers2 specifies a character in one of Unicode’s 256</p>
+<p class="calibre1">basic multilingual planes. The first two are the plane number (00 to FF), and the next two are the index of the character within the plane. Plane 00 is good old ASCII, and the character positions within that plane are the same as ASCII. </p>
+<p class="calibre1">• For characters in the higher planes, we need more bits. The Python escape sequence for these is \U followed by  <i class="calibre4">eight</i> hex characters; the leftmost ones need to be 0. </p>
+<p class="calibre1">• For all characters, \N{  <i class="calibre4">name</i> } lets you specify it by its standard  <i class="calibre4">name</i>. The <a href="http://www.unicode.org/charts/charindex.html">Unicode</a></p>
+<p class="calibre1"><a href="http://www.unicode.org/charts/charindex.html">Character Name Index page lists these. </a></p>
+<p class="calibre1">The Python unicodedata module has functions that translate in both directions:</p>
+<p class="calibre1">• lookup()—Takes a case-insensitive name and returns a Unicode character</p>
+<p class="calibre1">• name()—Takes a Unicode character and returns an uppercase name</p>
+<p class="calibre1">2. Base 16, specified with characters 0-9 and A-F. </p>
+<p class="calibre1"><b class="calibre3">146  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p169"></a>In the following example, we’ll write a test function that takes a Python Unicode character, looks up its name, and looks up the character again from the name (it should match the original character):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> unicode_test(value):</p>
+<p class="calibre1">... <b class="calibre3">import</b> <b class="calibre3">unicodedata</b></p>
+<p class="calibre1">...     name = unicodedata.name(value)</p>
+<p class="calibre1">...     value2 = unicodedata.lookup(name)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('value="%s", name="%s", value2="%s"' % (value, name, value2))</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Let’s try some characters, beginning with a plain ASCII letter:</p>
+<p class="calibre1">&gt;&gt;&gt; unicode_test('A')</p>
+<p class="calibre1">value="A", name="LATIN CAPITAL LETTER A", value2="A" </p>
+<p class="calibre1">ASCII punctuation:</p>
+<p class="calibre1">&gt;&gt;&gt; unicode_test('$')</p>
+<p class="calibre1">value="$", name="DOLLAR SIGN", value2="$" </p>
+<p class="calibre1">A Unicode currency character:</p>
+<p class="calibre1">&gt;&gt;&gt; unicode_test(' <b class="calibre3">\u00a2</b>')</p>
+<p class="calibre1">value="¢", name="CENT SIGN", value2="¢" </p>
+<p class="calibre1">Another Unicode currency character:</p>
+<p class="calibre1">&gt;&gt;&gt; unicode_test(' <b class="calibre3">\u20ac</b>')</p>
+<p class="calibre1">value="€", name="EURO SIGN", value2="€" </p>
+<p class="calibre1">The only problem you could potentially run into is limitations in the font you’re using to display text. All fonts do not have images for all Unicode characters, and might display some placeholder character. For instance, here’s the Unicode symbol for SNOWMAN, like symbols in dingbat fonts:</p>
+<p class="calibre1">&gt;&gt;&gt; unicode_test(' <b class="calibre3">\u2603</b>')</p>
+<p class="calibre1">value="☃", name="SNOWMAN", value2="☃" </p>
+<p class="calibre1">Suppose that we want to save the word café in a Python string. One way is to copy and paste it from a file or website and hope that it works:</p>
+<p class="calibre1">&gt;&gt;&gt; place = 'café' </p>
+<p class="calibre1">&gt;&gt;&gt; place</p>
+<p class="calibre1">'café' </p>
+<p class="calibre1">This worked because I copied and pasted from a source that used UTF-8 encoding</p>
+<p class="calibre1">(which you’ll see in a few pages) for its text. </p>
+<p class="calibre1">How can we specify that final é character? If you look at character index for <a href="http://bit.ly/e-index">E, you see</a></p>
+<p class="calibre1">that the name E WITH ACUTE, LATIN SMALL LETTER has the value 00E9. Let’s check with the name() and lookup() functions that we were just playing with. First give the code to get the name:</p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  147</b></p>
+<p class="calibre1"><a id="p170"></a><img src="index-170_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; unicodedata.name(' <b class="calibre3">\u00e9</b>')</p>
+<p class="calibre1">'LATIN SMALL LETTER E WITH ACUTE' </p>
+<p class="calibre1">Next, give the name to look up the code:</p>
+<p class="calibre1">&gt;&gt;&gt; unicodedata.lookup('E WITH ACUTE, LATIN SMALL LETTER')</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">KeyError</b>: "undefined character name 'E WITH ACUTE, LATIN SMALL LETTER'" </p>
+<p class="calibre1">The names listed on the Unicode Character Name Index page were</p>
+<p class="calibre1">reformatted to make them sort nicely for display. To convert them to</p>
+<p class="calibre1">their real Unicode names (the ones that Python uses), remove the</p>
+<p class="calibre1">comma and move the part of the name that was after the comma to</p>
+<p class="calibre1">the beginning. Accordingly, change E WITH ACUTE, LATIN SMALL</p>
+<p class="calibre1">LETTER to LATIN SMALL LETTER E WITH ACUTE:</p>
+<p class="calibre1">&gt;&gt;&gt; unicodedata.lookup('LATIN SMALL LETTER E WITH ACUTE')</p>
+<p class="calibre1">'é' </p>
+<p class="calibre1">Now, we can specify the string café by code or by name:</p>
+<p class="calibre1">&gt;&gt;&gt; place = 'caf<b class="calibre3">\u00e9</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; place</p>
+<p class="calibre1">'café' </p>
+<p class="calibre1">&gt;&gt;&gt; place = 'caf<b class="calibre3">\N{LATIN SMALL LETTER E WITH ACUTE}</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; place</p>
+<p class="calibre1">'café' </p>
+<p class="calibre1">In the preceding snippet, we inserted the é directly in the string, but we can also build a string by appending:</p>
+<p class="calibre1">&gt;&gt;&gt; u_umlaut = ' <b class="calibre3">\N{LATIN SMALL LETTER U WITH DIAERESIS}</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; u_umlaut</p>
+<p class="calibre1">'ü' </p>
+<p class="calibre1">&gt;&gt;&gt; drink = 'Gew' + u_umlaut + 'rztraminer' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>('Now I can finally have my', drink, 'in a', place)</p>
+<p class="calibre1">Now I can <b class="calibre3">finally</b> have my Gewürztraminer <b class="calibre3">in</b> a café</p>
+<p class="calibre1">The string len function counts Unicode  <i class="calibre4">characters</i>, not bytes:</p>
+<p class="calibre1">&gt;&gt;&gt; len('$')</p>
+<p class="calibre1">1</p>
+<p class="calibre1">&gt;&gt;&gt; len(' <b class="calibre3">\U0001f47b</b>')</p>
+<p class="calibre1">1</p>
+<p class="calibre1"><b class="calibre3">Encode and decode with UTF-8</b></p>
+<p class="calibre1">You don’t need to worry about how Python stores each Unicode character when you do normal string processing. </p>
+<p class="calibre1">However, when you exchange data with the outside world, you need a couple of things: <b class="calibre3">148  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p171"></a><img src="index-171_1.png" class="calibre2"/></p>
+<p class="calibre1">• A way to  <i class="calibre4">encode</i> character strings to bytes</p>
+<p class="calibre1">• A way to  <i class="calibre4">decode</i> bytes to character strings</p>
+<p class="calibre1">If there were fewer than 64,000 characters in Unicode, we could store each Unicode character ID in two bytes. Unfortunately, there are more. We could encode each ID in three or four bytes, but that would increase the memory and disk storage space needs for common text strings by three or four times. </p>
+<p class="calibre1">Ken Thompson and Rob Pike, whose names will be familiar to Unix developers, de‐</p>
+<p class="calibre1">signed the  <i class="calibre4">UTF-8</i> dynamic encoding scheme one night on a placemat in a New Jersey diner. It uses one to four bytes per Unicode character:</p>
+<p class="calibre1">• One byte for ASCII</p>
+<p class="calibre1">• Two bytes for most Latin-derived (but not Cyrillic) languages</p>
+<p class="calibre1">• Three bytes for the rest of the basic multilingual plane</p>
+<p class="calibre1">• Four bytes for the rest, including some Asian languages and symbols</p>
+<p class="calibre1">UTF-8 is the standard text encoding in Python, Linux, and HTML. It’s fast, complete, and works well. If you use UTF-8 encoding throughout your code, life will be much easier than trying to hop in and out of various encodings. </p>
+<p class="calibre1">If you create a Python string by copying and pasting from another</p>
+<p class="calibre1">source such as a web page, be sure the source is encoded in the UTF-8</p>
+<p class="calibre1">format. It’s  <i class="calibre4">very</i> common to see text that was encoded as Latin-1 or</p>
+<p class="calibre1">Windows 1252 copied into a Python string, which causes an excep‐</p>
+<p class="calibre1">tion later with an invalid byte sequence. </p>
+<p class="calibre1"><b class="calibre3">Encoding</b></p>
+<p class="calibre1">You  <i class="calibre4">encode</i> a  <i class="calibre4">string</i> to  <i class="calibre4">bytes</i>. The string encode() function’s first argument is the encoding name. The choices include those presented in <a href="#p171">Table 7-1. </a></p>
+<p class="calibre1"> <i class="calibre4">Table 7-1. Encodings</i></p>
+<p class="calibre1">'ascii' </p>
+<p class="calibre1">Good old seven-bit ASCII</p>
+<p class="calibre1">'utf-8' </p>
+<p class="calibre1">Eight-bit variable-length encoding, and what you almost always want to use</p>
+<p class="calibre1">'latin-1' </p>
+<p class="calibre1">Also known as ISO 8859-1</p>
+<p class="calibre1">'cp-1252' </p>
+<p class="calibre1">A common Windows encoding</p>
+<p class="calibre1">'unicode-escape' Python Unicode literal format, \u <i class="calibre4">xxxx</i> or \U <i class="calibre4">xxxxxxxx</i> You can encode anything as UTF-8. Let’s assign the Unicode string '\u2603' to the name snowman:</p>
+<p class="calibre1">&gt;&gt;&gt; snowman = ' <b class="calibre3">\u2603</b>' </p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  149</b></p>
+<p class="calibre1"><a id="p172"></a>snowman is a Python Unicode string with a single character, regardless of how many bytes might be needed to store it internally:</p>
+<p class="calibre1">&gt;&gt;&gt; len(snowman)</p>
+<p class="calibre1">1</p>
+<p class="calibre1">Next let’s encode this Unicode character to a sequence of bytes:</p>
+<p class="calibre1">&gt;&gt;&gt; ds = snowman.encode('utf-8')</p>
+<p class="calibre1">As I mentioned earlier, UTF-8 is a variable-length encoding. In this case, it used three bytes to encode the single snowman Unicode character:</p>
+<p class="calibre1">&gt;&gt;&gt; len(ds)</p>
+<p class="calibre1">3</p>
+<p class="calibre1">&gt;&gt;&gt; ds</p>
+<p class="calibre1">b' <b class="calibre3">\xe2\x98\x83</b>' </p>
+<p class="calibre1">Now, len() returns the number of bytes (3) because ds is a bytes variable. </p>
+<p class="calibre1">You can use encodings other than UTF-8, but you’ll get errors if the Unicode string can’t be handled by the encoding. For example, if you use the ascii encoding, it will fail unless your Unicode characters happen to be valid ASCII characters as well:</p>
+<p class="calibre1">&gt;&gt;&gt; ds = snowman.encode('ascii')</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">UnicodeEncodeError</b>: 'ascii' codec can't encode character '\u2603' </p>
+<p class="calibre1"><b class="calibre3">in</b> position 0: ordinal <b class="calibre3">not</b> <b class="calibre3">in</b> range(128)</p>
+<p class="calibre1">The encode() function takes a second argument to help you avoid encoding exceptions. </p>
+<p class="calibre1">Its default value, which you can see in the previous example, is 'strict'; it raises a UnicodeEncodeError if it sees a non-ASCII character. There are other encodings. Use</p>
+<p class="calibre1">'ignore' to throw away anything that won’t encode:</p>
+<p class="calibre1">&gt;&gt;&gt; snowman.encode('ascii', 'ignore')</p>
+<p class="calibre1">b'' </p>
+<p class="calibre1">Use 'replace' to substitute ? for unknown characters:</p>
+<p class="calibre1">&gt;&gt;&gt; snowman.encode('ascii', 'replace')</p>
+<p class="calibre1">b'?' </p>
+<p class="calibre1">Use 'backslashreplace' to produce a Python Unicode character string, like unicode-escape:</p>
+<p class="calibre1">&gt;&gt;&gt; snowman.encode('ascii', 'backslashreplace')</p>
+<p class="calibre1">b' <b class="calibre3">\\</b>u2603' </p>
+<p class="calibre1">You would use this if you needed a printable version of the Unicode escape sequence. </p>
+<p class="calibre1">The following produces character entity strings that you can use in web pages:</p>
+<p class="calibre1"><b class="calibre3">150  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p173"></a>&gt;&gt;&gt; snowman.encode('ascii', 'xmlcharrefreplace')</p>
+<p class="calibre1">b'&amp;#9731;' </p>
+<p class="calibre1"><b class="calibre3">Decoding</b></p>
+<p class="calibre1">We  <i class="calibre4">decode</i> byte strings to Unicode strings. Whenever we get text from some external source (files, databases, websites, network APIs, and so on), it’s encoded as byte strings. </p>
+<p class="calibre1">The tricky part is knowing which encoding was actually used, so we can  <i class="calibre4">run it backward</i> and get Unicode strings. </p>
+<p class="calibre1">The problem is that nothing in the byte string itself says what encoding was used. I mentioned the perils of copying and pasting from websites earlier. You’ve probably visited websites with odd characters where plain old ASCII characters should be. </p>
+<p class="calibre1">Let’s create a Unicode string called place with the value 'café':</p>
+<p class="calibre1">&gt;&gt;&gt; place = 'caf<b class="calibre3">\u00e9</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; place</p>
+<p class="calibre1">'café' </p>
+<p class="calibre1">&gt;&gt;&gt; type(place)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">str</b>'&gt; </p>
+<p class="calibre1">Encode it in UTF-8 format in a bytes variable called place_bytes:</p>
+<p class="calibre1">&gt;&gt;&gt; place_bytes = place.encode('utf-8')</p>
+<p class="calibre1">&gt;&gt;&gt; place_bytes</p>
+<p class="calibre1">b'caf<b class="calibre3">\xc3\xa9</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; type(place_bytes)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">bytes</b>'&gt; </p>
+<p class="calibre1">Notice that place_bytes has five bytes. The first three are the same as ASCII (a strength of UTF-8), and the final two encode the 'é'. Now, let’s decode that byte string back to a Unicode string:</p>
+<p class="calibre1">&gt;&gt;&gt; place2 = place_bytes.decode('utf-8')</p>
+<p class="calibre1">&gt;&gt;&gt; place2</p>
+<p class="calibre1">'café' </p>
+<p class="calibre1">This worked because we encoded to UTF-8 and decoded from UTF-8. What if we told</p>
+<p class="calibre1">it to decode from some other encoding? </p>
+<p class="calibre1">&gt;&gt;&gt; place3 = place_bytes.decode('ascii')</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">UnicodeDecodeError</b>: 'ascii' codec can't decode byte 0xc3 in position 3:</p>
+<p class="calibre1">ordinal <b class="calibre3">not</b> <b class="calibre3">in</b> range(128)</p>
+<p class="calibre1">The ASCII decoder threw an exception because the byte value 0xc3 is illegal in ASCII. </p>
+<p class="calibre1">There are some 8-bit character set encodings in which values between 128 (hex 80) and 255 (hex FF) are legal but not the same as UTF-8:</p>
+<p class="calibre1">&gt;&gt;&gt; place4 = place_bytes.decode('latin-1')</p>
+<p class="calibre1">&gt;&gt;&gt; place4</p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  151</b></p>
+<p class="calibre1"><a id="p174"></a>'cafÃ©' </p>
+<p class="calibre1">&gt;&gt;&gt; place5 = place_bytes.decode('windows-1252')</p>
+<p class="calibre1">&gt;&gt;&gt; place5</p>
+<p class="calibre1">'cafÃ©' </p>
+<p class="calibre1">Urk. </p>
+<p class="calibre1">The moral of this story: whenever possible, use UTF-8 encoding. It works, is supported everywhere, can express every Unicode character, and is quickly decoded and encoded. </p>
+<p class="calibre1"><b class="calibre3">For more information</b></p>
+<p class="calibre1">If you would like to learn more, these links are particularly helpful:</p>
+<p class="calibre1">• <a href="http://bit.ly/unicode-howto">Unicode HOWTO</a></p>
+<p class="calibre1">• <a href="http://bit.ly/pragmatic-uni">Pragmatic Unicode</a></p>
+<p class="calibre1">• <a href="http://bit.ly/jspolsky">The Absolute Minimum Every Software Developer Absolutely, Positively Must</a></p>
+<p class="calibre1"><a href="http://bit.ly/jspolsky">Know About Unicode and Character Sets (No Excuses!)</a></p>
+<p class="calibre1"><b class="calibre3">Format</b></p>
+<p class="calibre1">We’ve pretty much ignored text formatting—until now<a href="index_split_000.html#p37">. Chapter 2</a> shows a few string alignment functions, and the code examples have used simple print() statements, or just let the interactive interpreter display values. But it’s time we look at how to  <i class="calibre4">interpolate</i> data values into strings—in other words, put the values inside the strings—using various formats. You can use this to produce reports and other outputs for which appearances need to be just so. </p>
+<p class="calibre1">Python has two ways of formatting strings, loosely called  <i class="calibre4">old style</i> and  <i class="calibre4">new style</i>. Both styles are supported in Python 2 and 3 (new style in Python 2.6 and up). Old style is simpler, so we’ll begin there. </p>
+<p class="calibre1"><b class="calibre3">Old style with %</b></p>
+<p class="calibre1">The old style of string formatting has the form  <i class="calibre4">string</i> %  <i class="calibre4">data</i>. Inside the string are interpolation sequences. <a href="#p175">Table 7-2</a> illustrates that the very simplest sequence is a %</p>
+<p class="calibre1">followed by a letter indicating the data type to be formatted. </p>
+<p class="calibre1"><b class="calibre3">152  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p175"></a> <i class="calibre4">Table 7-2. Conversion types</i></p>
+<p class="calibre1">%s string</p>
+<p class="calibre1">%d decimal integer</p>
+<p class="calibre1">%x hex integer</p>
+<p class="calibre1">%o octal integer</p>
+<p class="calibre1">%f decimal float</p>
+<p class="calibre1">%e exponential float</p>
+<p class="calibre1">%g decimal or exponential float</p>
+<p class="calibre1">%% a literal %</p>
+<p class="calibre1">Following are some simple examples. First, an integer:</p>
+<p class="calibre1">&gt;&gt;&gt; '%s' % 42</p>
+<p class="calibre1">'42' </p>
+<p class="calibre1">&gt;&gt;&gt; '%d' % 42</p>
+<p class="calibre1">'42' </p>
+<p class="calibre1">&gt;&gt;&gt; '%x' % 42</p>
+<p class="calibre1">'2a' </p>
+<p class="calibre1">&gt;&gt;&gt; '%o' % 42</p>
+<p class="calibre1">'52' </p>
+<p class="calibre1">A float:</p>
+<p class="calibre1">&gt;&gt;&gt; '%s' % 7.03</p>
+<p class="calibre1">'7.03' </p>
+<p class="calibre1">&gt;&gt;&gt; '%f' % 7.03</p>
+<p class="calibre1">'7.030000' </p>
+<p class="calibre1">&gt;&gt;&gt; '%e' % 7.03</p>
+<p class="calibre1">'7.030000e+00' </p>
+<p class="calibre1">&gt;&gt;&gt; '%g' % 7.03</p>
+<p class="calibre1">'7.03' </p>
+<p class="calibre1">An integer and a literal %:</p>
+<p class="calibre1">&gt;&gt;&gt; '%d%%' % 100</p>
+<p class="calibre1">'100%' </p>
+<p class="calibre1">Some string and integer interpolation:</p>
+<p class="calibre1">&gt;&gt;&gt; actor = 'Richard Gere' </p>
+<p class="calibre1">&gt;&gt;&gt; cat = 'Chester' </p>
+<p class="calibre1">&gt;&gt;&gt; weight = 28</p>
+<p class="calibre1">&gt;&gt;&gt; "My wife's favorite actor is %s" % actor</p>
+<p class="calibre1">"My wife's favorite actor is Richard Gere" </p>
+<p class="calibre1">&gt;&gt;&gt; "Our cat %s weighs %s pounds" % (cat, weight)</p>
+<p class="calibre1">'Our cat Chester weighs 28 pounds' </p>
+<p class="calibre1">That %s inside the string means to interpolate a string. The number of % appearances in the string needs match the number of data items after the %. A single data item such as <b class="calibre3">Text Strings  |  153</b></p>
+<p class="calibre1"><a id="p176"></a>actor goes right after the %. Multiple data must be grouped into a tuple (bounded by parentheses, separated by commas) such as (cat, weight). </p>
+<p class="calibre1">Even though weight is an integer, the %s inside the string converted it to a string. </p>
+<p class="calibre1">You can add other values between the % and the type specifier to designate minimum and maximum widths, alignment, and character filling:</p>
+<p class="calibre1">For variables, let’s define an integer, n; a float, f; and a string, s:</p>
+<p class="calibre1">&gt;&gt;&gt; n = 42</p>
+<p class="calibre1">&gt;&gt;&gt; f = 7.03</p>
+<p class="calibre1">&gt;&gt;&gt; s = 'string cheese' </p>
+<p class="calibre1">Format them using default widths:</p>
+<p class="calibre1">&gt;&gt;&gt; '%d %f %s' % (n, f, s)</p>
+<p class="calibre1">'42 7.030000 string cheese' </p>
+<p class="calibre1">Set a minimum field width of 10 characters for each variable, and align them to the right, filling unused spots on the left with spaces:</p>
+<p class="calibre1">&gt;&gt;&gt; '%10d %10f %10s' % (n, f, s)</p>
+<p class="calibre1">'        42   7.030000 string cheese' </p>
+<p class="calibre1">Use the same field width, but align to the left:</p>
+<p class="calibre1">&gt;&gt;&gt; '%-10d %-10f %-10s' % (n, f, s)</p>
+<p class="calibre1">'42         7.030000   string cheese' </p>
+<p class="calibre1">This time, the same field width, but a maximum character width of 4, and aligned to the right. This setting truncates the string, and limits the float to 4 digits after the decimal point:</p>
+<p class="calibre1">&gt;&gt;&gt; '%10.4d %10.4f %10.4s' % (n, f, s)</p>
+<p class="calibre1">'      0042     7.0300       stri' </p>
+<p class="calibre1">The same song as before, but right-aligned:</p>
+<p class="calibre1">&gt;&gt;&gt; '%.4d %.4f %.4s' % (n, f, s)</p>
+<p class="calibre1">'0042 7.0300 stri' </p>
+<p class="calibre1">Finally, get the field widths from arguments rather than hard-coding them:</p>
+<p class="calibre1">&gt;&gt;&gt; '%*.*d %*.*f %*.*s' % (10, 4, n, 10, 4, f, 10, 4, s)</p>
+<p class="calibre1">'      0042     7.0300       stri' </p>
+<p class="calibre1"><b class="calibre3">New style formatting with {} and format</b></p>
+<p class="calibre1">Old style formatting is still supported. In Python 2, which will freeze at version 2.7, it will be supported forever. However, new style formatting is recommended if you’re using Python 3. </p>
+<p class="calibre1">The simplest usage is demonstrated here:</p>
+<p class="calibre1"><b class="calibre3">154  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p177"></a>&gt;&gt;&gt; '{} {} {}'.format(n, f, s)</p>
+<p class="calibre1">'42 7.03 string cheese' </p>
+<p class="calibre1">Old-style arguments needed to be provided in the order in which their % placeholders appeared in the string. With new-style, you can specify the order:</p>
+<p class="calibre1">&gt;&gt;&gt; '{2} {0} {1}'.format(f, s, n)</p>
+<p class="calibre1">'42 7.03 string cheese' </p>
+<p class="calibre1">The value 0 referred to the first argument, f, whereas 1 referred to the string s, and 2</p>
+<p class="calibre1">referred to the last argument, the integer n. </p>
+<p class="calibre1">The arguments can be a dictionary or named arguments, and the specifiers can include their names:</p>
+<p class="calibre1">&gt;&gt;&gt; '{n} {f} {s}'.format(n=42, f=7.03, s='string cheese')</p>
+<p class="calibre1">'42 7.03 string cheese' </p>
+<p class="calibre1">In this next example, let’s try combining our three values into a dictionary, which looks like this:</p>
+<p class="calibre1">&gt;&gt;&gt; d = {'n': 42, 'f': 7.03, 's': 'string cheese'}</p>
+<p class="calibre1">In the following example, {0} is the entire dictionary, whereas {1} is the string 'other' </p>
+<p class="calibre1">that follows the dictionary:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0[n]} {0[f]} {0[s]} {1}'.format(d, 'other')</p>
+<p class="calibre1">'42 7.03 string cheese other' </p>
+<p class="calibre1">These examples all printed their arguments with default formats. Old-style allows a type specifier after the % in the string, but new-style puts it after a :. First, with positional arguments:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:d} {1:f} {2:s}'.format(n, f, s)</p>
+<p class="calibre1">'42 7.030000 string cheese' </p>
+<p class="calibre1">In this example, we’ll use the same values, but as named arguments:</p>
+<p class="calibre1">&gt;&gt;&gt; '{n:d} {f:f} {s:s}'.format(n=42, f=7.03, s='string cheese')</p>
+<p class="calibre1">'42 7.030000 string cheese' </p>
+<p class="calibre1">The other options (minimum field width, maximum character width, alignment, and</p>
+<p class="calibre1">so on) are also supported. </p>
+<p class="calibre1">Minimum field width 10, right-aligned (default):</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:10d} {1:10f} {2:10s}'.format(n, f, s)</p>
+<p class="calibre1">'        42   7.030000 string cheese' </p>
+<p class="calibre1">Same as the preceding example, but the &gt; characters make the right-alignment more explicit:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:&gt;10d} {1:&gt;10f} {2:&gt;10s}'.format(n, f, s)</p>
+<p class="calibre1">'        42   7.030000 string cheese' </p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  155</b></p>
+<p class="calibre1"><a id="p178"></a>Minimum field width 10, left-aligned:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:&lt;10d} {1:&lt;10f} {2:&lt;10s}'.format(n, f, s)</p>
+<p class="calibre1">'42         7.030000   string cheese' </p>
+<p class="calibre1">Minimum field width 10, centered:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:^10d} {1:^10f} {2:^10s}'.format(n, f, s)</p>
+<p class="calibre1">'    42      7.030000  string cheese' </p>
+<p class="calibre1">There is one change from old-style: the  <i class="calibre4">precision</i> value (after the decimal point) still means the number of digits after the decimal for floats, and the maximum number of characters for strings, but you can’t use it for integers:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:&gt;10.4d} {1:&gt;10.4f} {2:10.4s}'.format(n, f, s)</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">ValueError</b>: Precision <b class="calibre3">not</b> allowed <b class="calibre3">in</b> integer format specifier</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:&gt;10d} {1:&gt;10.4f} {2:&gt;10.4s}'.format(n, f, s)</p>
+<p class="calibre1">'        42     7.0300       stri' </p>
+<p class="calibre1">The final option is the  <i class="calibre4">fill character</i>. If you want something other than spaces to pad your output fields, put it right after the :, before any alignment (&lt;, &gt;, ^) or width specifiers:</p>
+<p class="calibre1">&gt;&gt;&gt; '{0:!^20s}'.format('BIG SALE')</p>
+<p class="calibre1">'!!!!!!BIG SALE!!!!!!' </p>
+<p class="calibre1"><b class="calibre3">Match with Regular Expressions</b></p>
+<p class="calibre1"><a href="index_split_000.html#p37">Chapter 2</a> touched on simple string operations. Armed with that introductory information, you’ve probably used simple “wildcard” patterns on the command line, such as <i class="calibre4">ls *.py</i>, which means  <i class="calibre4">list all filenames ending in .py</i>. </p>
+<p class="calibre1">It’s time to explore more complex pattern matching by using  <i class="calibre4">regular expressions</i>. These are provided in the standard module re, which we’ll import. You define a string  <i class="calibre4">pattern</i> that you want to match, and the  <i class="calibre4">source</i> string to match against. For simple matches, usage looks like this:</p>
+<p class="calibre1">result = re.match('You', 'Young Frankenstein')</p>
+<p class="calibre1">Here, 'You' is the  <i class="calibre4">pattern</i> and 'Young Frankenstein' is the  <i class="calibre4">source</i>—the string you want to check. match() checks whether the  <i class="calibre4">source</i> begins with the  <i class="calibre4">pattern</i>. </p>
+<p class="calibre1">For more complex matches, you can  <i class="calibre4">compile</i> your pattern first to speed up the match later:</p>
+<p class="calibre1">youpattern = re.compile('You')</p>
+<p class="calibre1">Then, you can perform your match against the compiled pattern:</p>
+<p class="calibre1">result = youpattern.match('Young Frankenstein')</p>
+<p class="calibre1"><b class="calibre3">156  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p179"></a>match() is not the only way to compare the pattern and source. Here are several other methods you can use:</p>
+<p class="calibre1">• search() returns the first match, if any. </p>
+<p class="calibre1">• findall() returns a list of all non-overlapping matches, if any. </p>
+<p class="calibre1">• split() splits  <i class="calibre4">source</i> at matches with  <i class="calibre4">pattern</i> and returns a list of the string pieces. </p>
+<p class="calibre1">• sub() takes another  <i class="calibre4">replacement</i> argument, and changes all parts of  <i class="calibre4">source</i> that are matched by  <i class="calibre4">pattern</i> to  <i class="calibre4">replacement</i>. </p>
+<p class="calibre1"><b class="calibre3">Exact match with match()</b></p>
+<p class="calibre1">Does the string 'Young Frankenstein' begin with the word 'You'? Here’s some code with comments:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">re</b></p>
+<p class="calibre1">&gt;&gt;&gt; source = 'Young Frankenstein' </p>
+<p class="calibre1">&gt;&gt;&gt; m = re.match('You', source)   <i class="calibre4"># match starts at the beginning of source</i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:   <i class="calibre4"># match returns an object; do this to see what matched</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">You</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.match('^You', source)  <i class="calibre4"># start anchor does the same</i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">You</p>
+<p class="calibre1">How about 'Frank'? </p>
+<p class="calibre1">&gt;&gt;&gt; m = re.match('Frank', source)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">This time match() returned nothing and the if did not run the print statement. As I said earlier, match() works only if the pattern is at the beginning of the source. But search() works if the pattern is anywhere:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.search('Frank', source)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Frank</p>
+<p class="calibre1">Let’s change the pattern:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.match('.*Frank', source)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:   <i class="calibre4"># match returns an object</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  157</b></p>
+<p class="calibre1"><a id="p180"></a>... </p>
+<p class="calibre1">Young Frank</p>
+<p class="calibre1">Following is a brief explanation of how our new pattern works:</p>
+<p class="calibre1">• . means  <i class="calibre4">any single character</i>. </p>
+<p class="calibre1">• * means  <i class="calibre4">any number of the preceding thing</i>. Together, .* mean  <i class="calibre4">any number of characters</i> (even zero). </p>
+<p class="calibre1">• Frank is the phrase that we wanted to match, somewhere. </p>
+<p class="calibre1">match() returned the string that matched .*Frank: 'Young Frank'. </p>
+<p class="calibre1"><b class="calibre3">First match with search()</b></p>
+<p class="calibre1">You can use search() to find the pattern 'Frank' anywhere in the source string 'Young Frankenstein', without the need for the .* wildcards:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.search('Frank', source)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> m:   <i class="calibre4"># search returns an object</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>(m.group())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Frank</p>
+<p class="calibre1"><b class="calibre3">All matches with findall()</b></p>
+<p class="calibre1">The preceding examples looked for one match only. But what if you want to know how many instances of the single-letter string 'n' are in the string? </p>
+<p class="calibre1">&gt;&gt;&gt; m = re.findall('n', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m    <i class="calibre4"># findall returns a list</i></p>
+<p class="calibre1">['n', 'n', 'n', 'n']</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>('Found', len(m), 'matches')</p>
+<p class="calibre1">Found 4 matches</p>
+<p class="calibre1">How about 'n' followed by any character? </p>
+<p class="calibre1">&gt;&gt;&gt; m = re.findall('n.', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m</p>
+<p class="calibre1">['ng', 'nk', 'ns']</p>
+<p class="calibre1">Notice that it did not match that final 'n'. We need to say that the character after 'n' </p>
+<p class="calibre1">is optional with ?:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.findall('n.?', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m</p>
+<p class="calibre1">['ng', 'nk', 'ns', 'n']</p>
+<p class="calibre1"><b class="calibre3">Split at matches with split()</b></p>
+<p class="calibre1">The example that follows shows you how to split a string into a list by a pattern rather than a simple string (as the normal string split() method would do):</p>
+<p class="calibre1"><b class="calibre3">158  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p181"></a>&gt;&gt;&gt; m = re.split('n', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m     <i class="calibre4"># split returns a list</i></p>
+<p class="calibre1">['You', 'g Fra', 'ke', 'stei', '']</p>
+<p class="calibre1"><b class="calibre3">Replace at matches with sub()</b></p>
+<p class="calibre1">This is like the string replace() method, but for patterns rather than literal strings:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.sub('n', '?', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m    <i class="calibre4"># sub returns a string</i></p>
+<p class="calibre1">'You?g Fra?ke?stei?' </p>
+<p class="calibre1"><b class="calibre3">Patterns: special characters</b></p>
+<p class="calibre1">Many descriptions of regular expressions start with all the details of how to define them. I think that’s a mistake. Regular expressions are a not-so-little language in their own right, with too many details to fit in your head at once. They use so much punctuation that they look like cartoon characters swearing. </p>
+<p class="calibre1">With these expressions (match(), search(), findall(), and sub()) under your belt, let’s get into the details of building them. The patterns you make apply to any of these functions. </p>
+<p class="calibre1">You’ve seen the basics:</p>
+<p class="calibre1">• Literal matches with any non-special characters</p>
+<p class="calibre1">• Any single character except \n with . </p>
+<p class="calibre1">• Any number (including zero) with *</p>
+<p class="calibre1">• Optional (zero or one) with ? </p>
+<p class="calibre1">First, special characters are shown in <a href="#p181">Table 7-3</a>:</p>
+<p class="calibre1"> <i class="calibre4">Table 7-3. Special characters</i></p>
+<p class="calibre1"><b class="calibre3">Pattern Matches</b></p>
+<p class="calibre1">\d</p>
+<p class="calibre1">a single digit</p>
+<p class="calibre1">\D</p>
+<p class="calibre1">a single non-digit</p>
+<p class="calibre1">\w</p>
+<p class="calibre1">an alphanumeric character</p>
+<p class="calibre1">\W</p>
+<p class="calibre1">a non-alphanumeric character</p>
+<p class="calibre1">\s</p>
+<p class="calibre1">a whitespace character</p>
+<p class="calibre1">\S</p>
+<p class="calibre1">a non-whitespace character</p>
+<p class="calibre1">\b</p>
+<p class="calibre1">a word boundary (between a \w and a \W, in either order)</p>
+<p class="calibre1">\B</p>
+<p class="calibre1">a non-word boundary</p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  159</b></p>
+<p class="calibre1"><a id="p182"></a>The Python string module has predefined string constants that we can use for testing. </p>
+<p class="calibre1">We’ll use printable, which contains 100 printable ASCII characters, including letters in both cases, digits, space characters, and punctuation:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">string</b></p>
+<p class="calibre1">&gt;&gt;&gt; printable = string.printable</p>
+<p class="calibre1">&gt;&gt;&gt; len(printable)</p>
+<p class="calibre1">100</p>
+<p class="calibre1">&gt;&gt;&gt; printable[0:50]</p>
+<p class="calibre1">'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN' </p>
+<p class="calibre1">&gt;&gt;&gt; printable[50:]</p>
+<p class="calibre1">'OPQRSTUVWXYZ!"#$%&amp; <b class="calibre3">\' </b>()*+,-./:;&lt;=&gt;?@[<b class="calibre3">\\</b>]^_`{|}~ <b class="calibre3">\t\n\r\x0b\x0c</b>' </p>
+<p class="calibre1">Which characters in printable are digits? </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('\d', printable)</p>
+<p class="calibre1">['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']</p>
+<p class="calibre1">Which characters are digits, letters, or an underscore? </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('\w', printable)</p>
+<p class="calibre1">['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', </p>
+<p class="calibre1">'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', </p>
+<p class="calibre1">'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', </p>
+<p class="calibre1">'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', </p>
+<p class="calibre1">'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', </p>
+<p class="calibre1">'Y', 'Z', '_']</p>
+<p class="calibre1">Which are spaces? </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('\s', printable)</p>
+<p class="calibre1">[' ', ' <b class="calibre3">\t</b>', ' <b class="calibre3">\n</b>', ' <b class="calibre3">\r</b>', ' <b class="calibre3">\x0b</b>', ' <b class="calibre3">\x0c</b>']</p>
+<p class="calibre1">Regular expressions are not confined to ASCII. A \d will match whatever Unicode calls a digit, not just ASCII characters '0' through '9'. Let’s add two non-ASCII lowercase</p>
+<p class="calibre1"><a href="http://bit.ly/unicode-letter">letters from FileFormat.info:</a></p>
+<p class="calibre1">In this test, we’ll throw in the following:</p>
+<p class="calibre1">• Three ASCII letters</p>
+<p class="calibre1">• Three punctuation symbols that should  <i class="calibre4">not</i> match a \w</p>
+<p class="calibre1">• A Unicode  <i class="calibre4">LATIN SMALL LETTER E WITH CIRCUMFLEX</i> (\u00ea)</p>
+<p class="calibre1">• A Unicode  <i class="calibre4">LATIN SMALL LETTER E WITH BREVE</i> (\u0115)</p>
+<p class="calibre1">&gt;&gt;&gt; x = 'abc' + '-/*' + ' <b class="calibre3">\u00ea</b>' + ' <b class="calibre3">\u0115</b>' </p>
+<p class="calibre1">As expected, this pattern found only the letters:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('\w', x)</p>
+<p class="calibre1">['a', 'b', 'c', 'ê', 'ĕ']</p>
+<p class="calibre1"><b class="calibre3">160  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p183"></a><b class="calibre3">Patterns: using specifiers</b></p>
+<p class="calibre1">Now, let’s make “punctuation pizza,” using the main pattern specifiers for regular expressions, which are presented in <a href="#p183">Table 7-4. </a></p>
+<p class="calibre1">In the table,  <i class="calibre4">expr</i> and the other italicized words mean any valid regular expression. </p>
+<p class="calibre1"> <i class="calibre4">Table 7-4. Pattern specifiers</i></p>
+<p class="calibre1"><b class="calibre3">Pattern</b></p>
+<p class="calibre1"><b class="calibre3">Matches</b></p>
+<p class="calibre1">abc</p>
+<p class="calibre1">literal abc</p>
+<p class="calibre1">(  <i class="calibre4">expr</i> )</p>
+<p class="calibre1"> <i class="calibre4">expr</i></p>
+<p class="calibre1"> <i class="calibre4">expr1</i> |  <i class="calibre4">expr2</i></p>
+<p class="calibre1"> <i class="calibre4">expr1</i> or  <i class="calibre4">expr2</i></p>
+<p class="calibre1">. </p>
+<p class="calibre1">any character except \n</p>
+<p class="calibre1">^</p>
+<p class="calibre1">start of source string</p>
+<p class="calibre1">$</p>
+<p class="calibre1">end of source string</p>
+<p class="calibre1"> <i class="calibre4">prev</i> ? </p>
+<p class="calibre1">zero or one  <i class="calibre4">prev</i></p>
+<p class="calibre1"> <i class="calibre4">prev</i> *</p>
+<p class="calibre1">zero or more  <i class="calibre4">prev</i>, as many as possible</p>
+<p class="calibre1"> <i class="calibre4">prev</i> *? </p>
+<p class="calibre1">zero or more  <i class="calibre4">prev</i>, as few as possible</p>
+<p class="calibre1"> <i class="calibre4">prev</i> +</p>
+<p class="calibre1">one or more  <i class="calibre4">prev</i>, as many as possible</p>
+<p class="calibre1"> <i class="calibre4">prev</i> +? </p>
+<p class="calibre1">one or more  <i class="calibre4">prev</i>, as few as possible</p>
+<p class="calibre1"> <i class="calibre4">prev</i> {  <i class="calibre4">m</i> }</p>
+<p class="calibre1"> <i class="calibre4">m</i> consecutive  <i class="calibre4">prev</i></p>
+<p class="calibre1"> <i class="calibre4">prev</i> {  <i class="calibre4">m</i>,  <i class="calibre4">n</i> }</p>
+<p class="calibre1"> <i class="calibre4">m</i> to  <i class="calibre4">n</i> consecutive  <i class="calibre4">prev</i>, as many as possible</p>
+<p class="calibre1"> <i class="calibre4">prev</i> {  <i class="calibre4">m</i>,  <i class="calibre4">n</i> }? </p>
+<p class="calibre1"> <i class="calibre4">m</i> to  <i class="calibre4">n</i> consecutive  <i class="calibre4">prev</i>, as few as possible</p>
+<p class="calibre1">[  <i class="calibre4">abc</i> ]</p>
+<p class="calibre1">a or b or c (same as a|b|c)</p>
+<p class="calibre1">[^  <i class="calibre4">abc</i> ]</p>
+<p class="calibre1"> <i class="calibre4">not</i> (a or b or c)</p>
+<p class="calibre1"> <i class="calibre4">prev</i> (?=  <i class="calibre4">next</i> )</p>
+<p class="calibre1"> <i class="calibre4">prev</i> if followed by  <i class="calibre4">next</i></p>
+<p class="calibre1"> <i class="calibre4">prev</i> (?!  <i class="calibre4">next</i> )</p>
+<p class="calibre1"> <i class="calibre4">prev</i> if  <i class="calibre4">not</i> followed by  <i class="calibre4">next</i></p>
+<p class="calibre1">(?&lt;=  <i class="calibre4">prev</i> )  <i class="calibre4">next next</i> if preceded by  <i class="calibre4">prev</i></p>
+<p class="calibre1">(?&lt;!  <i class="calibre4">prev</i> )  <i class="calibre4">next next</i> if  <i class="calibre4">not</i> preceded by  <i class="calibre4">prev</i></p>
+<p class="calibre1">Your eyes might cross permanently when trying to read these examples. First, let’s define our source string:</p>
+<p class="calibre1">&gt;&gt;&gt; source = '''I wish I may, I wish I might</p>
+<p class="calibre1">... Have a dish of fish tonight.''' </p>
+<p class="calibre1">First, find wish anywhere:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('wish', source)</p>
+<p class="calibre1">['wish', 'wish']</p>
+<p class="calibre1">Next, find wish or fish anywhere:</p>
+<p class="calibre1"><b class="calibre3">Text Strings  |  161</b></p>
+<p class="calibre1"><a id="p184"></a>&gt;&gt;&gt; re.findall('wish|fish', source)</p>
+<p class="calibre1">['wish', 'wish', 'fish']</p>
+<p class="calibre1">Find wish at the beginning:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('^wish', source)</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">Find I wish at the beginning:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('^I wish', source)</p>
+<p class="calibre1">['I wish']</p>
+<p class="calibre1">Find fish at the end:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('fish$', source)</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">Finally, find fish tonight. at the end:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('fish tonight.$', source)</p>
+<p class="calibre1">['fish tonight.']</p>
+<p class="calibre1">The characters ^ and $ are called  <i class="calibre4">anchors</i>: ^ anchors the search to the beginning of the search string, and $ anchors it to the end. .$ matches any character at the end of the line, including a period, so that worked. To be more precise, we should escape the dot to match it literally:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('fish tonight\.$', source)</p>
+<p class="calibre1">['fish tonight.']</p>
+<p class="calibre1">Begin by finding w or f followed by ish:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('[wf]ish', source)</p>
+<p class="calibre1">['wish', 'wish', 'fish']</p>
+<p class="calibre1">Find one or more runs of w, s, or h:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('[wsh]+', source)</p>
+<p class="calibre1">['w', 'sh', 'w', 'sh', 'h', 'sh', 'sh', 'h']</p>
+<p class="calibre1">Find ght followed by a non-alphanumeric:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('ght\W', source)</p>
+<p class="calibre1">['ght<b class="calibre3">\n</b>', 'ght.']</p>
+<p class="calibre1">Find I followed by wish:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('I (?=wish)', source)</p>
+<p class="calibre1">['I ', 'I ']</p>
+<p class="calibre1">And last, wish preceded by I:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall('(?&lt;=I) wish', source)</p>
+<p class="calibre1">[' wish', ' wish']</p>
+<p class="calibre1"><b class="calibre3">162  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p185"></a>There are a few cases in which the regular expression pattern rules conflict with the Python string rules. The following pattern should match any word that begins with fish:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(' <b class="calibre3">\b</b>fish', source)</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">Why doesn’<a href="index_split_000.html#p37">t it? As is discussed in Chapter 2, Python em</a>ploys a few special  <i class="calibre4">escape characters</i> for strings. For example, \b means backspace in strings, but in the mini-language of regular expressions it means the beginning of a word. Avoid the accidental use of escape characters by using Python’s  <i class="calibre4">raw strings</i> when you define your regular expression string. Always put an r character before your regular expression pattern string, and Python escape characters will be disabled, as demonstrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(r'\bfish', source)</p>
+<p class="calibre1">['fish']</p>
+<p class="calibre1"><b class="calibre3">Patterns: specifying match output</b></p>
+<p class="calibre1">When using match() or search(), all matches are returned from the result object m as m.group(). If you enclose a pattern in parentheses, the match will be saved to its own group, and a tuple of them will be available as m.groups(), as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.search(r'(. dish\b).*(\bfish)', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m.group()</p>
+<p class="calibre1">'a dish of fish' </p>
+<p class="calibre1">&gt;&gt;&gt; m.groups()</p>
+<p class="calibre1">('a dish', 'fish')</p>
+<p class="calibre1">If you use this pattern (?P&lt;  <i class="calibre4">name</i> &gt;  <i class="calibre4">expr</i> ), it will match  <i class="calibre4">expr</i>, saving the match in group <i class="calibre4">name</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; m = re.search(r'(?P&lt;DISH&gt;. dish\b).*(?P&lt;FISH&gt;\bfish)', source)</p>
+<p class="calibre1">&gt;&gt;&gt; m.group()</p>
+<p class="calibre1">'a dish of fish' </p>
+<p class="calibre1">&gt;&gt;&gt; m.groups()</p>
+<p class="calibre1">('a dish', 'fish')</p>
+<p class="calibre1">&gt;&gt;&gt; m.group('DISH')</p>
+<p class="calibre1">'a dish' </p>
+<p class="calibre1">&gt;&gt;&gt; m.group('FISH')</p>
+<p class="calibre1">'fish' </p>
+<p class="calibre1"><b class="calibre3">Binary Data</b></p>
+<p class="calibre1">Text data can be challenging, but binary data can be, well, interesting. You need to know about concepts such as  <i class="calibre4">endianness</i> (how your computer’s processor breaks data into bytes) and  <i class="calibre4">sign bits</i> for integers. You might need to delve into binary file formats or network packets to extract or even change data. This section will show you the basics of binary data wrangling in Python. </p>
+<p class="calibre1"><b class="calibre3">Binary Data  |  163</b></p>
+<p class="calibre1"><a id="p186"></a><img src="index-186_1.png" class="calibre2"/></p>
+<p class="calibre1"><b class="calibre3">bytes and bytearray</b></p>
+<p class="calibre1">Python 3 introduced the following sequences of eight-bit integers, with possible values from 0 to 255, in two types:</p>
+<p class="calibre1">•  <i class="calibre4">bytes</i> is immutable, like a tuple of bytes</p>
+<p class="calibre1">•  <i class="calibre4">bytearray</i> is mutable, like a list of bytes</p>
+<p class="calibre1">Beginning with a list called blist, this next example creates a bytes variable called the_bytes and a bytearray variable called the_byte_array:</p>
+<p class="calibre1">&gt;&gt; blist = [1, 2, 3, 255]</p>
+<p class="calibre1">&gt;&gt;&gt; the_bytes = bytes(blist)</p>
+<p class="calibre1">&gt;&gt;&gt; the_bytes</p>
+<p class="calibre1">b' <b class="calibre3">\x01\x02\x03\xff</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array = bytearray(blist)</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array</p>
+<p class="calibre1">bytearray(b' <b class="calibre3">\x01\x02\x03\xff</b>')</p>
+<p class="calibre1">The representation of a bytes value begins with a b and a quote</p>
+<p class="calibre1">character, followed by hex sequences such as \x02 or ASCII charac‐</p>
+<p class="calibre1">ters, and ends with a matching quote character. Python converts the</p>
+<p class="calibre1">hex sequences or ASCII characters to little integers, but shows byte</p>
+<p class="calibre1">values that are also valid ASCII encodings as ASCII characters. </p>
+<p class="calibre1">&gt;&gt;&gt; b' <b class="calibre3">\x61</b>' </p>
+<p class="calibre1">b'a' </p>
+<p class="calibre1">&gt;&gt;&gt; b' <b class="calibre3">\x01</b>abc<b class="calibre3">\xff</b>' </p>
+<p class="calibre1">b' <b class="calibre3">\x01</b>abc<b class="calibre3">\xff</b>' </p>
+<p class="calibre1">This next example demonstrates that you can’t change a bytes variable:</p>
+<p class="calibre1">&gt;&gt;&gt; the_bytes[1] = 127</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">TypeError</b>: 'bytes' object does <b class="calibre3">not</b> support item assignment</p>
+<p class="calibre1">But a bytearray variable is mellow and mutable:</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array = bytearray(blist)</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array</p>
+<p class="calibre1">bytearray(b' <b class="calibre3">\x01\x02\x03\xff</b>')</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array[1] = 127</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array</p>
+<p class="calibre1">bytearray(b' <b class="calibre3">\x01\x7f\x03\xff</b>')</p>
+<p class="calibre1">Each of these would create a 256-element result, with values from 0 to 255:</p>
+<p class="calibre1">&gt;&gt;&gt; the_bytes = bytes(range(0, 256))</p>
+<p class="calibre1">&gt;&gt;&gt; the_byte_array = bytearray(range(0, 256))</p>
+<p class="calibre1"><b class="calibre3">164  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p187"></a><img src="index-187_1.png" class="calibre2"/></p>
+<p class="calibre1">When printing bytes or bytearray data, Python uses \x  <i class="calibre4">xx</i> for non-printable bytes and their ASCII equivalents for printable ones (plus some common escape characters, such as \n instead of \x0a). Here’s the printed representation of the_bytes (manually reformatted to show 16 bytes per line):</p>
+<p class="calibre1">&gt;&gt;&gt; the_bytes</p>
+<p class="calibre1">b' <b class="calibre3">\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f</b></p>
+<p class="calibre1">\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f</p>
+<p class="calibre1">!"#$%&amp; <b class="calibre3">\' </b>()*+,-./</p>
+<p class="calibre1">0123456789:;&lt;=&gt;? </p>
+<p class="calibre1">@ABCDEFGHIJKLMNO</p>
+<p class="calibre1">PQRSTUVWXYZ[\\]^_</p>
+<p class="calibre1">àbcdefghijklmno</p>
+<p class="calibre1">pqrstuvwxyz{|}~\x7f</p>
+<p class="calibre1">\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8a\x8b\x8c\x8d\x8e\x8f</p>
+<p class="calibre1">\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9a\x9b\x9c\x9d\x9e\x9f</p>
+<p class="calibre1">\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad\xae\xaf</p>
+<p class="calibre1">\xb0\xb1\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xbb\xbc\xbd\xbe\xbf</p>
+<p class="calibre1">\xc0\xc1\xc2\xc3\xc4\xc5\xc6\xc7\xc8\xc9\xca\xcb\xcc\xcd\xce\xcf</p>
+<p class="calibre1">\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd7\xd8\xd9\xda\xdb\xdc\xdd\xde\xdf</p>
+<p class="calibre1">\xe0\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xeb\xec\xed\xee\xef</p>
+<p class="calibre1">\xf0\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9\xfa\xfb\xfc\xfd\xfe\xff' </p>
+<p class="calibre1">This can be confusing, because they’re bytes (teeny integers), not characters. </p>
+<p class="calibre1"><b class="calibre3">Convert Binary Data with struct</b></p>
+<p class="calibre1">As you’ve seen, Python has many tools for manipulating text. Tools for binary data are much less prevalent. The standard library contains the struct module, which handles data similar to  <i class="calibre4">structs</i> in C and C++. Using struct, you can convert binary data to and from Python data structures. </p>
+<p class="calibre1">Let’s see how this works with data from a PNG file—a common image format that you’ll see along with GIF and JPEG files. We’ll write a small program that extracts the width and height of an image from some PNG data. </p>
+<p class="calibre1">We’ll use the O’Reilly logo—the little bug-eyed tarsier shown in <a href="#p187">Figure 7-1. </a></p>
+<p class="calibre1"> <i class="calibre4">Figure 7-1. The O’Reil y tarsier</i></p>
+<p class="calibre1"><b class="calibre3">Binary Data  |  165</b></p>
+<p class="calibre1"><a id="p188"></a>The PNG file for this image is available on <a href="http://bit.ly/orm-logo">Wikipedia. W</a>e don’t show how to read files until <a href="index_split_003.html#p195">Chapter 8, so I downloaded this file, wrote a little program to prin</a>t its values as bytes, and just typed the values of the first 30 bytes into a Python bytes variable called data for the example that follows. (The PNG format specification stipulates that the width and height are stored within the first 24 bytes, so we don’t need more than that for now.)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">struct</b></p>
+<p class="calibre1">&gt;&gt;&gt; valid_png_header = b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; data = b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n\x00\x00\x00\r</b>IHDR' + \</p>
+<p class="calibre1">...     b' <b class="calibre3">\x00\x00\x00\x9a\x00\x00\x00\x8d\x08\x02\x00\x00\x00\xc0</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> data[:8] == valid_png_header:</p>
+<p class="calibre1">...     width, height = struct.unpack('&gt;LL', data[16:24])</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Valid PNG, width', width, 'height', height)</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Not a valid PNG')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Valid PNG, width 154 height 141</p>
+<p class="calibre1">Here’s what this code does:</p>
+<p class="calibre1">• data contains the first 30 bytes from the PNG file. To fit on the page, I joined two byte strings with + and the continuation character (\). </p>
+<p class="calibre1">• valid_png_header contains the 8-byte sequence that marks the start of a valid PNG</p>
+<p class="calibre1">file. </p>
+<p class="calibre1">• width is extracted from bytes 16-20, and height from bytes 21-24. </p>
+<p class="calibre1">The &gt;LL is the format string that instructs unpack() how to interpret its input byte sequences and assemble them into Python data types. Here’s the breakdown:</p>
+<p class="calibre1">• The &gt; means that integers are stored in  <i class="calibre4">big-endian</i> format. </p>
+<p class="calibre1">• Each L specifies a 4-byte unsigned long integer. </p>
+<p class="calibre1">You can examine each 4-byte value directly:</p>
+<p class="calibre1">&gt;&gt;&gt; data[16:20]</p>
+<p class="calibre1">b' <b class="calibre3">\x00\x00\x00\x9a</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; data[20:24]0x9a</p>
+<p class="calibre1">b' <b class="calibre3">\x00\x00\x00\x8d</b>' </p>
+<p class="calibre1">Big-endian integers have the most significant bytes to the left. Because the width and height are each less than 255, they fit into the last byte of each sequence. You can verify that these hex values match the expected decimal values:</p>
+<p class="calibre1">&gt;&gt;&gt; 0x9a</p>
+<p class="calibre1">154</p>
+<p class="calibre1">&gt;&gt;&gt; 0x8d</p>
+<p class="calibre1">141</p>
+<p class="calibre1"><b class="calibre3">166  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p189"></a>When you want to go in the other direction and convert Python data to bytes, use the struct pack() function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">struct</b></p>
+<p class="calibre1">&gt;&gt;&gt; struct.pack('&gt;L', 154)</p>
+<p class="calibre1">b' <b class="calibre3">\x00\x00\x00\x9a</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; struct.pack('&gt;L', 141)</p>
+<p class="calibre1">b' <b class="calibre3">\x00\x00\x00\x8d</b>' </p>
+<p class="calibre1"><a href="#p189">Table 7-5 and Table 7-6</a> show the format specifiers for pack() and unpack(). </p>
+<p class="calibre1">The endian specifiers go first in the format string. </p>
+<p class="calibre1"> <i class="calibre4">Table 7-5. Endian specifiers</i></p>
+<p class="calibre1"><b class="calibre3">Specifier Byte order</b></p>
+<p class="calibre1">&lt; </p>
+<p class="calibre1">little endian</p>
+<p class="calibre1">&gt; </p>
+<p class="calibre1">big endian</p>
+<p class="calibre1"> <i class="calibre4">Table 7-6. Format specifiers</i></p>
+<p class="calibre1"><b class="calibre3">Specifier Description</b></p>
+<p class="calibre1"><b class="calibre3">Bytes</b></p>
+<p class="calibre1">x</p>
+<p class="calibre1">skip a byte</p>
+<p class="calibre1">1</p>
+<p class="calibre1">b</p>
+<p class="calibre1">signed byte</p>
+<p class="calibre1">1</p>
+<p class="calibre1">B</p>
+<p class="calibre1">unsigned byte</p>
+<p class="calibre1">1</p>
+<p class="calibre1">h</p>
+<p class="calibre1">signed short integer</p>
+<p class="calibre1">2</p>
+<p class="calibre1">H</p>
+<p class="calibre1">unsigned short integer</p>
+<p class="calibre1">2</p>
+<p class="calibre1">i</p>
+<p class="calibre1">signed integer</p>
+<p class="calibre1">4</p>
+<p class="calibre1">I</p>
+<p class="calibre1">unsigned integer</p>
+<p class="calibre1">4</p>
+<p class="calibre1">l</p>
+<p class="calibre1">signed long integer</p>
+<p class="calibre1">4</p>
+<p class="calibre1">L</p>
+<p class="calibre1">unsigned long integer</p>
+<p class="calibre1">4</p>
+<p class="calibre1">Q</p>
+<p class="calibre1">unsigned long long integer 8</p>
+<p class="calibre1">f</p>
+<p class="calibre1">single precision float</p>
+<p class="calibre1">4</p>
+<p class="calibre1">d</p>
+<p class="calibre1">double precision float</p>
+<p class="calibre1">8</p>
+<p class="calibre1">p</p>
+<p class="calibre1"> <i class="calibre4">count</i> and characters</p>
+<p class="calibre1">1 +  <i class="calibre4">count</i></p>
+<p class="calibre1">s</p>
+<p class="calibre1">characters</p>
+<p class="calibre1"> <i class="calibre4">count</i></p>
+<p class="calibre1">The type specifiers follow the endian character. Any specifier may be preceded by a number that indicates the  <i class="calibre4">count</i>; 5B is the same as BBBBB. </p>
+<p class="calibre1">You can use a  <i class="calibre4">count</i> prefix instead of &gt;LL:</p>
+<p class="calibre1">&gt;&gt;&gt; struct.unpack('&gt;2L', data[16:24])</p>
+<p class="calibre1">(154, 141)</p>
+<p class="calibre1"><b class="calibre3">Binary Data  |  167</b></p>
+<p class="calibre1"><a id="p190"></a>We used the slice data[16:24] to grab the interesting bytes directly. We could also use the x specifier to skip the uninteresting parts:</p>
+<p class="calibre1">&gt;&gt;&gt; struct.unpack('&gt;16x2L6x', data)</p>
+<p class="calibre1">(154, 141)</p>
+<p class="calibre1">This means:</p>
+<p class="calibre1">• Use big-endian integer format (&gt;)</p>
+<p class="calibre1">• Skip 16 bytes (16x)</p>
+<p class="calibre1">• Read 8 bytes—two unsigned long integers (2L)</p>
+<p class="calibre1">• Skip the final 6 bytes (6x)</p>
+<p class="calibre1"><b class="calibre3">Other Binary Data Tools</b></p>
+<p class="calibre1">Some third-party open source packages offer the following, more declarative ways of defining and extracting binary data:</p>
+<p class="calibre1">• <a href="http://bit.ly/py-bitstring">bitstring</a></p>
+<p class="calibre1">• <a href="http://bit.ly/py-construct">construct</a></p>
+<p class="calibre1">• <a href="http://bit.ly/hachoir-pkg">hachoir</a></p>
+<p class="calibre1">• <a href="http://spika.net/py/binio/">binio</a></p>
+<p class="calibre1"><a href="index_split_006.html#p407">Appendix D</a> has details on how to download and install external packages such as these. </p>
+<p class="calibre1">For the next example, you need to install construct. Here’s all you need to do:</p>
+<p class="calibre1">$ <b class="calibre3">pip install construct</b></p>
+<p class="calibre1">Here’s how to extract the PNG dimensions from our data bytestring by using</p>
+<p class="calibre1">construct:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">construct</b> <b class="calibre3">import</b> Struct, Magic, UBInt32, Const, String</p>
+<p class="calibre1">&gt;&gt;&gt;  <i class="calibre4"># adapted from code at https://github.com/construct</i></p>
+<p class="calibre1">&gt;&gt;&gt; fmt = Struct('png', </p>
+<p class="calibre1">...     Magic(b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n</b>'), </p>
+<p class="calibre1">...     UBInt32('length'), </p>
+<p class="calibre1">...     Const(String('type', 4), b'IHDR'), </p>
+<p class="calibre1">...     UBInt32('width'), </p>
+<p class="calibre1">...     UBInt32('height')</p>
+<p class="calibre1">...     )</p>
+<p class="calibre1">&gt;&gt;&gt; data = b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n\x00\x00\x00\r</b>IHDR' + \</p>
+<p class="calibre1">...     b' <b class="calibre3">\x00\x00\x00\x9a\x00\x00\x00\x8d\x08\x02\x00\x00\x00\xc0</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; result = fmt.parse(data)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(result)</p>
+<p class="calibre1">Container:</p>
+<p class="calibre1">length = 13</p>
+<p class="calibre1"><b class="calibre3">168  |  Chapter 7: Mangle Data Like a Pro</b></p>
+<p class="calibre1"><a id="p191"></a>    type = b'IHDR' </p>
+<p class="calibre1">width = 154</p>
+<p class="calibre1">height = 141</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(result.width, result.height)</p>
+<p class="calibre1">154, 141</p>
+<p class="calibre1"><b class="calibre3">Convert Bytes/Strings with binascii()</b></p>
+<p class="calibre1">The standard binascii module has functions with which you can convert between</p>
+<p class="calibre1">binary data and various string representations: hex (base 16), base 64, uuencoded, and others. For example, in the next snippet, let’s print that 8-byte PNG header as a sequence of hex values, instead of the mixture of ASCII and \x  <i class="calibre4">xx</i> escapes that Python uses to display  <i class="calibre4">bytes</i> variables:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">binascii</b></p>
+<p class="calibre1">&gt;&gt;&gt; valid_png_header = b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(binascii.hexlify(valid_png_header))</p>
+<p class="calibre1">b'89504e470d0a1a0a' </p>
+<p class="calibre1">Hey, this thing works backwards, too:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(binascii.unhexlify(b'89504e470d0a1a0a'))</p>
+<p class="calibre1">b' <b class="calibre3">\x89</b>PNG<b class="calibre3">\r\n\x1a\n</b>' </p>
+<p class="calibre1"><b class="calibre3">Bit Operators</b></p>
+<p class="calibre1">Python provides bit-level integer operators, similar to those in the C language. <a href="#p191">Table 7-7</a></p>
+<p class="calibre1">summarizes them and includes examples with the integers a (decimal 5, binary</p>
+<p class="calibre1">0b0101) and b (decimal 1, binary 0b0001). </p>
+<p class="calibre1"> <i class="calibre4">Table 7-7. Bit-level integer operators</i></p>
+<p class="calibre1"><b class="calibre3">Operator Description Example Decimal result Binary result</b></p>
+<p class="calibre1">&amp; </p>
+<p class="calibre1">and</p>
+<p class="calibre1">a &amp; b</p>
+<p class="calibre1">1</p>
+<p class="calibre1">0b0001</p>
+<p class="calibre1">|</p>
+<p class="calibre1">or</p>
+<p class="calibre1">a | b</p>
+<p class="calibre1">5</p>
+<p class="calibre1">0b0101</p>
+<p class="calibre1">^</p>
+<p class="calibre1">exclusive or a ^ b</p>
+<p class="calibre1">4</p>
+<p class="calibre1">0b0100</p>
+<p class="calibre1">~</p>
+<p class="calibre1">flip bits</p>
+<p class="calibre1">~a</p>
+<p class="calibre1">-6</p>
+<p class="calibre1"> <i class="calibre4">binary representation depends on int size</i></p>
+<p class="calibre1">&lt;&lt; </p>
+<p class="calibre1">left shift</p>
+<p class="calibre1">a &lt;&lt; 1 10</p>
+<p class="calibre1">0b1010</p>
+<p class="calibre1">&gt;&gt; </p>
+<p class="calibre1">right shift</p>
+</i></body></html>

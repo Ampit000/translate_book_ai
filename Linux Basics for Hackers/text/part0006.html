@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis" xml:lang="en-us" lang="en-us">
+  <head>
+    <title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body id="5N3C0-28088674fcd74220a78ea60f2ce2c75c" class="calibre">
+<h2 class="h2b" id="toc"><span epub:type="pagebreak" id="page_xi" class="calibre1"></span>CONTENTS IN DETAIL</h2>
+<p class="tocchap"><a href="part0007.html#ack" class="calibre6"><strong class="calibre4">ACKNOWLEDGMENTS</strong></a></p>
+<p class="tocchap"><a href="part0008.html#intro" class="calibre6"><strong class="calibre4">INTRODUCTION</strong></a></p>
+<p class="tocsec"><a href="part0008.html#lev1" class="calibre6">What’s in This Book</a></p>
+<p class="tocsec"><a href="part0008.html#lev2" class="calibre6">What Is Ethical Hacking?</a></p>
+<p class="tocsec1"><a href="part0008.html#lev3" class="calibre6">Penetration Testing</a></p>
+<p class="tocsec1"><a href="part0008.html#lev4" class="calibre6">Military and Espionage</a></p>
+<p class="tocsec"><a href="part0008.html#lev5" class="calibre6">Why Hackers Use Linux</a></p>
+<p class="tocsec1"><a href="part0008.html#lev6" class="calibre6">Linux Is Open Source</a></p>
+<p class="tocsec1"><a href="part0008.html#lev7" class="calibre6">Linux Is Transparent</a></p>
+<p class="tocsec1"><a href="part0008.html#lev8" class="calibre6">Linux Offers Granular Control</a></p>
+<p class="tocsec1"><a href="part0008.html#lev9" class="calibre6">Most Hacking Tools Are Written for Linux</a></p>
+<p class="tocsec1"><a href="part0008.html#lev10" class="calibre6">The Future Belongs to Linux/Unix</a></p>
+<p class="tocsec"><a href="part0008.html#lev11" class="calibre6">Downloading Kali Linux</a></p>
+<p class="tocsec"><a href="part0008.html#lev12" class="calibre6">Virtual Machines</a></p>
+<p class="tocsec1"><a href="part0008.html#lev13" class="calibre6">Installing VirtualBox</a></p>
+<p class="tocsec1"><a href="part0008.html#lev14" class="calibre6">Setting Up Your Virtual Machine</a></p>
+<p class="tocsec1"><a href="part0008.html#lev15" class="calibre6">Installing Kali on the VM</a></p>
+<p class="tocsec"><a href="part0008.html#lev16" class="calibre6">Setting Up Kali</a></p>
+<p class="tocchap"><a href="part0009.html#ch01" class="calibre6"><strong class="calibre4">1<br class="calibre5"/>GETTING STARTED WITH THE BASICS</strong></a></p>
+<p class="tocsec"><a href="part0009.html#lev17" class="calibre6">Introductory Terms and Concepts</a></p>
+<p class="tocsec"><a href="part0009.html#lev18" class="calibre6">A Tour of Kali</a></p>
+<p class="tocsec1"><a href="part0009.html#lev19" class="calibre6">The Terminal</a></p>
+<p class="tocsec1"><a href="part0009.html#lev20" class="calibre6">The Linux Filesystem</a></p>
+<p class="tocsec"><a href="part0009.html#lev21" class="calibre6">Basic Commands in Linux</a></p>
+<p class="tocsec1"><a href="part0009.html#lev22" class="calibre6">Finding Yourself with pwd</a></p>
+<p class="tocsec1"><a href="part0009.html#lev23" class="calibre6">Checking Your Login with whoami</a></p>
+<p class="tocsec1"><a href="part0009.html#lev24" class="calibre6">Navigating the Linux Filesystem</a></p>
+<p class="tocsec1"><a href="part0009.html#lev27" class="calibre6">Getting Help</a></p>
+<p class="tocsec1"><a href="part0009.html#lev28" class="calibre6">Referencing Manual Pages with man</a></p>
+<p class="tocsec"><a href="part0009.html#lev29" class="calibre6">Finding Stuff</a></p>
+<p class="tocsec1"><a href="part0009.html#lev30" class="calibre6">Searching with locate</a></p>
+<p class="tocsec1"><a href="part0009.html#lev31" class="calibre6">Finding Binaries with whereis</a></p>
+<p class="tocsec1"><a href="part0009.html#lev32" class="calibre6">Finding Binaries in the PATH Variable with which</a></p>
+<p class="tocsec1"><a href="part0009.html#lev33" class="calibre6">Performing More Powerful Searches with find</a></p>
+<p class="tocsec1"><a href="part0009.html#lev34" class="calibre6">Filtering with grep</a></p>
+<p class="tocsec"><a href="part0009.html#lev35" class="calibre6">Modifying Files and Directories</a></p>
+<p class="tocsec1"><a href="part0009.html#lev36" class="calibre6">Creating Files</a></p>
+<p class="tocsec1"><a href="part0009.html#lev39" class="calibre6">Creating a Directory</a></p>
+<p class="tocsec1"><a href="part0009.html#lev40" class="calibre6">Copying a File</a></p>
+<p class="tocsec1"><a href="part0009.html#lev41" class="calibre6"><span epub:type="pagebreak" id="page_xii"></span>Renaming a File</a></p>
+<p class="tocsec1"><a href="part0009.html#lev42" class="calibre6">Removing a File</a></p>
+<p class="tocsec1"><a href="part0009.html#lev43" class="calibre6">Removing a Directory</a></p>
+<p class="tocsec"><a href="part0009.html#lev44" class="calibre6">Go Play Now!</a></p>
+<p class="tocsec"><a href="part0009.html#lev44a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0010.html#ch02" class="calibre6"><strong class="calibre4">2<br class="calibre5"/>TEXT MANIPULATION</strong></a></p>
+<p class="tocsec"><a href="part0010.html#lev45" class="calibre6">Viewing Files</a></p>
+<p class="tocsec1"><a href="part0010.html#lev46" class="calibre6">Taking the Head</a></p>
+<p class="tocsec1"><a href="part0010.html#lev47" class="calibre6">Grabbing That Tail</a></p>
+<p class="tocsec1"><a href="part0010.html#lev48" class="calibre6">Numbering the Lines</a></p>
+<p class="tocsec"><a href="part0010.html#lev49" class="calibre6">Filtering Text with grep</a></p>
+<p class="tocsec1"><a href="part0010.html#lev50" class="calibre6">Hacker Challenge: Using grep, nl, tail, and head</a></p>
+<p class="tocsec"><a href="part0010.html#lev53" class="calibre6">Using sed to Find and Replace</a></p>
+<p class="tocsec"><a href="part0010.html#lev54" class="calibre6">Viewing Files with more and less</a></p>
+<p class="tocsec1"><a href="part0010.html#lev55" class="calibre6">Controlling the Display with more</a></p>
+<p class="tocsec1"><a href="part0010.html#lev56" class="calibre6">Displaying and Filtering with less</a></p>
+<p class="tocsec"><a href="part0010.html#lev57" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0010.html#lev57a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0011.html#ch03" class="calibre6"><strong class="calibre4">3<br class="calibre5"/>ANALYZING AND MANAGING NETWORKS</strong></a></p>
+<p class="tocsec"><a href="part0011.html#lev58" class="calibre6">Analyzing Networks with ifconfig</a></p>
+<p class="tocsec"><a href="part0011.html#lev59" class="calibre6">Checking Wireless Network Devices with iwconfig</a></p>
+<p class="tocsec"><a href="part0011.html#lev60" class="calibre6">Changing Your Network Information</a></p>
+<p class="tocsec1"><a href="part0011.html#lev61" class="calibre6">Changing Your IP Address</a></p>
+<p class="tocsec1"><a href="part0011.html#lev62" class="calibre6">Changing Your Network Mask and Broadcast Address</a></p>
+<p class="tocsec1"><a href="part0011.html#lev63" class="calibre6">Spoofing Your MAC Address</a></p>
+<p class="tocsec1"><a href="part0011.html#lev64" class="calibre6">Assigning New IP Addresses from the DHCP Server</a></p>
+<p class="tocsec"><a href="part0011.html#lev65" class="calibre6">Manipulating the Domain Name System</a></p>
+<p class="tocsec1"><a href="part0011.html#lev66" class="calibre6">Examining DNS with dig</a></p>
+<p class="tocsec1"><a href="part0011.html#lev67" class="calibre6">Changing Your DNS Server</a></p>
+<p class="tocsec1"><a href="part0011.html#lev68" class="calibre6">Mapping Your Own IP Addresses</a></p>
+<p class="tocsec"><a href="part0011.html#lev69" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0011.html#lev69a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0012.html#ch04" class="calibre6"><strong class="calibre4">4<br class="calibre5"/>ADDING AND REMOVING SOFTWARE</strong></a></p>
+<p class="tocsec"><a href="part0012.html#lev70" class="calibre6">Using apt to Handle Software</a></p>
+<p class="tocsec1"><a href="part0012.html#lev71" class="calibre6">Searching for a Package</a></p>
+<p class="tocsec1"><a href="part0012.html#lev72" class="calibre6">Adding Software</a></p>
+<p class="tocsec1"><a href="part0012.html#lev73" class="calibre6">Removing Software</a></p>
+<p class="tocsec1"><a href="part0012.html#lev74" class="calibre6">Updating Packages</a></p>
+<p class="tocsec1"><a href="part0012.html#lev75" class="calibre6">Upgrading Packages</a></p>
+<p class="tocsec"><a href="part0012.html#lev76" class="calibre6">Adding Repositories to Your sources.list File</a></p>
+<p class="tocsec"><a href="part0012.html#lev77" class="calibre6">Using a GUI-based Installer</a></p>
+<p class="tocsec"><a href="part0012.html#lev78" class="calibre6">Installing Software with git</a></p>
+<p class="tocsec"><a href="part0012.html#lev79" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0012.html#lev79a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0013.html#ch05" class="calibre6"><span epub:type="pagebreak" id="page_xiii"></span><strong class="calibre4">5<br class="calibre5"/>CONTROLLING FILE AND DIRECTORY PERMISSIONS</strong></a></p>
+<p class="tocsec"><a href="part0013.html#lev80" class="calibre6">Different Types of Users</a></p>
+<p class="tocsec"><a href="part0013.html#lev81" class="calibre6">Granting Permissions</a></p>
+<p class="tocsec1"><a href="part0013.html#lev82" class="calibre6">Granting Ownership to an Individual User</a></p>
+<p class="tocsec1"><a href="part0013.html#lev83" class="calibre6">Granting Ownership to a Group</a></p>
+<p class="tocsec"><a href="part0013.html#lev84" class="calibre6">Checking Permissions</a></p>
+<p class="tocsec"><a href="part0013.html#lev85" class="calibre6">Changing Permissions</a></p>
+<p class="tocsec1"><a href="part0013.html#lev86" class="calibre6">Changing Permissions with Decimal Notation</a></p>
+<p class="tocsec1"><a href="part0013.html#lev87" class="calibre6">Changing Permissions with UGO</a></p>
+<p class="tocsec1"><a href="part0013.html#lev88" class="calibre6">Giving Root Execute Permission on a New Tool</a></p>
+<p class="tocsec"><a href="part0013.html#lev89" class="calibre6">Setting More Secure Default Permissions with Masks</a></p>
+<p class="tocsec"><a href="part0013.html#lev90" class="calibre6">Special Permissions</a></p>
+<p class="tocsec1"><a href="part0013.html#lev91" class="calibre6">Granting Temporary Root Permissions with SUID</a></p>
+<p class="tocsec1"><a href="part0013.html#lev92" class="calibre6">Granting the Root User’s Group Permissions SGID</a></p>
+<p class="tocsec1"><a href="part0013.html#lev93" class="calibre6">The Outmoded Sticky Bit</a></p>
+<p class="tocsec1"><a href="part0013.html#lev94" class="calibre6">Special Permissions, Privilege Escalation, and the Hacker</a></p>
+<p class="tocsec"><a href="part0013.html#lev95" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0013.html#lev95a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0014.html#ch06" class="calibre6"><strong class="calibre4">6<br class="calibre5"/>PROCESS MANAGEMENT</strong></a></p>
+<p class="tocsec"><a href="part0014.html#lev96" class="calibre6">Viewing Processes</a></p>
+<p class="tocsec1"><a href="part0014.html#lev97" class="calibre6">Filtering by Process Name</a></p>
+<p class="tocsec1"><a href="part0014.html#lev98" class="calibre6">Finding the Greediest Processes with top</a></p>
+<p class="tocsec"><a href="part0014.html#lev99" class="calibre6">Managing Processes</a></p>
+<p class="tocsec1"><a href="part0014.html#lev100" class="calibre6">Changing Process Priority with nice</a></p>
+<p class="tocsec1"><a href="part0014.html#lev103" class="calibre6">Killing Processes</a></p>
+<p class="tocsec1"><a href="part0014.html#lev104" class="calibre6">Running Processes in the Background</a></p>
+<p class="tocsec1"><a href="part0014.html#lev105" class="calibre6">Moving a Process to the Foreground</a></p>
+<p class="tocsec"><a href="part0014.html#lev106" class="calibre6">Scheduling Processes</a></p>
+<p class="tocsec"><a href="part0014.html#lev107" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0014.html#lev107a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0015.html#ch07" class="calibre6"><strong class="calibre4">7<br class="calibre5"/>MANAGING USER ENVIRONMENT VARIABLES</strong></a></p>
+<p class="tocsec"><a href="part0015.html#lev108" class="calibre6">Viewing and Modifying Environment Variables</a></p>
+<p class="tocsec1"><a href="part0015.html#lev109" class="calibre6">Viewing All Environment Variables</a></p>
+<p class="tocsec1"><a href="part0015.html#lev110" class="calibre6">Filtering for Particular Variables</a></p>
+<p class="tocsec1"><a href="part0015.html#lev111" class="calibre6">Changing Variable Values for a Session</a></p>
+<p class="tocsec1"><a href="part0015.html#lev112" class="calibre6">Making Variable Value Changes Permanent</a></p>
+<p class="tocsec"><a href="part0015.html#lev113" class="calibre6">Changing Your Shell Prompt</a></p>
+<p class="tocsec"><a href="part0015.html#lev114" class="calibre6">Changing Your PATH</a></p>
+<p class="tocsec1"><a href="part0015.html#lev115" class="calibre6">Adding to the PATH Variable</a></p>
+<p class="tocsec1"><a href="part0015.html#lev116" class="calibre6">How Not to Add to the PATH Variable</a></p>
+<p class="tocsec"><a href="part0015.html#lev117" class="calibre6">Creating a User-Defined Variable</a></p>
+<p class="tocsec"><a href="part0015.html#lev118" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0015.html#lev118a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0016.html#ch08" class="calibre6"><span epub:type="pagebreak" id="page_xiv"></span><strong class="calibre4">8<br class="calibre5"/>BASH SCRIPTING</strong></a></p>
+<p class="tocsec"><a href="part0016.html#lev119" class="calibre6">A Crash Course in Bash</a></p>
+<p class="tocsec"><a href="part0016.html#lev120" class="calibre6">Your First Script: “Hello, Hackers-Arise!”</a></p>
+<p class="tocsec1"><a href="part0016.html#lev121" class="calibre6">Setting Execute Permissions</a></p>
+<p class="tocsec1"><a href="part0016.html#lev122" class="calibre6">Running HelloHackersArise</a></p>
+<p class="tocsec1"><a href="part0016.html#lev123" class="calibre6">Adding Functionality with Variables and User Input</a></p>
+<p class="tocsec"><a href="part0016.html#lev124" class="calibre6">Your Very First Hacker Script: Scan for Open Ports</a></p>
+<p class="tocsec1"><a href="part0016.html#lev125" class="calibre6">Our Task</a></p>
+<p class="tocsec1"><a href="part0016.html#lev126" class="calibre6">A Simple Scanner</a></p>
+<p class="tocsec1"><a href="part0016.html#lev127" class="calibre6">Improving the MySQL Scanner</a></p>
+<p class="tocsec"><a href="part0016.html#lev130" class="calibre6">Common Built-in Bash Commands</a></p>
+<p class="tocsec"><a href="part0016.html#lev131" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0016.html#lev131a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0017.html#ch09" class="calibre6"><strong class="calibre4">9<br class="calibre5"/>COMPRESSING AND ARCHIVING</strong></a></p>
+<p class="tocsec"><a href="part0017.html#lev132" class="calibre6">What Is Compression?</a></p>
+<p class="tocsec"><a href="part0017.html#lev133" class="calibre6">Tarring Files Together</a></p>
+<p class="tocsec"><a href="part0017.html#lev134" class="calibre6">Compressing Files</a></p>
+<p class="tocsec1"><a href="part0017.html#lev135" class="calibre6">Compressing with gzip</a></p>
+<p class="tocsec1"><a href="part0017.html#lev136" class="calibre6">Compressing with bzip2</a></p>
+<p class="tocsec1"><a href="part0017.html#lev137" class="calibre6">Compressing with compress</a></p>
+<p class="tocsec"><a href="part0017.html#lev138" class="calibre6">Creating Bit-by-Bit or Physical Copies of Storage Devices</a></p>
+<p class="tocsec"><a href="part0017.html#lev139" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0017.html#lev139a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0018.html#ch10" class="calibre6"><strong class="calibre4">10<br class="calibre5"/>FILESYSTEM AND STORAGE DEVICE MANAGEMENT</strong></a></p>
+<p class="tocsec"><a href="part0018.html#lev140" class="calibre6">The Device Directory /dev</a></p>
+<p class="tocsec1"><a href="part0018.html#lev141" class="calibre6">How Linux Represents Storage Devices</a></p>
+<p class="tocsec1"><a href="part0018.html#lev142" class="calibre6">Drive Partitions</a></p>
+<p class="tocsec1"><a href="part0018.html#lev143" class="calibre6">Character and Block Devices</a></p>
+<p class="tocsec1"><a href="part0018.html#lev144" class="calibre6">List Block Devices and Information with lsblk</a></p>
+<p class="tocsec"><a href="part0018.html#lev145" class="calibre6">Mounting and Unmounting</a></p>
+<p class="tocsec1"><a href="part0018.html#lev146" class="calibre6">Mounting Storage Devices Yourself</a></p>
+<p class="tocsec1"><a href="part0018.html#lev147" class="calibre6">Unmounting with umount</a></p>
+<p class="tocsec"><a href="part0018.html#lev148" class="calibre6">Monitoring Filesystems</a></p>
+<p class="tocsec1"><a href="part0018.html#lev149" class="calibre6">Getting Information on Mounted Disks</a></p>
+<p class="tocsec1"><a href="part0018.html#lev150" class="calibre6">Checking for Errors</a></p>
+<p class="tocsec"><a href="part0018.html#lev151" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0018.html#lev151a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0019.html#ch11" class="calibre6"><strong class="calibre4">11<br class="calibre5"/>THE LOGGING SYSTEM</strong></a></p>
+<p class="tocsec"><a href="part0019.html#lev152" class="calibre6">The rsyslog Logging Daemon</a></p>
+<p class="tocsec1"><a href="part0019.html#lev153" class="calibre6">The rsyslog Configuration File</a></p>
+<p class="tocsec1"><a href="part0019.html#lev154" class="calibre6">The rsyslog Logging Rules</a></p>
+<p class="tocsec"><a href="part0019.html#lev155" class="calibre6"><span epub:type="pagebreak" id="page_xv"></span>Automatically Cleaning Up Logs with logrotate</a></p>
+<p class="tocsec"><a href="part0019.html#lev156" class="calibre6">Remaining Stealthy</a></p>
+<p class="tocsec1"><a href="part0019.html#lev157" class="calibre6">Removing Evidence</a></p>
+<p class="tocsec1"><a href="part0019.html#lev158" class="calibre6">Disabling Logging</a></p>
+<p class="tocsec"><a href="part0019.html#lev159" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0019.html#lev159a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0020.html#ch12" class="calibre6"><strong class="calibre4">12<br class="calibre5"/>USING AND ABUSING SERVICES</strong></a></p>
+<p class="tocsec"><a href="part0020.html#lev160" class="calibre6">Starting, Stopping, and Restarting Services</a></p>
+<p class="tocsec"><a href="part0020.html#lev161" class="calibre6">Creating an HTTP Web Server with the Apache Web Server</a></p>
+<p class="tocsec1"><a href="part0020.html#lev162" class="calibre6">Starting with Apache</a></p>
+<p class="tocsec1"><a href="part0020.html#lev163" class="calibre6">Editing the index.html File</a></p>
+<p class="tocsec1"><a href="part0020.html#lev164" class="calibre6">Adding Some HTML</a></p>
+<p class="tocsec1"><a href="part0020.html#lev165" class="calibre6">Seeing What Happens</a></p>
+<p class="tocsec"><a href="part0020.html#lev166" class="calibre6">OpenSSH and the Raspberry Spy Pi</a></p>
+<p class="tocsec1"><a href="part0020.html#lev167" class="calibre6">Setting Up the Raspberry Pi</a></p>
+<p class="tocsec1"><a href="part0020.html#lev168" class="calibre6">Building the Raspberry Spy Pi</a></p>
+<p class="tocsec1"><a href="part0020.html#lev169" class="calibre6">Configuring the Camera</a></p>
+<p class="tocsec1"><a href="part0020.html#lev170" class="calibre6">Starting to Spy</a></p>
+<p class="tocsec"><a href="part0020.html#lev171" class="calibre6">Extracting Information from MySQL</a></p>
+<p class="tocsec1"><a href="part0020.html#lev172" class="calibre6">Starting MySQL</a></p>
+<p class="tocsec1"><a href="part0020.html#lev173" class="calibre6">Interacting with MySQL</a></p>
+<p class="tocsec1"><a href="part0020.html#lev174" class="calibre6">Setting a MySQL Password</a></p>
+<p class="tocsec1"><a href="part0020.html#lev175" class="calibre6">Accessing a Remote Database</a></p>
+<p class="tocsec1"><a href="part0020.html#lev176" class="calibre6">Connecting to a Database</a></p>
+<p class="tocsec1"><a href="part0020.html#lev177" class="calibre6">Database Tables</a></p>
+<p class="tocsec1"><a href="part0020.html#lev178" class="calibre6">Examining the Data</a></p>
+<p class="tocsec1"><a href="part0020.html#lev179" class="calibre6">PostgreSQL with Metasploit</a></p>
+<p class="tocsec"><a href="part0020.html#lev180" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0020.html#lev180a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0021.html#ch13" class="calibre6"><strong class="calibre4">13<br class="calibre5"/>BECOMING SECURE AND ANONYMOUS</strong></a></p>
+<p class="tocsec"><a href="part0021.html#lev181" class="calibre6">How the Internet Gives Us Away</a></p>
+<p class="tocsec"><a href="part0021.html#lev182" class="calibre6">The Onion Router System</a></p>
+<p class="tocsec1"><a href="part0021.html#lev183" class="calibre6">How Tor Works</a></p>
+<p class="tocsec1"><a href="part0021.html#lev184" class="calibre6">Security Concerns</a></p>
+<p class="tocsec"><a href="part0021.html#lev185" class="calibre6">Proxy Servers</a></p>
+<p class="tocsec1"><a href="part0021.html#lev186" class="calibre6">Setting Proxies in the Config File</a></p>
+<p class="tocsec1"><a href="part0021.html#lev187" class="calibre6">Some More Interesting Options</a></p>
+<p class="tocsec1"><a href="part0021.html#lev191" class="calibre6">Security Concerns</a></p>
+<p class="tocsec"><a href="part0021.html#lev192" class="calibre6">Virtual Private Networks</a></p>
+<p class="tocsec"><a href="part0021.html#lev193" class="calibre6">Encrypted Email</a></p>
+<p class="tocsec"><a href="part0021.html#lev194" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0021.html#lev194a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0022.html#ch14" class="calibre6"><span epub:type="pagebreak" id="page_xvi"></span><strong class="calibre4">14<br class="calibre5"/>UNDERSTANDING AND INSPECTING WIRELESS NETWORKS</strong></a></p>
+<p class="tocsec"><a href="part0022.html#lev195" class="calibre6">Wi-Fi Networks</a></p>
+<p class="tocsec1"><a href="part0022.html#lev196" class="calibre6">Basic Wireless Commands</a></p>
+<p class="tocsec1"><a href="part0022.html#lev197" class="calibre6">Wi-Fi Recon with aircrack-ng</a></p>
+<p class="tocsec"><a href="part0022.html#lev198" class="calibre6">Detecting and Connecting to Bluetooth</a></p>
+<p class="tocsec1"><a href="part0022.html#lev199" class="calibre6">How Bluetooth Works</a></p>
+<p class="tocsec1"><a href="part0022.html#lev200" class="calibre6">Bluetooth Scanning and Reconnaissance</a></p>
+<p class="tocsec"><a href="part0022.html#lev204" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0022.html#lev204a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0023.html#ch15" class="calibre6"><strong class="calibre4">15<br class="calibre5"/>MANAGING THE LINUX KERNEL AND LOADABLE KERNEL MODULES</strong></a></p>
+<p class="tocsec"><a href="part0023.html#lev205" class="calibre6">What Is a Kernel Module?</a></p>
+<p class="tocsec"><a href="part0023.html#lev206" class="calibre6">Checking the Kernel Version</a></p>
+<p class="tocsec"><a href="part0023.html#lev207" class="calibre6">Kernel Tuning with sysctl</a></p>
+<p class="tocsec"><a href="part0023.html#lev208" class="calibre6">Managing Kernel Modules</a></p>
+<p class="tocsec1"><a href="part0023.html#lev209" class="calibre6">Finding More Information with modinfo</a></p>
+<p class="tocsec1"><a href="part0023.html#lev210" class="calibre6">Adding and Removing Modules with modprobe</a></p>
+<p class="tocsec1"><a href="part0023.html#lev211" class="calibre6">Inserting and Removing a Kernel Module</a></p>
+<p class="tocsec"><a href="part0023.html#lev212" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0023.html#lev212a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0024.html#ch16" class="calibre6"><strong class="calibre4">16<br class="calibre5"/>AUTOMATING TASKS WITH JOB SCHEDULING</strong></a></p>
+<p class="tocsec"><a href="part0024.html#lev213" class="calibre6">Scheduling an Event or Job to Run on an Automatic Basis</a></p>
+<p class="tocsec1"><a href="part0024.html#lev214" class="calibre6">Scheduling a Backup Task</a></p>
+<p class="tocsec1"><a href="part0024.html#lev215" class="calibre6">Using crontab to Schedule Your MySQLscanner</a></p>
+<p class="tocsec1"><a href="part0024.html#lev216" class="calibre6">crontab Shortcuts</a></p>
+<p class="tocsec"><a href="part0024.html#lev217" class="calibre6">Using rc Scripts to Run Jobs at Startup</a></p>
+<p class="tocsec1"><a href="part0024.html#lev218" class="calibre6">Linux Runlevels</a></p>
+<p class="tocsec1"><a href="part0024.html#lev219" class="calibre6">Adding Services to rc.d</a></p>
+<p class="tocsec"><a href="part0024.html#lev220" class="calibre6">Adding Services to Your Bootup via a GUI</a></p>
+<p class="tocsec"><a href="part0024.html#lev221" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0024.html#lev221a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0025.html#ch17" class="calibre6"><strong class="calibre4">17<br class="calibre5"/>PYTHON SCRIPTING BASICS FOR HACKERS</strong></a></p>
+<p class="tocsec"><a href="part0025.html#lev222" class="calibre6">Adding Python Modules</a></p>
+<p class="tocsec1"><a href="part0025.html#lev223" class="calibre6">Using pip</a></p>
+<p class="tocsec1"><a href="part0025.html#lev224" class="calibre6">Installing Third-Party Modules</a></p>
+<p class="tocsec"><a href="part0025.html#lev225" class="calibre6">Getting Started Scripting with Python</a></p>
+<p class="tocsec1"><a href="part0025.html#lev226" class="calibre6">Variables</a></p>
+<p class="tocsec1"><a href="part0025.html#lev227" class="calibre6">Comments</a></p>
+<p class="tocsec1"><a href="part0025.html#lev228" class="calibre6">Functions</a></p>
+<p class="tocsec"><a href="part0025.html#lev229" class="calibre6"><span epub:type="pagebreak" id="page_xvii"></span>Lists</a></p>
+<p class="tocsec"><a href="part0025.html#lev230" class="calibre6">Modules</a></p>
+<p class="tocsec"><a href="part0025.html#lev231" class="calibre6">Object-Oriented Programming (OOP)</a></p>
+<p class="tocsec"><a href="part0025.html#lev232" class="calibre6">Network Communications in Python</a></p>
+<p class="tocsec1"><a href="part0025.html#lev233" class="calibre6">Building a TCP Client</a></p>
+<p class="tocsec1"><a href="part0025.html#lev234" class="calibre6">Creating a TCP Listener</a></p>
+<p class="tocsec"><a href="part0025.html#lev235" class="calibre6">Dictionaries, Loops, and Control Statements</a></p>
+<p class="tocsec1"><a href="part0025.html#lev236" class="calibre6">Dictionaries</a></p>
+<p class="tocsec1"><a href="part0025.html#lev237" class="calibre6">Control Statements</a></p>
+<p class="tocsec1"><a href="part0025.html#lev240" class="calibre6">Loops</a></p>
+<p class="tocsec"><a href="part0025.html#lev243" class="calibre6">Improving Our Hacking Scripts</a></p>
+<p class="tocsec"><a href="part0025.html#lev244" class="calibre6">Exceptions and Password Crackers</a></p>
+<p class="tocsec"><a href="part0025.html#lev245" class="calibre6">Summary</a></p>
+<p class="tocsec"><a href="part0025.html#lev245a" class="calibre6">Exercises</a></p>
+<p class="tocchap"><a href="part0026.html#index" class="calibre6"><strong class="calibre4">INDEX</strong><span epub:type="pagebreak" id="page_xviii"></span></a></p>
+</body></html>

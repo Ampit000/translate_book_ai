@@ -1,0 +1,82 @@
+@page {
+    margin-bottom: 5pt;
+    margin-top: 5pt
+    }
+@font-face {
+    font-family: "TradeGothicLTStd";
+    src: url(fonts/00001.otf);
+    font-style: normal;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "TradeGothicLTStd";
+    src: url(fonts/00002.otf);
+    font-style: italic;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "TradeGothicLTStd";
+    src: url(fonts/00003.otf);
+    font-style: normal;
+    font-weight: bold
+    }
+@font-face {
+    font-family: "TradeGothicLTStd";
+    src: url(fonts/00004.otf);
+    font-style: italic;
+    font-weight: bold
+    }
+@font-face {
+    font-family: "JansonTextLTStd";
+    src: url(fonts/00005.otf);
+    font-style: normal;
+    font-weight: bold
+    }
+@font-face {
+    font-family: "JansonTextLTStd";
+    src: url(fonts/00006.otf);
+    font-style: italic;
+    font-weight: bold
+    }
+@font-face {
+    font-family: "JansonTextLTStd";
+    src: url(fonts/00007.otf);
+    font-style: italic;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "JansonTextLTStd";
+    src: url(fonts/00008.otf);
+    font-style: normal;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "ArialUnicodeMS";
+    src: url(fonts/00009.ttf);
+    font-style: normal;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "UbuntuMono";
+    src: url(fonts/00010.ttf);
+    font-style: normal;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "UbuntuMono";
+    src: url(fonts/00011.ttf);
+    font-style: normal;
+    font-weight: bold
+    }
+@font-face {
+    font-family: "UbuntuMono";
+    src: url(fonts/00012.ttf);
+    font-style: italic;
+    font-weight: normal
+    }
+@font-face {
+    font-family: "UbuntuMono";
+    src: url(fonts/00013.ttf);
+    font-style: italic;
+    font-weight: bold
+    }

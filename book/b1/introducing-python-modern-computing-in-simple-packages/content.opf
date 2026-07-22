@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uuid_id" version="2.0">
+  <metadata xmlns:calibre="http://calibre.kovidgoyal.net/2009/metadata" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:opf="http://www.idpf.org/2007/opf" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <dc:contributor opf:role="bkp">calibre (4.23.0) [https://calibre-ebook.com]</dc:contributor>
+    <meta name="calibre:timestamp" content="2020-11-26T11:08:09.111766+00:00"/>
+    <dc:creator opf:role="aut">Unknown</dc:creator>
+    <dc:identifier id="uuid_id" opf:scheme="uuid">4060ca5f-7a1c-40f9-9709-b98a06f40a00</dc:identifier>
+    <dc:language>en</dc:language>
+    <dc:title>Introducing Python</dc:title>
+  </metadata>
+  <manifest>
+    <item href="index_split_000.html" id="id118" media-type="application/xhtml+xml"/>
+    <item href="index_split_001.html" id="id117" media-type="application/xhtml+xml"/>
+    <item href="index_split_002.html" id="id116" media-type="application/xhtml+xml"/>
+    <item href="index_split_003.html" id="id115" media-type="application/xhtml+xml"/>
+    <item href="index_split_004.html" id="id114" media-type="application/xhtml+xml"/>
+    <item href="index_split_005.html" id="id113" media-type="application/xhtml+xml"/>
+    <item href="index_split_006.html" id="id112" media-type="application/xhtml+xml"/>
+    <item href="index_split_007.html" id="id111" media-type="application/xhtml+xml"/>
+    <item href="index_split_008.html" id="id110" media-type="application/xhtml+xml"/>
+    <item href="index-1_1.png" id="id23" media-type="image/png"/>
+    <item href="index-17_1.png" id="id10" media-type="image/png"/>
+    <item href="index-20_1.png" id="id18" media-type="image/png"/>
+    <item href="index-21_1.png" id="id21" media-type="image/png"/>
+    <item href="index-21_2.png" id="id49" media-type="image/png"/>
+    <item href="index-25_1.png" id="id25" media-type="image/png"/>
+    <item href="index-33_1.png" id="id15" media-type="image/png"/>
+    <item href="index-38_1.png" id="id22" media-type="image/png"/>
+    <item href="index-38_2.png" id="id85" media-type="image/png"/>
+    <item href="index-39_1.png" id="id34" media-type="image/png"/>
+    <item href="index-39_2.png" id="id20" media-type="image/png"/>
+    <item href="index-42_1.png" id="id84" media-type="image/png"/>
+    <item href="index-48_1.png" id="id30" media-type="image/png"/>
+    <item href="index-59_1.png" id="id45" media-type="image/png"/>
+    <item href="index-64_1.png" id="id29" media-type="image/png"/>
+    <item href="index-64_2.png" id="id58" media-type="image/png"/>
+    <item href="index-64_3.png" id="id41" media-type="image/png"/>
+    <item href="index-66_1.png" id="id81" media-type="image/png"/>
+    <item href="index-69_1.png" id="id36" media-type="image/png"/>
+    <item href="index-70_1.png" id="id52" media-type="image/png"/>
+    <item href="index-70_2.png" id="id53" media-type="image/png"/>
+    <item href="index-75_1.png" id="id63" media-type="image/png"/>
+    <item href="index-76_1.png" id="id70" media-type="image/png"/>
+    <item href="index-76_2.png" id="id54" media-type="image/png"/>
+    <item href="index-81_1.png" id="id44" media-type="image/png"/>
+    <item href="index-83_1.png" id="id2" media-type="image/png"/>
+    <item href="index-83_2.png" id="id11" media-type="image/png"/>
+    <item href="index-93_1.png" id="id65" media-type="image/png"/>
+    <item href="index-99_1.png" id="id47" media-type="image/png"/>
+    <item href="index-101_1.png" id="id83" media-type="image/png"/>
+    <item href="index-107_1.png" id="id56" media-type="image/png"/>
+    <item href="index-112_1.png" id="id33" media-type="image/png"/>
+    <item href="index-127_1.png" id="id26" media-type="image/png"/>
+    <item href="index-131_1.png" id="id8" media-type="image/png"/>
+    <item href="index-154_1.png" id="id42" media-type="image/png"/>
+    <item href="index-170_1.png" id="id48" media-type="image/png"/>
+    <item href="index-171_1.png" id="id71" media-type="image/png"/>
+    <item href="index-186_1.png" id="id77" media-type="image/png"/>
+    <item href="index-187_1.png" id="id39" media-type="image/png"/>
+    <item href="index-195_1.png" id="id40" media-type="image/png"/>
+    <item href="index-202_1.png" id="id6" media-type="image/png"/>
+    <item href="index-210_1.png" id="id13" media-type="image/png"/>
+    <item href="index-211_1.png" id="id50" media-type="image/png"/>
+    <item href="index-214_1.png" id="id9" media-type="image/png"/>
+    <item href="index-216_1.png" id="id12" media-type="image/png"/>
+    <item href="index-217_1.png" id="id80" media-type="image/png"/>
+    <item href="index-251_1.png" id="id7" media-type="image/png"/>
+    <item href="index-277_1.png" id="id31" media-type="image/png"/>
+    <item href="index-284_1.png" id="id16" media-type="image/png"/>
+    <item href="index-289_1.png" id="id5" media-type="image/png"/>
+    <item href="index-290_1.png" id="id76" media-type="image/png"/>
+    <item href="index-291_1.png" id="id17" media-type="image/png"/>
+    <item href="index-301_1.png" id="id82" media-type="image/png"/>
+    <item href="index-305_1.png" id="id4" media-type="image/png"/>
+    <item href="index-310_1.png" id="id61" media-type="image/png"/>
+    <item href="index-311_1.png" id="id59" media-type="image/png"/>
+    <item href="index-317_1.png" id="id68" media-type="image/png"/>
+    <item href="index-319_1.png" id="id69" media-type="image/png"/>
+    <item href="index-319_2.png" id="id75" media-type="image/png"/>
+    <item href="index-328_1.png" id="id62" media-type="image/png"/>
+    <item href="index-329_1.png" id="id24" media-type="image/png"/>
+    <item href="index-341_1.png" id="id51" media-type="image/png"/>
+    <item href="index-361_1.png" id="id14" media-type="image/png"/>
+    <item href="index-362_1.png" id="id19" media-type="image/png"/>
+    <item href="index-363_1.png" id="id74" media-type="image/png"/>
+    <item href="index-364_1.png" id="id78" media-type="image/png"/>
+    <item href="index-366_1.png" id="id35" media-type="image/png"/>
+    <item href="index-368_1.png" id="id46" media-type="image/png"/>
+    <item href="index-369_1.png" id="id67" media-type="image/png"/>
+    <item href="index-383_1.png" id="id38" media-type="image/png"/>
+    <item href="index-393_1.png" id="id64" media-type="image/png"/>
+    <item href="index-402_1.png" id="id55" media-type="image/png"/>
+    <item href="index-402_2.png" id="id43" media-type="image/png"/>
+    <item href="index-403_1.png" id="id27" media-type="image/png"/>
+    <item href="index-403_2.png" id="id72" media-type="image/png"/>
+    <item href="index-403_3.png" id="id66" media-type="image/png"/>
+    <item href="index-404_1.png" id="id28" media-type="image/png"/>
+    <item href="index-404_2.png" id="id37" media-type="image/png"/>
+    <item href="index-408_1.png" id="id57" media-type="image/png"/>
+    <item href="index-409_1.png" id="id73" media-type="image/png"/>
+    <item href="index-410_1.png" id="id60" media-type="image/png"/>
+    <item href="index-411_1.png" id="id32" media-type="image/png"/>
+    <item href="index-413_1.png" id="id3" media-type="image/png"/>
+    <item href="page_styles.css" id="page_css" media-type="text/css"/>
+    <item href="stylesheet.css" id="css" media-type="text/css"/>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="id118"/>
+    <itemref idref="id117"/>
+    <itemref idref="id116"/>
+    <itemref idref="id115"/>
+    <itemref idref="id114"/>
+    <itemref idref="id113"/>
+    <itemref idref="id112"/>
+    <itemref idref="id111"/>
+    <itemref idref="id110"/>
+  </spine>
+</package>

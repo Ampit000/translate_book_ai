@@ -1,0 +1,1836 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+  <head>
+    <title>Introducing Python</title>
+    <meta name="generator" content="pdftohtml 0.36"/>
+    <meta name="date" content="2015-02-20T19:42:15+00:00"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<i class="calibre4">
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask, render_template</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/echo/&lt;thing&gt;')</p>
+<p class="calibre1"><b class="calibre3">def</b> echo(thing):</p>
+<p class="calibre1"><b class="calibre3">return</b> render_template('flask2.html', thing=thing)</p>
+<p class="calibre1">app.run(port=9999, debug=True)</p>
+<p class="calibre1">That thing = thing argument means to pass a variable named thing to the template, with the value of the string thing. </p>
+<p class="calibre1">Ensure that  <i class="calibre4">flask1.py</i> isn’t still running, and start  <i class="calibre4">flask2.py</i>:</p>
+<p class="calibre1">$ <b class="calibre3">python flask2.py</b></p>
+<p class="calibre1">Now, type this URL:</p>
+<p class="calibre1">http://localhost:9999/echo/Gamera</p>
+<p class="calibre1">You should see the following:</p>
+<p class="calibre1">Say hello to my little friend: Gamera</p>
+<p class="calibre1">Let’s modify our template and save it in the  <i class="calibre4">templates</i> directory as  <i class="calibre4">flask3.html</i>:</p>
+<p class="calibre1">&lt;html&gt; </p>
+<p class="calibre1">&lt;head&gt; </p>
+<p class="calibre1">&lt;title&gt;Flask3 Example&lt;/title&gt; </p>
+<p class="calibre1">&lt;/head&gt; </p>
+<p class="calibre1">&lt;body&gt; </p>
+<p class="calibre1">Say hello to my little friend: {{ thing }}. </p>
+<p class="calibre1">Alas, it just destroyed {{ place }}! </p>
+<p class="calibre1">&lt;/body&gt; </p>
+<p class="calibre1">&lt;/html&gt; </p>
+<p class="calibre1">You can pass this second argument to the echo URL in many ways. </p>
+<p class="calibre1"><b class="calibre3">Pass an argument as part of the URL path</b></p>
+<p class="calibre1">Using this method, you simply extend the URL itself (save this as  <i class="calibre4">flask3a.py</i>): <b class="calibre3">230  |  Chapter 9: The Web, Untangled</b></p>
+<p class="calibre1"><a id="p253"></a><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask, render_template</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/echo/&lt;thing&gt;/&lt;place&gt;')</p>
+<p class="calibre1"><b class="calibre3">def</b> echo(thing, place):</p>
+<p class="calibre1"><b class="calibre3">return</b> render_template('flask3.html', thing=thing, place=place)</p>
+<p class="calibre1">app.run(port=9999, debug=True)</p>
+<p class="calibre1">As usual, stop the previous test server script if it’s still running and then try this new one:</p>
+<p class="calibre1">$ <b class="calibre3">python flask3a.py</b></p>
+<p class="calibre1">The URL would look like this:</p>
+<p class="calibre1">http://localhost:9999/echo/Rodan/McKeesport</p>
+<p class="calibre1">And you should see the following:</p>
+<p class="calibre1">Say hello to my little friend: Rodan. Alas, it just destroyed McKeesport! </p>
+<p class="calibre1">Or, you can provide the arguments as GET parameters (save this as  <i class="calibre4">flask3b.py</i>): <b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask, render_template, request</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/echo/')</p>
+<p class="calibre1"><b class="calibre3">def</b> echo():</p>
+<p class="calibre1">thing = request.args.get('thing')</p>
+<p class="calibre1">place = request.args.get('place')</p>
+<p class="calibre1"><b class="calibre3">return</b> render_template('flask3.html', thing=thing, place=place)</p>
+<p class="calibre1">app.run(port=9999, debug=True)</p>
+<p class="calibre1">Run the new server script:</p>
+<p class="calibre1">$ <b class="calibre3">python flask3b.py</b></p>
+<p class="calibre1">This time, use this URL:</p>
+<p class="calibre1">http://localhost:9999/echo?thing=Gorgo&amp;place=Wilmerding</p>
+<p class="calibre1">You should get back what you see here:</p>
+<p class="calibre1">Say hello to my little friend: Gorgo. Alas, it just destroyed Wilmerding! </p>
+<p class="calibre1">When a GET command is used for a URL, any arguments are passed in the form</p>
+<p class="calibre1">&amp;  <i class="calibre4">key1</i>= <i class="calibre4">val1</i>&amp;  <i class="calibre4">key2</i>= <i class="calibre4">val2</i>&amp;... </p>
+<p class="calibre1">You can also use the dictionary ** operator to pass multiple arguments to a template from a single dictionary (call this  <i class="calibre4">flask3c.py</i>):</p>
+<p class="calibre1"><b class="calibre3">Web Servers  |  231</b></p>
+<p class="calibre1"><a id="p254"></a><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask, render_template, request app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/echo/')</p>
+<p class="calibre1"><b class="calibre3">def</b> echo():</p>
+<p class="calibre1">kwargs = {}</p>
+<p class="calibre1">kwargs['thing'] = request.args.get('thing')</p>
+<p class="calibre1">kwargs['place'] = request.args.get('place')</p>
+<p class="calibre1"><b class="calibre3">return</b> render_template('flask3.html', **kwargs)</p>
+<p class="calibre1">app.run(port=9999, debug=True)</p>
+<p class="calibre1">That **kwargs acts like thing=thing, place=place. It saves some typing if there are a lot of input arguments. </p>
+<p class="calibre1">The jinja2 templating language does a lot more than this. If you’ve programmed in PHP, you’ll see many similarities. </p>
+<p class="calibre1"><b class="calibre3">Non-Python Web Servers</b></p>
+<p class="calibre1">So far, the web servers we’ve used have been simple: the standard library’s http.serv er or the debugging servers in Bottle and Flask. In production, you’ll want to run Python with a faster web server. The usual choices are the following:</p>
+<p class="calibre1">• apache with the mod_wsgi module</p>
+<p class="calibre1">• nginx with the uWSGI app server</p>
+<p class="calibre1">Both work well; apache is probably the most popular, and nginx has a reputation for stability and lower memory use. </p>
+<p class="calibre1"><b class="calibre3">Apache</b></p>
+<p class="calibre1">The <a href="http://httpd.apache.org/">apache web ser</a>ver’s best W<a href="https://code.google.com/p/modwsgi/">SGI module is mod_wsgi</a>. This can run Python code within the Apache process or in separate processes that communicate with Apache. </p>
+<p class="calibre1">You should already have apache if your system is Linux or OS X. For Windows, you’ll</p>
+<p class="calibre1"><a href="http://bit.ly/apache-http">need to install apache. </a></p>
+<p class="calibre1">Finally, install your preferred WSGI-based Python web framework. Let’s try bottle here. Almost all of the work involves configuring Apache, which can be a dark art. </p>
+<p class="calibre1">Create this test file and save it as  <i class="calibre4">/var/www/test/home.wsgi</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">bottle</b></p>
+<p class="calibre1">application = bottle.default_app()</p>
+<p class="calibre1"><b class="calibre3">232  |  Chapter 9: The Web, Untangled</b></p>
+<p class="calibre1"><a id="p255"></a>@bottle.route('/')</p>
+<p class="calibre1"><b class="calibre3">def</b> home():</p>
+<p class="calibre1"><b class="calibre3">return</b> "apache and wsgi, sitting in a tree" </p>
+<p class="calibre1">Do not call run() this time, because that starts the built-in Python web server. We need to assign to the variable application because that’s what mod_wsgi looks for to marry the web server and the Python code. </p>
+<p class="calibre1">If apache and its mod_wsgi module are working correctly, we just need to connect them to our Python script. We want to add one line to the file that defines the default website for this apache server, but finding that file is a task in and of itself. It could be  <i class="calibre4">/etc/</i></p>
+<p class="calibre1"> <i class="calibre4">apache2/httpd.conf</i>, or  <i class="calibre4">/etc/apache2/sites-available/default</i>, or the Latin name of someone’s pet salamander. </p>
+<p class="calibre1">Let’s assume for now that you understand apache and found that file. Add this line inside the &lt;VirtualHost&gt; section that governs the default website:</p>
+<p class="calibre1">WSGIScriptAlias / /var/www/test/home.wsgi</p>
+<p class="calibre1">That section might then look like this:</p>
+<p class="calibre1">&lt;VirtualHost *:80&gt; </p>
+<p class="calibre1">DocumentRoot /var/www</p>
+<p class="calibre1">WSGIScriptAlias / /var/www/test/home.wsgi</p>
+<p class="calibre1">&lt;Directory /var/www/test&gt; </p>
+<p class="calibre1">Order allow,deny</p>
+<p class="calibre1">Allow <b class="calibre3">from</b> <b class="calibre3">all</b></p>
+<p class="calibre1">&lt;/Directory&gt; </p>
+<p class="calibre1">&lt;/VirtualHost&gt; </p>
+<p class="calibre1">Start apache, or restart it if it was running to make it use this new configuration. If you</p>
+<p class="calibre1"><a href="http://localhost/">then browse to  <i class="calibre4">http://localhost/</i>, you should see:</a></p>
+<p class="calibre1">apache <b class="calibre3">and</b> wsgi, sitting <b class="calibre3">in</b> a tree</p>
+<p class="calibre1">This runs mod_wsgi in  <i class="calibre4">embedded mode</i>, as part of apache itself. </p>
+<p class="calibre1">You can also run it in  <i class="calibre4">daemon mode</i>: as one or more processes, separate from apache. </p>
+<p class="calibre1">To do this, add two new directive lines to your apache config file:</p>
+<p class="calibre1">$ WSGIDaemonProcess  <i class="calibre4">domain-name</i> user= <i class="calibre4">user-name</i> group= <i class="calibre4">group-name</i> threads=25</p>
+<p class="calibre1">WSGIProcessGroup  <i class="calibre4">domain-name</i></p>
+<p class="calibre1">In the preceding example,  <i class="calibre4">user-name</i> and  <i class="calibre4">group-name</i> are the operating system user and group names, and the  <i class="calibre4">domain-name</i> is the name of your Internet domain. A minimal apache config might look like this:</p>
+<p class="calibre1">&lt;VirtualHost *:80&gt; </p>
+<p class="calibre1">DocumentRoot /var/www</p>
+<p class="calibre1"><b class="calibre3">Web Servers  |  233</b></p>
+<p class="calibre1"><a id="p256"></a>    WSGIScriptAlias / /var/www/test/home.wsgi</p>
+<p class="calibre1">WSGIDaemonProcess mydomain.com user=myuser group=mygroup threads=25</p>
+<p class="calibre1">WSGIProcessGroup mydomain.com</p>
+<p class="calibre1">&lt;Directory /var/www/test&gt; </p>
+<p class="calibre1">Order allow,deny</p>
+<p class="calibre1">Allow <b class="calibre3">from</b> <b class="calibre3">all</b></p>
+<p class="calibre1">&lt;/Directory&gt; </p>
+<p class="calibre1">&lt;/VirtualHost&gt; </p>
+<p class="calibre1"><b class="calibre3">The nginx Web Server</b></p>
+<p class="calibre1"><a href="http://nginx.org/">The nginx web ser</a>ver does not have an embedded Python module. Instead, it communicates by using a separate WSGI server such as uWSGI. Together they make a very fast and configurable platform for Python web development. </p>
+<p class="calibre1">You can install nginx<a href="http://wiki.nginx.org/Install"> from its website</a>. Y<a href="http://bit.ly/uWSGI">ou also need to install uWSGI</a>. uWSGI is a large system, with man<a href="http://bit.ly/flask-uwsgi">y levers and knobs to adjust. A short documentation page </a>gives you instructions on how to combine Flask, nginx, and uWSGI. </p>
+<p class="calibre1"><b class="calibre3">Other Frameworks</b></p>
+<p class="calibre1">Websites and databases are like peanut butter and jelly—you see them together a lot. </p>
+<p class="calibre1">The smaller frameworks such as bottle and flask do not include direct support for databases, although some of their contributed add-ons do. </p>
+<p class="calibre1">If you need to crank out database-backed websites, and the database design doesn’t change very often, it might be worth the effort to try one of the larger Python web frameworks. The current main contenders include:</p>
+<p class="calibre1"><a href="https://www.djangoproject.com/">django</a></p>
+<p class="calibre1">This is the most popular, especially for large sites. It’s worth learning for many reasons, among them the frequent requests for django experience in Python job</p>
+<p class="calibre1">ads. It includes ORM code (we talked about ORMs in <a href="index_split_003.html#p224">“The Object-Relational Map‐</a></p>
+<p class="calibre1"><a href="index_split_003.html#p224">per” on page 202</a>) to create automatic web pages for the typical database  <i class="calibre4">CRUD</i></p>
+<p class="calibre1">functions (create, replace, update, delete) tha<a href="index_split_003.html#p216">t I discussed in “SQL” on page 194</a>. </p>
+<p class="calibre1">You don’t have to use django’s ORM if you prefer another, such as SQLAlchemy, </p>
+<p class="calibre1">or direct SQL queries. </p>
+<p class="calibre1"><a href="http://www.web2py.com/">web2py</a></p>
+<p class="calibre1">This covers much the same ground as django, with a different style. </p>
+<p class="calibre1"><a href="http://www.pylonsproject.org/">pyramid</a></p>
+<p class="calibre1">This grew from the earlier pylons project, and is similar to django in scope. </p>
+<p class="calibre1"><b class="calibre3">234  |  Chapter 9: The Web, Untangled</b></p>
+<p class="calibre1"><a id="p257"></a><a href="http://turbogears.org/">turbogears</a></p>
+<p class="calibre1">This framework supports an ORM, many databases, and multiple template lan‐</p>
+<p class="calibre1">guages. </p>
+<p class="calibre1"><a href="http://pythonhosted.org/wheezy.web/">wheezy.web</a></p>
+<p class="calibre1">This is a newer framework optimized for performance. It was <a href="http://bit.ly/wheezyweb">faster</a> than the others in a recent test. </p>
+<p class="calibre1">You can com<a href="http://bit.ly/web-frames">pare the frameworks by viewing this online table</a>. </p>
+<p class="calibre1">If you want to build a website backed by a relational database, you don’t necessarily need one of these larger frameworks. You can use bottle, flask, and others directly with relational database modules, or use SQLAlchemy to help gloss over the differences. </p>
+<p class="calibre1">Then, you’re writing generic SQL instead of specific ORM code, and more developers know SQL than any particular ORM’s syntax. </p>
+<p class="calibre1">Also, there’s nothing written in stone demanding that your database must be a relational one. If your data schema varies significantly—columns that differ markedly across rows</p>
+<p class="calibre1">—it might be worthwhile to consider a  <i class="calibre4">schemaless</i> database, such as one of the  <i class="calibre4">NoSQL</i></p>
+<p class="calibre1">da<a href="index_split_003.html#p226">tabases discussed in “NoSQL Data Stores” on page 204. I once worked on a website</a></p>
+<p class="calibre1">that initially stored its data in a NoSQL database, switched to a relational one, on to another relational one, to a different NoSQL one, and then finally back to one of the relational ones. </p>
+<p class="calibre1"><b class="calibre3">Other Python Web Servers</b></p>
+<p class="calibre1">Following are some of the independent Python-based WSGI servers that work like</p>
+<p class="calibre1">apache or nginx, using m<a href="#p284">ultiple processes and/or threads (see “Concurrency” on page</a></p>
+<p class="calibre1"><a href="#p284">262) to handle sim</a>ultaneous requests:</p>
+<p class="calibre1">• <a href="http://projects.unbit.it/uwsgi/">uwsgi</a></p>
+<p class="calibre1">• <a href="http://www.cherrypy.org/">cherrypy</a></p>
+<p class="calibre1">• <a href="http://www.pylonsproject.org/">pylons</a></p>
+<p class="calibre1">Here are some  <i class="calibre4">event-based</i> servers, which use a single process but avoid blocking on any single request:</p>
+<p class="calibre1">• <a href="http://www.tornadoweb.org">tornado</a></p>
+<p class="calibre1">• <a href="http://gevent.org/">gevent</a></p>
+<p class="calibre1">• <a href="http://gunicorn.org/">gunicorn</a></p>
+<p class="calibre1">I have more to say about events in the discussion about  <i class="calibre4">concurrency</i> in <a href="#p283">Chapter 11</a>. </p>
+<p class="calibre1"><b class="calibre3">Web Servers  |  235</b></p>
+<p class="calibre1"><a id="p258"></a><b class="calibre3">Web Services and Automation</b></p>
+<p class="calibre1">We’ve just looked at traditional web client and server applications, consuming and generating HTML pages. Yet the Web has turned out to be a powerful way to glue applications and data in many more formats than HTML. </p>
+<p class="calibre1"><b class="calibre3">The webbrowser Module</b></p>
+<p class="calibre1">Let’s start begin a little surprise. Start a Python session in a terminal window and type the following:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">antigravity</b></p>
+<p class="calibre1">This secretly calls the standard library’s webbrowser module and directs your browser to an enlightening Python link.1</p>
+<p class="calibre1">You can use this module directly. This program loads the main Python site’s page in your browser:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">webbrowser</b></p>
+<p class="calibre1">&gt;&gt;&gt; url = 'http://www.python.org/' </p>
+<p class="calibre1">&gt;&gt;&gt; webbrowser.open(url)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">This opens it in a new window:</p>
+<p class="calibre1">&gt;&gt;&gt; webbrowser.open_new(url)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">And this opens it in a new tab, if your browser supports tabs:</p>
+<p class="calibre1">&gt;&gt;&gt; webbrowser.open_new_tab('http://www.python.org/')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">The webbrowser makes your browser do all the work. </p>
+<p class="calibre1"><b class="calibre3">Web APIs and Representational State Transfer</b></p>
+<p class="calibre1">Often, data is only available within web pages. If you want to access it, you need to access the pages through a web browser and read it. If the authors of the website made any changes since the last time you visited, the location and style of the data might have changed. </p>
+<p class="calibre1">Instead of publishing web pages, you can provide data through a web  <i class="calibre4">application programming interface</i> (API). Clients access your service by making requests to URLs and getting back responses containing status and data. Instead of HTML pages, the data is 1. If you don’t see it for some reason, visit <a href="http://xkcd.com/353/">xkcd. </a></p>
+<p class="calibre1"><b class="calibre3">236  |  Chapter 9: The Web, Untangled</b></p>
+<p class="calibre1"><a id="p259"></a>in formats that are easier for programs to consume, such as JSON or XML (refer to</p>
+<p class="calibre1"><a href="index_split_003.html#p195">Chapter 8</a> for more about these formats). </p>
+<p class="calibre1"> <i class="calibre4">Representational State Transfer</i> (REST) was defined by Roy Fielding in his doctoral thesis. Many products claim to have a  <i class="calibre4">REST interface</i> or a  <i class="calibre4">RESTful interface</i>. In practice, this often only means that they have a  <i class="calibre4">web</i> interface—definitions of URLs to access a web service. </p>
+<p class="calibre1">A  <i class="calibre4">RESTful</i> service uses the HTTP  <i class="calibre4">verbs</i> in specific ways, as is described here: HEAD</p>
+<p class="calibre1">Gets information about the resource, but not its data. </p>
+<p class="calibre1">GET</p>
+<p class="calibre1">As its name implies, GET retrieves the resource’s data from the server. This is the standard method used by your browser. Any time you see a URL with a question</p>
+<p class="calibre1">mark (?) followed by a bunch of arguments, that’s a GET request. GET should not be used to create, change, or delete data. </p>
+<p class="calibre1">POST</p>
+<p class="calibre1">This verb updates data on the server. It’s often used by HTML forms and web APIs. </p>
+<p class="calibre1">PUT</p>
+<p class="calibre1">This verb creates a new resource. </p>
+<p class="calibre1">DELETE</p>
+<p class="calibre1">This one speaks for itself: DELETE deletes. Truth in advertising! </p>
+<p class="calibre1">A RESTful client can also request one or more content types from the server by using HTTP request headers. For example, a complex service with a REST interface might prefer its input and output to be JSON strings. </p>
+<p class="calibre1"><b class="calibre3">JSON</b></p>
+<p class="calibre1"><a href="index_split_000.html#p23">Chapter 1 shows two Python code sam</a>ples to get information on popular YouTube videos, and <a href="index_split_003.html#p195">Chapter 8 in</a>troduces JSON. JSON is especially well suited to web client-server data interchange. It’s especially popular in web-based APIs, such as OpenStack. </p>
+<p class="calibre1"><b class="calibre3">Crawl and Scrape</b></p>
+<p class="calibre1">Sometimes, you might want a little bit of information—a movie rating, stock price, or product availability—but the information is available only in HTML pages, surrounded by ads and extraneous content. </p>
+<p class="calibre1">You could extract what you’re looking for manually by doing the following:</p>
+<p class="calibre1">1. Type the URL into your browser. </p>
+<p class="calibre1"><b class="calibre3">Web Services and Automation  |  237</b></p>
+<p class="calibre1"><a id="p260"></a>2. Wait for the remote page to load. </p>
+<p class="calibre1">3. Look through the displayed page for the information you want. </p>
+<p class="calibre1">4. Write it down somewhere. </p>
+<p class="calibre1">5. Possibly repeat the process for related URLs. </p>
+<p class="calibre1">However, it’s much more satisfying to automate some or all of these steps. An automated web fetcher is called a  <i class="calibre4">crawler</i> or  <i class="calibre4">spider</i> (unappealing terms to arachnophobes). After the contents have been retrieved from the remote web servers, a  <i class="calibre4">scraper</i> parses it to find the needle in the haystack. </p>
+<p class="calibre1">If you need an industrial-strength combined crawler  <i class="calibre4">and</i> scraper<a href="http://scrapy.org/">, Scrapy</a> is worth downloading:</p>
+<p class="calibre1">$ <b class="calibre3">pip install scrapy</b></p>
+<p class="calibre1">Scrapy is a framework, not a module such as BeautifulSoup. It does more, but it’s more complex to set up. To learn more about Scrapy, read the <a href="http://scrapy.org">documentation</a> or the <a href="http://bit.ly/using-scrapy">online</a></p>
+<p class="calibre1"><a href="http://bit.ly/using-scrapy">introduction</a>. </p>
+<p class="calibre1"><b class="calibre3">Scrape HTML with BeautifulSoup</b></p>
+<p class="calibre1">If you already have the HTML data from a website and just want to extract data from it, <a href="http://www.crummy.com/software/BeautifulSoup/">BeautifulSoup</a> is a good choice. HTML parsing is harder than it sounds. This is because much of the HTML on public web pages is technically invalid: unclosed tags, incorrect nesting, and other complications. If you try to write your own HTML parser</p>
+<p class="calibre1"><a href="index_split_002.html#p167">by using regular expressions (discussed in Chapter 7</a>) you’ll soon encounter these messes. </p>
+<p class="calibre1">To install BeautifulSoup, type the following command (don’t forget the final 4, or pip will try to install an older version and probably fail):</p>
+<p class="calibre1">$ <b class="calibre3">pip install beautifulsoup4</b></p>
+<p class="calibre1">Now, let’s use it to get all the links from a web page. The HTML a element represents a link, and href is its attribute representing the link destination. In the following example, we’ll define the function get_links() to do the grunt work, and a main program to get one or more URLs as command-line arguments:</p>
+<p class="calibre1"><b class="calibre3">def</b> get_links(url):</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">requests</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">bs4</b> <b class="calibre3">import</b> BeautifulSoup <b class="calibre3">as</b> soup</p>
+<p class="calibre1">result = requests.get(url)</p>
+<p class="calibre1">page = result.text</p>
+<p class="calibre1">doc = soup(page)</p>
+<p class="calibre1">links = [element.get('href') <b class="calibre3">for</b> element <b class="calibre3">in</b> doc.find_all('a')]</p>
+<p class="calibre1"><b class="calibre3">return</b> links</p>
+<p class="calibre1"><b class="calibre3">238  |  Chapter 9: The Web, Untangled</b></p>
+<p class="calibre1"><a id="p261"></a><b class="calibre3">if</b> __name__ == '__main__':</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">sys</b></p>
+<p class="calibre1"><b class="calibre3">for</b> url <b class="calibre3">in</b> sys.argv[1:]:</p>
+<p class="calibre1"><b class="calibre3">print</b>('Links in', url)</p>
+<p class="calibre1"><b class="calibre3">for</b> num, link <b class="calibre3">in</b> enumerate(get_links(url), start=1):</p>
+<p class="calibre1"><b class="calibre3">print</b>(num, link)</p>
+<p class="calibre1"><b class="calibre3">print</b>()</p>
+<p class="calibre1">I saved this program as  <i class="calibre4">links.py</i> and then ran this command:</p>
+<p class="calibre1">$ <b class="calibre3">python links.py http://boingboing.net</b></p>
+<p class="calibre1">Here are the first few lines that it printed:</p>
+<p class="calibre1">Links <b class="calibre3">in</b> http://boingboing.net/</p>
+<p class="calibre1">1 http://boingboing.net/suggest.html</p>
+<p class="calibre1">2 http://boingboing.net/category/feature/</p>
+<p class="calibre1">3 http://boingboing.net/category/review/</p>
+<p class="calibre1">4 http://boingboing.net/category/podcasts</p>
+<p class="calibre1">5 http://boingboing.net/category/video/</p>
+<p class="calibre1">6 http://bbs.boingboing.net/</p>
+<p class="calibre1">7 javascript:void(0)</p>
+<p class="calibre1">8 http://shop.boingboing.net/</p>
+<p class="calibre1">9 http://boingboing.net/about</p>
+<p class="calibre1">10 http://boingboing.net/contact</p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">9.1. If you haven’t installed flask yet, do so now. This will also install werkzeug, jinja2, and possibly other packages. </p>
+<p class="calibre1">9.2. Build a skeleton website, using Flask’s debug/reload development web server. Ensure that the server starts up for hostname localhost on default port 5000. If your computer is already using port 5000 for something else, use another port number. </p>
+<p class="calibre1">9.3. Add a home() function to handle requests for the home page. Set it up to return the string It's alive!. </p>
+<p class="calibre1">9.4. Create a Jinja2 template file called home.html with the following contents:</p>
+<p class="calibre1">&lt;html&gt; </p>
+<p class="calibre1">&lt;head&gt; </p>
+<p class="calibre1">&lt;title&gt;It's alive!&lt;/title&gt; </p>
+<p class="calibre1">&lt;body&gt; </p>
+<p class="calibre1">I'm of course referring to {{thing}}, which is {{height}} feet tall and {{color}}. </p>
+<p class="calibre1">&lt;/body&gt; </p>
+<p class="calibre1">&lt;/html&gt; </p>
+<p class="calibre1">9.5. Modify your server’s home() function to use the  <i class="calibre4">home.html</i> template. Provide it with three GET parameters: thing, height, and color. </p>
+<p class="calibre1"><b class="calibre3">Things to Do  |  239</b></p>
+<p class="calibre1"><a id="p262"></a>
+<a id="p263"></a><b class="calibre3">CHAPTER 10</b></p>
+<p class="calibre1"><b class="calibre3">Systems</b></p>
+<p class="calibre1">One thing a computer can do that most humans can’t is be sealed up in a cardboard box and sit in a warehouse. </p>
+<p class="calibre1">— Jack Handey</p>
+<p class="calibre1">In your everyday use of a computer, you do such things as list the contents of a folder or directory, create and remove files, and other housekeeping that’s necessary if not particularly exciting. You can also carry out these tasks, and more, within your own Python programs. Will this power drive you mad or cure your insomnia? We’ll see. </p>
+<p class="calibre1">Python provides many system functions through a module named os (for “operating</p>
+<p class="calibre1">system”), which we’ll import for all the programs in this chapter. </p>
+<p class="calibre1"><b class="calibre3">Files</b></p>
+<p class="calibre1">Python, like many other languages, patterned its file operations after Unix. Some functions, such as chown() and chmod(), have the same names, but there are a few new ones. </p>
+<p class="calibre1"><b class="calibre3">Create with open()</b></p>
+<p class="calibre1"><a href="index_split_003.html#p195">“File Input/Output” on page 173 </a>introduced you to the open() function and explains how you can use it to open a file or create one if it doesn’t already exist. Let’s create a text file called  <i class="calibre4">oops.txt</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; fout = open('oops.txt', 'wt')</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>('Oops, I created a file.', file=fout)</p>
+<p class="calibre1">&gt;&gt;&gt; fout.close()</p>
+<p class="calibre1">With that done, let’s perform some tests with it. </p>
+<p class="calibre1"><b class="calibre3">241</b></p>
+<p class="calibre1"><a id="p264"></a><b class="calibre3">Check Existence with exists()</b></p>
+<p class="calibre1">To verify whether the file or directory is really there or you just imagined it, you can provide exists(), with a relative or absolute pathname, as demonstrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('oops.txt')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('./oops.txt')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('waffles')</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('.')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('..')</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><b class="calibre3">Check Type with isfile()</b></p>
+<p class="calibre1">The functions in this section check whether a name refers to a file, directory, or symbolic link (see the examples that follow for a discussion of links). </p>
+<p class="calibre1">The first function we’ll look at, isfile, asks a simple question: is it a plain old law-abiding file? </p>
+<p class="calibre1">&gt;&gt;&gt; name = 'oops.txt' </p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isfile(name)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Here’s how you determine a directory:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isdir(name)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">A single dot (.) is shorthand for the current directory, and two dots (..) stands for the parent directory. These always exist, so a statement such as the following will always report True:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isdir('.')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">The os module contains many functions dealing with  <i class="calibre4">pathnames</i> (fully qualified filenames, starting with / and including all parents). One such function, isabs(), determines whether its argument is an absolute pathname. The argument doesn’t need to be the name of a real file:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isabs(name)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isabs('/big/fake/name')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isabs('big/fake/name/without/a/leading/slash')</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">242  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p265"></a><b class="calibre3">Copy with copy()</b></p>
+<p class="calibre1">The copy() function comes from another module, shutil. This example copies the file <i class="calibre4">oops.txt</i> to the file  <i class="calibre4">ohno.txt</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">shutil</b></p>
+<p class="calibre1">&gt;&gt;&gt; shutil.copy('oops.txt', 'ohno.txt')</p>
+<p class="calibre1">The shutil.move() function copies a file and then removes the original. </p>
+<p class="calibre1"><b class="calibre3">Change Name with rename()</b></p>
+<p class="calibre1">This function does exactly what it says. In the example here, it renames  <i class="calibre4">ohno.txt</i> to <i class="calibre4">ohwell.txt</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.rename('ohno.txt', 'ohwell.txt')</p>
+<p class="calibre1"><b class="calibre3">Link with link() or symlink()</b></p>
+<p class="calibre1">In Unix, a file exists in one place, but it can have multiple names, called  <i class="calibre4">links</i>. In low-level  <i class="calibre4">hard links</i>, it’s not easy to find all the names for a given file. A  <i class="calibre4">symbolic link</i> is an alternative method that stores the new name as its own file, making it possible for you to get both the original and new names at once. The link() call creates a hard link, and symlink() makes a symbolic link. The islink() function checks whether the file is a symbolic link. </p>
+<p class="calibre1">Here’s how to make a hard link to the existing file  <i class="calibre4">oops.txt</i> from the new file  <i class="calibre4">yikes.txt</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; os.link('oops.txt', 'yikes.txt')</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.isfile('yikes.txt')</p>
+<p class="calibre1">True</p>
+<p class="calibre1">To create a symbolic link to the existing file  <i class="calibre4">oops.txt</i> from the new file  <i class="calibre4">jeepers.txt</i>, use the following:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.islink('yikes.txt')</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; os.symlink('oops.txt', 'jeepers.txt')</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.islink('jeepers.txt')</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><b class="calibre3">Change Permissions with chmod()</b></p>
+<p class="calibre1">On a Unix system, chmod() changes file permissions.There are read, write, and execute permissions for the user (that’s usually you, if you created the file), the main group that the user is in, and the rest of the world. The command takes an intensely compressed octal (base 8) value that combines user, group, and other permissions. For instance, to make  <i class="calibre4">oops.txt</i> only readable by its owner, type the following:</p>
+<p class="calibre1"><b class="calibre3">Files  |  243</b></p>
+<p class="calibre1"><a id="p266"></a>&gt;&gt;&gt; os.chmod('oops.txt', 0o400)</p>
+<p class="calibre1">If you don’t want to deal with cryptic octal values and would rather deal with (slightly) obscure cryptic symbols, you can import some constants from the stat module and</p>
+<p class="calibre1">use a statement such as the following:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">stat</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.chmod('oops.txt', stat.S_IRUSR)</p>
+<p class="calibre1"><b class="calibre3">Change Ownership with chown()</b></p>
+<p class="calibre1">This function is also Unix/Linux/Mac–specific. You can change the owner and/or group ownership of a file by specifying the numeric user ID ( <i class="calibre4">uid</i>) and group ID ( <i class="calibre4">gid</i>):</p>
+<p class="calibre1">&gt;&gt;&gt; uid = 5</p>
+<p class="calibre1">&gt;&gt;&gt; gid = 22</p>
+<p class="calibre1">&gt;&gt;&gt; os.chown('oops', uid, gid)</p>
+<p class="calibre1"><b class="calibre3">Get a Pathname with abspath()</b></p>
+<p class="calibre1">This function expands a relative name to an absolute one. If your current directory is  <i class="calibre4">/</i></p>
+<p class="calibre1"> <i class="calibre4">usr/gaberlunzie</i> and the file  <i class="calibre4">oops.txt</i> is there, also, you can type the following:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.abspath('oops.txt')</p>
+<p class="calibre1">'/usr/gaberlunzie/oops.txt' </p>
+<p class="calibre1"><b class="calibre3">Get a symlink Pathname with realpath()</b></p>
+<p class="calibre1">In one of the earlier sections, we made a symbolic link to  <i class="calibre4">oops.txt</i> from the new file <i class="calibre4">jeepers.txt</i>. In circumstances such as this, you can get the name of  <i class="calibre4">oops.txt</i> from  <i class="calibre4">jeepers.txt</i> by using the realpath() function, as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.realpath('jeepers.txt')</p>
+<p class="calibre1">'/usr/gaberlunzie/oops.txt' </p>
+<p class="calibre1"><b class="calibre3">Delete a File with remove()</b></p>
+<p class="calibre1">In this snippet, we use the remove() function and say farewell to  <i class="calibre4">oops.txt</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; os.remove('oops.txt')</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('oops.txt')</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">Directories</b></p>
+<p class="calibre1">In most operating systems, files exist in a hierarchy of  <i class="calibre4">directories</i> (more often called <i class="calibre4">folders</i> these days). The container of all of these files and directories is a  <i class="calibre4">file system</i> (sometimes called a  <i class="calibre4">volume</i>). The standard os module deals with operating specifics such as these and provides the following functions with which you can manipulate them. </p>
+<p class="calibre1"><b class="calibre3">244  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p267"></a><b class="calibre3">Create with mkdir()</b></p>
+<p class="calibre1">This example shows how to create a directory called poems to store that precious verse:</p>
+<p class="calibre1">&gt;&gt;&gt; os.mkdir('poems')</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('poems')</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><b class="calibre3">Delete with rmdir()</b></p>
+<p class="calibre1">Upon second thought, you decide you don’t need that directory after all. Here’s how to delete it:</p>
+<p class="calibre1">&gt;&gt;&gt; os.rmdir('poems')</p>
+<p class="calibre1">&gt;&gt;&gt; os.path.exists('poems')</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">List Contents with listdir()</b></p>
+<p class="calibre1">Okay, take two; let’s make poems again, with some contents:</p>
+<p class="calibre1">&gt;&gt;&gt; os.mkdir('poems')</p>
+<p class="calibre1">Now, get a list of its contents (none so far):</p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('poems')</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">Next, make a subdirectory:</p>
+<p class="calibre1">&gt;&gt;&gt; os.mkdir('poems/mcintyre')</p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('poems')</p>
+<p class="calibre1">['mcintyre']</p>
+<p class="calibre1">Create a file in this subdirectory (don’t type all these lines unless you really feel poetic; just make sure you begin and end with matching quotes, either single or tripled):</p>
+<p class="calibre1">&gt;&gt;&gt; fout = open('poems/mcintyre/the_good_man', 'wt')</p>
+<p class="calibre1">&gt;&gt;&gt; fout.write('''Cheerful and happy was his mood, </p>
+<p class="calibre1">... He to the poor was kind and good, </p>
+<p class="calibre1">... And he oft' times did find them food, </p>
+<p class="calibre1">... Also supplies of coal and wood, </p>
+<p class="calibre1">... He never spake a word was rude, </p>
+<p class="calibre1">... And cheer'd those did o'er sorrows brood, </p>
+<p class="calibre1">... He passed away not understood, </p>
+<p class="calibre1">... Because no poet in his lays</p>
+<p class="calibre1">... Had penned a sonnet in his praise, </p>
+<p class="calibre1">... 'Tis sad, but such is world's ways. </p>
+<p class="calibre1">... ''')</p>
+<p class="calibre1">344</p>
+<p class="calibre1">&gt;&gt;&gt; fout.close()</p>
+<p class="calibre1"><b class="calibre3">Directories  |  245</b></p>
+<p class="calibre1"><a id="p268"></a>Finally, let’s see what we have. It had better be there:</p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('poems/mcintyre')</p>
+<p class="calibre1">['the_good_man']</p>
+<p class="calibre1"><b class="calibre3">Change Current Directory with chdir()</b></p>
+<p class="calibre1">With this function, you can go from one directory to another. Let’s leave the current directory and spend a little time in poems:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.chdir('poems')</p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('.')</p>
+<p class="calibre1">['mcintyre']</p>
+<p class="calibre1"><b class="calibre3">List Matching Files with glob()</b></p>
+<p class="calibre1">The glob() function matches file or directory names by using Unix shell rules rather than the more complete regular expression syntax. Here are those rules:</p>
+<p class="calibre1">• * matches everything (re would expect .*)</p>
+<p class="calibre1">• ? matches a single character</p>
+<p class="calibre1">• [abc] matches character a, b, or c</p>
+<p class="calibre1">• [!abc] matches any character  <i class="calibre4">except</i> a, b, or c</p>
+<p class="calibre1">Try getting all files or directories that begin with m:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">glob</b></p>
+<p class="calibre1">&gt;&gt;&gt; glob.glob('m*')</p>
+<p class="calibre1">['mcintyre']</p>
+<p class="calibre1">How about any two-letter files or directories? </p>
+<p class="calibre1">&gt;&gt;&gt; glob.glob('??')</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">I’m thinking of an eight-letter word that begins with m and ends with e:</p>
+<p class="calibre1">&gt;&gt;&gt; glob.glob('m??????e')</p>
+<p class="calibre1">['mcintyre']</p>
+<p class="calibre1">What about anything that begins with a k, l, or m, and ends with e? </p>
+<p class="calibre1">&gt;&gt;&gt; glob.glob('[klm]*e')</p>
+<p class="calibre1">['mcintyre']</p>
+<p class="calibre1"><b class="calibre3">246  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p269"></a><b class="calibre3">Programs and Processes</b></p>
+<p class="calibre1">When you run an individual program, your operating system creates a single  <i class="calibre4">process</i>. It uses system resources (CPU, memory, disk space) and data structures in the operating system’s  <i class="calibre4">kernel</i> (file and network connections, usage statistics, and so on). A process is isolated from other processes—it can’t see what other processes are doing or interfere with them. </p>
+<p class="calibre1">The operating system keeps track of all the running processes, giving each a little time to run and then switching to another, with the twin goals of spreading the work around fairly and being responsive to the user. You can see the state of your processes with graphical interfaces such as the Mac’s Activity Monitor (OS X), or Task Manager on Windows-based computers. </p>
+<p class="calibre1">You can also access process data from your own programs. The standard library’s os module provides a common way of accessing some system information. For instance, the following functions get the  <i class="calibre4">process ID</i> and the  <i class="calibre4">current working directory</i> of the running Python interpreter:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.getpid()</p>
+<p class="calibre1">76051</p>
+<p class="calibre1">&gt;&gt;&gt; os.getcwd()</p>
+<p class="calibre1">'/Users/williamlubanovic' </p>
+<p class="calibre1">And these get my  <i class="calibre4">user ID</i> and  <i class="calibre4">group ID</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; os.getuid()</p>
+<p class="calibre1">501</p>
+<p class="calibre1">&gt;&gt;&gt; os.getgid()</p>
+<p class="calibre1">20</p>
+<p class="calibre1"><b class="calibre3">Create a Process with subprocess</b></p>
+<p class="calibre1">All of the programs that you’ve seen here so far have been individual processes. You can start and stop other existing programs from Python by using the standard library’s subprocess module. If you just want to run another program in a shell and grab whatever output it created (both standard output and standard error output), use the getoutput() function. Here, we’ll get the output of the Unix date program:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">subprocess</b></p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.getoutput('date')</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">'Sun Mar 30 22:54:37 CDT 2014' </p>
+<p class="calibre1">You won’t get anything back until the process ends. If you need to call something that might take a lot of time, see the discussion on  <i class="calibre4">concurrency</i> in <a href="#p284">“Concurrency” on page</a></p>
+<p class="calibre1"><a href="#p284">262. B</a>ecause the argument to getoutput() is a string representing a complete shell command, you can include arguments, pipes, &lt; and &gt; I/O redirection, and so on: <b class="calibre3">Programs and Processes  |  247</b></p>
+<p class="calibre1"><a id="p270"></a>&gt;&gt;&gt; ret = subprocess.getoutput('date -u')</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">'Mon Mar 31 03:55:01 UTC 2014' </p>
+<p class="calibre1">Piping that output string to the wc command counts one line, six “words,” and 29 characters:</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.getoutput('date -u | wc')</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">'       1       6      29' </p>
+<p class="calibre1">A variant method called check_output() takes a list of the command and arguments. </p>
+<p class="calibre1">By default it only returns standard output as type bytes rather than a string and does not use the shell:</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.check_output(['date', '-u'])</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">b'Mon Mar 31 04:01:50 UTC 2014<b class="calibre3">\n</b>' </p>
+<p class="calibre1">To show the exit status of the other program, getstatusoutput() returns a tuple with the status code and output:</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.getstatusoutput('date')</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">(0, 'Sat Jan 18 21:36:23 CST 2014')</p>
+<p class="calibre1">If you don’t want to capture the output but might want to know its exit status, use call():</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.call('date')</p>
+<p class="calibre1">Sat Jan 18 21:33:11 CST 2014</p>
+<p class="calibre1">&gt;&gt;&gt; ret</p>
+<p class="calibre1">0</p>
+<p class="calibre1">(In Unix-like systems, 0 is usually the exit status for success.)</p>
+<p class="calibre1">That date and time was printed to output but not captured within our program. So, we saved the return code as ret. </p>
+<p class="calibre1">You can run programs with arguments in two ways. The first is to specify them in a single string. Our sample command is date -u, which prints the current date and time in UTC (you’ll read more about UTC in a few pages):</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.call('date -u', shell=True)</p>
+<p class="calibre1">Tue Jan 21 04:40:04 UTC 2014</p>
+<p class="calibre1">You need that shell=True to recognize the command line date -u, splitting it into separate strings and possibly expanding any wildcard characters such as * (we didn’t use any in this example). </p>
+<p class="calibre1">The second method makes a list of the arguments, so it doesn’t need to call the shell:</p>
+<p class="calibre1">&gt;&gt;&gt; ret = subprocess.call(['date', '-u'])</p>
+<p class="calibre1">Tue Jan 21 04:41:59 UTC 2014</p>
+<p class="calibre1"><b class="calibre3">248  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p271"></a><b class="calibre3">Create a Process with multiprocessing</b></p>
+<p class="calibre1">You can run a Python function as a separate process or even run multiple independent processes in a single program with the multiprocessing module. Here’s a short example that does nothing useful; save it as  <i class="calibre4">mp.py</i> and then run it by typing python mp.py: <b class="calibre3">import</b> <b class="calibre3">multiprocessing</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1"><b class="calibre3">def</b> do_this(what):</p>
+<p class="calibre1">whoami(what)</p>
+<p class="calibre1"><b class="calibre3">def</b> whoami(what):</p>
+<p class="calibre1"><b class="calibre3">print</b>("Process %s says: %s" % (os.getpid(), what))</p>
+<p class="calibre1"><b class="calibre3">if</b> __name__ == "__main__":</p>
+<p class="calibre1">whoami("I'm the main program")</p>
+<p class="calibre1"><b class="calibre3">for</b> n <b class="calibre3">in</b> range(4):</p>
+<p class="calibre1">p = multiprocessing.Process(target=do_this, </p>
+<p class="calibre1">args=("I'm function %s" % n,))</p>
+<p class="calibre1">p.start()</p>
+<p class="calibre1">When I run this, my output looks like this:</p>
+<p class="calibre1">Process 6224 says: I'm the main program</p>
+<p class="calibre1">Process 6225 says: I'm function 0</p>
+<p class="calibre1">Process 6226 says: I'm function 1</p>
+<p class="calibre1">Process 6227 says: I'm function 2</p>
+<p class="calibre1">Process 6228 says: I'm function 3</p>
+<p class="calibre1">The Process() function spawned a new process and ran the do_this() function in it. </p>
+<p class="calibre1">Because we did this in a loop that had four passes, we generated four new processes that executed do_this() and then exited. </p>
+<p class="calibre1">The multiprocessing module has more bells and whistles than a clown on a calliope. </p>
+<p class="calibre1">It’s really intended for those times when you need to farm out some task to multiple processes to save overall time; for example, downloading web pages for scraping, resizing images, and so on. It includes ways to queue tasks, enable intercommunication</p>
+<p class="calibre1"><a href="#p284">among processes, and wait for all the processes to finish. “Concurrency” on page 262</a></p>
+<p class="calibre1">delves into some of these details. </p>
+<p class="calibre1"><b class="calibre3">Kill a Process with terminate()</b></p>
+<p class="calibre1">If you created one or more processes and want to terminate one for some reason (perhaps it’s stuck in a loop, or maybe you’re bored, or you want to be an evil overlord), use terminate(). In the example that follows, our process would count to a million, sleeping at each step for a second, and printing an irritating message. However, our main program runs out of patience in five seconds and nukes it from orbit:</p>
+<p class="calibre1"><b class="calibre3">Programs and Processes  |  249</b></p>
+<p class="calibre1"><a id="p272"></a><b class="calibre3">import</b> <b class="calibre3">multiprocessing</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1"><b class="calibre3">def</b> whoami(name):</p>
+<p class="calibre1"><b class="calibre3">print</b>("I'm %s, in process %s" % (name, os.getpid()))</p>
+<p class="calibre1"><b class="calibre3">def</b> loopy(name):</p>
+<p class="calibre1">whoami(name)</p>
+<p class="calibre1">start = 1</p>
+<p class="calibre1">stop = 1000000</p>
+<p class="calibre1"><b class="calibre3">for</b> num <b class="calibre3">in</b> range(start, stop):</p>
+<p class="calibre1"><b class="calibre3">print</b>(" <b class="calibre3">\t</b>Number %s of %s. Honk!" % (num, stop))</p>
+<p class="calibre1">time.sleep(1)</p>
+<p class="calibre1"><b class="calibre3">if</b> __name__ == "__main__":</p>
+<p class="calibre1">whoami("main")</p>
+<p class="calibre1">p = multiprocessing.Process(target=loopy, args=("loopy",))</p>
+<p class="calibre1">p.start()</p>
+<p class="calibre1">time.sleep(5)</p>
+<p class="calibre1">p.terminate()</p>
+<p class="calibre1">When I run this program, I get the following:</p>
+<p class="calibre1">I'm main, in process 97080</p>
+<p class="calibre1">I'm loopy, in process 97081</p>
+<p class="calibre1">Number 1 of 1000000. Honk! </p>
+<p class="calibre1">Number 2 of 1000000. Honk! </p>
+<p class="calibre1">Number 3 of 1000000. Honk! </p>
+<p class="calibre1">Number 4 of 1000000. Honk! </p>
+<p class="calibre1">Number 5 of 1000000. Honk! </p>
+<p class="calibre1"><b class="calibre3">Calendars and Clocks</b></p>
+<p class="calibre1">Programmers devote a surprising amount of effort to dates and times. Let’s talk about some of the problems they encounter, and then get to some best practices and tricks to make the situation a little less messy. </p>
+<p class="calibre1">Dates can be represented in many ways—too many ways, actually. Even in English with the Roman calendar, you’ll see many variants of a simple date:</p>
+<p class="calibre1">• July 29 1984</p>
+<p class="calibre1">• 29 Jul 1984</p>
+<p class="calibre1">• 29/7/1984</p>
+<p class="calibre1">• 7/29/1984</p>
+<p class="calibre1">Among other problems, date representations can be ambiguous. In the previous ex‐</p>
+<p class="calibre1">amples, it’s easy to determine that 7 stands for the month and 29 is the day of the month, <b class="calibre3">250  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p273"></a>largely because months don’t go to 29. But how about 1/6/2012? Is that referring to January 6 or June 1? </p>
+<p class="calibre1">The month name varies by language within the Roman calendar. Even the year and</p>
+<p class="calibre1">month can have a different definition in other cultures. </p>
+<p class="calibre1">Leap years are another wrinkle. You probably know that every four years is a leap year (and the summer Olympics and the American presidential election). Did you also know that every 100 years is not a leap year, but that every 400 years is? Here’s code to test various years for leapiness:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">calendar</b></p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(1900)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(1996)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(1999)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(2000)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(2002)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; calendar.isleap(2004)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Times have their own sources of grief, especially because of time zones and daylight savings time. If you look at a time zone map, the zones follow political and historic boundaries rather than every 15 degrees (360 degrees / 24) of longitude. And countries start and end daylight saving times on different days of the year. In fact, countries in the southern hemisphere advance their clocks when the northern hemisphere is winding them back, and vice versa. (If you think about it a bit, you will see why.)</p>
+<p class="calibre1">Python’s standard library has many date and time modules: datetime, time, calendar, dateutil, and others. There’s some overlap, and it’s a bit confusing. </p>
+<p class="calibre1"><b class="calibre3">The datetime Module</b></p>
+<p class="calibre1">Let’s begin by investigating the standard datetime module. It defines four main objects, each with many methods:</p>
+<p class="calibre1">• date for years, months, and days</p>
+<p class="calibre1">• time for hours, minutes, seconds, and fractions</p>
+<p class="calibre1">• datetime for dates and times together</p>
+<p class="calibre1">• timedelta for date and/or time intervals</p>
+<p class="calibre1">You can make a date object by specifying a year, month, and day. Those values are then available as attributes:</p>
+<p class="calibre1"><b class="calibre3">Calendars and Clocks  |  251</b></p>
+<p class="calibre1"><a id="p274"></a>&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1">&gt;&gt;&gt; halloween = date(2014, 10, 31)</p>
+<p class="calibre1">&gt;&gt;&gt; halloween</p>
+<p class="calibre1">datetime.date(2014, 10, 31)</p>
+<p class="calibre1">&gt;&gt;&gt; halloween.day</p>
+<p class="calibre1">31</p>
+<p class="calibre1">&gt;&gt;&gt; halloween.month</p>
+<p class="calibre1">10</p>
+<p class="calibre1">&gt;&gt;&gt; halloween.year</p>
+<p class="calibre1">2014</p>
+<p class="calibre1">You can print a date with its isoformat() method:</p>
+<p class="calibre1">&gt;&gt;&gt; halloween.isoformat()</p>
+<p class="calibre1">'2014-10-31' </p>
+<p class="calibre1">The iso refers to ISO 8601, an international standard for representing dates and times. </p>
+<p class="calibre1">It goes from most general (year) to most specific (day). It also sorts correctly: by year, then month, then day. I usually pick this format for date representation in programs, and for filenames that save data by date. The next section describes the more complex strptime() and strftime() methods for parsing and formatting dates. </p>
+<p class="calibre1">This example uses the today() method to generate today’s date:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1">&gt;&gt;&gt; now = date.today()</p>
+<p class="calibre1">&gt;&gt;&gt; now</p>
+<p class="calibre1">datetime.date(2014, 2, 2)</p>
+<p class="calibre1">This one makes use of a timedelta object to add some time interval to a date:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> timedelta</p>
+<p class="calibre1">&gt;&gt;&gt; one_day = timedelta(days=1)</p>
+<p class="calibre1">&gt;&gt;&gt; tomorrow = now + one_day</p>
+<p class="calibre1">&gt;&gt;&gt; tomorrow</p>
+<p class="calibre1">datetime.date(2014, 2, 3)</p>
+<p class="calibre1">&gt;&gt;&gt; now + 17*one_day</p>
+<p class="calibre1">datetime.date(2014, 2, 19)</p>
+<p class="calibre1">&gt;&gt;&gt; yesterday = now - one_day</p>
+<p class="calibre1">&gt;&gt;&gt; yesterday</p>
+<p class="calibre1">datetime.date(2014, 2, 1)</p>
+<p class="calibre1">The range of date is from date.min (year=1, month=1, day=1) to date.max (year=9999, month=12, day=31). As a result, you can’t use it for historic or astronomical calculations. </p>
+<p class="calibre1">The datetime module’s time object is used to represent a time of day:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> time</p>
+<p class="calibre1">&gt;&gt;&gt; noon = time(12, 0, 0)</p>
+<p class="calibre1">&gt;&gt;&gt; noon</p>
+<p class="calibre1">datetime.time(12, 0)</p>
+<p class="calibre1">&gt;&gt;&gt; noon.hour</p>
+<p class="calibre1">12</p>
+<p class="calibre1"><b class="calibre3">252  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p275"></a>&gt;&gt;&gt; noon.minute</p>
+<p class="calibre1">0</p>
+<p class="calibre1">&gt;&gt;&gt; noon.second</p>
+<p class="calibre1">0</p>
+<p class="calibre1">&gt;&gt;&gt; noon.microsecond</p>
+<p class="calibre1">0</p>
+<p class="calibre1">The arguments go from the largest time unit (hours) to the smallest (microseconds). If you don’t provide all the arguments, time assumes all the rest are zero. By the way, just because you can store and retrieve microseconds doesn’t mean you can retrieve time from your computer to the exact microsecond. The accuracy of subsecond measurements depends on many factors in the hardware and operating system. </p>
+<p class="calibre1">The datetime object includes both the date and time of day. You can create one directly, such as the one that follows, which is for January 2, 2014, at 3:04 A.M., plus 5 seconds and 6 microseconds:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">&gt;&gt;&gt; some_day = datetime(2014, 1, 2, 3, 4, 5, 6)</p>
+<p class="calibre1">&gt;&gt;&gt; some_day</p>
+<p class="calibre1">datetime.datetime(2014, 1, 2, 3, 4, 5, 6)</p>
+<p class="calibre1">The datetime object also has an isoformat() method:</p>
+<p class="calibre1">&gt;&gt;&gt; some_day.isoformat()</p>
+<p class="calibre1">'2014-01-02T03:04:05.000006' </p>
+<p class="calibre1">That middle T separates the date and time parts. </p>
+<p class="calibre1">datetime has a now() method with which you can get the current date and time:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">&gt;&gt;&gt; now = datetime.now()</p>
+<p class="calibre1">&gt;&gt;&gt; now</p>
+<p class="calibre1">datetime.datetime(2014, 2, 2, 23, 15, 34, 694988)</p>
+<p class="calibre1">14</p>
+<p class="calibre1">&gt;&gt;&gt; now.month</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; now.day</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; now.hour</p>
+<p class="calibre1">23</p>
+<p class="calibre1">&gt;&gt;&gt; now.minute</p>
+<p class="calibre1">15</p>
+<p class="calibre1">&gt;&gt;&gt; now.second</p>
+<p class="calibre1">34</p>
+<p class="calibre1">&gt;&gt;&gt; now.microsecond</p>
+<p class="calibre1">694988</p>
+<p class="calibre1">You can merge a date object and a time object into a datetime object by using</p>
+<p class="calibre1">combine():</p>
+<p class="calibre1"><b class="calibre3">Calendars and Clocks  |  253</b></p>
+<p class="calibre1"><a id="p276"></a>&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime, time, date</p>
+<p class="calibre1">&gt;&gt;&gt; noon = time(12)</p>
+<p class="calibre1">&gt;&gt;&gt; this_day = date.today()</p>
+<p class="calibre1">&gt;&gt;&gt; noon_today = datetime.combine(this_day, noon)</p>
+<p class="calibre1">&gt;&gt;&gt; noon_today</p>
+<p class="calibre1">datetime.datetime(2014, 2, 2, 12, 0)</p>
+<p class="calibre1">You can yank the date and time from a datetime by using the date() and time()</p>
+<p class="calibre1">methods:</p>
+<p class="calibre1">&gt;&gt;&gt; noon_today.date()</p>
+<p class="calibre1">datetime.date(2014, 2, 2)</p>
+<p class="calibre1">&gt;&gt;&gt; noon_today.time()</p>
+<p class="calibre1">datetime.time(12, 0)</p>
+<p class="calibre1"><b class="calibre3">Using the time Module</b></p>
+<p class="calibre1">It is confusing that Python has a datetime module with a time object, and a separate time module. Furthermore, the time module has a function called—wait for it—time(). </p>
+<p class="calibre1">One way to represent an absolute time is to count the number of seconds since some starting point.  <i class="calibre4">Unix time</i> uses the number of seconds since midnight on January 1, 1970.1 This value is often called the  <i class="calibre4">epoch</i>, and it is often the simplest way to exchange dates and times among systems. </p>
+<p class="calibre1">The time module’s time() function returns the current time as an epoch value:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">&gt;&gt;&gt; now = time.time()</p>
+<p class="calibre1">&gt;&gt;&gt; now</p>
+<p class="calibre1">1391488263.664645</p>
+<p class="calibre1">If you do the math, you’ll see that it has been over one billion seconds since New Year’s, 1970. Where did the time go? </p>
+<p class="calibre1">You can convert an epoch value to a string by using ctime():</p>
+<p class="calibre1">&gt;&gt;&gt; time.ctime(now)</p>
+<p class="calibre1">'Mon Feb  3 22:31:03 2014' </p>
+<p class="calibre1">In the next section, you’ll see how to produce more attractive formats for dates and times. </p>
+<p class="calibre1">Epoch values are a useful least-common denominator for date and time exchange with different systems, such as JavaScript. Sometimes, though, you need actual days, hours, and so forth, which time provides as struct_time objects. localtime() provides the time in your system’s time zone, and gmtime() provides it in UTC:</p>
+<p class="calibre1">1. This starting point is roughly when Unix was born. </p>
+<p class="calibre1"><b class="calibre3">254  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p277"></a><img src="index-277_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; time.localtime(now)</p>
+<p class="calibre1">time.struct_time(tm_year=2014, tm_mon=2, tm_mday=3, tm_hour=22, tm_min=31, </p>
+<p class="calibre1">tm_sec=3, tm_wday=0, tm_yday=34, tm_isdst=0)</p>
+<p class="calibre1">&gt;&gt;&gt; time.gmtime(now)</p>
+<p class="calibre1">time.struct_time(tm_year=2014, tm_mon=2, tm_mday=4, tm_hour=4, tm_min=31, </p>
+<p class="calibre1">tm_sec=3, tm_wday=1, tm_yday=35, tm_isdst=0)</p>
+<p class="calibre1">In my (Central) time zone, 22:31 was 04:31 of the next day in UTC (formerly called <i class="calibre4">Greenwich time</i> or  <i class="calibre4">Zulu time</i>). If you omit the argument to localtime() or gmtime(), they assume the current time. </p>
+<p class="calibre1">The opposite of these is mktime(), which converts a struct_time object to epoch</p>
+<p class="calibre1">seconds:</p>
+<p class="calibre1">&gt;&gt;&gt; tm = time.localtime(now)</p>
+<p class="calibre1">&gt;&gt;&gt; time.mktime(tm)</p>
+<p class="calibre1">1391488263.0</p>
+<p class="calibre1">This doesn’t exactly match our earlier epoch value of now() because the struct_time object preserves time only to the second. </p>
+<p class="calibre1">Some advice: wherever possible,  <i class="calibre4">use UTC</i> instead of time zones. UTC is an absolute time, independent of time zones. If you have a server, set its time to UTC; do not use local time. </p>
+<p class="calibre1">Here’s some more advice (free of charge, no less):  <i class="calibre4">never use daylight savings time</i> if you can avoid it. If you use daylight savings time, an hour disappears at one time of year (“spring ahead”) and occurs twice at another time (“fall back”). For some reason, many organizations use daylight savings in their computer systems, but are mystified every year by data duplicates and dropouts. It all ends in tears. </p>
+<p class="calibre1">Remember, your friends are UTC for times, and UTF-8 for strings</p>
+<p class="calibre1">(for more about UTF-8, see <a href="index_split_002.html#p167">Chapter 7). </a></p>
+<p class="calibre1"><b class="calibre3">Read and Write Dates and Times</b></p>
+<p class="calibre1">isoformat() is not the only way to write dates and times. You already saw the ctime() function in the time module, which you can use to convert epochs to strings:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">&gt;&gt;&gt; now = time.time()</p>
+<p class="calibre1">&gt;&gt;&gt; time.ctime(now)</p>
+<p class="calibre1">'Mon Feb  3 21:14:36 2014' </p>
+<p class="calibre1">You can also convert dates and times to strings by using strftime(). This is provided as a method in the datetime, date, and time objects, and as a function in the time <b class="calibre3">Calendars and Clocks  |  255</b></p>
+<p class="calibre1"><a id="p278"></a>module. strftime() uses format strings to specify the output, which you can see in</p>
+<p class="calibre1"><a href="#p278">Table 10-1. </a></p>
+<p class="calibre1"> <i class="calibre4">Table 10-1. Outut specifiers for strftime()</i></p>
+<p class="calibre1"><b class="calibre3">Format string Date/time unit Range</b></p>
+<p class="calibre1">%Y</p>
+<p class="calibre1">year</p>
+<p class="calibre1">1900-…</p>
+<p class="calibre1">%m</p>
+<p class="calibre1">month</p>
+<p class="calibre1">01-12</p>
+<p class="calibre1">%B</p>
+<p class="calibre1">month name</p>
+<p class="calibre1">January, …</p>
+<p class="calibre1">%b</p>
+<p class="calibre1">month abbrev</p>
+<p class="calibre1">Jan, …</p>
+<p class="calibre1">%d</p>
+<p class="calibre1">day of month</p>
+<p class="calibre1">01-31</p>
+<p class="calibre1">%A</p>
+<p class="calibre1">weekday name Sunday, …</p>
+<p class="calibre1">a</p>
+<p class="calibre1">weekday abbrev Sun, …</p>
+<p class="calibre1">%H</p>
+<p class="calibre1">hour (24 hr)</p>
+<p class="calibre1">00-23</p>
+<p class="calibre1">%I</p>
+<p class="calibre1">hour (12 hr)</p>
+<p class="calibre1">01-12</p>
+<p class="calibre1">%p</p>
+<p class="calibre1">AM/PM</p>
+<p class="calibre1">AM, PM</p>
+<p class="calibre1">%M</p>
+<p class="calibre1">minute</p>
+<p class="calibre1">00-59</p>
+<p class="calibre1">%S</p>
+<p class="calibre1">second</p>
+<p class="calibre1">00-59</p>
+<p class="calibre1">Numbers are zero-padded on the left. </p>
+<p class="calibre1">Here’s the strftime() function provided by the time module. It converts a struct_time object to a string. We’ll first define the format string fmt and use it again later:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">&gt;&gt;&gt; fmt = "It's %A, %B %d, %Y, local time %I:%M:%S%p" </p>
+<p class="calibre1">&gt;&gt;&gt; t = time.localtime()</p>
+<p class="calibre1">&gt;&gt;&gt; t</p>
+<p class="calibre1">time.struct_time(tm_year=2014, tm_mon=2, tm_mday=4, tm_hour=19, </p>
+<p class="calibre1">tm_min=28, tm_sec=38, tm_wday=1, tm_yday=35, tm_isdst=0)</p>
+<p class="calibre1">&gt;&gt;&gt; time.strftime(fmt, t)</p>
+<p class="calibre1">"It's Tuesday, February 04, 2014, local time 07:28:38PM" </p>
+<p class="calibre1">If we try this with a date object, only the date parts will work, and the time defaults to midnight:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1">&gt;&gt;&gt; some_day = date(2014, 7, 4)</p>
+<p class="calibre1">&gt;&gt;&gt; fmt = "It's %B %d, %Y, local time %I:%M:%S%p" </p>
+<p class="calibre1">&gt;&gt;&gt; some_day.strftime(fmt)</p>
+<p class="calibre1">"It's Friday, July 04, 2014, local time 12:00:00AM" </p>
+<p class="calibre1">For a time object, only the time parts are converted:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> time</p>
+<p class="calibre1">&gt;&gt;&gt; some_time = time(10, 35)</p>
+<p class="calibre1">&gt;&gt;&gt; some_time.strftime(fmt)</p>
+<p class="calibre1">"It's Monday, January 01, 1900, local time 10:35:00AM" </p>
+<p class="calibre1"><b class="calibre3">256  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p279"></a>Clearly, you won’t want to use the day parts from a time object, because they’re meaningless. </p>
+<p class="calibre1">To go the other way and convert a string to a date or time, use strptime() with the same format string. There’s no regular expression pattern matching; the nonformat parts of the string (without %) need to match exactly. Let’s specify a format that matches  <i class="calibre4">year</i>-</p>
+<p class="calibre1"> <i class="calibre4">month</i>- <i class="calibre4">day</i>, such as 2012-01-29. What happens if the date string you want to parse has spaces instead of dashes? </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">&gt;&gt;&gt; fmt = "%Y-%m-%d" </p>
+<p class="calibre1">&gt;&gt;&gt; time.strptime("2012 01 29", fmt)</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">File "/Library/Frameworks/Python.framework/Versions/3.3/lib/</p>
+<p class="calibre1">python3.3/_strptime.py", line 494, in _strptime_time</p>
+<p class="calibre1">tt = _strptime(data_string, format)[0]</p>
+<p class="calibre1">File "/Library/Frameworks/Python.framework/Versions/3.3/lib/</p>
+<p class="calibre1">python3.3/_strptime.py", line 337, in _strptime</p>
+<p class="calibre1">(data_string, format))</p>
+<p class="calibre1"><b class="calibre3">ValueError</b>: time data '2012 01 29' does <b class="calibre3">not</b> match format '%Y-%m-%d' </p>
+<p class="calibre1">If we feed strptime() some dashes, is it happy now? </p>
+<p class="calibre1">&gt;&gt;&gt; time.strptime("2012-01-29", fmt)</p>
+<p class="calibre1">time.struct_time(tm_year=2012, tm_mon=1, tm_mday=29, tm_hour=0, tm_min=0, </p>
+<p class="calibre1">tm_sec=0, tm_wday=6, tm_yday=29, tm_isdst=-1)</p>
+<p class="calibre1">Yes. </p>
+<p class="calibre1">Even if the string seems to match its format, an exception is raised if a value is out of range:</p>
+<p class="calibre1">&gt;&gt;&gt; time.strptime("2012-13-29", fmt)</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">File "/Library/Frameworks/Python.framework/Versions/3.3/lib/</p>
+<p class="calibre1">python3.3/_strptime.py", line 494, in _strptime_time</p>
+<p class="calibre1">tt = _strptime(data_string, format)[0]</p>
+<p class="calibre1">File "/Library/Frameworks/Python.framework/Versions/3.3/lib/</p>
+<p class="calibre1">python3.3/_strptime.py", line 337, in _strptime</p>
+<p class="calibre1">(data_string, format))</p>
+<p class="calibre1"><b class="calibre3">ValueError</b>: time data '2012-13-29' does <b class="calibre3">not</b> match format '%Y-%m-%d' </p>
+<p class="calibre1">Names are specific to your  <i class="calibre4">locale</i>—internationalization settings for your operating system. To print different month and day names, change your locale by using</p>
+<p class="calibre1">setlocale(); its first argument is locale.LC_TIME for dates and times, and the second is a string combining the language and country abbreviation. Let’s invite some international friends to a Halloween party. We’ll print the month, day, and day of week in US English, French, German, Spanish, and Icelandic. (What? You think Icelanders don’t enjoy a good party as much as anyone else? They even have real elves.)</p>
+<p class="calibre1"><b class="calibre3">Calendars and Clocks  |  257</b></p>
+<p class="calibre1"><a id="p280"></a>&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">locale</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1">&gt;&gt;&gt; halloween = date(2014, 10, 31)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> lang_country <b class="calibre3">in</b> ['en_us', 'fr_fr', 'de_de', 'es_es', 'is_is',]:</p>
+<p class="calibre1">...     locale.setlocale(locale.LC_TIME, lang_country)</p>
+<p class="calibre1">...     halloween.strftime('%A, %B %d')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">'en_us' </p>
+<p class="calibre1">'Friday, October 31' </p>
+<p class="calibre1">'fr_fr' </p>
+<p class="calibre1">'Vendredi, octobre 31' </p>
+<p class="calibre1">'de_de' </p>
+<p class="calibre1">'Freitag, Oktober 31' </p>
+<p class="calibre1">'es_es' </p>
+<p class="calibre1">'viernes, octubre 31' </p>
+<p class="calibre1">'is_is' </p>
+<p class="calibre1">'föstudagur, október 31' </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Where do you find these magic values for lang_country? This is a bit wonky, but you can try this to get all of them (there are a few hundred):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">locale</b></p>
+<p class="calibre1">&gt;&gt;&gt; names = locale.locale_alias.keys()</p>
+<p class="calibre1">From names, let’s get just locale names that seem to work with setlocale(), such as the ones we used in the preceding example—a two-character <a href="http://bit.ly/iso-639-1">language code followed by an</a></p>
+<p class="calibre1">underscore and a two-character <a href="http://bit.ly/iso-3166-1">country code:</a></p>
+<p class="calibre1">&gt;&gt;&gt; good_names = [name <b class="calibre3">for</b> name <b class="calibre3">in</b> names <b class="calibre3">if</b> \</p>
+<p class="calibre1">len(name) == 5 <b class="calibre3">and</b> name[2] == '_']</p>
+<p class="calibre1">What do the first five look like? </p>
+<p class="calibre1">&gt;&gt;&gt; good_names[:5]</p>
+<p class="calibre1">['sr_cs', 'de_at', 'nl_nl', 'es_ni', 'sp_yu']</p>
+<p class="calibre1">So, if you wanted all the German language locales, try this:</p>
+<p class="calibre1">&gt;&gt;&gt; de = [name <b class="calibre3">for</b> name <b class="calibre3">in</b> good_names <b class="calibre3">if</b> name.startswith('de')]</p>
+<p class="calibre1">&gt;&gt;&gt; de</p>
+<p class="calibre1">['de_at', 'de_de', 'de_ch', 'de_lu', 'de_be']</p>
+<p class="calibre1"><b class="calibre3">Alternative Modules</b></p>
+<p class="calibre1">If you find the standard library modules confusing, or lacking a particular conversion that you want, there are many third-party alternatives. Here are just a few of them:</p>
+<p class="calibre1"><a href="http://crsmithdev.com/arrow/">arrow</a></p>
+<p class="calibre1">This combines many date and time functions with a simple API. </p>
+<p class="calibre1"><b class="calibre3">258  |  Chapter 10: Systems</b></p>
+<p class="calibre1"><a id="p281"></a><a href="http://labix.org/python-dateutil">dateutil</a></p>
+<p class="calibre1">This module parses almost any date format and handles relative dates and times</p>
+<p class="calibre1">well. </p>
+<p class="calibre1"><a href="https://pypi.python.org/pypi/iso8601">iso8601</a></p>
+<p class="calibre1">This fills in gaps in the standard library for the ISO8601 format. </p>
+<p class="calibre1"><a href="https://github.com/ambitioninc/fleming">fleming</a></p>
+<p class="calibre1">This module offers many time zone functions. </p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">10.1 Write the current date as a string to the text file  <i class="calibre4">today.txt</i>. </p>
+<p class="calibre1">10.2 Read the text file  <i class="calibre4">today.txt</i> into the string today_string. </p>
+<p class="calibre1">10.3 Parse the date from today_string. </p>
+<p class="calibre1">10.4 List the files in your current directory. </p>
+<p class="calibre1">10.5 List the files in your parent directory. </p>
+<p class="calibre1">10.6 Use multiprocessing to create three separate processes. Make each one wait a random number of seconds between one and five, print the current time, and then exit. </p>
+<p class="calibre1">10.7 Create a date object of your day of birth. </p>
+<p class="calibre1">10.8 What day of the week was your day of birth? </p>
+<p class="calibre1">10.9 When will you be (or when were you) 10,000 days old? </p>
+<p class="calibre1"><b class="calibre3">Things to Do  |  259</b></p>
+<p class="calibre1"><a id="p282"></a>
+<a id="p283"></a><b class="calibre3">CHAPTER 11</b></p>
+<p class="calibre1"><b class="calibre3">Concurrency and Networks</b></p>
+<p class="calibre1">Time is nature’s way of keeping everything from happening at once. Space is what prevents everything from happening to me. </p>
+<p class="calibre1"><a href="http://bit.ly/wiki-time">— Quotes about Time</a></p>
+<p class="calibre1">So far, most of the programs that you’ve written run in one place (a single machine) and one line at a time ( <i class="calibre4">sequential</i>). But, we can do more than one thing at a time ( <i class="calibre4">concurrency</i>) and in more than one place ( <i class="calibre4">distributed computing</i> or  <i class="calibre4">networking</i>). There are many good reasons to challenge time and space:</p>
+<p class="calibre1"> <i class="calibre4">Performance</i></p>
+<p class="calibre1">Your goal is to keep fast components busy, not waiting for slow ones. </p>
+<p class="calibre1"> <i class="calibre4">Robustness</i></p>
+<p class="calibre1">There’s safety in numbers, so you want to duplicate tasks to work around hardware and software failures. </p>
+<p class="calibre1"> <i class="calibre4">Simplicity</i></p>
+<p class="calibre1">It’s best practice to break complex tasks into many little ones that are easier to create, understand, and fix. </p>
+<p class="calibre1"> <i class="calibre4">Communication</i></p>
+<p class="calibre1">It’s just plain fun to send your footloose bytes to distant places, and bring friends back with them. </p>
+<p class="calibre1">We’ll start with concurrency, first building on the non-networking techniques that are</p>
+<p class="calibre1"><a href="#p263">described in Chapter 10</a>—processes and threads. Then we’ll look at other approaches, such as callbacks, green threads, and coroutines. Finally, we’ll arrive at networking, initially as a concurrency technique, and then spreading outward. </p>
+<p class="calibre1"><b class="calibre3">261</b></p>
+<p class="calibre1"><a id="p284"></a><img src="index-284_1.png" class="calibre2"/></p>
+<p class="calibre1">Some Python packages discussed in this chapter were not yet por‐</p>
+<p class="calibre1">ted to Python 3 when this was written. In many cases, I’ll show ex‐</p>
+<p class="calibre1">ample code that would need to be run with a Python 2 interpreter, </p>
+<p class="calibre1">which we’re calling python2. </p>
+<p class="calibre1"><b class="calibre3">Concurrency</b></p>
+<p class="calibre1"><a href="http://bit.ly/concur-lib">The official Python site discusses concurrency in general and in the standard library</a>. </p>
+<p class="calibre1">Those pages have many links to various packages and techniques; we’ll show the most useful ones in this chapter. </p>
+<p class="calibre1">In computers, if you’re waiting for something, it’s usually for one of two reasons: <i class="calibre4">I/O bound</i></p>
+<p class="calibre1">This is by far more common. Computer CPUs are ridiculously fast—hundreds of</p>
+<p class="calibre1">times faster than computer memory and many thousands of times faster than disks</p>
+<p class="calibre1">or networks. </p>
+<p class="calibre1"> <i class="calibre4">CPU bound</i></p>
+<p class="calibre1">This happens with  <i class="calibre4">number crunching</i> tasks such as scientific or graphic calculations. </p>
+<p class="calibre1">Two more terms are related to concurrency:</p>
+<p class="calibre1"> <i class="calibre4">synchronous</i></p>
+<p class="calibre1">One thing follows the other, like a funeral procession. </p>
+<p class="calibre1"> <i class="calibre4">asynchronous</i></p>
+<p class="calibre1">Tasks are independent, like party-goers dropping in and tearing off in separate cars. </p>
+<p class="calibre1">As you progress from simple systems and tasks to real-life problems, you’ll need at some point to deal with concurrency. Consider a website, for example. You can usually provide static and dynamic pages to web clients fairly quickly. A fraction of a second is considered interactive, but if the display or interaction takes longer, people become impatient. </p>
+<p class="calibre1">Tests by companies such as Google and Amazon showed that traffic drops off quickly if the page loads even a little slower. </p>
+<p class="calibre1">But what if you can’t help it when something takes a long time, such as uploading a file, resizing an image, or querying a database? You can’t do it within your synchronous web server code anymore, because someone’s waiting. </p>
+<p class="calibre1">On a single machine, if you want to perform multiple tasks as fast as possible, you want to make them independent. Slow tasks shouldn’t block all the others. </p>
+<p class="calibre1"><a href="#p269">“Programs and Processes” on page 247 </a>demonstrates how multiprocessing can be used to overlap work on a single machine. If you needed to resize an image, your web server code could call a separate, dedicated image resizing process to run asynchronously and <b class="calibre3">262  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p285"></a>concurrently. It could scale your application horizontally by invoking multiple resizing processes. </p>
+<p class="calibre1">The trick is getting them all to work with one another. Any shared control or state means that there will be bottlenecks. An even bigger trick is dealing with failures, because concurrent computing is harder than regular computing. Many more things can go</p>
+<p class="calibre1">wrong, and your odds of end-to-end success are lower. </p>
+<p class="calibre1">All right. What methods can help you to deal with these complexities? Let’s begin with a good way to manage multiple tasks:  <i class="calibre4">queues</i>. </p>
+<p class="calibre1"><b class="calibre3">Queues</b></p>
+<p class="calibre1">A queue is like a list: things are added at one end and taken away from the other. The most common is referred to as  <i class="calibre4">FIFO</i> (first in, first out). </p>
+<p class="calibre1">Suppose that you’re washing dishes. If you’re stuck with the entire job, you need to wash each dish, dry it, and put it away. You can do this in a number of ways. You might wash the first dish, dry it, and then put it away. You then repeat with the second dish, and so on. Or, you might  <i class="calibre4">batch</i> operations and wash all the dishes, dry them all, and then put them away; this assumes you have space in your sink and drainer for all the dishes that accumulate at each step. These are all synchronous approaches—one worker, one thing at a time. </p>
+<p class="calibre1">As an alternative, you could get a helper or two. If you’re the washer, you can hand each cleaned dish to the dryer, who hands each dried dish to the put-away-er (look it up; it’s absolutely a real word!). As long as each of you works at the same pace, you should finish much faster than by yourself. </p>
+<p class="calibre1">However, what if you wash faster than the dryer dries? Wet dishes either fall on the floor, or you pile them up between you and the dryer, or you just whistle off-key until the dryer is ready. And if the last person is slower than the dryer, dry dishes can end up falling on the floor, or piling up, or the dryer does the whistling. You have multiple workers, but the overall task is still synchronous and can proceed only as fast as the slowest worker. </p>
+<p class="calibre1"> <i class="calibre4">Many hands make light work</i>, goes the old saying (I always thought it was Amish, because it makes me think of barn building). Adding workers can build a barn, or do the dishes, faster. This involves  <i class="calibre4">queues</i>. </p>
+<p class="calibre1">In general, queues transport  <i class="calibre4">messages</i>, which can be any kind of information. In this case, we’re interested in queues for distributed task management, also known as  <i class="calibre4">work</i> <i class="calibre4">queues</i>,  <i class="calibre4">job queues</i>, or  <i class="calibre4">task queues</i>. Each dish in the sink is given to an available washer, who washes and hands it off to the first available dryer, who dries and hands it to a put-away-er. This can be synchronous (workers wait for a dish to handle and another worker to whom to give it), or asynchronous (dishes are stacked between workers with different <b class="calibre3">Concurrency  |  263</b></p>
+<p class="calibre1"><a id="p286"></a>paces). As long as you have enough workers, and they keep up with the dishes, things move a lot faster. </p>
+<p class="calibre1"><b class="calibre3">Processes</b></p>
+<p class="calibre1">You can implement queues in many ways. For a single machine, the standard library’s multiprocessing module (which you can see in <a href="#p269">“Programs and Processes” on page</a></p>
+<p class="calibre1"><a href="#p269">247) con</a>tains a Queue function. Let’s simulate just a single washer and multiple dryer processes (someone can put the dishes away later) and an intermediate dish_queue. </p>
+<p class="calibre1">Call this program  <i class="calibre4">dishes.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">multiprocessing</b> <b class="calibre3">as</b> <b class="calibre3">mp</b></p>
+<p class="calibre1"><b class="calibre3">def</b> washer(dishes, output):</p>
+<p class="calibre1"><b class="calibre3">for</b> dish <b class="calibre3">in</b> dishes:</p>
+<p class="calibre1"><b class="calibre3">print</b>('Washing', dish, 'dish')</p>
+<p class="calibre1">output.put(dish)</p>
+<p class="calibre1"><b class="calibre3">def</b> dryer(input):</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">dish = input.get()</p>
+<p class="calibre1"><b class="calibre3">print</b>('Drying', dish, 'dish')</p>
+<p class="calibre1">input.task_done()</p>
+<p class="calibre1">dish_queue = mp.JoinableQueue()</p>
+<p class="calibre1">dryer_proc = mp.Process(target=dryer, args=(dish_queue,))</p>
+<p class="calibre1">dryer_proc.daemon = True</p>
+<p class="calibre1">dryer_proc.start()</p>
+<p class="calibre1">dishes = ['salad', 'bread', 'entree', 'dessert']</p>
+<p class="calibre1">washer(dishes, dish_queue)</p>
+<p class="calibre1">dish_queue.join()</p>
+<p class="calibre1">Run your new program thusly:</p>
+<p class="calibre1">$ <b class="calibre3">python dishes.py</b></p>
+<p class="calibre1">Washing salad dish</p>
+<p class="calibre1">Washing bread dish</p>
+<p class="calibre1">Washing entree dish</p>
+<p class="calibre1">Washing dessert dish</p>
+<p class="calibre1">Drying salad dish</p>
+<p class="calibre1">Drying bread dish</p>
+<p class="calibre1">Drying entree dish</p>
+<p class="calibre1">Drying dessert dish</p>
+<p class="calibre1">This queue looked a lot like a simple Python iterator, producing a series of dishes. It actually started up separate processes along with the communication between the washer and dryer. I used a JoinableQueue and the final join() method to let the washer know that all the dishes have been dried. There are other queue types in the</p>
+<p class="calibre1">multiprocessing module, and you can read the <a href="http://bit.ly/multi-docs">documentation</a> for more examples. </p>
+<p class="calibre1"><b class="calibre3">264  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p287"></a><b class="calibre3">Threads</b></p>
+<p class="calibre1">A  <i class="calibre4">thread</i> runs within a process with access to everything in the process, similar to a multiple personality. The multiprocessing module has a cousin called threading that uses threads instead of processes (actually, multiprocessing was designed later as its process-based counterpart). Let’s redo our process example with threads:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">threading</b></p>
+<p class="calibre1"><b class="calibre3">def</b> do_this(what):</p>
+<p class="calibre1">whoami(what)</p>
+<p class="calibre1"><b class="calibre3">def</b> whoami(what):</p>
+<p class="calibre1"><b class="calibre3">print</b>("Thread %s says: %s" % (threading.current_thread(), what)) <b class="calibre3">if</b> __name__ == "__main__":</p>
+<p class="calibre1">whoami("I'm the main program")</p>
+<p class="calibre1"><b class="calibre3">for</b> n <b class="calibre3">in</b> range(4):</p>
+<p class="calibre1">p = threading.Thread(target=do_this, </p>
+<p class="calibre1">args=("I'm function %s" % n,))</p>
+<p class="calibre1">p.start()</p>
+<p class="calibre1">Here’s what prints for me:</p>
+<p class="calibre1">Thread &lt;_MainThread(MainThread, started 140735207346960)&gt; says: I'm the main program</p>
+<p class="calibre1">Thread &lt;Thread(Thread-1, started 4326629376)&gt; says: I'm function 0</p>
+<p class="calibre1">Thread &lt;Thread(Thread-2, started 4342157312)&gt; says: I'm function 1</p>
+<p class="calibre1">Thread &lt;Thread(Thread-3, started 4347412480)&gt; says: I'm function 2</p>
+<p class="calibre1">Thread &lt;Thread(Thread-4, started 4342157312)&gt; says: I'm function 3</p>
+<p class="calibre1">We can reproduce our process-based dish example by using threads:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">threading</b>, <b class="calibre3">queue</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1"><b class="calibre3">def</b> washer(dishes, dish_queue):</p>
+<p class="calibre1"><b class="calibre3">for</b> dish <b class="calibre3">in</b> dishes:</p>
+<p class="calibre1"><b class="calibre3">print</b> ("Washing", dish)</p>
+<p class="calibre1">time.sleep(5)</p>
+<p class="calibre1">dish_queue.put(dish)</p>
+<p class="calibre1"><b class="calibre3">def</b> dryer(dish_queue):</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">dish = dish_queue.get()</p>
+<p class="calibre1"><b class="calibre3">print</b> ("Drying", dish)</p>
+<p class="calibre1">time.sleep(10)</p>
+<p class="calibre1">dish_queue.task_done()</p>
+<p class="calibre1">dish_queue = queue.Queue()</p>
+<p class="calibre1"><b class="calibre3">for</b> n <b class="calibre3">in</b> range(2):</p>
+<p class="calibre1">dryer_thread = threading.Thread(target=dryer, args=(dish_queue,))</p>
+<p class="calibre1"><b class="calibre3">Concurrency  |  265</b></p>
+<p class="calibre1"><a id="p288"></a>        dryer_thread.start()</p>
+<p class="calibre1">dishes = ['salad', 'bread', 'entree', 'desert']</p>
+<p class="calibre1">washer(dishes, dish_queue)</p>
+<p class="calibre1">dish_queue.join()</p>
+<p class="calibre1">One difference between multiprocessing and threading is that threading does not</p>
+<p class="calibre1">have a terminate() function. There’s no easy way to terminate a running thread, because it can cause all sorts of problems in your code, and possibly in the space-time continuum itself. </p>
+<p class="calibre1">Threads can be dangerous. Like manual memory management in languages such as C</p>
+<p class="calibre1">and C++, they can cause bugs that are extremely hard to find, let alone fix. To use threads, all the code in the program—and in external libraries that it uses—must be  <i class="calibre4">thread-safe</i>. In the preceding example code, the threads didn’t share any global variables, so they could run independently without breaking anything. </p>
+<p class="calibre1">Imagine that you’re a paranormal investigator in a haunted house. Ghosts roam the halls, but none are aware of the others, and at any time, any of them can view, add, remove, or move any of the house’s contents. </p>
+<p class="calibre1">You’re walking apprehensively through the house, taking readings with your impressive instruments. Suddenly you notice that the candlestick you passed seconds ago is now missing. </p>
+<p class="calibre1">The contents of the house are like the variables in a program. The ghosts are threads in a process (the house). If the ghosts only looked at the house’s contents, there would be no problem. It’s like a thread reading the value of a constant or variable without trying to change it. </p>
+<p class="calibre1">Yet, some unseen entity could grab your flashlight, blow cold air down your neck, put marbles on the stairs, or make the fireplace come ablaze. The  <i class="calibre4">real y</i> subtle ghosts would change things in other rooms that you might never notice. </p>
+<p class="calibre1">Despite your fancy instruments, you’d have a very hard time figuring out who did it, and how, and when. </p>
+<p class="calibre1">If you used multiple processes instead of threads, it would be like having a number of houses but with only one (living) person in each. If you put your brandy in front of the fireplace, it would still be there an hour later. Some lost to evaporation, perhaps, but in the same place. </p>
+<p class="calibre1">Threads can be useful and safe when global data is not involved. In particular, threads are useful for saving time while waiting for some I/O operation to complete. In these cases, they don’t have to fight over data, because each has completely separate variables. </p>
+<p class="calibre1"><b class="calibre3">266  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p289"></a><img src="index-289_1.png" class="calibre2"/></p>
+<p class="calibre1">But threads do sometimes have good reasons to change global data. In fact, one common reason to launch multiple threads is to let them divide up the work on some data, so a certain degree of change to the data is expected. </p>
+<p class="calibre1">The usual way to share data safely is to apply a software  <i class="calibre4">lock</i> before modifying a variable in a thread. This keeps the other threads out while the change is made. It’s like having a Ghostbuster guard the room you want to remain unhaunted. The trick, though, is that you need to remember to unlock it. Plus, locks can be nested—what if another Ghostbuster is also watching the same room, or the house itself? The use of locks is traditional but notoriously hard to get right. </p>
+<p class="calibre1">In Python, threads do not speed up CPU-bound tasks because of an</p>
+<p class="calibre1">implementation detail in the standard Python system called the  <i class="calibre4">Glob‐</i></p>
+<p class="calibre1"> <i class="calibre4">al Interpreter Lock</i> (GIL). This exists to avoid threading problems in</p>
+<p class="calibre1">the Python interpreter, and can actually make a multithreaded pro‐</p>
+<p class="calibre1">gram slower than its single-threaded counterpart, or even a multi-</p>
+<p class="calibre1">process version. </p>
+<p class="calibre1">So for Python, the recommendations are as follows:</p>
+<p class="calibre1">• Use threads for I/O bound problems</p>
+<p class="calibre1">• Use processes, networking, or events (discussed in the next section) for CPU-bound problems</p>
+<p class="calibre1"><b class="calibre3">Green Threads and gevent</b></p>
+<p class="calibre1">As you’ve seen, developers traditionally avoid slow spots in programs by running them in separate threads or processes. The Apache web server is an example of this design. </p>
+<p class="calibre1">One alternative is  <i class="calibre4">event-based</i> programming. An event-based program runs a central <i class="calibre4">event loop</i>, doles out any tasks, and repeats the loop. The nginx web server follows this design, and is generally faster than Apache. </p>
+<p class="calibre1">The gevent library is event-based and accomplishes a cool trick: you write normal imperative code, and it magically converts pieces to  <i class="calibre4">coroutines</i>. These are like generators that can communicate with one another and keep track of where they are. gevent</p>
+<p class="calibre1">modifies many of Python’s standard objects such as socket to use its mechanism instead of blocking. This does not work with Python add-in code that was written in C, as some database drivers are. </p>
+<p class="calibre1"><b class="calibre3">Concurrency  |  267</b></p>
+<p class="calibre1"><a id="p290"></a><img src="index-290_1.png" class="calibre2"/></p>
+<p class="calibre1">As of this writing, gevent was not completely ported to Python 3, so</p>
+<p class="calibre1">these code examples use the Python 2 tools pip2 and python2. </p>
+<p class="calibre1">You install gevent by using the Python 2 version of pip:</p>
+<p class="calibre1">$ <b class="calibre3">pip2 install gevent</b></p>
+<p class="calibre1">Here’s a varia<a href="http://www.gevent.org">tion of sample code at the gevent website</a>. You’ll see the socket module’s gethostbyname() function in the upcoming DNS section. This function is synchronous, so you wait (possibly many seconds) while it chases name servers around the world to look up that address. But you could use the gevent version to look up multiple sites independently. Save this as  <i class="calibre4">gevent_test.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">gevent</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">gevent</b> <b class="calibre3">import</b> socket</p>
+<p class="calibre1">hosts = ['www.crappytaxidermy.com', 'www.walterpottertaxidermy.com', </p>
+<p class="calibre1">'www.antique-taxidermy.com']</p>
+<p class="calibre1">jobs = [gevent.spawn(gevent.socket.gethostbyname, host) <b class="calibre3">for</b> host <b class="calibre3">in</b> hosts]</p>
+<p class="calibre1">gevent.joinall(jobs, timeout=5)</p>
+<p class="calibre1"><b class="calibre3">for</b> job <b class="calibre3">in</b> jobs:</p>
+<p class="calibre1"><b class="calibre3">print</b>(job.value)</p>
+<p class="calibre1">There’s a one-line for-loop in the preceding example. Each hostname is submitted in turn to a gethostbyname() call, but they can run asynchronously because it’s the gevent version of gethostbyname(). </p>
+<p class="calibre1">Run  <i class="calibre4">gevent_test.py</i> with Python 2 by typing the following (in bold):</p>
+<p class="calibre1">$ <b class="calibre3">python2 gevent_test.py</b></p>
+<p class="calibre1">66.6.44.4</p>
+<p class="calibre1">74.125.142.121</p>
+<p class="calibre1">78.136.12.50</p>
+<p class="calibre1">gevent.spawn() creates a  <i class="calibre4">greenlet</i> (also known sometimes as a  <i class="calibre4">green thread</i> or a  <i class="calibre4">microthread</i>) to execute each gevent.socket.gethostbyname(url). </p>
+<p class="calibre1">The difference from a normal thread is that it doesn’t block. If something occurred that would have blocked a normal thread, gevent switches control to one of the other greenlets. </p>
+<p class="calibre1">The gevent.joinall() method waits for all the spawned jobs to finish. Finally, we dump the IP addresses that we got for these hostnames. </p>
+<p class="calibre1">Instead of the gevent version of socket, you can use its evocatively named  <i class="calibre4">monkey-patching</i> functions. These modify standard modules such as socket to use greenlets rather than calling the gevent version of the module. This is useful when you want <b class="calibre3">268  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p291"></a><img src="index-291_1.png" class="calibre2"/></p>
+<p class="calibre1">gevent to be applied all the way down, even into code that you might not be able to access. </p>
+<p class="calibre1">At the top of your program, add the following call:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">gevent</b> <b class="calibre3">import</b> monkey</p>
+<p class="calibre1">monkey.patch_socket()</p>
+<p class="calibre1">This inserts the gevent socket everywhere the normal socket is called, anywhere in your program, even in the standard library. Again, this works only for Python code, not libraries written in C. </p>
+<p class="calibre1">Another function monkey-patches even more standard library modules:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">gevent</b> <b class="calibre3">import</b> monkey</p>
+<p class="calibre1">monkey.patch_all()</p>
+<p class="calibre1">Use this at the top of your program to get as many gevent speedups as possible. </p>
+<p class="calibre1">Save this program as  <i class="calibre4">gevent_monkey.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">gevent</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">gevent</b> <b class="calibre3">import</b> monkey; monkey.patch_all()</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">hosts = ['www.crappytaxidermy.com', 'www.walterpottertaxidermy.com', </p>
+<p class="calibre1">'www.antique-taxidermy.com']</p>
+<p class="calibre1">jobs = [gevent.spawn(socket.gethostbyname, host) <b class="calibre3">for</b> host <b class="calibre3">in</b> hosts]</p>
+<p class="calibre1">gevent.joinall(jobs, timeout=5)</p>
+<p class="calibre1"><b class="calibre3">for</b> job <b class="calibre3">in</b> jobs:</p>
+<p class="calibre1"><b class="calibre3">print</b>(job.value)</p>
+<p class="calibre1">Again, using Python 2, run the program:</p>
+<p class="calibre1">$ <b class="calibre3">python2 gevent_monkey.py</b></p>
+<p class="calibre1">66.6.44.4</p>
+<p class="calibre1">74.125.192.121</p>
+<p class="calibre1">78.136.12.50</p>
+<p class="calibre1">There are potential dangers when using gevent. As with any event-based system, each chunk of code that you execute should be relatively quick. Although it’s nonblocking, code that does a lot of work is still slow. </p>
+<p class="calibre1">The very idea of monkey-patching makes some people nervous. Yet, many large sites such as Pinterest use gevent to speed up their sites significantly. Like the fine print on a bottle of pills, use gevent as directed. </p>
+<p class="calibre1">Two other popular event-driven frameworks are <a href="http://www.tornadoweb.org">tornado </a>and <a href="http://gunicorn.org/">guni</a></p>
+<p class="calibre1"><a href="http://gunicorn.org/">corn</a>. They provide both the low-level event handling and a fast web server. They’re worth a look if you’d like to build a fast website without</p>
+<p class="calibre1">messing with a traditional web server such as Apache. </p>
+<p class="calibre1"><b class="calibre3">Concurrency  |  269</b></p>
+<p class="calibre1"><a id="p292"></a><b class="calibre3">twisted</b></p>
+<p class="calibre1"><a href="http://twistedmatrix.com/trac/">twisted </a>is an asynchronous, event-driven networking framework. You connect functions to events such as data received or connection closed, and those functions are called when those events occur. This is a  <i class="calibre4">cal back</i> design, and if you’ve written anything in JavaScript, it might seem familiar. If it’s new to you, it can seem backwards. For some developers, callback-based code becomes harder to manage as the application grows. </p>
+<p class="calibre1">Like gevent, twisted has not yet been ported to Python 3. We’ll use the Python 2 installer and interpreter for this section. Type the following to install it:</p>
+<p class="calibre1">$ <b class="calibre3">pip2 install twisted</b></p>
+<p class="calibre1">twisted is a large package, with support for many Internet protocols on top of TCP and UDP. To be short and simple, we’ll show a little knock-knock server and client, adapted</p>
+<p class="calibre1"><a href="http://bit.ly/twisted-ex">from twisted examples</a>. First, let’s look at the server,  <i class="calibre4">knock_server.py</i> (notice the Python 2 syntax for print()):</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">twisted.internet</b> <b class="calibre3">import</b> protocol, reactor</p>
+<p class="calibre1"><b class="calibre3">class</b> <b class="calibre3">Knock</b>(protocol.Protocol):</p>
+<p class="calibre1"><b class="calibre3">def</b> dataReceived(self, data):</p>
+<p class="calibre1"><b class="calibre3">print</b> 'Client:', data</p>
+<p class="calibre1"><b class="calibre3">if</b> data.startswith("Knock knock"):</p>
+<p class="calibre1">response = "Who's there?" </p>
+<p class="calibre1"><b class="calibre3">else</b>:</p>
+<p class="calibre1">response = data + " who?" </p>
+<p class="calibre1"><b class="calibre3">print</b> 'Server:', response</p>
+<p class="calibre1">self.transport.write(response)</p>
+<p class="calibre1"><b class="calibre3">class</b> <b class="calibre3">KnockFactory</b>(protocol.Factory):</p>
+<p class="calibre1"><b class="calibre3">def</b> buildProtocol(self, addr):</p>
+<p class="calibre1"><b class="calibre3">return</b> Knock()</p>
+<p class="calibre1">reactor.listenTCP(8000, KnockFactory())</p>
+<p class="calibre1">reactor.run()</p>
+<p class="calibre1">Now, let’s take a glance at its trusty companion,  <i class="calibre4">knock_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">twisted.internet</b> <b class="calibre3">import</b> reactor, protocol</p>
+<p class="calibre1"><b class="calibre3">class</b> <b class="calibre3">KnockClient</b>(protocol.Protocol):</p>
+<p class="calibre1"><b class="calibre3">def</b> connectionMade(self):</p>
+<p class="calibre1">self.transport.write("Knock knock")</p>
+<p class="calibre1"><b class="calibre3">def</b> dataReceived(self, data):</p>
+<p class="calibre1"><b class="calibre3">if</b> data.startswith("Who's there?"):</p>
+<p class="calibre1">response = "Disappearing client" </p>
+<p class="calibre1">self.transport.write(response)</p>
+<p class="calibre1"><b class="calibre3">else</b>:</p>
+<p class="calibre1">self.transport.loseConnection()</p>
+<p class="calibre1">reactor.stop()</p>
+<p class="calibre1"><b class="calibre3">270  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p293"></a><b class="calibre3">class</b> <b class="calibre3">KnockFactory</b>(protocol.ClientFactory):</p>
+<p class="calibre1">protocol = KnockClient</p>
+<p class="calibre1"><b class="calibre3">def</b> main():</p>
+<p class="calibre1">f = KnockFactory()</p>
+<p class="calibre1">reactor.connectTCP("localhost", 8000, f)</p>
+<p class="calibre1">reactor.run()</p>
+<p class="calibre1"><b class="calibre3">if</b> __name__ == '__main__':</p>
+<p class="calibre1">main()</p>
+<p class="calibre1">Start the server first:</p>
+<p class="calibre1">$ <b class="calibre3">python2 knock_server.py</b></p>
+<p class="calibre1">Then start the client:</p>
+<p class="calibre1">$ <b class="calibre3">python2 knock_client.py</b></p>
+<p class="calibre1">The server and client exchange messages, and the server prints the conversation: Client: Knock knock</p>
+<p class="calibre1">Server: Who's there? </p>
+<p class="calibre1">Client: Disappearing client</p>
+<p class="calibre1">Server: Disappearing client who? </p>
+<p class="calibre1">Our trickster client then ends, keeping the server waiting for the punch line. </p>
+<p class="calibre1">If you’d like to enter the twisted passages, try some of the other examples from its documentation. </p>
+<p class="calibre1"><b class="calibre3">asyncio</b></p>
+<p class="calibre1">Recently, Guido van Rossum (remember him?) became involved with the Python con‐</p>
+<p class="calibre1">currency issue. Many packages had their own event loop, and each event loop kind of likes to be the only one. How could he reconcile mechanisms such as callbacks, greenlets, and others? After many discussions and visits, he proposed <a href="http://bit.ly/pep-3156">Asynchronous IO Support</a></p>
+<p class="calibre1"><a href="http://bit.ly/pep-3156">Rebooted: the “asyncio” Module, code-named </a>Tulip. This first appeared in Python 3.4</p>
+<p class="calibre1">as the asyncio module. For now, it offers a common event loop that could be compatible with twisted, gevent, and other asynchronous methods. The goal is to provide a standard, clean, well-performing asynchronous API. Watch it expand in future releases of Python. </p>
+<p class="calibre1"><b class="calibre3">Redis</b></p>
+<p class="calibre1">Our earlier dishwashing code examples, using processes or threads, were run on a single machine. Let’s take another approach to queues that can run on a single machine or across a network. Even with multiple singing processes and dancing threads, sometimes <b class="calibre3">Concurrency  |  271</b></p>
+<p class="calibre1"><a id="p294"></a>one machine isn’t enough, You can treat this section as a bridge between single-box (one machine) and multiple-box concurrency. </p>
+<p class="calibre1">To try the examples in this section, you’ll need a Redis server and its Python module. </p>
+<p class="calibre1">You can see where to get them in <a href="index_split_003.html#p228">“Redis” on page 206</a>. In that chapter, Redis’s role is that of a database. Here, we’re featuring its concurrency personality. </p>
+<p class="calibre1">A quick way to make a queue is with a Redis list. A Redis server runs on one machine; this can be the same one as its clients, or another that the clients can access through a network. In either case, clients talk to the server via TCP, so they’re networking. One or more provider clients pushes messages onto one end of the list. One or more client workers watches this list with a  <i class="calibre4">blocking pop</i> operation. If the list is empty, they all just sit around playing cards. As soon as a message arrives, the first eager worker gets it. </p>
+<p class="calibre1">Like our earlier process- and thread-based examples,  <i class="calibre4">redis_washer.py</i> generates a sequence of dishes:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1"><b class="calibre3">print</b>('Washer is starting')</p>
+<p class="calibre1">dishes = ['salad', 'bread', 'entree', 'dessert']</p>
+<p class="calibre1"><b class="calibre3">for</b> dish <b class="calibre3">in</b> dishes:</p>
+<p class="calibre1">msg = dish.encode('utf-8')</p>
+<p class="calibre1">conn.rpush('dishes', msg)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Washed', num)</p>
+<p class="calibre1">conn.rpush('dishes', 'quit')</p>
+<p class="calibre1"><b class="calibre3">print</b>('Washer is done')</p>
+<p class="calibre1">The loop generates four messages containing a dish name, followed by a final message that says “quit.” It appends each message to a list called dishes in the Redis server, similar to appending to a Python list. </p>
+<p class="calibre1">And as soon as the first dish is ready,  <i class="calibre4">redis_dryer.py</i> does its work:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1"><b class="calibre3">print</b>('Dryer is starting')</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">msg = conn.blpop('dishes')</p>
+<p class="calibre1"><b class="calibre3">if</b> <b class="calibre3">not</b> msg:</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1">val = msg[1].decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">if</b> val == 'quit':</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1"><b class="calibre3">print</b>('Dried', val)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Dishes are dried')</p>
+<p class="calibre1">This code waits for messages whose first token is “dishes” and prints that each one is dried. It obeys the  <i class="calibre4">quit</i> message by ending the loop. </p>
+<p class="calibre1"><b class="calibre3">272  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p295"></a>Start the dryer, and then the washer. Using the &amp; at the end puts the first program in the <i class="calibre4">background</i>; it keeps running, but doesn’t listen to the keyboard anymore. This works on Linux, OS X, and Windows, although you might see different output on the next line. In this case (OS X), it’s some information about the background dryer process. </p>
+<p class="calibre1">Then, we start the washer process normally (in the  <i class="calibre4">foreground</i>). You’ll see the mingled output of the two processes:</p>
+<p class="calibre1">$ <b class="calibre3">python redis_dryer.py &amp; </b></p>
+<p class="calibre1">[2] 81691</p>
+<p class="calibre1">Dryer <b class="calibre3">is</b> starting</p>
+<p class="calibre1">$ <b class="calibre3">python redis_washer.py</b></p>
+<p class="calibre1">Washer <b class="calibre3">is</b> starting</p>
+<p class="calibre1">Washed salad</p>
+<p class="calibre1">Dried salad</p>
+<p class="calibre1">Washed bread</p>
+<p class="calibre1">Dried bread</p>
+<p class="calibre1">Washed entree</p>
+<p class="calibre1">Dried entree</p>
+<p class="calibre1">Washed dessert</p>
+<p class="calibre1">Washer <b class="calibre3">is</b> done</p>
+<p class="calibre1">Dried dessert</p>
+<p class="calibre1">Dishes are dried</p>
+<p class="calibre1">[2]+  Done                    python redis_dryer.py</p>
+<p class="calibre1">As soon as dish IDs started arriving at Redis from the washer process, our hard-working dryer process started pulling them back out. Each dish ID was a number, except the final  <i class="calibre4">sentinel</i> value, the string 'quit'. When the dryer process read that quit dish ID, it quit, and some more background process information printed to the terminal (also system-dependent). You can use a sentinel (an otherwise invalid value) to indicate something special from the data stream itself—in this case, that we’re done. Otherwise, we’d need to add a lot more program logic, such as the following:</p>
+<p class="calibre1">• Agreeing ahead of time on some maximum dish number, which would kind of be</p>
+<p class="calibre1">a sentinel anyway. </p>
+<p class="calibre1">• Doing some special  <i class="calibre4">out-of-band</i> (not in the data stream) interprocess</p>
+<p class="calibre1">communication. </p>
+<p class="calibre1">• Timing out after some interval with no new data. </p>
+<p class="calibre1">Let’s make a few last changes:</p>
+<p class="calibre1">• Create multiple dryer processes. </p>
+<p class="calibre1">• Add a timeout to each dryer rather than looking for a sentinel. </p>
+<p class="calibre1">The new  <i class="calibre4">redis_dryer2.py</i>:</p>
+<p class="calibre1"><b class="calibre3">def</b> dryer():</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1"><b class="calibre3">Concurrency  |  273</b></p>
+<p class="calibre1"><a id="p296"></a>    <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1">pid = os.getpid()</p>
+<p class="calibre1">timeout = 20</p>
+<p class="calibre1"><b class="calibre3">print</b>('Dryer process %s is starting' % pid)</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">msg = conn.blpop('dishes', timeout)</p>
+<p class="calibre1"><b class="calibre3">if</b> <b class="calibre3">not</b> msg:</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1">val = msg[1].decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">if</b> val == 'quit':</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1"><b class="calibre3">print</b>('%s: dried %s' % (pid, val))</p>
+<p class="calibre1">time.sleep(0.1)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Dryer process %s is done' % pid)</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">multiprocessing</b></p>
+<p class="calibre1">DRYERS=3</p>
+<p class="calibre1"><b class="calibre3">for</b> num <b class="calibre3">in</b> range(DRYERS):</p>
+<p class="calibre1">p = multiprocessing.Process(target=dryer)</p>
+<p class="calibre1">p.start()</p>
+<p class="calibre1">Start the dryer processes in the background, and then the washer process in the foreground:</p>
+<p class="calibre1">$ <b class="calibre3">python redis_dryer2.py &amp; </b></p>
+<p class="calibre1">Dryer process 44447 <b class="calibre3">is</b> starting</p>
+<p class="calibre1">Dryer process 44448 <b class="calibre3">is</b> starting</p>
+<p class="calibre1">Dryer process 44446 <b class="calibre3">is</b> starting</p>
+<p class="calibre1">$ <b class="calibre3">python redis_washer.py</b></p>
+<p class="calibre1">Washer <b class="calibre3">is</b> starting</p>
+<p class="calibre1">Washed salad</p>
+<p class="calibre1">44447: dried salad</p>
+<p class="calibre1">Washed bread</p>
+<p class="calibre1">44448: dried bread</p>
+<p class="calibre1">Washed entree</p>
+<p class="calibre1">44446: dried entree</p>
+<p class="calibre1">Washed dessert</p>
+<p class="calibre1">Washer <b class="calibre3">is</b> done</p>
+<p class="calibre1">44447: dried dessert</p>
+<p class="calibre1">One dryer process reads the quit ID and quits:</p>
+<p class="calibre1">Dryer process 44448 <b class="calibre3">is</b> done</p>
+<p class="calibre1">After 20 seconds, the other dryer processes get a return value of None from their blpop calls, indicating that they’ve timed out. They say their last words and exit:</p>
+<p class="calibre1">Dryer process 44447 <b class="calibre3">is</b> done</p>
+<p class="calibre1">Dryer process 44446 <b class="calibre3">is</b> done</p>
+<p class="calibre1">After the last dryer subprocess quits, the main dryer program ends:</p>
+<p class="calibre1"><b class="calibre3">274  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p297"></a>[1]+  Done                    python redis_dryer2.py</p>
+<p class="calibre1"><b class="calibre3">Beyond Queues</b></p>
+<p class="calibre1">With more moving parts, there are more possibilities for our lovely assembly lines to be disrupted. If we need to wash the dishes from a banquet, do we have enough workers? </p>
+<p class="calibre1">What if the dryers get drunk? What if the sink clogs? Worries, worries! </p>
+<p class="calibre1">How will you cope with it all? Fortunately, there are some techniques available that you can apply. They include the following:</p>
+<p class="calibre1"> <i class="calibre4">Fire and forget</i></p>
+<p class="calibre1">Just pass things on and don’t worry about the consequences, even if no one is there. </p>
+<p class="calibre1">That’s the dishes-on-the-floor approach. </p>
+<p class="calibre1"> <i class="calibre4">Request-reply</i></p>
+<p class="calibre1">The washer receives an acknowledgement from the dryer, and the dryer from the</p>
+<p class="calibre1">put-away-er, for each dish in the pipeline. </p>
+<p class="calibre1"> <i class="calibre4">Back pressure or throttling</i></p>
+<p class="calibre1">This technique directs a fast worker to take it easy if someone downstream can’t keep up. </p>
+<p class="calibre1">In real systems, you need to be careful that workers are keeping up with the demand; otherwise, you hear the dishes hitting the floor. You might add new tasks to a  <i class="calibre4">pending</i> list, while some worker process pops the latest message and adds it to a  <i class="calibre4">working</i> list. </p>
+<p class="calibre1">When the message is done, it’s removed from the working list and added to a  <i class="calibre4">completed</i> list. This lets you know what tasks have failed or are taking too long. You can do this with Redis yourself, or use a system that someone else has already written and tested. </p>
+<p class="calibre1">Some Python-based queue packages that add this extra level of management—some of which use Redis—include:</p>
+<p class="calibre1"><a href="http://www.celeryproject.org">celery</a></p>
+<p class="calibre1">This particular package is well worth a look. It can execute distributed tasks synchronously or asynchronously, using the methods we’ve discussed: multiprocess</p>
+<p class="calibre1">ing, gevent, and others. </p>
+<p class="calibre1"><a href="https://github.com/andyet/thoonk.py">thoonk</a></p>
+<p class="calibre1">This package builds on Redis to provide job queues and  <i class="calibre4">pub-sub</i> (coming in the next section). </p>
+<p class="calibre1"><a href="http://python-rq.org/"> <i class="calibre4">rq </i></a>This is a Python library for job queues, also based on Redis. </p>
+<p class="calibre1"><a href="http://queues.io/"> <i class="calibre4">Queues</i></a></p>
+<p class="calibre1">This site offers a discussion of queuing software, Python-based and otherwise. </p>
+<p class="calibre1"><b class="calibre3">Concurrency  |  275</b></p>
+<p class="calibre1"><a id="p298"></a><b class="calibre3">Networks</b></p>
+<p class="calibre1">In our discussion of concurrency, we talked mostly about time: single-machine solutions (processes, threads, green threads). We also briefly touched upon some solutions that can span networks (Redis, ZeroMQ). Now, we’ll look at networking in its own right, distributing computing across space. </p>
+<p class="calibre1"><b class="calibre3">Patterns</b></p>
+<p class="calibre1">You can build networking applications from some basic patterns. </p>
+<p class="calibre1">The most common pattern is  <i class="calibre4">request</i>- <i class="calibre4">reply</i>, also known as  <i class="calibre4">client</i>- <i class="calibre4">server</i>. This pattern is synchronous: the client waits until the server responds. You’ve seen many examples of request-reply in this book. Your web browser is also a client, making an HTTP request to a web server, which returns a reply. </p>
+<p class="calibre1">Another common pattern is  <i class="calibre4">push</i>, or  <i class="calibre4">fanout</i>: you send data to any available worker in a pool of processes. An example is a web server behind a load balancer. </p>
+<p class="calibre1">The opposite of push is  <i class="calibre4">pul </i>, or  <i class="calibre4">fanin</i>: you accept data from one or more sources. An example would be a logger that takes text messages from multiple processes and writes them to a single log file. </p>
+<p class="calibre1">One pattern is similar to radio or television broadcasting:  <i class="calibre4">publish</i>- <i class="calibre4">subscribe</i>, or  <i class="calibre4">pub</i>- <i class="calibre4">sub</i>. </p>
+<p class="calibre1">With this pattern, a publisher sends out data. In a simple pub-sub system, all subscribers would receive a copy. More often, subscribers can indicate that they’re interested only in certain types of data (often called a  <i class="calibre4">topic</i>), and the publisher will send just those. So, unlike the push pattern, more than one subscriber might receive a given piece of data. </p>
+<p class="calibre1">If there’s no subscriber for a topic, the data is ignored. </p>
+<p class="calibre1"><b class="calibre3">The Publish-Subscribe Model</b></p>
+<p class="calibre1">Publish-subscribe is not a queue but a broadcast. One or more processes publish messages. Each subscriber process indicates what type of messages it would like to receive. </p>
+<p class="calibre1">A copy of each message is sent to each subscriber that matched its type. Thus, a given message might be processed once, more than once, or not at all. Each publisher is just broadcasting and doesn’t know who—if anyone—is listening. </p>
+<p class="calibre1"><b class="calibre3">Redis</b></p>
+<p class="calibre1">You can build a quick pub-sub system by using Redis. The publisher emits messages with a topic and a value, and subscribers say which topics they want to receive. </p>
+<p class="calibre1">Here’s the publisher,  <i class="calibre4">redis_pub.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1"><b class="calibre3">276  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p299"></a>conn = redis.Redis()</p>
+<p class="calibre1">cats = ['siamese', 'persian', 'maine coon', 'norwegian forest']</p>
+<p class="calibre1">hats = ['stovepipe', 'bowler', 'tam-o-shanter', 'fedora']</p>
+<p class="calibre1"><b class="calibre3">for</b> msg <b class="calibre3">in</b> range(10):</p>
+<p class="calibre1">cat = random.choice(cats)</p>
+<p class="calibre1">hat = random.choice(hats)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Publish: %s wears a %s' % (cat, hat))</p>
+<p class="calibre1">conn.publish(cat, hat)</p>
+<p class="calibre1">Each topic is a breed of cat, and the accompanying message is a type of hat. </p>
+<p class="calibre1">Here’s a single subscriber,  <i class="calibre4">redis_sub.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1">topics = ['maine coon', 'persian']</p>
+<p class="calibre1">sub = conn.pubsub()</p>
+<p class="calibre1">sub.subscribe(topics)</p>
+<p class="calibre1"><b class="calibre3">for</b> msg <b class="calibre3">in</b> sub.listen():</p>
+<p class="calibre1"><b class="calibre3">if</b> msg['type'] == 'message':</p>
+<p class="calibre1">cat = msg['channel']</p>
+<p class="calibre1">hat = msg['data']</p>
+<p class="calibre1"><b class="calibre3">print</b>('Subscribe: %s wears a %s' % (cat, hat))</p>
+<p class="calibre1">The subscriber just shown wants all messages for cat types 'maine coon' and</p>
+<p class="calibre1">'persian', and no others. The listen() method returns a dictionary. If its type is</p>
+<p class="calibre1">'message', it was sent by the publisher and matches our criteria. The 'channel' key is the topic (cat), and the 'data' key contains the message (hat). </p>
+<p class="calibre1">If you start the publisher first and no one is listening, it’s like a mime falling in the forest (does he make a sound?), so start the subscriber first:</p>
+<p class="calibre1">$ <b class="calibre3">python redis_sub.py</b></p>
+<p class="calibre1">Next, start the publisher. It will send 10 messages, and then quit:</p>
+<p class="calibre1">$ <b class="calibre3">python redis_pub.py</b></p>
+<p class="calibre1">Publish: maine coon wears a stovepipe</p>
+<p class="calibre1">Publish: norwegian forest wears a stovepipe</p>
+<p class="calibre1">Publish: norwegian forest wears a tam-o-shanter</p>
+<p class="calibre1">Publish: maine coon wears a bowler</p>
+<p class="calibre1">Publish: siamese wears a stovepipe</p>
+<p class="calibre1">Publish: norwegian forest wears a tam-o-shanter</p>
+<p class="calibre1">Publish: maine coon wears a bowler</p>
+<p class="calibre1">Publish: persian wears a bowler</p>
+<p class="calibre1">Publish: norwegian forest wears a bowler</p>
+<p class="calibre1">Publish: maine coon wears a stovepipe</p>
+<p class="calibre1">The subscriber cares about only two types of cat:</p>
+<p class="calibre1">$ <b class="calibre3">python redis_sub.py</b></p>
+<p class="calibre1">Subscribe: maine coon wears a stovepipe</p>
+<p class="calibre1"><b class="calibre3">Networks  |  277</b></p>
+<p class="calibre1"><a id="p300"></a>Subscribe: maine coon wears a bowler</p>
+<p class="calibre1">Subscribe: maine coon wears a bowler</p>
+<p class="calibre1">Subscribe: persian wears a bowler</p>
+<p class="calibre1">Subscribe: maine coon wears a stovepipe</p>
+<p class="calibre1">We didn’t tell the subscriber to quit, so it’s still waiting for messages. If you restart the publisher, the subscriber will grab a few more messages and print them. </p>
+<p class="calibre1">You can have as many subscribers (and publishers) as you want. If there’s no subscriber for a message, it disappears from the Redis server. However, if there are subscribers, the messages stay in the server until all subscribers have retrieved them. </p>
+<p class="calibre1"><b class="calibre3">ZeroMQ</b></p>
+<p class="calibre1">Remember those ZeroMQ PUB and SUB sockets from a few pages ago? This is what they’re for. ZeroMQ has no central server, so each publisher writes to all subscribers. Let’s rewrite the cat-hat pub-sub for ZeroMQ. The publisher,  <i class="calibre4">zmq_pub.py</i>, looks like this: <b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">time</b></p>
+<p class="calibre1">host = '*' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">ctx = zmq.Context()</p>
+<p class="calibre1">pub = ctx.socket(zmq.PUB)</p>
+<p class="calibre1">pub.bind('tcp://%s:%s' % (host, port))</p>
+<p class="calibre1">cats = ['siamese', 'persian', 'maine coon', 'norwegian forest']</p>
+<p class="calibre1">hats = ['stovepipe', 'bowler', 'tam-o-shanter', 'fedora']</p>
+<p class="calibre1">time.sleep(1)</p>
+<p class="calibre1"><b class="calibre3">for</b> msg <b class="calibre3">in</b> range(10):</p>
+<p class="calibre1">cat = random.choice(cats)</p>
+<p class="calibre1">cat_bytes = cat.encode('utf-8')</p>
+<p class="calibre1">hat = random.choice(hats)</p>
+<p class="calibre1">hat_bytes = hat.encode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">print</b>('Publish: %s wears a %s' % (cat, hat))</p>
+<p class="calibre1">pub.send_multipart([cat_bytes, hat_bytes])</p>
+<p class="calibre1">Notice how this code uses UTF-8 encoding for the topic and value strings. </p>
+<p class="calibre1">The file for the subscriber is  <i class="calibre4">zmq_sub.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">ctx = zmq.Context()</p>
+<p class="calibre1">sub = ctx.socket(zmq.SUB)</p>
+<p class="calibre1">sub.connect('tcp://%s:%s' % (host, port))</p>
+<p class="calibre1">topics = ['maine coon', 'persian']</p>
+<p class="calibre1"><b class="calibre3">for</b> topic <b class="calibre3">in</b> topics:</p>
+<p class="calibre1">sub.setsockopt(zmq.SUBSCRIBE, topic.encode('utf-8'))</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">cat_bytes, hat_bytes = sub.recv_multipart()</p>
+<p class="calibre1">cat = cat_bytes.decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">278  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p301"></a><img src="index-301_1.png" class="calibre2"/></p>
+<p class="calibre1">hat = hat_bytes.decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">print</b>('Subscribe: %s wears a %s' % (cat, hat))</p>
+<p class="calibre1">In this code, we subscribe to two different byte values: the two strings in topics, encoded as UTF-8. </p>
+<p class="calibre1">It seems a little backward, but if you want  <i class="calibre4">al </i> topics, you need to</p>
+<p class="calibre1">subscribe to the empty bytestring b''; if you don’t, you’ll get nothing. </p>
+<p class="calibre1">Notice that we call send_multipart() in the publisher and recv_multipart() in the subscriber. This makes it possible for us to send multipart messages, and use the first part as the topic. We could also send the topic and message as a single string or bytestring, but it seems cleaner to keep cats and hats separate. </p>
+<p class="calibre1">Start the subscriber:</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_sub.py</b></p>
+<p class="calibre1">Start the publisher. It immediately sends 10 messages, and then quits:</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_pub.py</b></p>
+<p class="calibre1">Publish: norwegian forest wears a stovepipe</p>
+<p class="calibre1">Publish: siamese wears a bowler</p>
+<p class="calibre1">Publish: persian wears a stovepipe</p>
+<p class="calibre1">Publish: norwegian forest wears a fedora</p>
+<p class="calibre1">Publish: maine coon wears a tam-o-shanter</p>
+<p class="calibre1">Publish: maine coon wears a stovepipe</p>
+<p class="calibre1">Publish: persian wears a stovepipe</p>
+<p class="calibre1">Publish: norwegian forest wears a fedora</p>
+<p class="calibre1">Publish: norwegian forest wears a bowler</p>
+<p class="calibre1">Publish: maine coon wears a bowler</p>
+<p class="calibre1">The subscriber prints what it requested and received:</p>
+<p class="calibre1">Subscribe: persian wears a stovepipe</p>
+<p class="calibre1">Subscribe: maine coon wears a tam-o-shanter</p>
+<p class="calibre1">Subscribe: maine coon wears a stovepipe</p>
+<p class="calibre1">Subscribe: persian wears a stovepipe</p>
+<p class="calibre1">Subscribe: maine coon wears a bowler</p>
+<p class="calibre1"><b class="calibre3">Other Pub-sub Tools</b></p>
+<p class="calibre1">You might like to explore some of these other Python pub-sub links:</p>
+<p class="calibre1"> <i class="calibre4">RabbitMQ</i></p>
+<p class="calibre1">This is a well-known messaging broker, and pika<a href="http://pika.readthedocs.org/"> is a Python API for it. See the</a></p>
+<p class="calibre1"><a href="http://pika.readthedocs.org/">pika documentation and a </a><a href="http://bit.ly/pub-sub-tut">pub-sub tutorial</a>. </p>
+<p class="calibre1"><b class="calibre3">Networks  |  279</b></p>
+<p class="calibre1"><a id="p302"></a>pypi.python.org</p>
+<p class="calibre1">Go to the upper-right corner of the search window and type pubsub to find Python</p>
+<p class="calibre1"><a href="http://pubsub.sourceforge.net/">packages like pypubsub</a>. </p>
+<p class="calibre1">pubsubhubbub</p>
+<p class="calibre1"><a href="https://code.google.com/p/pubsubhubbub/">This mellifluous protocol</a> enables subscribers to register callbacks with publishers. </p>
+<p class="calibre1"><b class="calibre3">TCP/IP</b></p>
+<p class="calibre1">We’ve been walking through the networking house, taking for granted that whatever’s in the basement works correctly. Now, let’s actually visit the basement and look at the wires and pipes that keep everything running above ground. </p>
+<p class="calibre1">The Internet is based on rules about how to make connections, exchange data, terminate connections, handle timeouts, and so on. These are called  <i class="calibre4">protocols</i>, and they are arranged in  <i class="calibre4">layers</i>. The purpose of layers is to allow innovation and alternative ways of doing things; you can do anything you want on one layer as long as you follow the conventions in dealing with the layers above and below you. </p>
+<p class="calibre1">The very lowest layer governs aspects such as electrical signals; each higher layer builds on those below. In the middle, more or less, is the IP (Internet Protocol) layer, which specifies how network locations are addressed and how  <i class="calibre4">packets</i> (chunks) of data flow. </p>
+<p class="calibre1">In the layer above that, two protocols describe how to move bytes between locations: <i class="calibre4">UDP (User Datagram Protocol)</i></p>
+<p class="calibre1">This is used for short exchanges. A  <i class="calibre4">datagram</i> is a tiny message sent in a single burst, like a note on a postcard. </p>
+<p class="calibre1"> <i class="calibre4">TCP (Transmission Control Protocol)</i></p>
+<p class="calibre1">This protocol is used for longer-lived connections. It sends  <i class="calibre4">streams</i> of bytes and ensures that they arrive in order without duplication. </p>
+<p class="calibre1">UDP messages are not acknowledged, so you’re never sure if they arrive at their destination. If you wanted to tell a joke over UDP:</p>
+<p class="calibre1">Here's a UDP joke. Get it? </p>
+<p class="calibre1">TCP sets up a secret handshake between sender and receiver to ensure a good connection. A TCP joke would start like this:</p>
+<p class="calibre1">Do you want to hear a TCP joke? </p>
+<p class="calibre1">Yes, I want to hear a TCP joke. </p>
+<p class="calibre1">Okay, I'll tell you a TCP joke. </p>
+<p class="calibre1">Okay, I'll hear a TCP joke. </p>
+<p class="calibre1">Okay, I'll send you a TCP joke now. </p>
+<p class="calibre1">Okay, I'll receive the TCP joke now. </p>
+<p class="calibre1">... (<b class="calibre3">and</b> so on)</p>
+<p class="calibre1"><b class="calibre3">280  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p303"></a>Your local machine always has the IP address 127.0.0.1 and the name localhost. You might see this called the  <i class="calibre4">loopback interface</i>. If it’s connected to the Internet, your machine will also have a  <i class="calibre4">public</i> IP. If you’re just using a home computer, it’s behind equipment such as a cable modem or router. You can run Internet protocols even between processes on the same machine. </p>
+<p class="calibre1">Most of the Internet with which we interact—the Web, database servers, and so on—is based on the TCP protocol running atop the IP protocol; for brevity, TCP/IP. Let’s first look at some basic Internet services. After that, we’ll explore general networking patterns. </p>
+<p class="calibre1"><b class="calibre3">Sockets</b></p>
+<p class="calibre1">We’ve saved this topic until now because you don’t need to know all the low-level details to use the higher levels of the Internet. But if you like to know how things work, this is for you. </p>
+<p class="calibre1">The lowest level of network programming uses a  <i class="calibre4">socket</i>, borrowed from the C language and the Unix operating system. Socket-level coding is tedious. You’ll have more fun using something like ZeroMQ, but it’s useful to see what lies beneath. For instance, messages about sockets often turn up when networking errors take place. </p>
+<p class="calibre1">Let’s write a very simple client-server exchange. The client sends a string in a UDP</p>
+<p class="calibre1">datagram to a server, and the server returns a packet of data containing a string. The server needs to listen at a particular address and port—like a post office and a post office box. The client needs to know these two values to deliver its message, and receive any reply. </p>
+<p class="calibre1">In the following client and server code, address is a tuple of ( <i class="calibre4">address</i>,  <i class="calibre4">port</i>). The address is a string, which can be a name or an  <i class="calibre4">IP address</i>. When your programs are just talking to one another on the same machine, you can use the name 'localhost' or the equivalent address '127.0.0.1'. </p>
+<p class="calibre1">First, let’s send a little data from one process to another and return a little data back to the originator. The first program is the client and the second is the server. In each program, we’ll print the time and open a socket. The server will listen for connections to its socket, and the client will write to its socket, which transmits a message to the server. </p>
+<p class="calibre1">Here’s the first program,  <i class="calibre4">udp_server.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">server_address = ('localhost', 6789)</p>
+<p class="calibre1">max_size = 4096</p>
+<p class="calibre1"><b class="calibre3">Networks  |  281</b></p>
+<p class="calibre1"><a id="p304"></a><b class="calibre3">print</b>('Starting the server at', datetime.now())</p>
+<p class="calibre1"><b class="calibre3">print</b>('Waiting for a client to call.')</p>
+<p class="calibre1">server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)</p>
+<p class="calibre1">server.bind(server_address)</p>
+<p class="calibre1">data, client = server.recvfrom(max_size)</p>
+<p class="calibre1"><b class="calibre3">print</b>('At', datetime.now(), client, 'said', data)</p>
+<p class="calibre1">server.sendto(b'Are you talking to me?', client)</p>
+<p class="calibre1">server.close()</p>
+<p class="calibre1">The server has to set up networking through two methods imported from the socket package. The first method, socket.socket, creates a socket, and the second, bind,  <i class="calibre4">binds</i> to it (listens to any data arriving at that IP address and port). AF_INET means we’ll create an Internet (IP) socket. (There’s another type for  <i class="calibre4">Unix domain sockets</i>, but those work only on the local machine.) SOCK_DGRAM means we’ll send and receive datagrams—in other words, we’ll use UDP. </p>
+<p class="calibre1">At this point, the server sits and waits for a datagram to come in (recvfrom). When one arrives, the server wakes up and gets both the data and information about the client. </p>
+<p class="calibre1">The client variable contains the address and port combination needed to reach the client. The server ends by sending a reply and closing its connection. </p>
+<p class="calibre1">Let’s take a look at  <i class="calibre4">udp_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">server_address = ('localhost', 6789)</p>
+<p class="calibre1">max_size = 4096</p>
+<p class="calibre1"><b class="calibre3">print</b>('Starting the client at', datetime.now())</p>
+<p class="calibre1">client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)</p>
+<p class="calibre1">client.sendto(b'Hey!', server_address)</p>
+<p class="calibre1">data, server = client.recvfrom(max_size)</p>
+<p class="calibre1"><b class="calibre3">print</b>('At', datetime.now(), server, 'said', data)</p>
+<p class="calibre1">client.close()</p>
+<p class="calibre1">The client has most of the same methods as the server (with the exception of bind()). </p>
+<p class="calibre1">The client sends and then receives, whereas the server receives first. </p>
+<p class="calibre1">Start the server first, in its own window. It will print its greeting and then wait with an eerie calm until a client sends it some data:</p>
+<p class="calibre1">$ <b class="calibre3">python udp_server.py</b></p>
+<p class="calibre1">Starting the server at 2014-02-05 21:17:41.945649</p>
+<p class="calibre1">Waiting <b class="calibre3">for</b> a client to call. </p>
+<p class="calibre1">Next, start the client in another window. It will print its greeting, send data to the server, print the reply, and then exit:</p>
+<p class="calibre1"><b class="calibre3">282  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p305"></a><img src="index-305_1.png" class="calibre2"/></p>
+<p class="calibre1">$ <b class="calibre3">python udp_client.py</b></p>
+<p class="calibre1">Starting the client at 2014-02-05 21:24:56.509682</p>
+<p class="calibre1">At 2014-02-05 21:24:56.518670 ('127.0.0.1', 6789) said b'Are you talking to me?' </p>
+<p class="calibre1">Finally, the server will print something like this, and then exit:</p>
+<p class="calibre1">At 2014-02-05 21:24:56.518473 ('127.0.0.1', 56267) said b'Hey!' </p>
+<p class="calibre1">The client needed to know the server’s address and port number but didn’t need to specify a port number for itself. That was automatically assigned by the system—in this case, it was 56267. </p>
+<p class="calibre1">UDP sends data in single chunks. It does not guarantee delivery. If</p>
+<p class="calibre1">you send multiple messages via UDP, they can arrive out of order, or</p>
+<p class="calibre1">not at all. It’s fast, light, connectionless, and unreliable. </p>
+<p class="calibre1">Which brings us to TCP (Transmission Control Protocol). TCP is used for longer-lived connections, such as the Web. TCP delivers data in the order in which you send it. If there were any problems, it tries to send it again. Let’s shoot a few packets from client to server and back with TCP. </p>
+<p class="calibre1"> <i class="calibre4">tcp_client.py</i> acts like the previous UDP client, sending only one string to the server, but there are small differences in the socket calls, illustrated here:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">address = ('localhost', 6789)</p>
+<p class="calibre1">max_size = 1000</p>
+<p class="calibre1"><b class="calibre3">print</b>('Starting the client at', datetime.now())</p>
+<p class="calibre1">client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)</p>
+<p class="calibre1">client.connect(address)</p>
+<p class="calibre1">client.sendall(b'Hey!')</p>
+<p class="calibre1">data = client.recv(max_size)</p>
+<p class="calibre1"><b class="calibre3">print</b>('At', datetime.now(), 'someone replied', data)</p>
+<p class="calibre1">client.close()</p>
+<p class="calibre1">We’ve replaced SOCK_DGRAM with SOCK_STREAM to get the streaming protocol, TCP. We also added a connect() call to set up the stream. We didn’t need that for UDP because each datagram was on its own in the wild, wooly Internet. </p>
+<p class="calibre1"> <i class="calibre4">tcp_server.py</i> also differs from its UDP cousin:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">address = ('localhost', 6789)</p>
+<p class="calibre1">max_size = 1000</p>
+<p class="calibre1"><b class="calibre3">Networks  |  283</b></p>
+<p class="calibre1"><a id="p306"></a><b class="calibre3">print</b>('Starting the server at', datetime.now())</p>
+<p class="calibre1"><b class="calibre3">print</b>('Waiting for a client to call.')</p>
+<p class="calibre1">server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)</p>
+<p class="calibre1">server.bind(address)</p>
+<p class="calibre1">server.listen(5)</p>
+<p class="calibre1">client, addr = server.accept()</p>
+<p class="calibre1">data = client.recv(max_size)</p>
+<p class="calibre1"><b class="calibre3">print</b>('At', datetime.now(), client, 'said', data)</p>
+<p class="calibre1">client.sendall(b'Are you talking to me?')</p>
+<p class="calibre1">client.close()</p>
+<p class="calibre1">server.close()</p>
+<p class="calibre1">server.listen(5) is configured to queue up to five client connections before refusing new ones. server.accept() gets the first available message as it arrives. The cli ent.recv(1000) sets a maximum acceptable message length of 1,000 bytes. </p>
+<p class="calibre1">As you did earlier, start the server and then the client, and watch the fun. First, the server:</p>
+<p class="calibre1">$ <b class="calibre3">python tcp_server.py</b></p>
+<p class="calibre1">Starting the server at 2014-02-06 22:45:13.306971</p>
+<p class="calibre1">Waiting <b class="calibre3">for</b> a client to call. </p>
+<p class="calibre1">At 2014-02-06 22:45:16.048865 &lt;socket.socket object, fd=6, family=2, type=1, </p>
+<p class="calibre1">proto=0&gt; said b'Hey!' </p>
+<p class="calibre1">Now, start the client. It will send its message to the server, receive a response, and then exit:</p>
+<p class="calibre1">$ <b class="calibre3">python tcp_client.py</b></p>
+<p class="calibre1">Starting the client at 2014-02-06 22:45:16.038642</p>
+<p class="calibre1">At 2014-02-06 22:45:16.049078 someone replied b'Are you talking to me?' </p>
+<p class="calibre1">The server collects the message, prints it, responds, and then quits:</p>
+<p class="calibre1">At 2014-02-06 22:45:16.048865 &lt;socket.socket object, fd=6, family=2, type=1, </p>
+<p class="calibre1">proto=0&gt; said b'Hey!' </p>
+<p class="calibre1">Notice that the TCP server called client.sendall() to respond, and the earlier UDP</p>
+<p class="calibre1">server called client.sendto(). TCP maintains the client-server connection across multiple socket calls and remembers the client’s IP address. </p>
+<p class="calibre1">This didn’t look so bad, but if you try to write anything more complex, you’ll see how low-level sockets really are. Here are some of the complications with which you need to cope:</p>
+<p class="calibre1">• UDP sends messages, but their size is limited, and they’re not guaranteed to reach their destination. </p>
+<p class="calibre1"><b class="calibre3">284  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p307"></a>• TCP sends streams of bytes, not messages. You don’t know how many bytes the system will send or receive with each call. </p>
+<p class="calibre1">• To exchange entire messages with TCP, you need some extra information to reas‐</p>
+<p class="calibre1">semble the full message from its segments: a fixed message size (bytes), or the size of the full message, or some delimiting character. </p>
+<p class="calibre1">• Because messages are bytes, not Unicode text strings, you need to use the Python bytes type. For more information on that, see <a href="index_split_002.html#p167">Chapter 7. </a></p>
+<p class="calibre1">After all of this, if you find yourself fascinated by socket programming, check out the</p>
+<p class="calibre1"><a href="http://bit.ly/socket-howto">Python socket programming HOWTO</a> for more details. </p>
+<p class="calibre1"><b class="calibre3">ZeroMQ</b></p>
+<p class="calibre1">We’ve already seen ZeroMQ sockets used for pub-sub. ZeroMQ is a library. Sometimes described as  <i class="calibre4">sockets on steroids</i>, ZeroMQ sockets do the things that you sort of expected plain sockets to do:</p>
+<p class="calibre1">• Exchange entire messages</p>
+<p class="calibre1">• Retry connections</p>
+<p class="calibre1">• Buffer data to preserve it when the timing between senders and receivers doesn’t line up</p>
+<p class="calibre1">The <a href="http://zguide.zeromq.org/">online guide</a> is well written and witty, and it presents the best description of networking patterns that I’ve seen. The printed version ( <i class="calibre4">ZeroMQ: Messaging for Many Applications</i>, by Pieter Hintjens, from that animal house, O’Reilly) has that good code smell and a big fish on the cover, rather than the other way around. All the examples in the printed guide are in the C language, but the online version lets you pick from multiple languages for each code exam<a href="http://bit.ly/zeromq-py">ple. The Python examples are also viewable</a>. In this chapter, I’ll show you some basic uses for ZeroMQ in Python. </p>
+<p class="calibre1">ZeroMQ is like a Lego set, and we all know that you can build an amazing variety of things from a few Lego shapes. In this case, you construct networks from a few socket types and patterns. The basic “Lego pieces” presented in the following list are the ZeroMQ socket types, which by some twist of fate look like the network patterns we’ve already discussed:</p>
+<p class="calibre1">• REQ (synchronous request)</p>
+<p class="calibre1">• REP (synchronous reply)</p>
+<p class="calibre1">• DEALER (asynchronous request)</p>
+<p class="calibre1">• ROUTER (asynchronous reply)</p>
+<p class="calibre1">• PUB (publish)</p>
+<p class="calibre1"><b class="calibre3">Networks  |  285</b></p>
+<p class="calibre1"><a id="p308"></a>• SUB (subscribe)</p>
+<p class="calibre1">• PUSH (fanout)</p>
+<p class="calibre1">• PULL (fanin)</p>
+<p class="calibre1">To try these yourself, you’ll need to install the Python ZeroMQ library by typing this command:</p>
+<p class="calibre1">$ <b class="calibre3">pip install pyzmq</b></p>
+<p class="calibre1">The simplest pattern is a single request-reply pair. This is synchronous: one socket makes a request and then the other replies. First, the code for the reply (server), <i class="calibre4">zmq_server.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">context = zmq.Context()</p>
+<p class="calibre1">server = context.socket(zmq.REP)</p>
+<p class="calibre1">server.bind("tcp://%s:%s" % (host, port))</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1"> <i class="calibre4">#  Wait for next request from client</i></p>
+<p class="calibre1">request_bytes = server.recv()</p>
+<p class="calibre1">request_str = request_bytes.decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">print</b>("That voice in my head says: %s" % request_str)</p>
+<p class="calibre1">reply_str = "Stop saying: %s" % request_str</p>
+<p class="calibre1">reply_bytes = bytes(reply_str, 'utf-8')</p>
+<p class="calibre1">server.send(reply_bytes)</p>
+<p class="calibre1">We create a Context object: this is a ZeroMQ object that maintains state. Then, we make a ZeroMQ socket of type REP (for REPly). We call bind() to make it listen on a particular IP address and port. Notice that they’re specified in a string such as 'tcp://localhost: 6789' rather than a tuple, as in the plain socket examples. </p>
+<p class="calibre1">This example keeps receiving requests from a sender and sending a response. The messages can be very long—ZeroMQ takes care of the details. </p>
+<p class="calibre1">Following is the code for the corresponding request (client),  <i class="calibre4">zmq_client.py</i>. Its type is REQ (for REQuest), and it calls connect() rather than bind(). </p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">context = zmq.Context()</p>
+<p class="calibre1">client = context.socket(zmq.REQ)</p>
+<p class="calibre1">client.connect("tcp://%s:%s" % (host, port))</p>
+<p class="calibre1"><b class="calibre3">for</b> num <b class="calibre3">in</b> range(1, 6):</p>
+<p class="calibre1">request_str = "message #%s" % num</p>
+<p class="calibre1">request_bytes = request_str.encode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">286  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p309"></a>    client.send(request_bytes)</p>
+<p class="calibre1">reply_bytes = client.recv()</p>
+<p class="calibre1">reply_str = reply_bytes.decode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">print</b>("Sent %s, received %s" % (request_str, reply_str))</p>
+<p class="calibre1">Now it’s time to start them. One interesting difference from the plain socket examples is that you can start the server and client in either order. Go ahead and start the server in one window in the background:</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_server.py &amp; </b></p>
+<p class="calibre1">Start the client in the same window:</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_client.py</b></p>
+<p class="calibre1">You’ll see these alternating output lines from the client and server:</p>
+<p class="calibre1">That voice <b class="calibre3">in</b> my head says 'message #1' </p>
+<p class="calibre1">Sent 'message #1', received 'Stop saying message #1' </p>
+<p class="calibre1">That voice <b class="calibre3">in</b> my head says 'message #2' </p>
+<p class="calibre1">Sent 'message #2', received 'Stop saying message #2' </p>
+<p class="calibre1">That voice <b class="calibre3">in</b> my head says 'message #3' </p>
+<p class="calibre1">Sent 'message #3', received 'Stop saying message #3' </p>
+<p class="calibre1">That voice <b class="calibre3">in</b> my head says 'message #4' </p>
+<p class="calibre1">Sent 'message #4', received 'Stop saying message #4' </p>
+<p class="calibre1">That voice <b class="calibre3">in</b> my head says 'message #5' </p>
+<p class="calibre1">Sent 'message #5', received 'Stop saying message #5' </p>
+<p class="calibre1">Our client ends after sending its fifth message, but we didn’t tell the server to quit, so it sits by the phone, waiting for another message. If you run the client again, it will print the same five lines, and the server will print its five also. If you don’t kill the  <i class="calibre4">zmq_server.py</i> process and try to run another one, Python will complain that the address is already is use:</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_server.py &amp; </b></p>
+<p class="calibre1">[2] 356</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "zmq_server.py", line 7, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">server.bind("tcp://%s:%s" % (host, port))</p>
+<p class="calibre1">File "socket.pyx", line 444, <b class="calibre3">in</b> zmq.backend.cython.socket.Socket.bind (zmq/backend/cython/socket.c:4076)</p>
+<p class="calibre1">File "checkrc.pxd", line 21, <b class="calibre3">in</b> zmq.backend.cython.checkrc._check_rc (zmq/backend/cython/socket.c:6032)</p>
+<p class="calibre1">zmq.error.ZMQError: Address already <b class="calibre3">in</b> use</p>
+<p class="calibre1">The messages need to be sent as byte strings, so we encoded our example’s text strings in UTF-8 format. You can send any kind of message you like, as long as you convert it to bytes. We used simple text strings as the source of our messages, so encode() and decode() were enough to convert to and from byte strings. If your messages have other data types, you can use a librar<a href="http://msgpack.org/">y such as MessagePack. </a></p>
+<p class="calibre1"><b class="calibre3">Networks  |  287</b></p>
+<p class="calibre1"><a id="p310"></a><img src="index-310_1.png" class="calibre2"/></p>
+<p class="calibre1">Even this basic REQ-REP pattern allows for some fancy communication patterns, because any number of REQ clients can connect() to a single REP server. The server handles requests one at a time, synchronously, but doesn’t drop other requests that are arriving in the meantime. ZeroMQ buffers messages, up to some specified limit, until they can get through; that’s where it earns the Q in its name. The Q stands for Queue, the M stands for Message, and the Zero means there doesn’t need to be any broker. </p>
+<p class="calibre1">Although ZeroMQ doesn’t impose any central brokers (intermediaries), you can build them where needed. For example, use DEALER and ROUTER sockets to connect multiple sources and/or destinations asynchronously. </p>
+<p class="calibre1">Multiple REQ sockets connect to a single ROUTER, which passes each request to a</p>
+<p class="calibre1">DEALER, which then contacts any REP sockets that have connected to it (<a href="#p310">Figure 11-1). </a></p>
+<p class="calibre1">This is similar to a bunch of browsers contacting a proxy server in front of a web server farm. It lets you add multiple clients and servers as needed. </p>
+<p class="calibre1"> <i class="calibre4">Figure 11-1. Using a broker to connect multiple clients and services</i></p>
+<p class="calibre1">The REQ sockets connect only to the ROUTER socket; the DEALER connects to the</p>
+<p class="calibre1">multiple REP sockets behind it. ZeroMQ takes care of the nasty details, ensuring that the requests are load balanced and that the replies go back to the right place. </p>
+<p class="calibre1">Another networking pattern called the  <i class="calibre4">ventilator</i> uses PUSH sockets to farm out asynchronous tasks, and PULL sockets to gather the results. </p>
+<p class="calibre1"><b class="calibre3">288  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p311"></a><img src="index-311_1.png" class="calibre2"/></p>
+<p class="calibre1">The last notable feature of ZeroMQ is that it scales up  <i class="calibre4">and</i> down, just by changing the connection type of the socket when it’s created:</p>
+<p class="calibre1">• tcp between processes, on one or more machines</p>
+<p class="calibre1">• ipc between processes on one machine</p>
+<p class="calibre1">• inproc between threads in a single process</p>
+<p class="calibre1">That last one, inproc, is a way to pass data between threads without locks, and an alternative to the threading example in <a href="#p287">“Threads” on page 265. </a></p>
+<p class="calibre1">After using ZeroMQ, you might never want to write raw socket code again. </p>
+<p class="calibre1">ZeroMQ is certainly not the only message-passing library that Python</p>
+<p class="calibre1">supports. Message passing is one of the most popular ideas in net‐</p>
+<p class="calibre1">working, and Python keeps up with other languages. The Apache</p>
+<p class="calibre1">project, whose web server we saw in <a href="#p254">“Apache” on page 232, </a> also maintains the <a href="https://activemq.apache.org">ActiveMQ</a> project, including several Python interfaces using the simple-text <a href="http://stomp.github.io/implementations.html">STOMP</a> protocol. <a href="http://www.rabbitmq.com">RabbitMQ</a> is also popular, and has useful online <a href="http://bit.ly/rabbitmq-tut">Python tutorials</a>. </p>
+<p class="calibre1"><b class="calibre3">Scapy</b></p>
+<p class="calibre1">Sometimes you need to dip into the networking stream and see the bytes swimming</p>
+<p class="calibre1">by. You might want to debug a web API, or track down some security issue. The scapy library is an excellent Python tool for packet investigation, and much easier than writing and debugging C programs. It’s actually a little language for constructing and analyzing packets. </p>
+<p class="calibre1">I planned to include some example code here but changed my mind for two reasons:</p>
+<p class="calibre1">• scapy hasn’t been ported to Python 3 yet. That hasn’t stopped us before, when we’ve used pip2 and python2, but …</p>
+<p class="calibre1">• <a href="http://bit.ly/scapy-install">The installation instructions for sca</a>py are, I think, too intimidating for an introductory book. </p>
+<p class="calibre1">If you’re so inclined, take a look at the exam<a href="http://bit.ly/scapy-docs">ples in the main documentation site. They</a></p>
+<p class="calibre1">might encourage you to brave an installation on your machine. </p>
+<p class="calibre1">Finally, don’t confuse scapy with scrapy, which is covered in <a href="#p259">“Crawl and Scrape” on</a></p>
+<p class="calibre1"><a href="#p259">page 237</a>. </p>
+<p class="calibre1"><b class="calibre3">Networks  |  289</b></p>
+<p class="calibre1"><a id="p312"></a><b class="calibre3">Internet Services</b></p>
+<p class="calibre1">Python has an extensive networking toolset. In the following sections, we’ll look at ways to automate some of the most popular Internet services. The official, comprehensive</p>
+<p class="calibre1"><a href="http://bit.ly/py-internet">documentation</a> is available online. </p>
+<p class="calibre1"><b class="calibre3">Domain Name System</b></p>
+<p class="calibre1">Computers have numeric IP addresses such as 85.2.101.94, but we remember names</p>
+<p class="calibre1">better than numbers. The Domain Name System (DNS) is a critical Internet service that converts IP addresses to and from names via a distributed database. Whenever you’re using a web browser and suddenly see a message like “looking up host,” you’ve probably lost your Internet connection, and your first clue is a DNS failure. </p>
+<p class="calibre1">Some DNS functions are found in the low-level socket module. gethostbyname()</p>
+<p class="calibre1">returns the IP address for a domain name, and the extended edition gethostby</p>
+<p class="calibre1">name_ex() returns the name, a list of alternative names, and a list of addresses:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">&gt;&gt;&gt; socket.gethostbyname('www.crappytaxidermy.com')</p>
+<p class="calibre1">'66.6.44.4' </p>
+<p class="calibre1">&gt;&gt;&gt; socket.gethostbyname_ex('www.crappytaxidermy.com')</p>
+<p class="calibre1">('crappytaxidermy.com', ['www.crappytaxidermy.com'], ['66.6.44.4'])</p>
+<p class="calibre1">The getaddrinfo() method looks up the IP address, but it also returns enough information to create a socket to connect to it:</p>
+<p class="calibre1">&gt;&gt;&gt; socket.getaddrinfo('www.crappytaxidermy.com', 80)</p>
+<p class="calibre1">[(2, 2, 17, '', ('66.6.44.4', 80)), (2, 1, 6, '', ('66.6.44.4', 80))]</p>
+<p class="calibre1">The preceding call returned two tuples, the first for UDP, and the second for TCP (the 6 in the 2, 1, 6 is the value for TCP). </p>
+<p class="calibre1">You can ask for TCP or UDP information only:</p>
+<p class="calibre1">&gt;&gt;&gt; socket.getaddrinfo('www.crappytaxidermy.com', 80, socket.AF_INET, </p>
+<p class="calibre1">socket.SOCK_STREAM)</p>
+<p class="calibre1">[(2, 1, 6, '', ('66.6.44.4', 80))]</p>
+<p class="calibre1">Some <a href="http://bit.ly/tcp-udp-ports">TCP and UDP port numbers </a>are reserved for certain services by IANA, and are associated with service names. For example, HTTP is named http and is assigned TCP</p>
+<p class="calibre1">port 80. </p>
+<p class="calibre1">These functions convert between service names and port numbers:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">&gt;&gt;&gt; socket.getservbyname('http')</p>
+<p class="calibre1">80</p>
+<p class="calibre1">&gt;&gt;&gt; socket.getservbyport(80)</p>
+<p class="calibre1">'http' </p>
+<p class="calibre1"><b class="calibre3">290  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p313"></a><b class="calibre3">Python Email Modules</b></p>
+<p class="calibre1">The standard library contains these email modules:</p>
+<p class="calibre1">• smtplib for sending email messages via Simple Mail Transfer Protocol (SMTP)</p>
+<p class="calibre1">• email for creating and parsing email messages</p>
+<p class="calibre1">• poplib for reading email via Post Office Protocol 3 (POP3)</p>
+<p class="calibre1">• imaplib for reading email via Internet Message Access Protocol (IMAP)</p>
+<p class="calibre1">The official documentation con<a href="http://bit.ly/py-email">tains sample code for all of these libraries. </a></p>
+<p class="calibre1">If you want to write your own Python SMTP server, tr<a href="http://bit.ly/py-smtpd">y smtpd. </a></p>
+<p class="calibre1">A pure-python SMTP ser<a href="http://lamsonproject.org/">ver called Lamson</a> allows you to store messages in databases, and you can even block spam. </p>
+<p class="calibre1"><b class="calibre3">Other protocols</b></p>
+<p class="calibre1">Using the standard <a href="http://bit.ly/py-ftplib">ftplib module</a>, you can push bytes around by using the File Transfer Protocol (FTP). Although it’s an old protocol, FTP still performs very well. </p>
+<p class="calibre1">You’ve seen many of these modules in various places in this book, but also try the documentation for standard librar<a href="http://bit.ly/py-internet">y support of Internet protocols. </a></p>
+<p class="calibre1"><b class="calibre3">Web Services and APIs</b></p>
+<p class="calibre1">Information providers always have a website, but those are targeted for human eyes, not automation. If data is published only on a website, anyone who wants to access and structure the data needs to write scrapers (as shown in <a href="#p259">“Crawl and Scrape” on page</a></p>
+<p class="calibre1"><a href="#p259">237), and rewrite them each time a page forma</a>t changes. This is usually tedious. In contrast, if a website offers an API to its data, the data becomes directly available to client programs. APIs change less often than web page layouts, so client rewrites are less common. A fast, clean data pipeline also makes it easier to build  <i class="calibre4">mashups</i>—combinations that might not have been foreseen but can be useful and even profitable. </p>
+<p class="calibre1">In many ways, the easiest API is a web interface, but one that provides data in a structured format such as JSON or XML rather than plain text or HTML. The API might be minimal or a full-fledged RESTful API (defined in <a href="#p258">“Web APIs and Representational State Trans‐</a></p>
+<p class="calibre1"><a href="#p258">fer” on page 236), but it provides another outlet for those restless bytes. </a></p>
+<p class="calibre1">At the very beginning of this book, you can see a web API: it picks up the most popular videos from YouTube. This next example might make more sense now that you’ve read about web requests, JSON, dictionaries, lists, and slices:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">requests</b></p>
+<p class="calibre1">url = "https://gdata.youtube.com/feeds/api/standardfeeds/top_rated?alt=json" </p>
+<p class="calibre1">response = requests.get(url)</p>
+<p class="calibre1"><b class="calibre3">Networks  |  291</b></p>
+<p class="calibre1"><a id="p314"></a>data = response.json()</p>
+<p class="calibre1"><b class="calibre3">for</b> video <b class="calibre3">in</b> data['feed']['entry'][0:6]:</p>
+<p class="calibre1"><b class="calibre3">print</b>(video['title']['$t'])</p>
+<p class="calibre1">APIs are especially useful for mining well-known social media sites such as Twitter, Facebook, and LinkedIn. All these sites provide APIs that are free to use, but they require you to register and get a key (a long-generated text string, sometimes also known as a <i class="calibre4">token</i>) to use when connecting. The key lets a site determine who’s accessing its data. It can also serve as a way to limit request traffic to servers. The YouTube example you just looked at did not require an API key for searching, but it would if you made calls that updated data at YouTube. </p>
+<p class="calibre1">Here are some interesting service APIs:</p>
+<p class="calibre1">• <a href="http://developer.nytimes.com/">New York Times</a></p>
+<p class="calibre1">• <a href="http://gdata.youtube.com/demo/index.html">YouTube</a></p>
+<p class="calibre1">• <a href="https://dev.twitter.com/docs/twitter-libraries">Twitter</a></p>
+<p class="calibre1">• <a href="https://developers.facebook.com/tools/">Facebook</a></p>
+<p class="calibre1">• <a href="http://www.wunderground.com/weather/api/">Weather Underground</a></p>
+<p class="calibre1">• <a href="http://developer.marvel.com/">Marvel Comics</a></p>
+<p class="calibre1">You can see examples of APIs for maps in <a href="index_split_005.html#p373">Appendix B</a>, and others in <a href="index_split_005.html#p387">Appendix C. </a></p>
+<p class="calibre1"><b class="calibre3">Remote Processing</b></p>
+<p class="calibre1">Most of the examples in this book have demonstrated how to call Python code on the same machine, and usually in the same process. Thanks to Python’s expressiveness, you can also call code on other machines as though they were local. In advanced settings, if you run out of space on your single machine, you can expand beyond it. A network of machines gives you access to more processes and/or threads. </p>
+<p class="calibre1"><b class="calibre3">Remote Procedure Calls</b></p>
+<p class="calibre1">Remote Procedure Calls (RPCs) look like normal functions but execute on remote machines across a network. Instead of calling a RESTful API with arguments encoded in the URL or request body, you call an RPC function on your own machine. Here’s what happens under the hood of the RPC client:</p>
+<p class="calibre1">1. It converts your function arguments into bytes (sometimes this is called  <i class="calibre4">marshalling</i>, or  <i class="calibre4">serializing</i>, or just  <i class="calibre4">encoding</i>). </p>
+<p class="calibre1">2. It sends the encoded bytes to the remote machine. </p>
+<p class="calibre1">And here’s what happens on the remote machine:</p>
+<p class="calibre1"><b class="calibre3">292  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p315"></a>1. It receives the encoded request bytes. </p>
+<p class="calibre1">2. After receiving the bytes, the RPC client decodes the bytes back to the original data structures (or equivalent ones, if the hardware and software differ between the two machines). </p>
+<p class="calibre1">3. The client then finds and calls the local function with the decoded data. </p>
+<p class="calibre1">4. Next, it encodes the function results. </p>
+<p class="calibre1">5. Last, the client sends the encoded bytes back to the caller. </p>
+<p class="calibre1">And finally, the machine that started it all decodes the bytes to return values. </p>
+<p class="calibre1">RPC is a popular technique, and people have implemented it in many ways. On the</p>
+<p class="calibre1">server side, you start a server program, connect it with some byte transport and encoding/decoding method, define some service functions, and light up your  <i class="calibre4">RPC is open</i> <i class="calibre4">for business</i> sign. The client connects to the server and calls one of its functions via RPC. </p>
+<p class="calibre1">The standard library includes one RPC implementation that uses XML as the exchange format: xmlrpc. You define and register functions on the server, and the client calls them as though they were imported. First, let’s explore the file  <i class="calibre4">xmlrpc_server.py</i>: <b class="calibre3">from</b> <b class="calibre3">xmlrpc.server</b> <b class="calibre3">import</b> SimpleXMLRPCServer</p>
+<p class="calibre1"><b class="calibre3">def</b> double(num):</p>
+<p class="calibre1"><b class="calibre3">return</b> num * 2</p>
+<p class="calibre1">server = SimpleXMLRPCServer(("localhost", 6789))</p>
+<p class="calibre1">server.register_function(double, "double")</p>
+<p class="calibre1">server.serve_forever()</p>
+<p class="calibre1">The function we’re providing on the server is called double(). It expects a number as an argument and returns the value of that number times two. The server starts up on an address and port. We need to  <i class="calibre4">register</i> the function to make it available to clients via RPC. Finally, start serving and carry on. </p>
+<p class="calibre1">Now, you guessed it,  <i class="calibre4">xmlrpc_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">xmlrpc.client</b></p>
+<p class="calibre1">proxy = xmlrpc.client.ServerProxy("http://localhost:6789/")</p>
+<p class="calibre1">num = 7</p>
+<p class="calibre1">result = proxy.double(num)</p>
+<p class="calibre1"><b class="calibre3">print</b>("Double %s is %s" % (num, result))</p>
+<p class="calibre1">The client connects to the server by using ServerProxy(). Then, it calls the function proxy.double(). Where did that come from? It was created dynamically by the server. </p>
+<p class="calibre1">The RPC machinery magically hooks this function name into a call to the remote server. </p>
+<p class="calibre1">Give it a try—start the server and then run the client:</p>
+<p class="calibre1"><b class="calibre3">Networks  |  293</b></p>
+<p class="calibre1"><a id="p316"></a>$ <b class="calibre3">python xmlrpc_server.py</b></p>
+<p class="calibre1">Next, run the client:</p>
+<p class="calibre1">$ <b class="calibre3">python xmlrpc_client.py</b></p>
+<p class="calibre1">Double 7 <b class="calibre3">is</b> 14</p>
+<p class="calibre1">The server then prints the following:</p>
+<p class="calibre1">127.0.0.1 - - [13/Feb/2014 20:16:23] "POST / HTTP/1.1" 200 -</p>
+<p class="calibre1">Popular transport methods are HTTP and ZeroMQ. Common encodings besides XML</p>
+<p class="calibre1">include JSON, Protocol Buffers, and MessagePack. There are many Python packages</p>
+<p class="calibre1">for JSON-based RPC, but many of them either don’t support Python 3 or seem a bit tangled. Let’s look at something different: MessagePack’<a href="http://bit.ly/msgpack-rpc">s own Python RPC implemen‐</a></p>
+<p class="calibre1"><a href="http://bit.ly/msgpack-rpc">tation</a>. Here’s how to install it:</p>
+<p class="calibre1">$ <b class="calibre3">pip install msgpack-rpc-python</b></p>
+<p class="calibre1">This will also install tornado, a Python event-based web server that this library uses as a transport. As usual, the server comes first ( <i class="calibre4">msgpack_server.py</i>):</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">msgpackrpc</b> <b class="calibre3">import</b> Server, Address</p>
+<p class="calibre1"><b class="calibre3">class</b> <b class="calibre3">Services</b>():</p>
+<p class="calibre1"><b class="calibre3">def</b> double(self, num):</p>
+<p class="calibre1"><b class="calibre3">return</b> num * 2</p>
+<p class="calibre1">server = Server(Services())</p>
+<p class="calibre1">server.listen(Address("localhost", 6789))</p>
+<p class="calibre1">server.start()</p>
+<p class="calibre1">The Services class exposes its methods as RPC services. Go ahead and start the client, <i class="calibre4">msgpack_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">msgpackrpc</b> <b class="calibre3">import</b> Client, Address</p>
+<p class="calibre1">client = Client(Address("localhost", 6789))</p>
+<p class="calibre1">num = 8</p>
+<p class="calibre1">result =  client.call('double', num)</p>
+<p class="calibre1"><b class="calibre3">print</b>("Double %s is %s" % (num, result))</p>
+<p class="calibre1">To run these, follow the usual drill: start the server, start the client, see the results: $ <b class="calibre3">python msgpack_server.py</b></p>
+<p class="calibre1">$ <b class="calibre3">python msgpack_client.py</b></p>
+<p class="calibre1">Double 8 <b class="calibre3">is</b> 16</p>
+<p class="calibre1"><b class="calibre3">fabric</b></p>
+<p class="calibre1">The fabric package lets you run remote or local commands, upload or download files, and run as a privileged user with sudo. The package uses Secure Shell (SSH; the en-crypted text protocol that has largely replaced telnet) to run programs on remote <b class="calibre3">294  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p317"></a><img src="index-317_1.png" class="calibre2"/></p>
+<p class="calibre1">machines. You write functions (in Python) in a so-called  <i class="calibre4">fabric file</i> and indicate if they should be run locally or remotely. When you run these with the fabric program (called fab, but not as a tribute to the Beatles or detergent) you indicate which remote machines to use and which functions to call. It’s simpler than the RPC examples we’ve seen. </p>
+<p class="calibre1">As this was written, the author of fabric was merging some fixes to</p>
+<p class="calibre1">work with Python 3. If those go through, the examples below will</p>
+<p class="calibre1">work. Until then, you’ll need to run them using Python 2. </p>
+<p class="calibre1">First, install fabric by typing the following:</p>
+<p class="calibre1">$ <b class="calibre3">pip2 install fabric</b></p>
+<p class="calibre1">You can run Python code locally from a fabric file directly without SSH. Save this first file as  <i class="calibre4">fab1.py</i>:</p>
+<p class="calibre1"><b class="calibre3">def</b> iso():</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1"><b class="calibre3">print</b>(date.today().isoformat())</p>
+<p class="calibre1">Now, type the following to run it:</p>
+<p class="calibre1">$ <b class="calibre3">fab -f fab1.py -H localhost iso</b></p>
+<p class="calibre1">[localhost] Executing task 'iso' </p>
+<p class="calibre1">2014-02-22</p>
+<p class="calibre1">Done. </p>
+<p class="calibre1">The -f fab1.py option specifies to use fabric file  <i class="calibre4">fab1.py</i> instead of the default  <i class="calibre4">fabfile.py</i>. The -H localhost option indicates to run the command on your local machine. </p>
+<p class="calibre1">Finally, iso is the name of the function in the fab file to run. It works like the RPCs that you saw earlier. You can find options on the site’s <a href="http://docs.fabfile.org/">documentation. </a></p>
+<p class="calibre1">To run external programs on your local or remote machines, they need to have an SSH</p>
+<p class="calibre1">server running. On Unix-like systems, this server is sshd; service sshd status will report if it’s up, and service sshd start will start it, if needed. On a Mac, open System Preferences, click the Sharing tab, and then click the Remote Login checkbox. Windows doesn’t ha<a href="http://bit.ly/putty-ssh">ve built-in SSH support; your best bet is to install putty. </a></p>
+<p class="calibre1">We’ll reuse the function name iso, but this time have it run a command by using</p>
+<p class="calibre1">local(). Here’s the command and its output:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">fabric.api</b> <b class="calibre3">import</b> local</p>
+<p class="calibre1"><b class="calibre3">def</b> iso():</p>
+<p class="calibre1">local('date -u')</p>
+<p class="calibre1">$ <b class="calibre3">fab -f fab2.py -H localhost iso</b></p>
+<p class="calibre1"><b class="calibre3">Networks  |  295</b></p>
+<p class="calibre1"><a id="p318"></a>[localhost] Executing task 'iso' </p>
+<p class="calibre1">[localhost] local: date -u</p>
+<p class="calibre1">Sun Feb 23 05:22:33 UTC 2014</p>
+<p class="calibre1">Done. </p>
+<p class="calibre1">Disconnecting <b class="calibre3">from</b> <b class="calibre3">localhost... </b> <b class="calibre3">done. </b></p>
+<p class="calibre1">The remote counterpart of local() is run(). Here’s  <i class="calibre4">fab3.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">fabric.api</b> <b class="calibre3">import</b> run</p>
+<p class="calibre1"><b class="calibre3">def</b> iso():</p>
+<p class="calibre1">run('date -u')</p>
+<p class="calibre1">Using run() instructs fabric to use SSH to connect to whatever hosts were specified on the command line with -H. If you have a local network and can connect via SSH to a host, use that hostname in the command after the -H (shown in the example that follows). If not, use localhost, and it will act as though it were talking to another machine; this can be handy for testing. For this example, let’s use localhost again: $ <b class="calibre3">fab -f fab3.py -H localhost iso</b></p>
+<p class="calibre1">[localhost] Executing task 'iso' </p>
+<p class="calibre1">[localhost] run: date -u</p>
+<p class="calibre1">[localhost] Login password <b class="calibre3">for</b> 'yourname':</p>
+<p class="calibre1">[localhost] out: Sun Feb 23 05:26:05 UTC 2014</p>
+<p class="calibre1">[localhost] out:</p>
+<p class="calibre1">Done. </p>
+<p class="calibre1">Disconnecting <b class="calibre3">from</b> <b class="calibre3">localhost... </b> <b class="calibre3">done. </b></p>
+<p class="calibre1">Notice that it prompted for my login password. To avoid this, you can embed your password in the fabric file as follows:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">fabric.api</b> <b class="calibre3">import</b> run</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">fabric.context_managers</b> <b class="calibre3">import</b> env</p>
+<p class="calibre1">env.password = "your password goes here" </p>
+<p class="calibre1"><b class="calibre3">def</b> iso():</p>
+<p class="calibre1">run('date -u')</p>
+<p class="calibre1">Go ahead and run it:</p>
+<p class="calibre1">$ <b class="calibre3">fab -f fab4.py -H localhost iso</b></p>
+<p class="calibre1">[localhost] Executing task 'iso' </p>
+<p class="calibre1">[localhost] run: date -u</p>
+<p class="calibre1">[localhost] out: Sun Feb 23 05:31:00 UTC 2014</p>
+<p class="calibre1">[localhost] out:</p>
+<p class="calibre1"><b class="calibre3">296  |  Chapter 11: Concurrency and Networks</b></p>
+<p class="calibre1"><a id="p319"></a><img src="index-319_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-319_2.png" class="calibre2"/></p>
+<p class="calibre1">Done. </p>
+<p class="calibre1">Disconnecting <b class="calibre3">from</b> <b class="calibre3">localhost... </b> <b class="calibre3">done. </b></p>
+<p class="calibre1">Putting your password in your code is both brittle and insecure. A</p>
+<p class="calibre1">better way to specify the necessary password is to configure SSH with</p>
+<p class="calibre1">public and private keys, by using <a href="http://bit.ly/genkeys">ssh-keygen</a>. </p>
+</i></body></html>

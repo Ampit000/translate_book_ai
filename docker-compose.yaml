@@ -1,0 +1,135 @@
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-cpp-translator
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./llama.cpp:/llama.cpp
+    environment:
+      - GGML_CUDA_GRAPH_OPT=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    command:
+      - "-m"
+      - "/llama.cpp/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q6_K_P.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8082"
+      - "-c"
+      - "2048"
+      - "-ngl"
+      - "99"
+      - "--flash-attn"
+      - "on"
+      - "--jinja"
+      - "-ctk"
+      - "q8_0"
+      - "-ctv"
+      - "q8_0"
+      - "-b"
+      - "1024"
+      - "-ub"
+      - "512"
+      - "-np"
+      - "1"
+      - "--no-mmap"
+      - "--mlock"
+    restart: unless-stopped
+  llama-server-validator:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-cpp-validator
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./llama.cpp:/llama.cpp
+    environment:
+      - GGML_CUDA_GRAPH_OPT=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    command:
+      - "-m"
+      - "/llama.cpp/MiniCPM5-1B-Claude-Opus-Fable5-Thinking-Q8_0.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8081"
+      - "-c"
+      - "2048"
+      - "-ngl"
+      - "99"
+      - "--flash-attn"
+      - "on"
+      - "--jinja"
+      - "-np"
+      - "1"
+      - "--no-mmap"
+      - "--mlock"
+    restart: unless-stopped
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+  kafka:
+    image: confluentinc/cp-kafka:${KAFKA_IMAGE_TAG}
+    container_name: kafka
+    ports:
+      - "${KAFKA_EXTERNAL_PORT}:9092"
+    environment:
+      # Настройки KRaft
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:29093'
+
+      # Слушатели
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:29093,PLAINTEXT_HOST://0.0.0.0:9092'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+
+      # Использование переменной хоста для внешнего подключения
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka:29092,PLAINTEXT_HOST://${KAFKA_EXTERNAL_HOST}:${KAFKA_EXTERNAL_PORT}'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT'
+
+      CLUSTER_ID: '${KAFKA_CLUSTER_ID}'
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:${KAFKA_UI_IMAGE_TAG}
+    container_name: kafka-ui
+    ports:
+      - "${KAFKA_UI_PORT}:8080"
+    environment:
+      DYNAMIC_CONFIG_ENABLED: 'true'
+      KAFKA_CLUSTERS_0_NAME: 'local-cluster'
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: 'kafka:29092'
+    depends_on:
+      - kafka
+volumes:
+  pgdata:
+  kafka_data:

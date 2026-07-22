@@ -1,0 +1,1835 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+  <head>
+    <title>Introducing Python</title>
+    <meta name="generator" content="pdftohtml 0.36"/>
+    <meta name="date" content="2015-02-20T19:42:15+00:00"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<i class="calibre4">
+<p class="calibre1">(2, 5)</p>
+<p class="calibre1">&gt;&gt;&gt; a.size</p>
+<p class="calibre1">10</p>
+<p class="calibre1">You can reshape the same array in different ways:</p>
+<p class="calibre1">&gt;&gt;&gt; a = a.reshape(5, 2)</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[0, 1], </p>
+<p class="calibre1">[2, 3], </p>
+<p class="calibre1">[4, 5], </p>
+<p class="calibre1"><b class="calibre3">NumPy  |  373</b></p>
+<p class="calibre1"><a id="p396"></a>       [6, 7], </p>
+<p class="calibre1">[8, 9]])</p>
+<p class="calibre1">&gt;&gt;&gt; a.ndim</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; a.shape</p>
+<p class="calibre1">(5, 2)</p>
+<p class="calibre1">&gt;&gt;&gt; a.size</p>
+<p class="calibre1">10</p>
+<p class="calibre1">Assigning a shapely tuple to shape does the same thing:</p>
+<p class="calibre1">&gt;&gt;&gt; a.shape = (2, 5)</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[0, 1, 2, 3, 4], </p>
+<p class="calibre1">[5, 6, 7, 8, 9]])</p>
+<p class="calibre1">The only restriction on a shape is that the product of the rank sizes needs to equal the total number of values (in this case, 10):</p>
+<p class="calibre1">&gt;&gt;&gt; a = a.reshape(3, 4)</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">ValueError</b>: total size of new array must be unchanged</p>
+<p class="calibre1"><b class="calibre3">Get an Element with []</b></p>
+<p class="calibre1">A one-dimensional array works like a list:</p>
+<p class="calibre1">&gt;&gt;&gt; a = np.arange(10)</p>
+<p class="calibre1">&gt;&gt;&gt; a[7]</p>
+<p class="calibre1">7</p>
+<p class="calibre1">&gt;&gt;&gt; a[-1]</p>
+<p class="calibre1">9</p>
+<p class="calibre1">However, if the array has a different shape, use comma-separated indices:</p>
+<p class="calibre1">&gt;&gt;&gt; a.shape = (2, 5)</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[0, 1, 2, 3, 4], </p>
+<p class="calibre1">[5, 6, 7, 8, 9]])</p>
+<p class="calibre1">&gt;&gt;&gt; a[1,2]</p>
+<p class="calibre1">7</p>
+<p class="calibre1">That’s different from a two-dimensional Python list:</p>
+<p class="calibre1">&gt;&gt;&gt; l = [ [0, 1, 2, 3, 4], [5, 6, 7, 8, 9] ]</p>
+<p class="calibre1">&gt;&gt;&gt; l</p>
+<p class="calibre1">[[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]]</p>
+<p class="calibre1">&gt;&gt;&gt; l[1,2]</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">TypeError</b>: list indices must be integers, <b class="calibre3">not</b> tuple</p>
+<p class="calibre1">&gt;&gt;&gt; l[1][2]</p>
+<p class="calibre1">7</p>
+<p class="calibre1"><b class="calibre3">374  |  Appendix C: Py Sci</b></p>
+<p class="calibre1"><a id="p397"></a>One last thing: slices work, but again, only within one set of square brackets. Let’s make our familiar test array again:</p>
+<p class="calibre1">&gt;&gt;&gt; a = np.arange(10)</p>
+<p class="calibre1">&gt;&gt;&gt; a = a.reshape(2, 5)</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[0, 1, 2, 3, 4], </p>
+<p class="calibre1">[5, 6, 7, 8, 9]])</p>
+<p class="calibre1">Use a slice to get the first row, elements from offset 2 to the end:</p>
+<p class="calibre1">&gt;&gt;&gt; a[0, 2:]</p>
+<p class="calibre1">array([2, 3, 4])</p>
+<p class="calibre1">Now, get the last row, elements up to the third from the end:</p>
+<p class="calibre1">&gt;&gt;&gt; a[-1, :3]</p>
+<p class="calibre1">array([5, 6, 7])</p>
+<p class="calibre1">You can also assign a value to more than one element with a slice. The following statement assigns the value 1000 to columns (offsets) 2 and 3 of all rows:</p>
+<p class="calibre1">&gt;&gt;&gt; a[:, 2:4] = 1000</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[   0,    1, 1000, 1000,    4], </p>
+<p class="calibre1">[   5,    6, 1000, 1000,    9]])</p>
+<p class="calibre1"><b class="calibre3">Array Math</b></p>
+<p class="calibre1">Making and reshaping arrays was so much fun that we almost forgot to actually  <i class="calibre4">do</i> something with them. For our first trick, we’ll use NumPy’s redefined multiplication (*) operator to multiply all the values in a NumPy array at once:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">numpy</b> <b class="calibre3">import</b> *</p>
+<p class="calibre1">&gt;&gt;&gt; a = arange(4)</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([0, 1, 2, 3])</p>
+<p class="calibre1">&gt;&gt;&gt; a *= 3</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([0, 3, 6, 9])</p>
+<p class="calibre1">If you tried to multiply each element in a normal Python list by a number, you’d need a loop or a list comprehension:</p>
+<p class="calibre1">&gt;&gt;&gt; plain_list = list(range(4))</p>
+<p class="calibre1">&gt;&gt;&gt; plain_list</p>
+<p class="calibre1">[0, 1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; plain_list = [num * 3 <b class="calibre3">for</b> num <b class="calibre3">in</b> plain_list]</p>
+<p class="calibre1">&gt;&gt;&gt; plain_list</p>
+<p class="calibre1">[0, 3, 6, 9]</p>
+<p class="calibre1"><b class="calibre3">NumPy  |  375</b></p>
+<p class="calibre1"><a id="p398"></a>This all-at-once behavior also applies to addition, subtraction, division, and other functions in the NumPy library. For example, you can initialize all members of an array to any value by using zeros() and +:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">numpy</b> <b class="calibre3">import</b> *</p>
+<p class="calibre1">&gt;&gt;&gt; a = zeros((2, 5)) + 17.0</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">array([[ 17.,  17.,  17.,  17.,  17.], </p>
+<p class="calibre1">[ 17.,  17.,  17.,  17.,  17.]])</p>
+<p class="calibre1"><b class="calibre3">Linear Algebra</b></p>
+<p class="calibre1">NumPy includes many functions for linear algebra. For example, let’s define this system of linear equations:</p>
+<p class="calibre1">4x + 5y = 20</p>
+<p class="calibre1">x + 2y = 13</p>
+<p class="calibre1">How do we solve for x and y? We’ll build two arrays:</p>
+<p class="calibre1">• The  <i class="calibre4">coefficients</i> (multipliers for x and y)</p>
+<p class="calibre1">• The  <i class="calibre4">dependent</i> variables (right side of the equation)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">numpy</b> <b class="calibre3">as</b> <b class="calibre3">np</b></p>
+<p class="calibre1">&gt;&gt;&gt; coefficients = np.array([ [4, 5], [1, 2] ])</p>
+<p class="calibre1">&gt;&gt;&gt; dependents = np.array( [20, 13] )</p>
+<p class="calibre1">Now, use the solve() function in the linalg module:</p>
+<p class="calibre1">&gt;&gt;&gt; answers = np.linalg.solve(coefficients, dependents)</p>
+<p class="calibre1">&gt;&gt;&gt; answers</p>
+<p class="calibre1">array([ -8.33333333,  10.66666667])</p>
+<p class="calibre1">The result says that x is about –8.3 and y is about 10.6. Did these numbers solve the equation? </p>
+<p class="calibre1">&gt;&gt;&gt; 4 * answers[0] + 5 * answers[1]</p>
+<p class="calibre1">20.0</p>
+<p class="calibre1">&gt;&gt;&gt; 1 * answers[0] + 2 * answers[1]</p>
+<p class="calibre1">13.0</p>
+<p class="calibre1">How about that. To avoid all that typing, you can also ask NumPy to get the  <i class="calibre4">dot product</i> of the arrays for you:</p>
+<p class="calibre1">&gt;&gt;&gt; product = np.dot(coefficients, answers)</p>
+<p class="calibre1">&gt;&gt;&gt; product</p>
+<p class="calibre1">array([ 20.,  13.])</p>
+<p class="calibre1">The values in the product array should be close to the values in dependents if this solution is correct. You can use the allclose() function to check whether the arrays <b class="calibre3">376  |  Appendix C: Py Sci</b></p>
+<p class="calibre1"><a id="p399"></a>are approximately equal (they might not be exactly equal because of floating-point rounding):</p>
+<p class="calibre1">&gt;&gt;&gt; np.allclose(product, dependents)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">NumPy also has modules for polynomials, Fourier transforms, statistics, and some probability distributions. </p>
+<p class="calibre1"><b class="calibre3">The SciPy Library</b></p>
+<p class="calibre1">There’s even more in a library of mathematical and statistical functions built on top of NumPy<a href="http://www.scipy.org/">: SciPy. The SciPy </a><a href="http://www.scipy.org/scipylib/download.html">release</a> includes NumPy, SciPy, Pandas (coming later in this appendix), and other libraries. </p>
+<p class="calibre1">SciPy includes many modules, including some for the following tasks:</p>
+<p class="calibre1">• Optimization</p>
+<p class="calibre1">• Statistics</p>
+<p class="calibre1">• Interpolation</p>
+<p class="calibre1">• Linear regression</p>
+<p class="calibre1">• Integration</p>
+<p class="calibre1">• Image processing</p>
+<p class="calibre1">• Signal processing</p>
+<p class="calibre1">If you’ve worked with other scientific computing tools, you’ll find that Python, NumPy, </p>
+<p class="calibre1"><a href="http://www.mathworks.com/products/matlab/">and SciPy cover some of the same ground as the commercial MATLAB</a> or open source</p>
+<p class="calibre1"><a href="http://www.r-project.org/">R. </a></p>
+<p class="calibre1"><b class="calibre3">The SciKit Library</b></p>
+<p class="calibre1">In the same pattern of building on earlier software, <a href="https://scikits.appspot.com/scikits">SciKit is a group of scien</a>tific packages built on SciPy. SciKit’s specialty is  <i class="calibre4">machine learning</i>: it supports modeling, classification, clustering, and various algorithms. </p>
+<p class="calibre1"><b class="calibre3">The IPython Library</b></p>
+<p class="calibre1"><a href="http://ipython.org/">IPython</a> is worth your time for many reasons. Here are some of them:</p>
+<p class="calibre1">• An improved interactive interpreter (an alternative to the &gt;&gt;&gt; examples that we’ve used throughout this book)</p>
+<p class="calibre1">• Publishing code, plots, text, and other media in web-based  <i class="calibre4">notebooks</i></p>
+<p class="calibre1"><b class="calibre3">The SciPy Library  |  377</b></p>
+<p class="calibre1"><a id="p400"></a>• Support for <a href="http://bit.ly/parallel-comp"> <i class="calibre4">paral el computing</i></a></p>
+<p class="calibre1">Let’s look at the interpreter and notebooks. </p>
+<p class="calibre1"><b class="calibre3">A Better Interpreter</b></p>
+<p class="calibre1">IPython has different versions for Python 2 and 3, and both are installed by Anaconda or other modern scientific Python releases. Use ipython3 for the Python 3 version. </p>
+<p class="calibre1">$ <b class="calibre3">ipython3</b></p>
+<p class="calibre1">Python 3.3.3 (v3.3.3:c3896275c0f6, Nov 16 2013, 23:39:35)</p>
+<p class="calibre1">Type "copyright", "credits" <b class="calibre3">or</b> "license" <b class="calibre3">for</b> more information. </p>
+<p class="calibre1">IPython 0.13.1 -- An enhanced Interactive Python. </p>
+<p class="calibre1">?         -&gt; Introduction <b class="calibre3">and</b> overview of IPython's features. </p>
+<p class="calibre1">%quickref -&gt; Quick reference. </p>
+<p class="calibre1">help      -&gt; Python's own help system. </p>
+<p class="calibre1">object?   -&gt; Details about 'object', use 'object??' <b class="calibre3">for</b> extra details. </p>
+<p class="calibre1">In [1]:</p>
+<p class="calibre1">The standard Python interpreter uses the input prompts &gt;&gt;&gt; and ... to indicate where and when you should type code. IPython tracks everything you type in a list called In, and all your output in Out. Each input can be more than one line, so you submit it by holding the Shift key while pressing Enter. Here’s a one-line example:</p>
+<p class="calibre1">In [1]: <b class="calibre3">print("Hello? World?")</b></p>
+<p class="calibre1">Hello? World? </p>
+<p class="calibre1">In [2]:</p>
+<p class="calibre1">In and Out are automatically numbered lists, letting you access any of the inputs you typed or outputs you received. </p>
+<p class="calibre1">If you type ? after a variable, IPython tells you its type, value, ways of making a variable of that type, and some explanation:</p>
+<p class="calibre1">In [4]: <b class="calibre3">answer = 42</b></p>
+<p class="calibre1">In [5]: <b class="calibre3">answer? </b></p>
+<p class="calibre1">Type:       int</p>
+<p class="calibre1">String Form:42</p>
+<p class="calibre1">Docstring:</p>
+<p class="calibre1">int(x=0) -&gt; integer</p>
+<p class="calibre1">int(x, base=10) -&gt; integer</p>
+<p class="calibre1">Convert a number <b class="calibre3">or</b> string to an integer, <b class="calibre3">or</b> <b class="calibre3">return</b> 0 <b class="calibre3">if</b> no arguments are given.  If x <b class="calibre3">is</b> a number, <b class="calibre3">return</b> x.__int__().  For floating point numbers, this truncates towards zero. </p>
+<p class="calibre1"><b class="calibre3">378  |  Appendix C: Py Sci</b></p>
+<p class="calibre1"><a id="p401"></a>If x <b class="calibre3">is</b> <b class="calibre3">not</b> a number <b class="calibre3">or</b> <b class="calibre3">if</b> base <b class="calibre3">is</b> given, then x must be a string, bytes, <b class="calibre3">or</b> bytearray instance representing an integer literal <b class="calibre3">in</b> the given base.  The literal can be preceded by '+' <b class="calibre3">or</b> '-' <b class="calibre3">and</b> be surrounded by whitespace.  The base defaults to 10.  Valid bases are 0 <b class="calibre3">and</b> 2-36. </p>
+<p class="calibre1">Base 0 means to interpret the base <b class="calibre3">from</b> <b class="calibre3">the</b> <b class="calibre3">string</b> <b class="calibre3">as</b> <b class="calibre3">an</b> <b class="calibre3">integer</b> <b class="calibre3">literal. </b></p>
+<p class="calibre1">&gt;&gt;&gt; int('0b100', base=0)</p>
+<p class="calibre1">4</p>
+<p class="calibre1">Name lookup is a popular feature of IDEs such as IPython. If you press the Tab key right after some characters, IPython shows all variables, keywords, and functions that begin with those characters. Let’s define some variables and then find everything that begins with the letter f:</p>
+<p class="calibre1">In [6]: <b class="calibre3">fee = 1</b></p>
+<p class="calibre1">In [7]: <b class="calibre3">fie = 2</b></p>
+<p class="calibre1">In [8]: <b class="calibre3">fo = 3</b></p>
+<p class="calibre1">In [9]: <b class="calibre3">fum = 4</b></p>
+<p class="calibre1">In [10]: <b class="calibre3">f</b> <i class="calibre4">tab</i></p>
+<p class="calibre1">%%file    fie       <b class="calibre3">finally</b>   fo        format    frozenset</p>
+<p class="calibre1">fee       filter    float     <b class="calibre3">for</b>       <b class="calibre3">from</b>      <b class="calibre3">fum</b></p>
+<p class="calibre1">If you type fe followed by the Tab key, it expands to the variable fee, which, in this program, is the only thing that starts with fe:</p>
+<p class="calibre1">In [11]: <b class="calibre3">fee</b></p>
+<p class="calibre1">Out[11]: 1</p>
+<p class="calibre1"><b class="calibre3">IPython Notebook</b></p>
+<p class="calibre1">If you prefer graphical interfaces, you might enjoy IPython’s web-based implementation. </p>
+<p class="calibre1">You start from the Anaconda la<a href="#p401">uncher window (Figure C-1</a>). </p>
+<p class="calibre1"><b class="calibre3">The IPython Library  |  379</b></p>
+<p class="calibre1"><a id="p402"></a><img src="index-402_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-402_2.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure C-1. The Anaconda home page</i></p>
+<p class="calibre1">To launch the notebook in a web browser, click the “launch” icon to the right of “ipython-notebook. <a href="#p402">” Figure C-2</a> shows the initial display. </p>
+<p class="calibre1"> <i class="calibre4">Figure C-2. The iPython home page</i></p>
+<p class="calibre1">Now, click the New Notebook button. A window similar to <a href="#p402">Figure C-3 opens. </a></p>
+<p class="calibre1"><b class="calibre3">380  |  Appendix C: Py Sci</b></p>
+<p class="calibre1"><a id="p403"></a><img src="index-403_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-403_2.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-403_3.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure C-3. The iPython Notebook page</i></p>
+<p class="calibre1">For a graphical version of our previous text-based example, type the same command that we used in the previous section, as shown in <a href="#p403">Figure C-4. </a></p>
+<p class="calibre1"> <i class="calibre4">Figure C-4. Entering code in iPython</i></p>
+<p class="calibre1"><a href="#p403">Click the solid black triangle icon to run it. The result is depicted in Figure C-5</a>. </p>
+<p class="calibre1"> <i class="calibre4">Figure C-5. Running code in iPython</i></p>
+<p class="calibre1">The notebook is more than just a graphical version of an improved interpreter. Besides code, it can contain text, images, and formatted mathematical expressions. </p>
+<p class="calibre1">In the row of icons at the top of the notebook, there’s a pull-down men<a href="#p404">u (Figure C-6)</a></p>
+<p class="calibre1">that specifies how you can enter content. Here are the choices:</p>
+<p class="calibre1"> <i class="calibre4">Code</i> The default, for Python code</p>
+<p class="calibre1"> <i class="calibre4">Markdown</i></p>
+<p class="calibre1">An alternative to HTML that serves as readable text and a preprocessor format</p>
+<p class="calibre1"><b class="calibre3">The IPython Library  |  381</b></p>
+<p class="calibre1"><a id="p404"></a><img src="index-404_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-404_2.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Raw Text</i></p>
+<p class="calibre1">Unformatted text Heading 1 through Heading 6: HTML &lt;H1&gt; through &lt;H6&gt; heading tags</p>
+<p class="calibre1"> <i class="calibre4">Figure C-6. Menu of content choices</i></p>
+<p class="calibre1">Let’s intersperse some text with our code, making it sort of a wiki. Select Heading 1 from the pull-down menu, type “Humble Brag Example,” and then hold the Shift key while pressing the Enter key. You should see those three words in a large bold font. Then, select Code from the pull-down menu and type some code like this:</p>
+<p class="calibre1"><b class="calibre3">print</b>("Some people say this code is ingenious")</p>
+<p class="calibre1">Again, press Shift + Enter to complete this entry. You should now see your formatted</p>
+<p class="calibre1"><a href="#p404">title and code, as shown in Figure C-7</a>. </p>
+<p class="calibre1"> <i class="calibre4">Figure C-7. Formatted text and code</i></p>
+<p class="calibre1">By interspersing code input, output results, text, and even images, you can create an interactive notebook. Because it’s served over the Web, you can access it from any browser. </p>
+<p class="calibre1">Y<a href="http://nbviewer.ipython.org">ou can see some notebooks converted to static HTML</a> or in a <a href="http://bit.ly/ipy-notebooks">gallery</a>. For a specific example, tr<a href="http://bit.ly/titanic-noteb">y the notebook about the passengers on the Titanic. I</a>t includes charts show-382  |  Appendix C: Py Sci</p>
+<p class="calibre1"><a id="p405"></a>ing how gender, wealth, and position on the ship affected survival. As a bonus, you can read how to apply different machine learning techniques. </p>
+<p class="calibre1">Scientists are starting to use IPython notebooks to publish their research, including all the code and data used to reach their conclusions. </p>
+<p class="calibre1"><b class="calibre3">Pandas</b></p>
+<p class="calibre1">Recently, the phrase  <i class="calibre4">data science</i> has become common. Some definitions that I’ve seen include “statistics done on a Mac,” or “statistics done in San Francisco.” However you define it, the tools we’ve talked about in this chapter—NumPy, SciPy, and the subject of this section, Pandas—are components of a growing popular data-science toolkit. (Mac and San Francisco are optional.)</p>
+<p class="calibre1"><a href="http://pandas.pydata.org/">Pandas</a> is a new package for interactive data analysis. It’s especially useful for real world data manipulation, combining the matrix math of NumPy with the processing ability of spreadsheets and relational da<a href="http://bit.ly/python_for_data_analysis">tabases. The book  <i class="calibre4">Python for Data Analysis: Data</i></a></p>
+<p class="calibre1"><a href="http://bit.ly/python_for_data_analysis"> <i class="calibre4">Wrangling with Pandas, NumPy, and IPython</i> </a>by Wes McKinney (O’Reilly) covers data wrangling with NumPy, IPython, and Pandas. </p>
+<p class="calibre1">NumPy is oriented toward traditional scientific computing, which tends to manipulate multidimensional data sets of a single type, usually floating point. Pandas is more like a database editor, handling multiple data types in groups. In some languages, such groups are called  <i class="calibre4">records</i> or  <i class="calibre4">structures</i>. Pandas defines a base data structure called a DataFrame. This is an ordered collection of columns with names and types. It has some resemblance to a database table, a Python named tuple, and a Python nested dictionary. </p>
+<p class="calibre1">Its purpose is to simplify the handling of the kind of data you’re likely to encounter not just in science, but also in business. In fact, Pandas was originally designed to manipulate financial data, for which the most common alternative is a spreadsheet. </p>
+<p class="calibre1">Pandas is an ETL tool for real world, messy data—missing values, oddball formats, scattered measurements—of all data types. You can split, join, extend, fill in, convert, reshape, slice, and load and save files. It integrates with the tools we’ve just discussed—</p>
+<p class="calibre1">NumPy, SciPy, iPython—to calculate statistics, fit data to models, draw plots, publish, and so on. </p>
+<p class="calibre1">Most scientists just want to get their work done, without spending months to become experts in esoteric computer languages or applications. With Python, they can become productive more quickly. </p>
+<p class="calibre1"><b class="calibre3">Python and Scientific Areas</b></p>
+<p class="calibre1">We’ve been looking at Python tools that could be used in almost any area of science. </p>
+<p class="calibre1">What about software and documentation targeted to specific scientific domains? Here’s a small sample of Python’s use for specific problems, and some special-purpose libraries: <b class="calibre3">Pandas  |  383</b></p>
+<p class="calibre1"><a id="p406"></a> <i class="calibre4">General</i>• <a href="http://bit.ly/py-comp-sci">Python computations in science and engineering</a></p>
+<p class="calibre1">• <a href="http://bit.ly/pyforsci">A crash course in Python for scientists</a></p>
+<p class="calibre1"> <i class="calibre4">Physics</i>• <a href="http://bit.ly/comp-phys-py">Computational physics</a></p>
+<p class="calibre1"> <i class="calibre4">Biology and medicine</i></p>
+<p class="calibre1">• <a href="http://pythonforbiologists.com/">Python for biologists</a></p>
+<p class="calibre1">• <a href="http://nipy.org/">Neuroimaging in Python</a></p>
+<p class="calibre1">International conferences on Python and scientific data include the following:</p>
+<p class="calibre1">• <a href="http://pydata.org">PyData</a></p>
+<p class="calibre1">• <a href="http://conference.scipy.org/">SciPy</a></p>
+<p class="calibre1">• <a href="https://www.euroscipy.org/">EuroSciPy</a></p>
+<p class="calibre1"><b class="calibre3">384  |  Appendix C: Py Sci</b></p>
+<p class="calibre1"><a id="p407"></a><b class="calibre3">APPENDIX D</b></p>
+<p class="calibre1"><b class="calibre3">Install Python 3</b></p>
+<p class="calibre1">By the time Python 3 is preinstalled on every machine, toasters will be replaced by 3-D</p>
+<p class="calibre1">printers that crank out daily doughnuts with sprinkles. Windows doesn’t have Python at all, and OS X, Linux, and Unix tend to have old versions. Until they catch up, you’ll probably need to install Python 3 yourself. </p>
+<p class="calibre1">The following sections describe how to carry out these tasks:</p>
+<p class="calibre1">• Find out what version of Python you have on your computer, if any</p>
+<p class="calibre1">• Install the standard distribution of Python 3, if you don’t have it</p>
+<p class="calibre1">• Install the Anaconda distribution of scientific Python modules</p>
+<p class="calibre1">• Install pip and virtualenv, if you can’t modify your system</p>
+<p class="calibre1">• Install conda as an alternative to pip</p>
+<p class="calibre1">Most of the examples in this book were written and tested with Python 3.3, the most recent stable version at the time of writing. Some used 3.4, which was released during</p>
+<p class="calibre1"><a href="https://docs.python.org/3/whatsnew/">the editing process. The What’s New in Python page</a> presents what was added in each version. There are many sources of Python and many ways to install a new version. In this appendix, I’ll describe two of these ways:</p>
+<p class="calibre1">• If you just want the standard interpreter and libraries, I recommend going to the</p>
+<p class="calibre1"><a href="http://www.python.org">official language site</a>. </p>
+<p class="calibre1">• If you would like Python together with the standard library, and the great scientific libraries described in <a href="index_split_005.html#p387">Appendix C, use Anaconda. </a></p>
+<p class="calibre1"><b class="calibre3">385</b></p>
+<p class="calibre1"><a id="p408"></a><img src="index-408_1.png" class="calibre2"/></p>
+<p class="calibre1"><b class="calibre3">Install Standard Python</b></p>
+<p class="calibre1"><a href="http://www.python.org/download/">Go to the Python download page</a> with your web browser. It tries to guess your operating system and present the appropriate choices, but if it guesses wrong, you can use these:</p>
+<p class="calibre1">• <a href="https://www.python.org/downloads/windows/">Python Releases for Windows</a></p>
+<p class="calibre1">• <a href="https://www.python.org/downloads/mac-osx/">Python Releases for Mac OS X</a></p>
+<p class="calibre1">• <a href="https://www.python.org/downloads/source/">Python Source Releases (Linux and Unix)</a></p>
+<p class="calibre1">You’ll see a page similar to tha<a href="#p408">t shown in Figure D-1</a>. </p>
+<p class="calibre1"> <i class="calibre4">Figure D-1. Sample download page</i></p>
+<p class="calibre1">Click the Download link for the most recent version. In our case, that’s 3.4.1. This takes you to an information page like the one shown in <a href="#p409">Figure D-2</a>. </p>
+<p class="calibre1"><b class="calibre3">386  |  Appendix D: Install Python 3</b></p>
+<p class="calibre1"><a id="p409"></a><img src="index-409_1.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure D-2. Detail page for download</i></p>
+<p class="calibre1">You need to scroll down the page to see the actual download link (<a href="#p409">Figure D-3</a>). </p>
+<p class="calibre1"><b class="calibre3">Install Standard Python  |  387</b></p>
+<p class="calibre1"><a id="p410"></a><img src="index-410_1.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure D-3. Bottom of page offering download</i></p>
+<p class="calibre1"><a href="#p410">Click the download link to get to the actual release-specific page (Figure D-4</a>). </p>
+<p class="calibre1"><b class="calibre3">388  |  Appendix D: Install Python 3</b></p>
+<p class="calibre1"><a id="p411"></a><img src="index-411_1.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure D-4. Files to download</i></p>
+<p class="calibre1">Now, click the correct version for your computer. </p>
+<p class="calibre1"><b class="calibre3">Mac OS X</b></p>
+<p class="calibre1"><a href="http://bit.ly/macosx-64">Click the Mac OS X 64-bit/32-bit installer</a> link to download a Mac  <i class="calibre4">.dmg</i> file. Double-click it after the download completes. A window with four icons opens. Right-click <i class="calibre4">Python.mpkg</i> and then, in the dialog box that opens, click Open. Click the Continue button three times or so to step through the legalese, and then, when the appropriate dialog box opens, click Install. Python 3 will be installed as  <i class="calibre4">/usr/local/bin/python3</i>, leaving any existing Python 2 on your computer unchanged. </p>
+<p class="calibre1"><b class="calibre3">Windows</b></p>
+<p class="calibre1">For Windows, download one of these:</p>
+<p class="calibre1"><b class="calibre3">Install Standard Python  |  389</b></p>
+<p class="calibre1"><a id="p412"></a>• <a href="http://bit.ly/win-x86">Windows x86 MSI installer (32-bit)</a></p>
+<p class="calibre1">• <a href="http://bit.ly/win-x86-64">Windows x86-64 MSI installer (64-bit)</a></p>
+<p class="calibre1">To determine whether you have a 32-bit or 64-bit version of Windows, do the following: 1. Click the Start button. </p>
+<p class="calibre1">2. Right-click Computer. </p>
+<p class="calibre1">3. Click Properties and find the bit value. </p>
+<p class="calibre1">Click the appropriate installer (.msi file). After it’s downloaded, double-click it and follow the installer directions. </p>
+<p class="calibre1"><b class="calibre3">Linux or Unix</b></p>
+<p class="calibre1">Linux and Unix users get a choice of compressed source formats:</p>
+<p class="calibre1">• <a href="http://bit.ly/xz-tarball">XZ compressed source tarball</a></p>
+<p class="calibre1">• <a href="http://bit.ly/gzip-tarball">Gzipped source tarball</a></p>
+<p class="calibre1">Download either one. Decompress it by using tar xJ ( <i class="calibre4">.xz</i> file) or tar xz ( <i class="calibre4">.tgz</i> file) and then run the resulting shell script. </p>
+<p class="calibre1"><b class="calibre3">Install Anaconda</b></p>
+<p class="calibre1">Anaconda is an all-in-one installer with an emphasis on science: it includes Python, the standard library, and many useful third-party libraries. Until recently, it included Python 2 as its standard interpreter, although there was a workaround to install Python 3. </p>
+<p class="calibre1">The new upgrade, Anaconda 2.0, installs the latest version of Python and its standard library (3.4 when this was written). Other goodies include libraries that we’ve talked about in this book: beautifulsoup4, flask, ipython, matplotlib, nose, numpy, pandas, pillow, pip, scipy, tables, zmq, and many others. It includes a cross-platform installation program called conda that improves on pip; we’ll talk about that shortly. </p>
+<p class="calibre1">To install Anaconda 2, go to the <a href="http://repo.continuum.io/anaconda3/">download page</a> for the Python 3 versions. Click the appropriate link for your platform (version numbers might have changed since this was written, but you can figure it out):</p>
+<p class="calibre1">• To download for the M<a href="http://bit.ly/ana-3-2">ac, click Anaconda3-2.0.0-MacOSX-x86_64.pkg. Double-</a></p>
+<p class="calibre1">click the file when it’s done downloading, and then follow the usual steps for installing Mac software. It will install everything to the  <i class="calibre4">anaconda</i> directory under your home directory. </p>
+<p class="calibre1"><b class="calibre3">390  |  Appendix D: Install Python 3</b></p>
+<p class="calibre1"><a id="p413"></a><img src="index-413_1.png" class="calibre2"/></p>
+<p class="calibre1">• For Windows, click the <a href="http://bit.ly/win-32b">32-bit version </a>or <a href="http://bit.ly/win-64b">64-bit version. Double-click the </a> <i class="calibre4">.exe</i> file after it downloads. </p>
+<p class="calibre1">• For Lin<a href="http://bit.ly/linux-32">ux, click the 32-bit version or </a><a href="http://bit.ly/linux-64">64-bit version</a>. When it has downloaded, execute it (it’s a big shell script). </p>
+<p class="calibre1">Ensure that the name of the file you download starts with  <i class="calibre4">Anacon‐</i></p>
+<p class="calibre1"> <i class="calibre4">da3</i>. If it starts with just  <i class="calibre4">Anaconda</i>, that’s the Python 2 version. </p>
+<p class="calibre1">Anaconda installs everything to its own directory ( <i class="calibre4">anaconda</i> under your home directory). This means that it won’t interfere with any versions of Python that might already be on your computer. It also means that you don’t need any special permission (names like admin or root) to install it either. </p>
+<p class="calibre1">To see wha<a href="http://docs.continuum.io/anaconda/pkg-docs.html">t packages are included, visit the Anaconda docs page</a> and then, in the box at the top of the page, click “Python version: 3.4.” It listed 141 packages when I last looked. </p>
+<p class="calibre1">After installing Anaconda 2, you can see what Santa put on your computer by typing this command:</p>
+<p class="calibre1">$ <b class="calibre3">./conda list</b></p>
+<p class="calibre1"> <i class="calibre4"># packages in environment at /Users/williamlubanovic/anaconda:</i></p>
+<p class="calibre1"> <i class="calibre4">#</i></p>
+<p class="calibre1">anaconda                  2.0.0                np18py34_0</p>
+<p class="calibre1">argcomplete               0.6.7                    py34_0</p>
+<p class="calibre1">astropy                   0.3.2                np18py34_0</p>
+<p class="calibre1">backports.ssl-match-hostname 3.4.0.2                   &lt;pip&gt; </p>
+<p class="calibre1">beautiful-soup            4.3.1                    py34_0</p>
+<p class="calibre1">beautifulsoup4            4.3.1                     &lt;pip&gt; </p>
+<p class="calibre1">binstar                   0.5.3                    py34_0</p>
+<p class="calibre1">bitarray                  0.8.1                    py34_0</p>
+<p class="calibre1">blaze                     0.5.0                np18py34_0</p>
+<p class="calibre1">blz                       0.6.2                np18py34_0</p>
+<p class="calibre1">bokeh                     0.4.4                np18py34_1</p>
+<p class="calibre1">cdecimal                  2.3                      py34_0</p>
+<p class="calibre1">colorama                  0.2.7                    py34_0</p>
+<p class="calibre1">conda                     3.5.2                    py34_0</p>
+<p class="calibre1">conda-build               1.3.3                    py34_0</p>
+<p class="calibre1">configobj                 5.0.5                    py34_0</p>
+<p class="calibre1">curl                      7.30.0                        2</p>
+<p class="calibre1">cython                    0.20.1                   py34_0</p>
+<p class="calibre1">datashape                 0.2.0                np18py34_1</p>
+<p class="calibre1">dateutil                  2.1                      py34_2</p>
+<p class="calibre1">docutils                  0.11                     py34_0</p>
+<p class="calibre1"><b class="calibre3">Install Anaconda  |  391</b></p>
+<p class="calibre1"><a id="p414"></a>dynd-python               0.6.2                np18py34_0</p>
+<p class="calibre1">flask                     0.10.1                   py34_1</p>
+<p class="calibre1">freetype                  2.4.10                        1</p>
+<p class="calibre1">future                    0.12.1                   py34_0</p>
+<p class="calibre1">greenlet                  0.4.2                    py34_0</p>
+<p class="calibre1">h5py                      2.3.0                np18py34_0</p>
+<p class="calibre1">hdf5                      1.8.9                         2</p>
+<p class="calibre1">ipython                   2.1.0                    py34_0</p>
+<p class="calibre1">ipython-notebook          2.1.0                    py34_0</p>
+<p class="calibre1">ipython-qtconsole         2.1.0                    py34_0</p>
+<p class="calibre1">itsdangerous              0.24                     py34_0</p>
+<p class="calibre1">jdcal                     1.0                      py34_0</p>
+<p class="calibre1">jinja2                    2.7.2                    py34_0</p>
+<p class="calibre1">jpeg                      8d                            1</p>
+<p class="calibre1">libdynd                   0.6.2                         0</p>
+<p class="calibre1">libpng                    1.5.13                        1</p>
+<p class="calibre1">libsodium                 0.4.5                         0</p>
+<p class="calibre1">libtiff                   4.0.2                         0</p>
+<p class="calibre1">libxml2                   2.9.0                         1</p>
+<p class="calibre1">libxslt                   1.1.28                        2</p>
+<p class="calibre1">llvm                      3.3                           0</p>
+<p class="calibre1">llvmpy                    0.12.4                   py34_0</p>
+<p class="calibre1">lxml                      3.3.5                    py34_0</p>
+<p class="calibre1">markupsafe                0.18                     py34_0</p>
+<p class="calibre1">matplotlib                1.3.1                np18py34_1</p>
+<p class="calibre1">mock                      1.0.1                    py34_0</p>
+<p class="calibre1">multipledispatch          0.4.3                    py34_0</p>
+<p class="calibre1">networkx                  1.8.1                    py34_0</p>
+<p class="calibre1">nose                      1.3.3                    py34_0</p>
+<p class="calibre1">numba                     0.13.1               np18py34_0</p>
+<p class="calibre1">numexpr                   2.3.1                np18py34_0</p>
+<p class="calibre1">numpy                     1.8.1                    py34_0</p>
+<p class="calibre1">openpyxl                  2.0.2                    py34_0</p>
+<p class="calibre1">openssl                   1.0.1g                        0</p>
+<p class="calibre1">pandas                    0.13.1               np18py34_0</p>
+<p class="calibre1">patsy                     0.2.1                np18py34_0</p>
+<p class="calibre1">pillow                    2.4.0                    py34_0</p>
+<p class="calibre1">pip                       1.5.6                    py34_0</p>
+<p class="calibre1">ply                       3.4                      py34_0</p>
+<p class="calibre1">psutil                    2.1.1                    py34_0</p>
+<p class="calibre1">py                        1.4.20                   py34_0</p>
+<p class="calibre1">pycosat                   0.6.1                    py34_0</p>
+<p class="calibre1">pycparser                 2.10                     py34_0</p>
+<p class="calibre1">pycrypto                  2.6.1                    py34_0</p>
+<p class="calibre1">pyflakes                  0.8.1                    py34_0</p>
+<p class="calibre1">pygments                  1.6                      py34_0</p>
+<p class="calibre1">pyparsing                 2.0.1                    py34_0</p>
+<p class="calibre1">pyqt                      4.10.4                   py34_0</p>
+<p class="calibre1">pytables                  3.1.1                np18py34_0</p>
+<p class="calibre1">pytest                    2.5.2                    py34_0</p>
+<p class="calibre1">python                    3.4.1                         0</p>
+<p class="calibre1">python-dateutil           2.1                       &lt;pip&gt; </p>
+<p class="calibre1"><b class="calibre3">392  |  Appendix D: Install Python 3</b></p>
+<p class="calibre1"><a id="p415"></a>python.app                1.2                      py34_2</p>
+<p class="calibre1">pytz                      2014.3                   py34_0</p>
+<p class="calibre1">pyyaml                    3.11                     py34_0</p>
+<p class="calibre1">pyzmq                     14.3.0                   py34_0</p>
+<p class="calibre1">qt                        4.8.5                         3</p>
+<p class="calibre1">readline                  6.2                           2</p>
+<p class="calibre1">redis                     2.6.9                         0</p>
+<p class="calibre1">redis-py                  2.9.1                    py34_0</p>
+<p class="calibre1">requests                  2.3.0                    py34_0</p>
+<p class="calibre1">rope                      0.9.4                    py34_1</p>
+<p class="calibre1">rope-py3k                 0.9.4                     &lt;pip&gt; </p>
+<p class="calibre1">runipy                    0.1.0                    py34_0</p>
+<p class="calibre1">scikit-image              0.9.3                np18py34_0</p>
+<p class="calibre1">scipy                     0.14.0               np18py34_0</p>
+<p class="calibre1">setuptools                3.6                      py34_0</p>
+<p class="calibre1">sip                       4.15.5                   py34_0</p>
+<p class="calibre1">six                       1.6.1                    py34_0</p>
+<p class="calibre1">sphinx                    1.2.2                    py34_0</p>
+<p class="calibre1">spyder                    2.3.0rc1                 py34_0</p>
+<p class="calibre1">spyder-app                2.3.0rc1                 py34_0</p>
+<p class="calibre1">sqlalchemy                0.9.4                    py34_0</p>
+<p class="calibre1">sqlite                    3.8.4.1                       0</p>
+<p class="calibre1">ssl_match_hostname        3.4.0.2                  py34_0</p>
+<p class="calibre1">sympy                     0.7.5                    py34_0</p>
+<p class="calibre1">tables                    3.1.1                     &lt;pip&gt; </p>
+<p class="calibre1">tk                        8.5.15                        0</p>
+<p class="calibre1">tornado                   3.2.1                    py34_0</p>
+<p class="calibre1">ujson                     1.33                     py34_0</p>
+<p class="calibre1">werkzeug                  0.9.4                    py34_0</p>
+<p class="calibre1">xlrd                      0.9.3                    py34_0</p>
+<p class="calibre1">xlsxwriter                0.5.5                    py34_0</p>
+<p class="calibre1">yaml                      0.1.4                         1</p>
+<p class="calibre1">zeromq                    4.0.4                         0</p>
+<p class="calibre1">zlib                      1.2.7                         1</p>
+<p class="calibre1"><b class="calibre3">Install and Use pip and virtualenv</b></p>
+<p class="calibre1">The pip package is the most popular way to install third-party (nonstandard) Python packages. It has been annoying that such a useful tool isn’t part of standard Python, and that you’ve needed to download and install it yourself. As a friend of mine used to say, it’s a cruel hazing ritual. The good news is that pip is a standard part of Python, starting with the 3.4 release. </p>
+<p class="calibre1">Often used with pip, the virtualenv program is a way to install Python packages in a specified directory (folder) to avoid interactions with any preexisting system Python packages. This lets you use whatever Python goodies you want, even if you don’t have permission to change the existing installation. </p>
+<p class="calibre1">If you have Python 3 but only the Python 2 version of pip, here’s how to get the Python 3 version on Linux or OS X:</p>
+<p class="calibre1"><b class="calibre3">Install and Use pip and virtualenv  |  393</b></p>
+<p class="calibre1"><a id="p416"></a>$ <b class="calibre3">curl -O http://python-distribute.org/distribute_setup.py</b></p>
+<p class="calibre1">$ <b class="calibre3">sudo python3 distribute_setup.py</b></p>
+<p class="calibre1">$ <b class="calibre3">curl -O https://raw.github.com/pypa/pip/master/contrib/get-pip.py</b></p>
+<p class="calibre1">$ <b class="calibre3">sudo python3 get-pip.py</b></p>
+<p class="calibre1">This installs pip-3.3 in the bin directory of your Python 3 installation. Then, use pip-3.3 to install third-party Python packages rather than Python 2’s pip. </p>
+<p class="calibre1">Some good guides to pip and virtualenv are:</p>
+<p class="calibre1">• <a href="http://bit.ly/jm-pip-vlenv">A non-magical introduction to Pip and Virtualenv for Python beginners</a></p>
+<p class="calibre1">• <a href="http://bit.ly/hhgp-pip">The hitchhiker’s guide to packaging: pip</a></p>
+<p class="calibre1"><b class="calibre3">Install and Use conda</b></p>
+<p class="calibre1">Until recently, pip always downloaded source files rather than binaries. This can be a problem with Python modules that are built on C libraries. Recently, the Anaconda developers built <a href="http://www.continuum.io/blog/conda">conda</a> to address the problems they’ve seen with pip and other tools. </p>
+<p class="calibre1">pip is a Python package manager, but conda works with any software and language. </p>
+<p class="calibre1">conda also avoids the need for something like virtualenv to keep installations from stepping on one another. </p>
+<p class="calibre1">If you installed the Anaconda distribution, you already have the conda program. If not, you can get Python 3 and conda<a href="http://conda.pydata.org/miniconda.html"> from the miniconda page. As with Anaconda, make</a></p>
+<p class="calibre1">sure the file you download starts with Miniconda3; if it starts with Miniconda alone, it’s the Python 2 version. </p>
+<p class="calibre1">conda works with pip<a href="http://binstar.org">. Although it has its own public package repository</a>, commands like conda search <a href="http://pypi.python.org">will also search the PyPi repository</a>. If you have problems with pip, conda might be a good alternative. </p>
+<p class="calibre1"><b class="calibre3">394  |  Appendix D: Install Python 3</b></p>
+<p class="calibre1"><a id="p417"></a><b class="calibre3">APPENDIX E</b></p>
+<p class="calibre1"><b class="calibre3">Answers to Exercises</b></p>
+<p class="calibre1"><a href="index_split_000.html#p23"><b class="calibre3">Chapter 1,  <i class="calibre4">A Taste of Py</i></b></a></p>
+<p class="calibre1">1.1  <i class="calibre4">If you don’t already have Python 3 instal ed on your computer, do it now. Read <a href="#p407">Ap‐</a></i></p>
+<p class="calibre1"><a href="#p407"> <i class="calibre4">pendix D</i></a> <i class="calibre4"> for the details for your computer system. </i></p>
+<p class="calibre1">1.2  <i class="calibre4">Start the Python 3 interactive interpreter. Again, details are i<a href="#p407">n Appendix D. I</a></i> <i class="calibre4">t should</i> <i class="calibre4">print a few lines about itself and then a single line starting with &gt;&gt;&gt;. That’s your prompt</i> <i class="calibre4">to type Python commands. </i></p>
+<p class="calibre1">Here’s what it looks like on my MacBook Pro:</p>
+<p class="calibre1">$ python</p>
+<p class="calibre1">Python 3.3.0 (v3.3.0:bd8afb90ebf2, Sep 29 2012, 01:25:11)</p>
+<p class="calibre1">[GCC 4.2.1 (Apple Inc. build 5666) (dot 3)] on darwin</p>
+<p class="calibre1">Type "help", "copyright", "credits" <b class="calibre3">or</b> "license" <b class="calibre3">for</b> more information. </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">1.3  <i class="calibre4">Play with the interpreter a little. Use it like a calculator and type this:</i> <b class="calibre3">8 * 9</b>.  <i class="calibre4">Press the</i> <i class="calibre4">Enter key to see the result. Python should print 72. </i></p>
+<p class="calibre1">&gt;&gt;&gt; 8 * 9</p>
+<p class="calibre1">72</p>
+<p class="calibre1">1.4  <i class="calibre4">Type the number</i> <b class="calibre3">47</b>  <i class="calibre4">and press the Enter key. Did it print 47 for you on the next line? </i></p>
+<p class="calibre1">&gt;&gt;&gt; 47</p>
+<p class="calibre1">47</p>
+<p class="calibre1">1.5  <i class="calibre4">Now type</i> <b class="calibre3">print(47)</b>  <i class="calibre4">and press Enter. Did that also print 47 for you on the next line? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(47)</p>
+<p class="calibre1">47</p>
+<p class="calibre1"><b class="calibre3">395</b></p>
+<p class="calibre1"><a id="p418"></a><a href="index_split_000.html#p37"><b class="calibre3">Chapter 2,  <i class="calibre4">Py Ingredients: Numbers, Strings, and Variables</i></b></a></p>
+<p class="calibre1">2.1  <i class="calibre4">How many seconds are in an hour? Use the interactive interpreter as a calculator and</i> <i class="calibre4">multiply the number of seconds in a minute (60) by the number of minutes in an hour (also</i> <i class="calibre4">60). </i></p>
+<p class="calibre1">&gt;&gt;&gt; 60 * 60</p>
+<p class="calibre1">3600</p>
+<p class="calibre1">2.2  <i class="calibre4">Assign the result from the previous task (seconds in an hour) to a variable cal ed</i> seconds_per_hour. </p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_hour = 60 * 60</p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_hour</p>
+<p class="calibre1">3600</p>
+<p class="calibre1">2.3  <i class="calibre4">How many seconds are in a day? Use your</i> seconds_per_hour  <i class="calibre4">variable. </i></p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_hour * 24</p>
+<p class="calibre1">86400</p>
+<p class="calibre1">2.4  <i class="calibre4">Calculate seconds per day again, but this time save the result in a variable cal ed</i> seconds_per_day. </p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day = seconds_per_hour * 24</p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day</p>
+<p class="calibre1">86400</p>
+<p class="calibre1">2.5  <i class="calibre4">Divide</i> seconds_per_day  <i class="calibre4">by</i> seconds_per_hour.  <i class="calibre4">Use floating-point (/) division. </i></p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day / seconds_per_hour</p>
+<p class="calibre1">24.0</p>
+<p class="calibre1">2.6  <i class="calibre4">Divide</i> seconds_per_day  <i class="calibre4">by</i> seconds_per_hour,  <i class="calibre4">using integer</i> (//)  <i class="calibre4">division. Did this</i> <i class="calibre4">number agree with the floating-point value from the previous question, aside from the</i> <i class="calibre4">final</i> .0 <i class="calibre4">? </i></p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day // seconds_per_hour</p>
+<p class="calibre1">24</p>
+<p class="calibre1"><a href="index_split_000.html#p63"><b class="calibre3">Chapter 3,  <i class="calibre4">Py Filling: Lists, Tuples, Dictionaries, and Sets</i></b></a></p>
+<p class="calibre1">3.1  <i class="calibre4">Create a list cal ed</i> years_list,  <i class="calibre4">starting with the year of your birth, and each year</i> <i class="calibre4">thereafter until the year of your fifth birthday. For example, if you were born in 1980, the</i> <i class="calibre4">list would be</i> years_list = [1980, 1981, 1982, 1983, 1984, 1985]. </p>
+<p class="calibre1">If you were born in 1980, you would type:</p>
+<p class="calibre1">&gt;&gt;&gt; years_list = [1980, 1981, 1982, 1983, 1984, 1985]</p>
+<p class="calibre1">3.2  <i class="calibre4">In which of these years was your third birthday? Remember, you were 0 years of age</i> <i class="calibre4">for your first year. </i></p>
+<p class="calibre1"><b class="calibre3">396  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p419"></a>You want offset 3. Thus, if you were born in 1980:</p>
+<p class="calibre1">&gt;&gt;&gt; years_list[3]</p>
+<p class="calibre1">1983</p>
+<p class="calibre1">3.3  <i class="calibre4">In which year in</i> years_list  <i class="calibre4">were you the oldest? </i></p>
+<p class="calibre1">You want the last year, so use offset -1. You could also say 5 because you know this list has six items, but -1 gets the last item from a list of any size. For a 1980-vintage person:</p>
+<p class="calibre1">&gt;&gt;&gt; years_list[-1]</p>
+<p class="calibre1">1985</p>
+<p class="calibre1">3.4.  <i class="calibre4">Make and print a list cal ed</i> things  <i class="calibre4">with these three strings as elements:</i> "mozzarella", </p>
+<p class="calibre1">"cinderella", "salmonella". </p>
+<p class="calibre1">&gt;&gt;&gt; things = ["mozzarella", "cinderella", "salmonella"]</p>
+<p class="calibre1">&gt;&gt;&gt; things</p>
+<p class="calibre1">['mozzarella', 'cinderella', 'salmonella']</p>
+<p class="calibre1">3.5.  <i class="calibre4">Capitalize the element in</i> things  <i class="calibre4">that refers to a person and then print the list. Did it</i> <i class="calibre4">change the element in the list? </i></p>
+<p class="calibre1">This capitalizes the word, but doesn’t change it in the list:</p>
+<p class="calibre1">&gt;&gt;&gt; things[1].capitalize()</p>
+<p class="calibre1">'Cinderella' </p>
+<p class="calibre1">&gt;&gt;&gt; things</p>
+<p class="calibre1">['mozzarella', 'cinderella', 'salmonella']</p>
+<p class="calibre1">If you want to change it in the list, you need to assign it back:</p>
+<p class="calibre1">&gt;&gt;&gt; things[1] = things[1].capitalize()</p>
+<p class="calibre1">&gt;&gt;&gt; things</p>
+<p class="calibre1">['mozzarella', 'Cinderella', 'salmonella']</p>
+<p class="calibre1">3.6.  <i class="calibre4">Make the cheesy element of</i> things  <i class="calibre4">all uppercase and then print the list. </i></p>
+<p class="calibre1">&gt;&gt;&gt; things[0] = things[0].upper()</p>
+<p class="calibre1">&gt;&gt;&gt; things</p>
+<p class="calibre1">['MOZZARELLA', 'Cinderella', 'salmonella']</p>
+<p class="calibre1">3.7.  <i class="calibre4">Delete the disease element, col ect your Nobel Prize, and then print the list. </i></p>
+<p class="calibre1">This would remove it by value:</p>
+<p class="calibre1">&gt;&gt;&gt; things.remove("salmonella")</p>
+<p class="calibre1">&gt;&gt;&gt; things</p>
+<p class="calibre1">['MOZZARELLA', 'Cinderella']</p>
+<p class="calibre1">Because it was last in the list, the following would have worked also:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">del</b> things[-1]</p>
+<p class="calibre1">And you could have deleted by offset from the beginning:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">del</b> things[2]</p>
+<p class="calibre1"><b class="calibre3">Chapter 3, Py Filling: Lists, Tuples, Dictionaries, and Sets  |  397</b></p>
+<p class="calibre1"><a id="p420"></a>3.8.  <i class="calibre4">Create a list cal ed</i> surprise  <i class="calibre4">with the elements</i> "Groucho", "Chico",  <i class="calibre4">and</i> "Harpo". </p>
+<p class="calibre1">&gt;&gt;&gt; surprise = ['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">&gt;&gt;&gt; surprise</p>
+<p class="calibre1">['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">3.9.  <i class="calibre4">Lowercase the last element of the</i> surprise  <i class="calibre4">list, reverse it, and then capitalize it. </i></p>
+<p class="calibre1">&gt;&gt;&gt; surprise[-1] = surprise[-1].lower()</p>
+<p class="calibre1">&gt;&gt;&gt; surprise[-1] = surprise[-1][::-1]</p>
+<p class="calibre1">&gt;&gt;&gt; surprise[-1].capitalize()</p>
+<p class="calibre1">'Oprah' </p>
+<p class="calibre1">3.10.  <i class="calibre4">Make an English-to-French dictionary cal ed</i> e2f  <i class="calibre4">and print it. Here are your starter</i> <i class="calibre4">words:</i> dog  <i class="calibre4">is</i> chien, cat  <i class="calibre4">is</i> chat,  <i class="calibre4">and</i> walrus  <i class="calibre4">is</i> morse. </p>
+<p class="calibre1">&gt;&gt;&gt; e2f = {'dog': 'chien', 'cat': 'chat', 'walrus': 'morse'}</p>
+<p class="calibre1">&gt;&gt;&gt; e2f</p>
+<p class="calibre1">{'cat': 'chat', 'walrus': 'morse', 'dog': 'chien'}</p>
+<p class="calibre1">3.11.  <i class="calibre4">Using your three-word dictionary</i> e2f,  <i class="calibre4">print the French word for</i> walrus. </p>
+<p class="calibre1">&gt;&gt;&gt; e2f['walrus']</p>
+<p class="calibre1">'morse' </p>
+<p class="calibre1">3.12.  <i class="calibre4">Make a French-to-English dictionary cal ed</i> f2e  <i class="calibre4">from</i> e2f.  <i class="calibre4">Use the</i> items  <i class="calibre4">method. </i></p>
+<p class="calibre1">&gt;&gt;&gt; f2e = {}</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> english, french <b class="calibre3">in</b> e2f.items():</p>
+<p class="calibre1">f2e[french] = english</p>
+<p class="calibre1">&gt;&gt;&gt; f2e</p>
+<p class="calibre1">{'morse': 'walrus', 'chien': 'dog', 'chat': 'cat'}</p>
+<p class="calibre1">3.13.  <i class="calibre4">Print the English equivalent of the French word</i> chien. </p>
+<p class="calibre1">&gt;&gt;&gt; f2e['chien']</p>
+<p class="calibre1">'dog' </p>
+<p class="calibre1">3.14.  <i class="calibre4">Print the set of English words from</i> e2f. </p>
+<p class="calibre1">&gt;&gt;&gt; set(e2f.keys())</p>
+<p class="calibre1">{'cat', 'walrus', 'dog'}</p>
+<p class="calibre1">3.15.  <i class="calibre4">Make a multilevel dictionary cal ed</i> life.  <i class="calibre4">Use these strings for the topmost keys:</i></p>
+<p class="calibre1">'animals', 'plants',  <i class="calibre4">and</i> 'other'.  <i class="calibre4">Make the</i> 'animals'  <i class="calibre4">key refer to another dictionary</i> <i class="calibre4">with the keys</i> 'cats', 'octopi',  <i class="calibre4">and</i> 'emus'.  <i class="calibre4">Make the</i> 'cats'  <i class="calibre4">key refer to a list of strings</i> <i class="calibre4">with the values</i> 'Henri', 'Grumpy',  <i class="calibre4">and</i> 'Lucy'.  <i class="calibre4">Make all the other keys refer to empty</i> <i class="calibre4">dictionaries. </i></p>
+<p class="calibre1">This is a hard one, so don’t feel bad if you peeked here first. </p>
+<p class="calibre1">&gt;&gt;&gt; life = {</p>
+<p class="calibre1">...     'animals': {</p>
+<p class="calibre1">...         'cats': [</p>
+<p class="calibre1">...             'Henri', 'Grumpy', 'Lucy' </p>
+<p class="calibre1"><b class="calibre3">398  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p421"></a>...             ], </p>
+<p class="calibre1">...         'octopi': {}, </p>
+<p class="calibre1">...         'emus': {}</p>
+<p class="calibre1">...         }, </p>
+<p class="calibre1">...     'plants': {}, </p>
+<p class="calibre1">...     'other': {}</p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">3.16.  <i class="calibre4">Print the top-level keys of</i> life. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(life.keys())</p>
+<p class="calibre1">dict_keys(['animals', 'other', 'plants'])</p>
+<p class="calibre1">Python 3 includes that dict_keys stuff. To print them as a plain list, use this:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(list(life.keys()))</p>
+<p class="calibre1">['animals', 'other', 'plants']</p>
+<p class="calibre1">By the way, you can use spaces to make your code easier to read:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b> ( list ( life.keys() ) )</p>
+<p class="calibre1">['animals', 'other', 'plants']</p>
+<p class="calibre1">3.17.  <i class="calibre4">Print the keys for</i> life['animals']. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(life['animals'].keys())</p>
+<p class="calibre1">dict_keys(['cats', 'octopi', 'emus'])</p>
+<p class="calibre1">3.18.  <i class="calibre4">Print the values for</i> life['animals']['cats']. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(life['animals']['cats'])</p>
+<p class="calibre1">['Henri', 'Grumpy', 'Lucy']</p>
+<p class="calibre1"><a href="index_split_001.html#p91"><b class="calibre3">Chapter 4,  <i class="calibre4">Py Crust: Code Structures</i></b></a></p>
+<p class="calibre1">4.1.  <i class="calibre4">Assign the value</i> 7  <i class="calibre4">to the variable</i> guess_me.  <i class="calibre4">Then, write the conditional tests</i> (if, else, and elif)  <i class="calibre4">to print the string</i> 'too low'  <i class="calibre4">if</i> guess_me  <i class="calibre4">is less than</i> 7, 'too high'  <i class="calibre4">if</i> <i class="calibre4">greater than</i> 7,  <i class="calibre4">and</i> 'just right'  <i class="calibre4">if equal to</i> 7. </p>
+<p class="calibre1">guess_me = 7</p>
+<p class="calibre1"><b class="calibre3">if</b> guess_me &lt; 7:</p>
+<p class="calibre1"><b class="calibre3">print</b>('too low')</p>
+<p class="calibre1"><b class="calibre3">elif</b> guess_me &gt; 7:</p>
+<p class="calibre1"><b class="calibre3">print</b>('too high')</p>
+<p class="calibre1"><b class="calibre3">else</b>:</p>
+<p class="calibre1"><b class="calibre3">print</b>('just right')</p>
+<p class="calibre1">Run this program and you should see the following:</p>
+<p class="calibre1">just right</p>
+<p class="calibre1">4.2.  <i class="calibre4">Assign the value</i> 7  <i class="calibre4">to the variable</i> guess_me  <i class="calibre4">and the value</i> 1  <i class="calibre4">to the variable</i> start. </p>
+<p class="calibre1"> <i class="calibre4">Write a</i> while  <i class="calibre4">loop that compares</i> start  <i class="calibre4">with</i> guess_me.  <i class="calibre4">Print</i> 'too low'  <i class="calibre4">if</i> start  <i class="calibre4">is less</i> <b class="calibre3">Chapter 4, Py Crust: Code Structures  |  399</b></p>
+<p class="calibre1"><a id="p422"></a> <i class="calibre4">than</i> guess me.  <i class="calibre4">If</i> start  <i class="calibre4">equals</i> guess_me,  <i class="calibre4">print</i> 'found it!'  <i class="calibre4">and exit the loop. If</i> start <i class="calibre4">is greater than</i> guess_me,  <i class="calibre4">print</i> 'oops'  <i class="calibre4">and exit the loop. Increment</i> start  <i class="calibre4">at the end of</i> <i class="calibre4">the loop. </i></p>
+<p class="calibre1">guess_me = 7</p>
+<p class="calibre1">start = 1</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1"><b class="calibre3">if</b> start &lt; guess_me:</p>
+<p class="calibre1"><b class="calibre3">print</b>('too low')</p>
+<p class="calibre1"><b class="calibre3">elif</b> start == guess_me:</p>
+<p class="calibre1"><b class="calibre3">print</b>('found it!')</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1"><b class="calibre3">elif</b> start &gt; guess_me:</p>
+<p class="calibre1"><b class="calibre3">print</b>('oops')</p>
+<p class="calibre1"><b class="calibre3">break</b></p>
+<p class="calibre1">start += 1</p>
+<p class="calibre1">If you did this right, you should see this:</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">too low</p>
+<p class="calibre1">found it! </p>
+<p class="calibre1">Notice that the elif start &gt; guess_me: line could have been a simple else:, because if start is not less than or equal to guess_me, it must be greater. At least in this universe. </p>
+<p class="calibre1">4.3.  <i class="calibre4">Use a</i> for  <i class="calibre4">loop to print the values of the list</i> [3, 2, 1, 0]. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> value <b class="calibre3">in</b> [3, 2, 1, 0]:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(value)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">3</p>
+<p class="calibre1">2</p>
+<p class="calibre1">1</p>
+<p class="calibre1">0</p>
+<p class="calibre1">4.4.  <i class="calibre4">Use a list comprehension to make a list cal ed</i> even  <i class="calibre4">of the even numbers in</i> range(10). </p>
+<p class="calibre1">&gt;&gt;&gt; even = [number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(10) <b class="calibre3">if</b> number % 2 == 0]</p>
+<p class="calibre1">&gt;&gt;&gt; even</p>
+<p class="calibre1">[0, 2, 4, 6, 8]</p>
+<p class="calibre1">4.5.  <i class="calibre4">Use a dictionary comprehension to create the dictionary</i> squares.  <i class="calibre4">Use</i> range(10)  <i class="calibre4">to</i> <i class="calibre4">return the keys, and use the square of each key as its value. </i></p>
+<p class="calibre1">&gt;&gt;&gt; squares = {key: key*key <b class="calibre3">for</b> key <b class="calibre3">in</b> range(10)}</p>
+<p class="calibre1">&gt;&gt;&gt; squares</p>
+<p class="calibre1">{0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81}</p>
+<p class="calibre1">4.6.  <i class="calibre4">Use a set comprehension to create the set</i> odd  <i class="calibre4">from the odd numbers in</i> range(10). </p>
+<p class="calibre1"><b class="calibre3">400  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p423"></a>&gt;&gt;&gt; odd = {number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(10) <b class="calibre3">if</b> number % 2 == 1}</p>
+<p class="calibre1">&gt;&gt;&gt; odd</p>
+<p class="calibre1">{1, 3, 9, 5, 7}</p>
+<p class="calibre1">4.7.  <i class="calibre4">Use a generator comprehension to return the string</i> 'Got '  <i class="calibre4">and a number for the</i> <i class="calibre4">numbers in</i> range(10).  <i class="calibre4">Iterate through this by using a</i> for  <i class="calibre4">loop. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> thing <b class="calibre3">in</b> ('Got %s' % number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(10)):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(thing)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Got 0</p>
+<p class="calibre1">Got 1</p>
+<p class="calibre1">Got 2</p>
+<p class="calibre1">Got 3</p>
+<p class="calibre1">Got 4</p>
+<p class="calibre1">Got 5</p>
+<p class="calibre1">Got 6</p>
+<p class="calibre1">Got 7</p>
+<p class="calibre1">Got 8</p>
+<p class="calibre1">Got 9</p>
+<p class="calibre1">4.8.  <i class="calibre4">Define a function cal ed</i> good()  <i class="calibre4">that returns the list</i> ['Harry', 'Ron', 'Hermione']. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> good():</p>
+<p class="calibre1">... <b class="calibre3">return</b> ['Harry', 'Ron', 'Hermione']</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; good()</p>
+<p class="calibre1">['Harry', 'Ron', 'Hermione']</p>
+<p class="calibre1">4.9.  <i class="calibre4">Define a generator function cal ed</i> get_odds()  <i class="calibre4">that returns the odd numbers from</i> range(10).  <i class="calibre4">Use a</i> for  <i class="calibre4">loop to find and print the third value returned. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> get_odds():</p>
+<p class="calibre1">... <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1, 10, 2):</p>
+<p class="calibre1">... <b class="calibre3">yield</b> number</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> count, number <b class="calibre3">in</b> enumerate(get_odds(), 1):</p>
+<p class="calibre1">... <b class="calibre3">if</b> count == 3:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("The third odd number is", number)</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">The third odd number <b class="calibre3">is</b> 5</p>
+<p class="calibre1">4.10.  <i class="calibre4">Define a decorator cal ed</i> test  <i class="calibre4">that prints</i> 'start'  <i class="calibre4">when a function is cal ed and</i></p>
+<p class="calibre1">'end'  <i class="calibre4">when it finishes. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> test(func):</p>
+<p class="calibre1">... <b class="calibre3">def</b> new_func(*args, **kwargs):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('start')</p>
+<p class="calibre1">...         result = func(*args, **kwargs)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('end')</p>
+<p class="calibre1">... <b class="calibre3">return</b> result</p>
+<p class="calibre1">... <b class="calibre3">return</b> new_func</p>
+<p class="calibre1">... </p>
+<p class="calibre1"><b class="calibre3">Chapter 4, Py Crust: Code Structures  |  401</b></p>
+<p class="calibre1"><a id="p424"></a>&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; @test</p>
+<p class="calibre1">... <b class="calibre3">def</b> greeting():</p>
+<p class="calibre1">... <b class="calibre3">print</b>("Greetings, Earthling")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; greeting()</p>
+<p class="calibre1">start</p>
+<p class="calibre1">Greetings, Earthling</p>
+<p class="calibre1">end</p>
+<p class="calibre1">4.11.  <i class="calibre4">Define an exception cal ed</i> OopsException.  <i class="calibre4">Raise this exception to see what happens. </i></p>
+<p class="calibre1"> <i class="calibre4">Then, write the code to catch this exception and print</i> 'Caught an oops'. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">OopsException</b>(<b class="calibre3">Exception</b>):</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">raise</b> OopsException()</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">__main__.OopsException</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">try</b>:</p>
+<p class="calibre1">... <b class="calibre3">raise</b> OopsException</p>
+<p class="calibre1">... <b class="calibre3">except</b> OopsException:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Caught an oops')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Caught an oops</p>
+<p class="calibre1">4.12.  <i class="calibre4">Use</i> zip()  <i class="calibre4">to make a dictionary cal ed</i> movies  <i class="calibre4">that pairs these lists:</i> titles =</p>
+<p class="calibre1">['Creature of Habit', 'Crewel Fate']  <i class="calibre4">and</i> plots = ['A nun turns into a mon ster', 'A haunted yarn shop']. </p>
+<p class="calibre1">&gt;&gt;&gt; titles = ['Creature of Habit', 'Crewel Fate']</p>
+<p class="calibre1">&gt;&gt;&gt; plots = ['A nun turns into a monster', 'A haunted yarn shop']</p>
+<p class="calibre1">&gt;&gt;&gt; movies = dict(zip(titles, plots))</p>
+<p class="calibre1">&gt;&gt;&gt; movies</p>
+<p class="calibre1">{'Crewel Fate': 'A haunted yarn shop', 'Creature of Habit': 'A nun turns</p>
+<p class="calibre1">into a monster'}</p>
+<p class="calibre1"><a href="index_split_001.html#p131"><b class="calibre3">Chapter 5,  <i class="calibre4">Py Boxes: Modules, Packages, and Programs</i></b></a></p>
+<p class="calibre1">5.1.  <i class="calibre4">Make a file cal ed</i> zoo.py.  <i class="calibre4">In it, define a function cal ed</i> hours  <i class="calibre4">that prints the string</i></p>
+<p class="calibre1">'Open 9-5 daily'.  <i class="calibre4">Then, use the interactive interpreter to import the</i> zoo  <i class="calibre4">module and</i> <i class="calibre4">call its</i> hours  <i class="calibre4">function. Here’s</i> zoo.py:</p>
+<p class="calibre1"><b class="calibre3">def</b> hours():</p>
+<p class="calibre1"><b class="calibre3">print</b>('Open 9-5 daily')</p>
+<p class="calibre1">And now, let’s import it interactively:</p>
+<p class="calibre1"><b class="calibre3">402  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p425"></a>&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">zoo</b></p>
+<p class="calibre1">&gt;&gt;&gt; zoo.hours()</p>
+<p class="calibre1">Open 9-5 daily</p>
+<p class="calibre1">5.2.  <i class="calibre4">In the interactive interpreter, import the</i> zoo  <i class="calibre4">module as</i> menagerie  <i class="calibre4">and call its</i> hours() <i class="calibre4">function. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">zoo</b> <b class="calibre3">as</b> <b class="calibre3">menagerie</b></p>
+<p class="calibre1">&gt;&gt;&gt; menagerie.hours()</p>
+<p class="calibre1">Open 9-5 daily</p>
+<p class="calibre1">5.3.  <i class="calibre4">Staying in the interpreter, import the</i> hours()  <i class="calibre4">function from</i> zoo  <i class="calibre4">directly and call it. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">zoo</b> <b class="calibre3">import</b> hours</p>
+<p class="calibre1">&gt;&gt;&gt; hours()</p>
+<p class="calibre1">Open 9-5 daily</p>
+<p class="calibre1">5.4.  <i class="calibre4">Import the</i> hours()  <i class="calibre4">function as</i> info  <i class="calibre4">and call it. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">zoo</b> <b class="calibre3">import</b> hours <b class="calibre3">as</b> info</p>
+<p class="calibre1">&gt;&gt;&gt; info()</p>
+<p class="calibre1">Open 9-5 daily</p>
+<p class="calibre1">5.5  <i class="calibre4">Make a dictionary cal ed</i> plain  <i class="calibre4">with the key-value pairs</i> 'a': 1, 'b': 2,  <i class="calibre4">and</i> 'c': 3,  <i class="calibre4">and then print it. </i></p>
+<p class="calibre1">&gt;&gt;&gt; plain = {'a': 1, 'b': 2, 'c': 3}</p>
+<p class="calibre1">&gt;&gt;&gt; plain</p>
+<p class="calibre1">{'a': 1, 'c': 3, 'b': 2}</p>
+<p class="calibre1">5.6.  <i class="calibre4">Make an</i> OrderedDict  <i class="calibre4">cal ed</i> fancy  <i class="calibre4">from the same pairs and print it. Did it print in</i> <i class="calibre4">the same order as</i> plain <i class="calibre4">? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> OrderedDict</p>
+<p class="calibre1">&gt;&gt;&gt; fancy = OrderedDict([('a', 1), ('b', 2), ('c', 3)])</p>
+<p class="calibre1">&gt;&gt;&gt; fancy</p>
+<p class="calibre1">OrderedDict([('a', 1), ('b', 2), ('c', 3)])</p>
+<p class="calibre1">5.7.  <i class="calibre4">Make a</i> defaultdict  <i class="calibre4">cal ed</i> dict_of_lists  <i class="calibre4">and pass it the argument</i> list.  <i class="calibre4">Make the</i> <i class="calibre4">list</i> dict_of_lists['a']  <i class="calibre4">and append the value</i> 'something for a'  <i class="calibre4">to it in one assignment. Print</i> dict_of_lists['a']. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">collections</b> <b class="calibre3">import</b> defaultdict</p>
+<p class="calibre1">&gt;&gt;&gt; dict_of_lists = defaultdict(list)</p>
+<p class="calibre1">&gt;&gt;&gt; dict_of_lists['a'].append('something for a')</p>
+<p class="calibre1">&gt;&gt;&gt; dict_of_lists['a']</p>
+<p class="calibre1">['something for a']</p>
+<p class="calibre1"><a href="index_split_002.html#p145"><b class="calibre3">Chapter 6,  <i class="calibre4">Oh Oh: Objects and Classes</i></b></a></p>
+<p class="calibre1">6.1.  <i class="calibre4">Make a class cal ed</i> Thing  <i class="calibre4">with no contents and print it. Then, create an object</i> <i class="calibre4">cal ed</i> example  <i class="calibre4">from this class and also print it. Are the printed values the same or different? </i></p>
+<p class="calibre1"><b class="calibre3">Chapter 6, Oh Oh: Objects and Classes  |  403</b></p>
+<p class="calibre1"><a id="p426"></a>&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Thing</b>:</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(Thing)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">__main__</b>.Thing'&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; example = Thing()</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(example)</p>
+<p class="calibre1">&lt;__main__.Thing object at 0x1006f3fd0&gt; </p>
+<p class="calibre1">6.2.  <i class="calibre4">Make a new class cal ed</i> Thing2  <i class="calibre4">and assign the value</i> 'abc'  <i class="calibre4">to a class variable cal ed</i> letters.  <i class="calibre4">Print</i> letters. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Thing2</b>:</p>
+<p class="calibre1">...     letters = 'abc' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(Thing2.letters)</p>
+<p class="calibre1">abc</p>
+<p class="calibre1">6.3.  <i class="calibre4">Make yet another class cal ed (of course)</i> Thing3.  <i class="calibre4">This time, assign the value</i> 'xyz'  <i class="calibre4">to</i> <i class="calibre4">an instance (object) variable cal ed</i> letters.  <i class="calibre4">Print</i> letters.  <i class="calibre4">Do you need to make an object</i> <i class="calibre4">from the class to do this? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Thing3</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self):</p>
+<p class="calibre1">...         self.letters = 'xyz' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">The variable letters belongs to any objects made from Thing3, not the Thing3 class itself:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(Thing3.letters)</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">AttributeError</b>: type object 'Thing3' has no attribute 'letters' </p>
+<p class="calibre1">&gt;&gt;&gt; something = Thing3()</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(something.letters)</p>
+<p class="calibre1">xyz</p>
+<p class="calibre1">6.4.  <i class="calibre4">Make a class cal ed</i> Element,  <i class="calibre4">with instance attributes</i> name, symbol,  <i class="calibre4">and</i> number. </p>
+<p class="calibre1"> <i class="calibre4">Create an object cal ed</i> hydrogen  <i class="calibre4">of this class with the values</i> 'Hydrogen', 'H',  <i class="calibre4">and</i> 1. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Element</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, symbol, number):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">...         self.symbol = symbol</p>
+<p class="calibre1">...         self.number = number</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element('Hydrogen', 'H', 1)</p>
+<p class="calibre1">6.5.  <i class="calibre4">Make a dictionary with these keys and values:</i> 'name': 'Hydrogen', 'symbol':</p>
+<p class="calibre1">'H', 'number': 1.  <i class="calibre4">Then, create an object cal ed</i> hydrogen  <i class="calibre4">from class</i> Element  <i class="calibre4">using this</i> <i class="calibre4">dictionary. </i></p>
+<p class="calibre1"><b class="calibre3">404  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p427"></a>Start with the dictionary:</p>
+<p class="calibre1">&gt;&gt;&gt; el_dict = {'name': 'Hydrogen', 'symbol': 'H', 'number': 1}</p>
+<p class="calibre1">This works, although it takes a bit of typing:</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element(el_dict['name'], el_dict['symbol'], el_dict['number']) Let’s check that it worked:</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.name</p>
+<p class="calibre1">'Hydrogen' </p>
+<p class="calibre1">However, you can also initialize the object directly from the dictionary, because its key names match the arguments to __init__ (refer to <a href="index_split_000.html#p63">Chapter 3 for a discussion of keyword</a></p>
+<p class="calibre1">arguments):</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element(**el_dict)</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.name</p>
+<p class="calibre1">'Hydrogen' </p>
+<p class="calibre1">6.6.  <i class="calibre4">For the</i> Element  <i class="calibre4">class, define a method cal ed</i> dump()  <i class="calibre4">that prints the values of the</i> <i class="calibre4">object’s attributes</i> (name, symbol,  <i class="calibre4">and</i> number).  <i class="calibre4">Create the</i> hydrogen  <i class="calibre4">object from this new</i> <i class="calibre4">definition and use</i> dump()  <i class="calibre4">to print its attributes. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Element</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, symbol, number):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">...         self.symbol = symbol</p>
+<p class="calibre1">...         self.number = number</p>
+<p class="calibre1">... <b class="calibre3">def</b> dump(self):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('name=%s, symbol=%s, number=%s' %</p>
+<p class="calibre1">...             (self.name, self.symbol, self.number))</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element(**el_dict)</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.dump()</p>
+<p class="calibre1">name=Hydrogen, symbol=H, number=1</p>
+<p class="calibre1">6.7.  <i class="calibre4">Cal </i> print(hydrogen).  <i class="calibre4">In the definition of</i> Element,  <i class="calibre4">change the name of method</i> dump <i class="calibre4">to</i> __str__,  <i class="calibre4">create a new</i> hydrogen  <i class="calibre4">object, and cal </i> print(hydrogen)  <i class="calibre4">again. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(hydrogen)</p>
+<p class="calibre1">&lt;__main__.Element object at 0x1006f5310&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Element</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, symbol, number):</p>
+<p class="calibre1">...         self.name = name</p>
+<p class="calibre1">...         self.symbol = symbol</p>
+<p class="calibre1">...         self.number = number</p>
+<p class="calibre1">... <b class="calibre3">def</b> __str__(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> ('name=%s, symbol=%s, number=%s' %</p>
+<p class="calibre1">...             (self.name, self.symbol, self.number))</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element(**el_dict)</p>
+<p class="calibre1"><b class="calibre3">Chapter 6, Oh Oh: Objects and Classes  |  405</b></p>
+<p class="calibre1"><a id="p428"></a>&gt;&gt;&gt; <b class="calibre3">print</b>(hydrogen)</p>
+<p class="calibre1">name=Hydrogen, symbol=H, number=1</p>
+<p class="calibre1">__str__() is one of Python’s  <i class="calibre4">magic methods</i>. The print function calls an object’s __str__() method to get its string representation. If it doesn’t have a __str__() method, it gets the default method from its parent Object class, which returns a string like</p>
+<p class="calibre1">&lt;__main__.Element object at 0x1006f5310&gt;. </p>
+<p class="calibre1">6.8.  <i class="calibre4">Modify</i> Element  <i class="calibre4">to make the attributes</i> name, symbol,  <i class="calibre4">and</i> number  <i class="calibre4">private. Define a</i> <i class="calibre4">getter property for each to return its value. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Element</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self, name, symbol, number):</p>
+<p class="calibre1">...         self.__name = name</p>
+<p class="calibre1">...         self.__symbol = symbol</p>
+<p class="calibre1">...         self.__number = number</p>
+<p class="calibre1">...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> name(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.__name</p>
+<p class="calibre1">...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> symbol(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.__symbol</p>
+<p class="calibre1">...     @property</p>
+<p class="calibre1">... <b class="calibre3">def</b> number(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> self.__number</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen = Element('Hydrogen', 'H', 1)</p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.name</p>
+<p class="calibre1">'Hydrogen' </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.symbol</p>
+<p class="calibre1">'H' </p>
+<p class="calibre1">&gt;&gt;&gt; hydrogen.number</p>
+<p class="calibre1">1</p>
+<p class="calibre1">6.9  <i class="calibre4">Define three classes:</i> Bear, Rabbit,  <i class="calibre4">and</i> Octothorpe.  <i class="calibre4">For each, define only one method:</i> eats().  <i class="calibre4">This should return</i> 'berries' (Bear), 'clover' (Rabbit),  <i class="calibre4">and</i> 'campers' </p>
+<p class="calibre1">(Octothorpe).  <i class="calibre4">Create one object from each and print what it eats. </i></p>
+<p class="calibre1">&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Bear</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> eats(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'berries' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Rabbit</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> eats(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'clover' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Octothorpe</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> eats(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'campers' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; b = Bear()</p>
+<p class="calibre1">&gt;&gt;&gt; r = Rabbit()</p>
+<p class="calibre1"><b class="calibre3">406  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p429"></a>&gt;&gt;&gt; o = Octothorpe()</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(b.eats())</p>
+<p class="calibre1">berries</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(r.eats())</p>
+<p class="calibre1">clover</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(o.eats())</p>
+<p class="calibre1">campers</p>
+<p class="calibre1">6.10.  <i class="calibre4">Define these classes:</i> Laser, Claw,  <i class="calibre4">and</i> SmartPhone.  <i class="calibre4">Each has only one method:</i> does().  <i class="calibre4">This returns</i> 'disintegrate' (Laser), 'crush' (Claw),  <i class="calibre4">or</i> 'ring' (Smart Phone).  <i class="calibre4">Then, define the class</i> Robot  <i class="calibre4">that has one instance (object) of each of these. Define</i> <i class="calibre4">a</i> does()  <i class="calibre4">method for the</i> Robot  <i class="calibre4">that prints what its component objects do. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Laser</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> does(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'disintegrate' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Claw</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> does(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'crush' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">SmartPhone</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> does(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> 'ring' </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">Robot</b>:</p>
+<p class="calibre1">... <b class="calibre3">def</b> __init__(self):</p>
+<p class="calibre1">...         self.laser = Laser()</p>
+<p class="calibre1">...         self.claw = Claw()</p>
+<p class="calibre1">...         self.smartphone = SmartPhone()</p>
+<p class="calibre1">... <b class="calibre3">def</b> does(self):</p>
+<p class="calibre1">... <b class="calibre3">return</b> '''I have many attachments:</p>
+<p class="calibre1">... My laser, to %s. </p>
+<p class="calibre1">... My claw, to %s. </p>
+<p class="calibre1">... My smartphone, to %s.''' % (</p>
+<p class="calibre1">...     self.laser.does(), </p>
+<p class="calibre1">...     self.claw.does(), </p>
+<p class="calibre1">...     self.smartphone.does() )</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; robbie = Robot()</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>( robbie.does() )</p>
+<p class="calibre1">I have many attachments:</p>
+<p class="calibre1">My laser, to disintegrate. </p>
+<p class="calibre1">My claw, to crush. </p>
+<p class="calibre1">My smartphone, to ring. </p>
+<p class="calibre1"><a href="index_split_002.html#p167"><b class="calibre3">Chapter 7,  <i class="calibre4">Mangle Data Like a Pro</i></b></a></p>
+<p class="calibre1">7.1.  <i class="calibre4">Create a Unicode string cal ed</i> mystery  <i class="calibre4">and assign it the value</i> '\U0001f4a9'.  <i class="calibre4">Print</i> mystery.  <i class="calibre4">Look up the Unicode name for</i> mystery. </p>
+<p class="calibre1"><b class="calibre3">Chapter 7, Mangle Data Like a Pro  |  407</b></p>
+<p class="calibre1"><a id="p430"></a>&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">unicodedata</b></p>
+<p class="calibre1">&gt;&gt;&gt; mystery = ' <b class="calibre3">\U0001f4a9</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; mystery</p>
+<p class="calibre1">'💩' </p>
+<p class="calibre1">&gt;&gt;&gt; unicodedata.name(mystery)</p>
+<p class="calibre1">'PILE OF POO' </p>
+<p class="calibre1">Oh my. What else have they got in there? </p>
+<p class="calibre1">7.2.  <i class="calibre4">Encode</i> mystery,  <i class="calibre4">this time using UTF-8, into the</i> bytes  <i class="calibre4">variable</i> pop_bytes.  <i class="calibre4">Print</i> pop_bytes. </p>
+<p class="calibre1">&gt;&gt;&gt; pop_bytes = mystery.encode('utf-8')</p>
+<p class="calibre1">&gt;&gt;&gt; pop_bytes</p>
+<p class="calibre1">b' <b class="calibre3">\xf0\x9f\x92\xa9</b>' </p>
+<p class="calibre1">7.3.  <i class="calibre4">Using UTF-8, decode</i> pop_bytes  <i class="calibre4">into the string variable</i> pop_string.  <i class="calibre4">Print</i> pop_string.  <i class="calibre4">Is</i> pop_string  <i class="calibre4">equal to</i> mystery <i class="calibre4">? </i></p>
+<p class="calibre1">&gt;&gt;&gt; pop_string = pop_bytes.decode('utf-8')</p>
+<p class="calibre1">&gt;&gt;&gt; pop_string</p>
+<p class="calibre1">'💩' </p>
+<p class="calibre1">&gt;&gt;&gt; pop_string == mystery</p>
+<p class="calibre1">True</p>
+<p class="calibre1">7.4.  <i class="calibre4">Write the fol owing poem by using old-style formatting. Substitute the strings</i> 'roast beef', 'ham', 'head',  <i class="calibre4">and</i> 'clam'  <i class="calibre4">into this string:</i></p>
+<p class="calibre1">My kitty cat likes %s, </p>
+<p class="calibre1">My kitty cat likes %s, </p>
+<p class="calibre1">My kitty cat fell on his %s</p>
+<p class="calibre1">And now thinks he's a %s. </p>
+<p class="calibre1">&gt;&gt;&gt; poem = ''' </p>
+<p class="calibre1">... My kitty cat likes %s, </p>
+<p class="calibre1">... My kitty cat likes %s, </p>
+<p class="calibre1">... My kitty cat fell on his %s</p>
+<p class="calibre1">... And now thinks he's a %s. </p>
+<p class="calibre1">... ''' </p>
+<p class="calibre1">&gt;&gt;&gt; args = ('roast beef', 'ham', 'head', 'clam')</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(poem % args)</p>
+<p class="calibre1">My kitty cat likes roast beef, </p>
+<p class="calibre1">My kitty cat likes ham, </p>
+<p class="calibre1">My kitty cat fell on his head</p>
+<p class="calibre1">And now thinks he's a clam. </p>
+<p class="calibre1">7.5.  <i class="calibre4">Write a form letter by using new-style formatting. Save the fol owing string as</i> let ter  <i class="calibre4">(you’ll use it in the next exercise):</i></p>
+<p class="calibre1">Dear {salutation} {name}, </p>
+<p class="calibre1"><b class="calibre3">408  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p431"></a>Thank you for your letter. We are sorry that our {product} {verbed} in your</p>
+<p class="calibre1">{room}. Please note that it should never be used in a {room}, especially</p>
+<p class="calibre1">near any {animals}. </p>
+<p class="calibre1">Send us your receipt and {amount} for shipping and handling. We will send</p>
+<p class="calibre1">you another {product} that, in our tests, is {percent}% less likely to</p>
+<p class="calibre1">have {verbed}. </p>
+<p class="calibre1">Thank you for your support. </p>
+<p class="calibre1">Sincerely, </p>
+<p class="calibre1">{spokesman}</p>
+<p class="calibre1">{job_title}</p>
+<p class="calibre1">&gt;&gt;&gt; letter = ''' </p>
+<p class="calibre1">... Dear {salutation} {name}, </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Thank you for your letter. We are sorry that our {product} {verb} in your</p>
+<p class="calibre1">... {room}. Please note that it should never be used in a {room}, especially</p>
+<p class="calibre1">... near any {animals}. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Send us your receipt and {amount} for shipping and handling. We will send</p>
+<p class="calibre1">... you another {product} that, in our tests, is {percent}% less likely to</p>
+<p class="calibre1">... have {verbed}. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Thank you for your support. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Sincerely, </p>
+<p class="calibre1">... {spokesman}</p>
+<p class="calibre1">... {job_title}</p>
+<p class="calibre1">... ''' </p>
+<p class="calibre1">7.6.  <i class="calibre4">Make a dictionary cal ed</i> response  <i class="calibre4">with values for the string keys</i> 'salutation', </p>
+<p class="calibre1">'name', 'product', 'verbed'  <i class="calibre4">(past tense verb), </i> 'room', 'animals', 'percent', 'spokes man',  <i class="calibre4">and</i> 'job_title'.  <i class="calibre4">Print</i> letter  <i class="calibre4">with the values from</i> response. </p>
+<p class="calibre1">&gt;&gt;&gt; response = {</p>
+<p class="calibre1">...     'salutation': 'Colonel', </p>
+<p class="calibre1">...     'name': 'Hackenbush', </p>
+<p class="calibre1">...     'product': 'duck blind', </p>
+<p class="calibre1">...     'verbed': 'imploded', </p>
+<p class="calibre1">...     'room': 'conservatory', </p>
+<p class="calibre1">...     'animals': 'emus', </p>
+<p class="calibre1">...     'amount': '$1.38', </p>
+<p class="calibre1">...     'percent': '1', </p>
+<p class="calibre1">...     'spokesman': 'Edgar Schmeltz', </p>
+<p class="calibre1">...     'job_title': 'Licensed Podiatrist' </p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>( letter.format(**response) )</p>
+<p class="calibre1">Dear Colonel Hackenbush, </p>
+<p class="calibre1">Thank you <b class="calibre3">for</b> your letter. We are sorry that our duck blind imploded <b class="calibre3">in</b> your <b class="calibre3">Chapter 7, Mangle Data Like a Pro  |  409</b></p>
+<p class="calibre1"><a id="p432"></a>conservatory. Please note that it should never be used <b class="calibre3">in</b> a conservatory, especially near any emus. </p>
+<p class="calibre1">Send us your receipt <b class="calibre3">and</b> $1.38 <b class="calibre3">for</b> shipping <b class="calibre3">and</b> handling. We will send you another duck blind that, <b class="calibre3">in</b> our tests, <b class="calibre3">is</b> 1% less likely to have imploded. </p>
+<p class="calibre1">Thank you <b class="calibre3">for</b> your support. </p>
+<p class="calibre1">Sincerely, </p>
+<p class="calibre1">Edgar Schmeltz</p>
+<p class="calibre1">Licensed Podiatrist</p>
+<p class="calibre1">7.7.  <i class="calibre4">When you’re working with text, regular expressions come in very handy. We’ll apply</i> <i class="calibre4">them in a number of ways to our featured text sample. It’s a poem titled “Ode on the</i> <i class="calibre4">Mammoth Cheese,” written by James McIntyre in 1866 in homage to a seven-thousand-pound cheese that was crafted in Ontario and sent on an international tour. If you’d rather</i> <i class="calibre4">not type all of it, use your favorite search engine and cut and paste the words into your</i> <i class="calibre4">Python program. Or, just grab it fro<a href="http://bit.ly/mcintyre-poetry">m Project Gutenberg. C</a></i> <i class="calibre4">all the text string</i> mammoth. </p>
+<p class="calibre1">&gt;&gt;&gt; mammoth = ''' </p>
+<p class="calibre1">... We have seen thee, queen of cheese, </p>
+<p class="calibre1">... Lying quietly at your ease, </p>
+<p class="calibre1">... Gently fanned by evening breeze, </p>
+<p class="calibre1">... Thy fair form no flies dare seize. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... All gaily dressed soon you'll go</p>
+<p class="calibre1">... To the great Provincial show, </p>
+<p class="calibre1">... To be admired by many a beau</p>
+<p class="calibre1">... In the city of Toronto. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Cows numerous as a swarm of bees, </p>
+<p class="calibre1">... Or as the leaves upon the trees, </p>
+<p class="calibre1">... It did require to make thee please, </p>
+<p class="calibre1">... And stand unrivalled, queen of cheese. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... May you not receive a scar as</p>
+<p class="calibre1">... We have heard that Mr. Harris</p>
+<p class="calibre1">... Intends to send you off as far as</p>
+<p class="calibre1">... The great world's show at Paris. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... Of the youth beware of these, </p>
+<p class="calibre1">... For some of them might rudely squeeze</p>
+<p class="calibre1">... And bite your cheek, then songs or glees</p>
+<p class="calibre1">... We could not sing, oh! queen of cheese. </p>
+<p class="calibre1">... </p>
+<p class="calibre1">... We'rt thou suspended from balloon, </p>
+<p class="calibre1">... You'd cast a shade even at noon, </p>
+<p class="calibre1">... Folks would think it was the moon</p>
+<p class="calibre1">... About to fall and crush them soon. </p>
+<p class="calibre1">... ''' </p>
+<p class="calibre1"><b class="calibre3">410  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p433"></a>7.8  <i class="calibre4">Import the</i> re  <i class="calibre4">module to use Python’s regular expression functions. Use</i> re.fin dall()  <i class="calibre4">to print all the words that begin with</i> 'c'. </p>
+<p class="calibre1">We’ll define the variable pat for the pattern and then search for it in mammoth:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">re</b></p>
+<p class="calibre1">&gt;&gt;&gt; re = r'\bc\w*' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['cheese', 'city', 'cheese', 'cheek', 'could', 'cheese', 'cast', 'crush']</p>
+<p class="calibre1">The \b means to begin at a boundary between a word and a nonword. Use this to specify either the beginning or end of a word. The literal c is the first letter of the words we’re looking for. The \w means any  <i class="calibre4">word character</i>, which includes letters, digits, and underscores (_). The * means  <i class="calibre4">zero or more</i> of these word characters. Together, this finds words that begin with c, including 'c' itself. If you didn’t use a raw string (with an r right before the starting quote), Python would interpret \b as a backspace and the search would mysteriously fail:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = ' <b class="calibre3">\b</b>c\w*' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">7.9  <i class="calibre4">Find all four-letter words that begin with</i> c. </p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\bc\w{3}\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['city', 'cast']</p>
+<p class="calibre1">You need that final \b to indicate the end of the word. Otherwise, you’ll get the first four letters of all words that begin with c and have at least four letters:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\bc\w{3}' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['chee', 'city', 'chee', 'chee', 'coul', 'chee', 'cast', 'crus']</p>
+<p class="calibre1">7.10.  <i class="calibre4">Find all the words that end with</i> r. </p>
+<p class="calibre1">This is a little tricky. We get the right result for words that end with r:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b\w*r\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat,mammoth)</p>
+<p class="calibre1">['your', 'fair', 'Or', 'scar', 'Mr', 'far', 'For', 'your', 'or']</p>
+<p class="calibre1">However, the results aren’t so good for words that end with l:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b\w*l\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat,mammoth)</p>
+<p class="calibre1">['All', 'll', 'Provincial', 'fall']</p>
+<p class="calibre1">But what’s that ll doing there? The \w pattern only matches letters, numbers, and underscores—not ASCII apostrophes. As a result, it grabs the final ll from you'll. We <b class="calibre3">Chapter 7, Mangle Data Like a Pro  |  411</b></p>
+<p class="calibre1"><a id="p434"></a>can handle this by adding an apostrophe to the set of characters to match. Our first try fails:</p>
+<p class="calibre1">&gt;&gt;&gt; &gt;&gt;&gt; pat = r'\b[\w']*l\b' </p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1</p>
+<p class="calibre1">pat = r'\b[\w']*l\b' </p>
+<p class="calibre1">Python points to the vicinity of the error, but it might take a while to see that the mistake was that the pattern string is surrounded by the same apostrophe/quote character. One way to solve this is to escape it with a backslash:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b[\w<b class="calibre3">\' </b>]*l\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['All', "you'll", 'Provincial', 'fall']</p>
+<p class="calibre1">Another way is to surround the pattern string with double quotes:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r"\b[\w']*l\b" </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['All', "you'll", 'Provincial', 'fall']</p>
+<p class="calibre1">7.11.  <i class="calibre4">Find all the words that contain exactly three vowels in a row. </i></p>
+<p class="calibre1">Begin with a word boundary, any number of  <i class="calibre4">word</i> characters, three vowels, and then any non-vowel characters to the end of the word:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b\w*[aeiou]{3}[^aeiou]\w*\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['queen', 'quietly', 'beau<b class="calibre3">\n</b>In', 'queen', 'squeeze', 'queen']</p>
+<p class="calibre1">This looks right, except for that 'beau\nIn' string. We searched mammoth as a single multiline string. Our [^aeiou] matches any non-vowels, including \n (line feed, which marks the end of a text line). We need to add one more thing to the ignore set: \s matches any space characters, including \n:</p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b\w*[aeiou]{3}[^aeiou\s]\w*\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['queen', 'quietly', 'queen', 'squeeze', 'queen']</p>
+<p class="calibre1">We didn’t find beau this time, so we need one more tweak to the pattern: match any number (even zero) of non-vowels after the three vowels. Our previous pattern always matched one non-vowel. </p>
+<p class="calibre1">&gt;&gt;&gt; pat = r'\b\w*[aeiou]{3}[^aeiou\s]*\w*\b' </p>
+<p class="calibre1">&gt;&gt;&gt; re.findall(pat, mammoth)</p>
+<p class="calibre1">['queen', 'quietly', 'beau', 'queen', 'squeeze', 'queen']</p>
+<p class="calibre1">What does all of this show? Among other things, that regular expressions can do a lot, but they can be very tricky to get right. </p>
+<p class="calibre1">7.12.  <i class="calibre4">Use</i> unhexlify()  <i class="calibre4">to convert this hex string (combined from two strings to fit on a</i> <i class="calibre4">page) to a</i> bytes  <i class="calibre4">variable cal ed</i> gif:</p>
+<p class="calibre1"><b class="calibre3">412  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p435"></a>'47494638396101000100800000000000ffffff21f9' +</p>
+<p class="calibre1">'0401000000002c000000000100010000020144003b' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">binascii</b></p>
+<p class="calibre1">&gt;&gt;&gt; hex_str = '47494638396101000100800000000000ffffff21f9' + \</p>
+<p class="calibre1">...     '0401000000002c000000000100010000020144003b' </p>
+<p class="calibre1">&gt;&gt;&gt; gif = binascii.unhexlify(hex_str)</p>
+<p class="calibre1">&gt;&gt;&gt; len(gif)</p>
+<p class="calibre1">42</p>
+<p class="calibre1">7.13.  <i class="calibre4">The bytes in</i> gif  <i class="calibre4">define a one-pixel transparent GIF file, one of the most common</i> <i class="calibre4">graphics file formats. A legal GIF starts with the string</i>  <i class="calibre4">GIF89a</i>.  <i class="calibre4">Does</i> gif  <i class="calibre4">match this? </i></p>
+<p class="calibre1">&gt;&gt;&gt; gif[:6] == b'GIF89a' </p>
+<p class="calibre1">True</p>
+<p class="calibre1">Notice that we needed to use a b to define a byte string rather than a Unicode character string. You can compare bytes with bytes, but you cannot compare bytes with strings:</p>
+<p class="calibre1">&gt;&gt;&gt; gif[:6] == 'GIF89a' </p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; type(gif)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">bytes</b>'&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; type('GIF89a')</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">str</b>'&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; type(b'GIF89a')</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">bytes</b>'&gt; </p>
+<p class="calibre1">7.14.  <i class="calibre4">The pixel width of a GIF is a 16-bit big-endian integer starting at byte offset 6, and</i> <i class="calibre4">the height is the same size, starting at offset 8. Extract and print these values for</i> gif.  <i class="calibre4">Are</i> <i class="calibre4">they both</i> 1 <i class="calibre4">? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">struct</b></p>
+<p class="calibre1">&gt;&gt;&gt; width, height = struct.unpack('&lt;HH', gif[6:10])</p>
+<p class="calibre1">&gt;&gt;&gt; width, height</p>
+<p class="calibre1">(1, 1)</p>
+<p class="calibre1"><a href="index_split_003.html#p195"><b class="calibre3">Chapter 8,  <i class="calibre4">Data Has to Go Somewhere</i></b></a></p>
+<p class="calibre1">8.1.  <i class="calibre4">Assign the string</i> 'This is a test of the emergency text system'  <i class="calibre4">to the variable</i> test1,  <i class="calibre4">and write</i> test1  <i class="calibre4">to a file cal ed</i> test.txt. </p>
+<p class="calibre1">&gt;&gt;&gt; test1 = 'This is a test of the emergency text system' </p>
+<p class="calibre1">&gt;&gt;&gt; len(test1)</p>
+<p class="calibre1">43</p>
+<p class="calibre1">Here’s how to do it by using open, write, and close:</p>
+<p class="calibre1">&gt;&gt;&gt; outfile = open('test.txt', 'wt')</p>
+<p class="calibre1">&gt;&gt;&gt; outfile.write(test1)</p>
+<p class="calibre1">43</p>
+<p class="calibre1">&gt;&gt;&gt; outfile.close()</p>
+<p class="calibre1"><b class="calibre3">Chapter 8, Data Has to Go Somewhere  |  413</b></p>
+<p class="calibre1"><a id="p436"></a>Or, you can use with and avoid calling close (Python does it for you):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('test.txt', 'wt') <b class="calibre3">as</b> outfile:</p>
+<p class="calibre1">...     outfile.write(test1)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">43</p>
+<p class="calibre1">8.2.  <i class="calibre4">Open the file</i> test.txt  <i class="calibre4">and read its contents into the string</i> test2.  <i class="calibre4">Are</i> test1  <i class="calibre4">and</i> test2</p>
+<p class="calibre1"> <i class="calibre4">the same? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('test.txt', 'rt') <b class="calibre3">as</b> infile:</p>
+<p class="calibre1">...     test2 = infile.read()</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; len(test2)</p>
+<p class="calibre1">43</p>
+<p class="calibre1">&gt;&gt;&gt; test1 == test2</p>
+<p class="calibre1">True</p>
+<p class="calibre1">8.3.  <i class="calibre4">Save these text lines to a file cal ed</i> test.csv.  <i class="calibre4">Notice that if the fields are separated by</i> <i class="calibre4">commas, you need to surround a field with quotes if it contains a comma. </i></p>
+<p class="calibre1">author,book</p>
+<p class="calibre1">J R R Tolkien,The Hobbit</p>
+<p class="calibre1">Lynne Truss,"Eats, Shoots &amp; Leaves" </p>
+<p class="calibre1">&gt;&gt;&gt; text = '''author,book</p>
+<p class="calibre1">... J R R Tolkien,The Hobbit</p>
+<p class="calibre1">... Lynne Truss,"Eats, Shoots &amp; Leaves" </p>
+<p class="calibre1">... ''' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('test.csv', 'wt') <b class="calibre3">as</b> outfile:</p>
+<p class="calibre1">...     outfile.write(text)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">73</p>
+<p class="calibre1">8.4.  <i class="calibre4">Use the</i> csv  <i class="calibre4">module and its</i> DictReader()  <i class="calibre4">method to read</i> test.csv  <i class="calibre4">to the variable</i> books.  <i class="calibre4">Print the values in</i> books.  <i class="calibre4">Did</i> DictReader()  <i class="calibre4">handle the quotes and commas in</i> <i class="calibre4">the second book’s title? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('test.csv', 'rt') <b class="calibre3">as</b> infile:</p>
+<p class="calibre1">...     books = csv.DictReader(infile)</p>
+<p class="calibre1">... <b class="calibre3">for</b> book <b class="calibre3">in</b> books:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(book)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">{'book': 'The Hobbit', 'author': 'J R R Tolkien'}</p>
+<p class="calibre1">{'book': 'Eats, Shoots &amp; Leaves', 'author': 'Lynne Truss'}</p>
+<p class="calibre1">8.5.  <i class="calibre4">Create a CSV file cal ed</i> books.csv  <i class="calibre4">by using these lines:</i></p>
+<p class="calibre1">title,author,year</p>
+<p class="calibre1">The Weirdstone of Brisingamen,Alan Garner,1960</p>
+<p class="calibre1">Perdido Street Station,China Miéville,2000</p>
+<p class="calibre1">Thud!,Terry Pratchett,2005</p>
+<p class="calibre1">The Spellman Files,Lisa Lutz,2007</p>
+<p class="calibre1">Small Gods,Terry Pratchett,1992</p>
+<p class="calibre1"><b class="calibre3">414  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p437"></a>&gt;&gt;&gt; text = '''title,author,year</p>
+<p class="calibre1">... The Weirdstone of Brisingamen,Alan Garner,1960</p>
+<p class="calibre1">... Perdido Street Station,China Miéville,2000</p>
+<p class="calibre1">... Thud!,Terry Pratchett,2005</p>
+<p class="calibre1">... The Spellman Files,Lisa Lutz,2007</p>
+<p class="calibre1">... Small Gods,Terry Pratchett,1992</p>
+<p class="calibre1">... ''' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('books.csv', 'wt') <b class="calibre3">as</b> outfile:</p>
+<p class="calibre1">...     outfile.write(text)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">201</p>
+<p class="calibre1">8.6.  <i class="calibre4">Use the</i> sqlite3  <i class="calibre4">module to create a SQLite database cal ed</i> books.db  <i class="calibre4">and a table</i> <i class="calibre4">cal ed</i> books  <i class="calibre4">with these fields:</i> title (text), author (text),  <i class="calibre4">and</i> year  <i class="calibre4">(integer). </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">sqlite3</b></p>
+<p class="calibre1">&gt;&gt;&gt; db = sqlite3.connect('books.db')</p>
+<p class="calibre1">&gt;&gt;&gt; curs = db.cursor()</p>
+<p class="calibre1">&gt;&gt;&gt; curs.execute('''create table book (title text, author text, year int)''')</p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1006e3b90&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; db.commit()</p>
+<p class="calibre1">8.7.  <i class="calibre4">Read the data from</i> books.csv  <i class="calibre4">and insert them into the</i> book  <i class="calibre4">table. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">csv</b></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">sqlite3</b></p>
+<p class="calibre1">&gt;&gt;&gt; ins_str = 'insert into book values(?, ?, ?)' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('books.csv', 'rt') <b class="calibre3">as</b> infile:</p>
+<p class="calibre1">...     books = csv.DictReader(infile)</p>
+<p class="calibre1">... <b class="calibre3">for</b> book <b class="calibre3">in</b> books:</p>
+<p class="calibre1">...         curs.execute(ins_str, (book['title'], book['author'], book['year']))</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1007b21f0&gt; </p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1007b21f0&gt; </p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1007b21f0&gt; </p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1007b21f0&gt; </p>
+<p class="calibre1">&lt;sqlite3.Cursor object at 0x1007b21f0&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; db.commit()</p>
+<p class="calibre1">8.8.  <i class="calibre4">Select and print the</i> title  <i class="calibre4">column from the</i> book  <i class="calibre4">table in alphabetical order. </i></p>
+<p class="calibre1">&gt;&gt;&gt; sql = 'select title from book order by title asc' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> db.execute(sql):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">('Perdido Street Station',)</p>
+<p class="calibre1">('Small Gods',)</p>
+<p class="calibre1">('The Spellman Files',)</p>
+<p class="calibre1">('The Weirdstone of Brisingamen',)</p>
+<p class="calibre1">('Thud!',)</p>
+<p class="calibre1">If you just wanted to print the title value without that tuple stuff (parentheses and comma), try this:</p>
+<p class="calibre1"><b class="calibre3">Chapter 8, Data Has to Go Somewhere  |  415</b></p>
+<p class="calibre1"><a id="p438"></a>&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> db.execute(sql):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row[0])</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Perdido Street Station</p>
+<p class="calibre1">Small Gods</p>
+<p class="calibre1">The Spellman Files</p>
+<p class="calibre1">The Weirdstone of Brisingamen</p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">If you want to ignore the initial 'The' in titles, you need a little extra SQL fairy dust:</p>
+<p class="calibre1">&gt;&gt;&gt; sql = '''select title from book order by</p>
+<p class="calibre1">... case when (title like "The %") then substr(title, 5) else title end''' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> db.execute(sql):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row[0])</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Perdido Street Station</p>
+<p class="calibre1">Small Gods</p>
+<p class="calibre1">The Spellman Files</p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">The Weirdstone of Brisingamen</p>
+<p class="calibre1">8.9.  <i class="calibre4">Select and print all columns from the</i> book  <i class="calibre4">table in order of publication. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> db.execute('select * from book order by year'):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">('The Weirdstone of Brisingamen', 'Alan Garner', 1960)</p>
+<p class="calibre1">('Small Gods', 'Terry Pratchett', 1992)</p>
+<p class="calibre1">('Perdido Street Station', 'China Miéville', 2000)</p>
+<p class="calibre1">('Thud!', 'Terry Pratchett', 2005)</p>
+<p class="calibre1">('The Spellman Files', 'Lisa Lutz', 2007)</p>
+<p class="calibre1">To print all the fields in each row, just separate with a comma and space:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> db.execute('select * from book order by year'):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(*row, sep=', ')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">The Weirdstone of Brisingamen, Alan Garner, 1960</p>
+<p class="calibre1">Small Gods, Terry Pratchett, 1992</p>
+<p class="calibre1">Perdido Street Station, China Miéville, 2000</p>
+<p class="calibre1">Thud!, Terry Pratchett, 2005</p>
+<p class="calibre1">The Spellman Files, Lisa Lutz, 2007</p>
+<p class="calibre1">8.10.  <i class="calibre4">Use the</i> sqlalchemy  <i class="calibre4">module to connect to the sqlite3 database</i> books.db  <i class="calibre4">that you just</i> <i class="calibre4">made in exercise 8.6. As in 8.8, select and print the</i> title  <i class="calibre4">column from the</i> book  <i class="calibre4">table in</i> <i class="calibre4">alphabetical order. </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">sqlalchemy</b></p>
+<p class="calibre1">&gt;&gt;&gt; conn = sqlalchemy.create_engine('sqlite:///books.db')</p>
+<p class="calibre1">&gt;&gt;&gt; sql = 'select title from book order by title asc' </p>
+<p class="calibre1">&gt;&gt;&gt; rows = conn.execute(sql)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> rows:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row)</p>
+<p class="calibre1"><b class="calibre3">416  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p439"></a>... </p>
+<p class="calibre1">('Perdido Street Station',)</p>
+<p class="calibre1">('Small Gods',)</p>
+<p class="calibre1">('The Spellman Files',)</p>
+<p class="calibre1">('The Weirdstone of Brisingamen',)</p>
+<p class="calibre1">('Thud!',)</p>
+<p class="calibre1">8.11.  <i class="calibre4">Install the Redis server (se<a href="#p407">e Appendix D) a</a></i> <i class="calibre4">nd the Python</i> redis  <i class="calibre4">library</i> (pip install redis)  <i class="calibre4">on your machine. Create a Redis hash cal ed</i> test  <i class="calibre4">with the fields</i> count (1)  <i class="calibre4">and</i> name ('Fester Bestertester').  <i class="calibre4">Print all the fields for</i> test. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1">&gt;&gt;&gt; conn = redis.Redis()</p>
+<p class="calibre1">&gt;&gt;&gt; conn.delete('test')</p>
+<p class="calibre1">1</p>
+<p class="calibre1">&gt;&gt;&gt; conn.hmset('test', {'count': 1, 'name': 'Fester Bestertester'})</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; conn.hgetall('test')</p>
+<p class="calibre1">{b'name': b'Fester Bestertester', b'count': b'1'}</p>
+<p class="calibre1">8.12.  <i class="calibre4">Increment the</i> count  <i class="calibre4">field of</i> test  <i class="calibre4">and print it. </i></p>
+<p class="calibre1">&gt;&gt;&gt; conn.hincrby('test', 'count', 3)</p>
+<p class="calibre1">4</p>
+<p class="calibre1">&gt;&gt;&gt; conn.hget('test', 'count')</p>
+<p class="calibre1">b'4' </p>
+<p class="calibre1"><a href="index_split_003.html#p239"><b class="calibre3">Chapter 9,  <i class="calibre4">The Web, Untangled</i></b></a></p>
+<p class="calibre1">9.1.  <i class="calibre4">If you haven’t instal ed</i> flask  <i class="calibre4">yet, do so now. This will also instal </i> werkzeug, jinja2, <i class="calibre4">and possibly other packages. </i></p>
+<p class="calibre1">9.2.  <i class="calibre4">Make a skeleton website, using Flask’s debug/reload development web server. Ensure</i> <i class="calibre4">that the server starts up for hostname</i> localhost  <i class="calibre4">on default port</i> 5000.  <i class="calibre4">If your machine is</i> <i class="calibre4">already using port 5000 for something else, use another port number. </i></p>
+<p class="calibre1">Here’s  <i class="calibre4">flask1.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">app.run(port=5000, debug=True)</p>
+<p class="calibre1">Gentlemen, start your engines:</p>
+<p class="calibre1">$ <b class="calibre3">python flask1.py</b></p>
+<p class="calibre1">* Running on http://127.0.0.1:5000/</p>
+<p class="calibre1">* Restarting <b class="calibre3">with</b> reloader</p>
+<p class="calibre1">9.3.  <i class="calibre4">Add a</i> home()  <i class="calibre4">function to handle requests for the home page. Set it up to return the</i> <i class="calibre4">string</i> It's alive!. </p>
+<p class="calibre1"><b class="calibre3">Chapter 9, The Web, Untangled  |  417</b></p>
+<p class="calibre1"><a id="p440"></a>What should we call this one,  <i class="calibre4">flask2.py</i>? </p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/')</p>
+<p class="calibre1"><b class="calibre3">def</b> home():</p>
+<p class="calibre1"><b class="calibre3">return</b> "It's alive!" </p>
+<p class="calibre1">app.run(debug=True)</p>
+<p class="calibre1">Start the server:</p>
+<p class="calibre1">$ <b class="calibre3">python flask2.py</b></p>
+<p class="calibre1">* Running on http://127.0.0.1:5000/</p>
+<p class="calibre1">* Restarting <b class="calibre3">with</b> reloader</p>
+<p class="calibre1">Finally, access the home page via a browser, command-line HTTP program such as curl or wget, or even telnet:</p>
+<p class="calibre1">$ <b class="calibre3">curl http://localhost:5000/</b></p>
+<p class="calibre1">It's alive! </p>
+<p class="calibre1">9.4.  <i class="calibre4">Create a Jinja2 template file cal ed</i> home.html  <i class="calibre4">with the fol owing contents:</i> I'm of course referring to {{thing}}, which is {{height}} feet tall and {{color}}. </p>
+<p class="calibre1">Make a directory called  <i class="calibre4">templates</i> and create the file  <i class="calibre4">home.html</i> with the contents just shown. If your Flask server is still running from the previous examples, it will detect the new content and restart itself. </p>
+<p class="calibre1">9.5.  <i class="calibre4">Modify your server’s</i> home()  <i class="calibre4">function to use the</i> home.html  <i class="calibre4">template. Provide it with</i> <i class="calibre4">three</i> GET  <i class="calibre4">parameters:</i> thing, height,  <i class="calibre4">and</i> color. </p>
+<p class="calibre1">Here comes  <i class="calibre4">flask3.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">flask</b> <b class="calibre3">import</b> Flask, request, render_template</p>
+<p class="calibre1">app = Flask(__name__)</p>
+<p class="calibre1">@app.route('/')</p>
+<p class="calibre1"><b class="calibre3">def</b> home():</p>
+<p class="calibre1">thing = request.values.get('thing')</p>
+<p class="calibre1">height = request.values.get('height')</p>
+<p class="calibre1">color = request.values.get('color')</p>
+<p class="calibre1"><b class="calibre3">return</b> render_template('home.html', </p>
+<p class="calibre1">thing=thing, height=height, color=color)</p>
+<p class="calibre1">app.run(debug=True)</p>
+<p class="calibre1">Go to this address in your web client:</p>
+<p class="calibre1">http://localhost:5000/?thing=Octothorpe&amp;height=7&amp;color=green</p>
+<p class="calibre1"><b class="calibre3">418  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p441"></a>You should see the following:</p>
+<p class="calibre1">I'm of course referring to Octothorpe, which is 7 feet tall and green. </p>
+<p class="calibre1"><a href="index_split_004.html#p263"><b class="calibre3">Chapter 10,  <i class="calibre4">Systems</i></b></a></p>
+<p class="calibre1">10.1.  <i class="calibre4">Write the current date as a string to the text file</i> today.txt. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> date</p>
+<p class="calibre1">&gt;&gt;&gt; now = date.today()</p>
+<p class="calibre1">&gt;&gt;&gt; now_str = now.isoformat()</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('today', 'wt') <b class="calibre3">as</b> output:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(now_str, file=output)</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Instead of print, you could have also said something like output.write(now_str). </p>
+<p class="calibre1">Using print adds the final newline. </p>
+<p class="calibre1">10.2.  <i class="calibre4">Read the text file</i> today.txt  <i class="calibre4">into the string</i> today_string. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">with</b> open('today', 'rt') <b class="calibre3">as</b> input:</p>
+<p class="calibre1">...     today_string = input.read()</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; today_string</p>
+<p class="calibre1">'2014-02-04<b class="calibre3">\n</b>' </p>
+<p class="calibre1">10.3.  <i class="calibre4">Parse the date from</i> today_string. </p>
+<p class="calibre1">&gt;&gt;&gt; fmt = '%Y-%m-%d<b class="calibre3">\n</b>' </p>
+<p class="calibre1">&gt;&gt;&gt; datetime.strptime(today_string, fmt)</p>
+<p class="calibre1">datetime.datetime(2014, 2, 4, 0, 0)</p>
+<p class="calibre1">If you wrote that final newline to the file, you need to match it in the format string. </p>
+<p class="calibre1">10.4.  <i class="calibre4">List the files in your current directory. </i></p>
+<p class="calibre1">If your current directory is  <i class="calibre4">ohmy</i> and contains three files named after animals, it might look like this:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('.')</p>
+<p class="calibre1">['bears', 'lions', 'tigers']</p>
+<p class="calibre1">10.5.  <i class="calibre4">List the files in your parent directory. </i></p>
+<p class="calibre1">If your parent directory contained two files plus the current  <i class="calibre4">ohmy</i> directory, it might look like this:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">import</b> <b class="calibre3">os</b></p>
+<p class="calibre1">&gt;&gt;&gt; os.listdir('..')</p>
+<p class="calibre1">['ohmy', 'paws', 'whiskers']</p>
+<p class="calibre1">10.6.  <i class="calibre4">Use</i> multiprocessing  <i class="calibre4">to create three separate processes. Make each one wait a random number of seconds between zero and one, print the current time, and then exit. </i></p>
+<p class="calibre1"><b class="calibre3">Chapter 10, Systems  |  419</b></p>
+<p class="calibre1"><a id="p442"></a>Save this as  <i class="calibre4">multi_times.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">multiprocessing</b></p>
+<p class="calibre1"><b class="calibre3">def</b> now(seconds):</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">sleep(seconds)</p>
+<p class="calibre1"><b class="calibre3">print</b>('wait', seconds, 'seconds, time is', datetime.utcnow())</p>
+<p class="calibre1"><b class="calibre3">if</b> __name__ == '__main__':</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1"><b class="calibre3">for</b> n <b class="calibre3">in</b> range(3):</p>
+<p class="calibre1">seconds = random.random()</p>
+<p class="calibre1">proc = multiprocessing.Process(target=now, args=(seconds,))</p>
+<p class="calibre1">proc.start()</p>
+<p class="calibre1">$ <b class="calibre3">python multi_times.py</b></p>
+<p class="calibre1">wait 0.4670532005508353 seconds, time <b class="calibre3">is</b> 2014-06-03 05:14:22.930541</p>
+<p class="calibre1">wait 0.5908421960431798 seconds, time <b class="calibre3">is</b> 2014-06-03 05:14:23.054925</p>
+<p class="calibre1">wait 0.8127669040699719 seconds, time <b class="calibre3">is</b> 2014-06-03 05:14:23.275767</p>
+<p class="calibre1">10.7.  <i class="calibre4">Create a date object of your day of birth. </i></p>
+<p class="calibre1">Let’s say that you were born on August 14, 1982:</p>
+<p class="calibre1">&gt;&gt;&gt; my_day = date(1982, 8, 14)</p>
+<p class="calibre1">&gt;&gt;&gt; my_day</p>
+<p class="calibre1">datetime.date(1982, 8, 14)</p>
+<p class="calibre1">10.8.  <i class="calibre4">What day of the week was your day of birth? </i></p>
+<p class="calibre1">&gt;&gt;&gt; my_day.weekday()</p>
+<p class="calibre1">5</p>
+<p class="calibre1">&gt;&gt;&gt; my_day.isoweekday()</p>
+<p class="calibre1">6</p>
+<p class="calibre1">With weekday(), Monday is 0 and Sunday is 6. With isoweekday(), Monday is 1 and</p>
+<p class="calibre1">Sunday is 7. Therefore, this date was a Saturday. </p>
+<p class="calibre1">10.9.  <i class="calibre4">When will you be (or when were you) 10,000 days old? </i></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> timedelta</p>
+<p class="calibre1">&gt;&gt;&gt; party_day = my_day + timedelta(days=10000)</p>
+<p class="calibre1">&gt;&gt;&gt; party_day</p>
+<p class="calibre1">datetime.date(2009, 12, 30)</p>
+<p class="calibre1">If that was your birthday, you probably missed an excuse for a party. </p>
+<p class="calibre1"><a href="index_split_004.html#p283"><b class="calibre3">Chapter 11,  <i class="calibre4">Concurrency and Networks</i></b></a></p>
+<p class="calibre1">11.1.  <i class="calibre4">Use a plain</i> socket  <i class="calibre4">to implement a current-time service. When a client sends the</i> <i class="calibre4">string</i> 'time'  <i class="calibre4">to the server, return the current date and time as an ISO string. </i></p>
+<p class="calibre1"><b class="calibre3">420  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p443"></a>Here’s one way to write the server,  <i class="calibre4">udp_time_server.py</i>: <b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1">address = ('localhost', 6789)</p>
+<p class="calibre1">max_size = 4096</p>
+<p class="calibre1"><b class="calibre3">print</b>('Starting the server at', datetime.now())</p>
+<p class="calibre1"><b class="calibre3">print</b>('Waiting for a client to call.')</p>
+<p class="calibre1">server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)</p>
+<p class="calibre1">server.bind(address)</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">data, client_addr = server.recvfrom(max_size)</p>
+<p class="calibre1"><b class="calibre3">if</b> data == b'time':</p>
+<p class="calibre1">now = str(datetime.utcnow())</p>
+<p class="calibre1">data = now.encode('utf-8')</p>
+<p class="calibre1">server.sendto(data, client_addr)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Server sent', data)</p>
+<p class="calibre1">server.close()</p>
+<p class="calibre1">And the client,  <i class="calibre4">udp_time_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">socket</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">address    = ('localhost', 6789)</p>
+<p class="calibre1">max_size   = 4096</p>
+<p class="calibre1"><b class="calibre3">print</b>('Starting the client at', datetime.now())</p>
+<p class="calibre1">client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">sleep(5)</p>
+<p class="calibre1">client.sendto(b'time', address)</p>
+<p class="calibre1">data, server_addr = client.recvfrom(max_size)</p>
+<p class="calibre1"><b class="calibre3">print</b>('Client read', data)</p>
+<p class="calibre1">client.close()</p>
+<p class="calibre1">I put in a sleep(5) call at the top of the client loop to make the data exchange less supersonic. Start the server in one window:</p>
+<p class="calibre1">$ <b class="calibre3">python udp_time_server.py</b></p>
+<p class="calibre1">Starting the server at 2014-06-02 20:28:47.415176</p>
+<p class="calibre1">Waiting <b class="calibre3">for</b> a client to call. </p>
+<p class="calibre1">Start the client in another window:</p>
+<p class="calibre1">$ <b class="calibre3">python udp_time_client.py</b></p>
+<p class="calibre1">Starting the client at 2014-06-02 20:28:51.454805</p>
+<p class="calibre1">After five seconds, you’ll start getting output in both windows. Here are the first three lines from the server:</p>
+<p class="calibre1"><b class="calibre3">Chapter 11, Concurrency and Networks  |  421</b></p>
+<p class="calibre1"><a id="p444"></a>Server sent b'2014-06-03 01:28:56.462565' </p>
+<p class="calibre1">Server sent b'2014-06-03 01:29:01.463906' </p>
+<p class="calibre1">Server sent b'2014-06-03 01:29:06.465802' </p>
+<p class="calibre1">And here are the first three from the client:</p>
+<p class="calibre1">Client read b'2014-06-03 01:28:56.462565' </p>
+<p class="calibre1">Client read b'2014-06-03 01:29:01.463906' </p>
+<p class="calibre1">Client read b'2014-06-03 01:29:06.465802' </p>
+<p class="calibre1">Both of these programs run forever, so you’ll need to cancel them manually. </p>
+<p class="calibre1">11.2.  <i class="calibre4">Use ZeroMQ REQ and REP sockets to do the same thing. </i></p>
+<p class="calibre1">Here’s  <i class="calibre4">zmq_time_server.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">context = zmq.Context()</p>
+<p class="calibre1">server = context.socket(zmq.REP)</p>
+<p class="calibre1">server.bind("tcp://%s:%s" % (host, port))</p>
+<p class="calibre1"><b class="calibre3">print</b>('Server started at', datetime.utcnow())</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1"> <i class="calibre4">#  Wait for next request from client</i></p>
+<p class="calibre1">message = server.recv()</p>
+<p class="calibre1"><b class="calibre3">if</b> message == b'time':</p>
+<p class="calibre1">now = datetime.utcnow()</p>
+<p class="calibre1">reply = str(now)</p>
+<p class="calibre1">server.send(bytes(reply, 'utf-8'))</p>
+<p class="calibre1"><b class="calibre3">print</b>('Server sent', reply)</p>
+<p class="calibre1">And here’s  <i class="calibre4">zmq_time_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">context = zmq.Context()</p>
+<p class="calibre1">client = context.socket(zmq.REQ)</p>
+<p class="calibre1">client.connect("tcp://%s:%s" % (host, port))</p>
+<p class="calibre1"><b class="calibre3">print</b>('Client started at', datetime.utcnow())</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">sleep(5)</p>
+<p class="calibre1">request = b'time' </p>
+<p class="calibre1">client.send(request)</p>
+<p class="calibre1">reply = client.recv()</p>
+<p class="calibre1"><b class="calibre3">print</b>("Client received %s" % reply)</p>
+<p class="calibre1"><b class="calibre3">422  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p445"></a>With plain sockets, you need to start the server first. With ZeroMQ, you can start either the server or client first. </p>
+<p class="calibre1">$ <b class="calibre3">python zmq_time_server.py</b></p>
+<p class="calibre1">Server started at 2014-06-03 01:39:36.933532</p>
+<p class="calibre1">$ <b class="calibre3">python zmq_time_client.py</b></p>
+<p class="calibre1">Client started at 2014-06-03 01:39:42.538245</p>
+<p class="calibre1">After 15 seconds or so, you should have some lines from the server:</p>
+<p class="calibre1">Server sent 2014-06-03 01:39:47.539878</p>
+<p class="calibre1">Server sent 2014-06-03 01:39:52.540659</p>
+<p class="calibre1">Server sent 2014-06-03 01:39:57.541403</p>
+<p class="calibre1">Here’s what you should see from the client:</p>
+<p class="calibre1">Client received b'2014-06-03 01:39:47.539878' </p>
+<p class="calibre1">Client received b'2014-06-03 01:39:52.540659' </p>
+<p class="calibre1">Client received b'2014-06-03 01:39:57.541403' </p>
+<p class="calibre1">11.3.  <i class="calibre4">Try the same with XMLRPC. </i></p>
+<p class="calibre1">The server,  <i class="calibre4">xmlrpc_time_server.py</i>:</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">xmlrpc.server</b> <b class="calibre3">import</b> SimpleXMLRPCServer</p>
+<p class="calibre1"><b class="calibre3">def</b> now():</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1">data = str(datetime.utcnow())</p>
+<p class="calibre1"><b class="calibre3">print</b>('Server sent', data)</p>
+<p class="calibre1"><b class="calibre3">return</b> data</p>
+<p class="calibre1">server = SimpleXMLRPCServer(("localhost", 6789))</p>
+<p class="calibre1">server.register_function(now, "now")</p>
+<p class="calibre1">server.serve_forever()</p>
+<p class="calibre1">And the client,  <i class="calibre4">xmlrpc_time_client.py</i>:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">xmlrpc.client</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">proxy = xmlrpc.client.ServerProxy("http://localhost:6789/")</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">sleep(5)</p>
+<p class="calibre1">data = proxy.now()</p>
+<p class="calibre1"><b class="calibre3">print</b>('Client received', data)</p>
+<p class="calibre1">Start the server:</p>
+<p class="calibre1">$ <b class="calibre3">python xmlrpc_time_server.py</b></p>
+<p class="calibre1">Start the client:</p>
+<p class="calibre1">$ <b class="calibre3">python xmlrpc_time_client.py</b></p>
+<p class="calibre1">Wait 15 seconds or so. Here are the first three lines of server output:</p>
+<p class="calibre1"><b class="calibre3">Chapter 11, Concurrency and Networks  |  423</b></p>
+<p class="calibre1"><a id="p446"></a>Server sent 2014-06-03 02:14:52.299122</p>
+<p class="calibre1">127.0.0.1 - - [02/Jun/2014 21:14:52] "POST / HTTP/1.1" 200 -</p>
+<p class="calibre1">Server sent 2014-06-03 02:14:57.304741</p>
+<p class="calibre1">127.0.0.1 - - [02/Jun/2014 21:14:57] "POST / HTTP/1.1" 200 -</p>
+<p class="calibre1">Server sent 2014-06-03 02:15:02.310377</p>
+<p class="calibre1">127.0.0.1 - - [02/Jun/2014 21:15:02] "POST / HTTP/1.1" 200 -</p>
+<p class="calibre1">And here are the first three lines from the client:</p>
+<p class="calibre1">Client received 2014-06-03 02:14:52.299122</p>
+<p class="calibre1">Client received 2014-06-03 02:14:57.304741</p>
+<p class="calibre1">Client received 2014-06-03 02:15:02.310377</p>
+<p class="calibre1">11.4.  <i class="calibre4">You may have seen the old</i> I Love Lucy  <i class="calibre4">television episode in which Lucy and Ethel</i> <i class="calibre4">worked in a chocolate factory (it’s a classic). The duo fell behind as the conveyor belt that</i> <i class="calibre4">supplied the confections for them to process began operating at an ever-faster rate. Write</i> <i class="calibre4">a simulation that pushes different types of chocolates to a Redis list, and Lucy is a client</i> <i class="calibre4">doing blocking pops of this list. She needs 0.5 seconds to handle a piece of chocolate. Print</i> <i class="calibre4">the time and type of each chocolate as Lucy gets it, and how many remain to be handled. </i></p>
+<p class="calibre1"> <i class="calibre4">redis_choc_supply.py</i> supplies the infinite treats:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">random</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1">varieties = ['truffle', 'cherry', 'caramel', 'nougat']</p>
+<p class="calibre1">conveyor = 'chocolates' </p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">seconds = random.random()</p>
+<p class="calibre1">sleep(seconds)</p>
+<p class="calibre1">piece = random.choice(varieties)</p>
+<p class="calibre1">conn.rpush(conveyor, piece)</p>
+<p class="calibre1"> <i class="calibre4">redis_lucy.py</i> might look like this:</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">redis</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">datetime</b> <b class="calibre3">import</b> datetime</p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">conn = redis.Redis()</p>
+<p class="calibre1">timeout = 10</p>
+<p class="calibre1">conveyor = 'chocolates' </p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">sleep(0.5)</p>
+<p class="calibre1">msg = conn.blpop(conveyor, timeout)</p>
+<p class="calibre1">remaining = conn.llen(conveyor)</p>
+<p class="calibre1"><b class="calibre3">if</b> msg:</p>
+<p class="calibre1">piece = msg[1]</p>
+<p class="calibre1"><b class="calibre3">print</b>('Lucy got a', piece, 'at', datetime.utcnow(), </p>
+<p class="calibre1">', only', remaining, 'left')</p>
+<p class="calibre1"><b class="calibre3">424  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p447"></a>Start them in either order. Because Lucy takes a half second to handle each, and they’re being produced every half second on average, it’s a race to keep up. The more of a head start that you give to the conveyor belt, the harder you make Lucy’s life. </p>
+<p class="calibre1">$ <b class="calibre3">python redis_choc_supply.py&amp; </b></p>
+<p class="calibre1">$ <b class="calibre3">python redis_lucy.py</b></p>
+<p class="calibre1">Lucy got a b'nougat' at 2014-06-03 03:15:08.721169 , only 4 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:09.222816 , only 3 left</p>
+<p class="calibre1">Lucy got a b'truffle' at 2014-06-03 03:15:09.723691 , only 5 left</p>
+<p class="calibre1">Lucy got a b'truffle' at 2014-06-03 03:15:10.225008 , only 4 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:10.727107 , only 4 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:11.228226 , only 5 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:11.729735 , only 4 left</p>
+<p class="calibre1">Lucy got a b'truffle' at 2014-06-03 03:15:12.230894 , only 6 left</p>
+<p class="calibre1">Lucy got a b'caramel' at 2014-06-03 03:15:12.732777 , only 7 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:13.234785 , only 6 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:13.736103 , only 7 left</p>
+<p class="calibre1">Lucy got a b'caramel' at 2014-06-03 03:15:14.238152 , only 9 left</p>
+<p class="calibre1">Lucy got a b'cherry' at 2014-06-03 03:15:14.739561 , only 8 left</p>
+<p class="calibre1">Poor Lucy. </p>
+<p class="calibre1">11.5.  <i class="calibre4">Using the poem from exercise 7.7, use ZeroMQ to publish it, one word at a time. Write</i> <i class="calibre4">a ZeroMQ consumer that prints every word that starts with a vowel, and another that</i> <i class="calibre4">prints every word that contains five letters. Ignore punctuation characters. </i></p>
+<p class="calibre1">Here’s the server,  <i class="calibre4">poem_pub.py</i>, which plucks each word from the poem and publishes it to the topic vowels if it starts with a vowel, and the topic five if it has five letters. </p>
+<p class="calibre1">Some words might be in both topics, some in neither. </p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">string</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">ctx = zmq.Context()</p>
+<p class="calibre1">pub = ctx.socket(zmq.PUB)</p>
+<p class="calibre1">pub.bind('tcp://%s:%s' % (host, port))</p>
+<p class="calibre1"><b class="calibre3">with</b> open('mammoth.txt', 'rt') <b class="calibre3">as</b> poem:</p>
+<p class="calibre1">words = poem.read()</p>
+<p class="calibre1"><b class="calibre3">for</b> word <b class="calibre3">in</b> words.split():</p>
+<p class="calibre1">word = word.strip(string.punctuation)</p>
+<p class="calibre1">data = word.encode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">if</b> word.startswith(('a','e','i','o','u','A','e','i','o','u')):</p>
+<p class="calibre1">pub.send_multipart([b'vowels', data])</p>
+<p class="calibre1"><b class="calibre3">if</b> len(word) == 5:</p>
+<p class="calibre1">pub.send_multipart([b'five', data])</p>
+<p class="calibre1">The client,  <i class="calibre4">poem_sub.py</i>, subscribes to the topics vowels and five and prints the topic and word:</p>
+<p class="calibre1"><b class="calibre3">Chapter 11, Concurrency and Networks  |  425</b></p>
+<p class="calibre1"><a id="p448"></a><b class="calibre3">import</b> <b class="calibre3">string</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">ctx = zmq.Context()</p>
+<p class="calibre1">sub = ctx.socket(zmq.SUB)</p>
+<p class="calibre1">sub.connect('tcp://%s:%s' % (host, port))</p>
+<p class="calibre1">sub.setsockopt(zmq.SUBSCRIBE, b'vowels')</p>
+<p class="calibre1">sub.setsockopt(zmq.SUBSCRIBE, b'five')</p>
+<p class="calibre1"><b class="calibre3">while</b> True:</p>
+<p class="calibre1">topic, word = sub.recv_multipart()</p>
+<p class="calibre1"><b class="calibre3">print</b>(topic, word)</p>
+<p class="calibre1">If you start these and run them, they  <i class="calibre4">almost</i> work. Your code looks fine but nothing happens. You need to read the <a href="http://zguide.zeromq.org/page:all">ZeroMQ guide </a>to learn about the  <i class="calibre4">slow joiner</i> problem: even if you start the client before the server, the server begins pushing data immediately after starting, and the client takes a little time to connect to the server. If you’re publishing a constant stream of something and don’t really care when the subscribers jump in, it’s no problem. But in this case, the data stream is so short that it’s flown past before the subscriber blinks, like a fastball past a batter. </p>
+<p class="calibre1">The easiest way to fix this is to make the publisher sleep a second after it calls bind() and before it starts sending messages. Call this version  <i class="calibre4">poem_pub_sleep.py</i>: <b class="calibre3">import</b> <b class="calibre3">string</b></p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">zmq</b></p>
+<p class="calibre1"><b class="calibre3">from</b> <b class="calibre3">time</b> <b class="calibre3">import</b> sleep</p>
+<p class="calibre1">host = '127.0.0.1' </p>
+<p class="calibre1">port = 6789</p>
+<p class="calibre1">ctx = zmq.Context()</p>
+<p class="calibre1">pub = ctx.socket(zmq.PUB)</p>
+<p class="calibre1">pub.bind('tcp://%s:%s' % (host, port))</p>
+<p class="calibre1">sleep(1)</p>
+<p class="calibre1"><b class="calibre3">with</b> open('mammoth.txt', 'rt') <b class="calibre3">as</b> poem:</p>
+<p class="calibre1">words = poem.read()</p>
+<p class="calibre1"><b class="calibre3">for</b> word <b class="calibre3">in</b> words.split():</p>
+<p class="calibre1">word = word.strip(string.punctuation)</p>
+<p class="calibre1">data = word.encode('utf-8')</p>
+<p class="calibre1"><b class="calibre3">if</b> word.startswith(('a','e','i','o','u','A','e','i','o','u')):</p>
+<p class="calibre1"><b class="calibre3">print</b>('vowels', data)</p>
+<p class="calibre1">pub.send_multipart([b'vowels', data])</p>
+<p class="calibre1"><b class="calibre3">if</b> len(word) == 5:</p>
+<p class="calibre1"><b class="calibre3">print</b>('five', data)</p>
+<p class="calibre1">pub.send_multipart([b'five', data])</p>
+<p class="calibre1">Start the subscriber and then the sleepy publisher:</p>
+<p class="calibre1">$ <b class="calibre3">python poem_sub.py</b></p>
+<p class="calibre1"><b class="calibre3">426  |  Appendix E: Answers to Exercises</b></p>
+<p class="calibre1"><a id="p449"></a>$ <b class="calibre3">python poem_pub_sleep.py</b></p>
+<p class="calibre1">Now, the subscriber has time to grab its two topics. Here are the first few lines of its output:</p>
+<p class="calibre1">b'five' b'queen' </p>
+<p class="calibre1">b'vowels' b'of' </p>
+<p class="calibre1">b'five' b'Lying' </p>
+<p class="calibre1">b'vowels' b'at' </p>
+<p class="calibre1">b'vowels' b'ease' </p>
+<p class="calibre1">b'vowels' b'evening' </p>
+<p class="calibre1">b'five' b'flies' </p>
+<p class="calibre1">b'five' b'seize' </p>
+<p class="calibre1">b'vowels' b'All' </p>
+<p class="calibre1">b'five' b'gaily' </p>
+<p class="calibre1">b'five' b'great' </p>
+<p class="calibre1">b'vowels' b'admired' </p>
+<p class="calibre1">If you can’t add a sleep() to your publisher, you can synchronize publisher and subscriber programs by using REQ and REP sockets. See the  <i class="calibre4">publisher.py</i> and  <i class="calibre4">subscriber.py</i> examples <a href="http://bit.ly/pyzmq-gh">on GitHub</a>. </p>
+<p class="calibre1"><b class="calibre3">Chapter 11, Concurrency and Networks  |  427</b></p>
+<p class="calibre1"><a id="p450"></a>
+<a id="p451"></a><b class="calibre3">APPENDIX F</b></p>
+<p class="calibre1"><b class="calibre3">Cheat Sheets</b></p>
+<p class="calibre1">I find myself looking up certain things a little too often. Here are some tables that I hope you’ll find useful. </p>
+<p class="calibre1"><b class="calibre3">Operator Precedence</b></p>
+<p class="calibre1">This table is a remix of the official documentation on precedence in Python 3, with the <i class="calibre4">highest</i> precedence operators at the top. </p>
+<p class="calibre1"><b class="calibre3">Operator</b></p>
+<p class="calibre1"><b class="calibre3">Description and examples</b></p>
+<p class="calibre1">[  <i class="calibre4">v1</i>, … ], {  <i class="calibre4">v1</i>, …}, {  <i class="calibre4">k1</i>:  <i class="calibre4">v1</i>, …}, (…)</p>
+<p class="calibre1">List/set/dict/generator creation or comprehension, parenthesized</p>
+<p class="calibre1">expression</p>
+<p class="calibre1"> <i class="calibre4">seq</i> [  <i class="calibre4">n</i> ],  <i class="calibre4">seq</i> [  <i class="calibre4">n</i> :  <i class="calibre4">m</i> ],  <i class="calibre4">func</i> (  <i class="calibre4">args</i>… ),  <i class="calibre4">obj</i> .  <i class="calibre4">attr </i> Index, slice, function call, attribute reference</p>
+<p class="calibre1">**</p>
+<p class="calibre1">Exponentiation</p>
+<p class="calibre1">`+`x, `-`x, `~`x</p>
+<p class="calibre1">Positive, negative, bitwise not</p>
+<p class="calibre1">*, /, //, %</p>
+<p class="calibre1">Multiplication, float division, int division, remainder</p>
+<p class="calibre1">+, -</p>
+<p class="calibre1">Addition, subtraction</p>
+<p class="calibre1">&lt;&lt;, &gt;&gt; </p>
+<p class="calibre1">Bitwise left, right shifts</p>
+<p class="calibre1">&amp; </p>
+<p class="calibre1">Bitwise and</p>
+<p class="calibre1">|</p>
+<p class="calibre1">Bitwise or</p>
+<p class="calibre1">in, not in, is, is not, &lt;, &lt;=, &gt;, &gt;=, !=, == Membership and equality tests not  <i class="calibre4">x</i></p>
+<p class="calibre1">Boolean (logical) not</p>
+<p class="calibre1">and</p>
+<p class="calibre1">Boolean and</p>
+<p class="calibre1">or</p>
+<p class="calibre1">Boolean or</p>
+<p class="calibre1">if … else</p>
+<p class="calibre1">Conditional expression</p>
+<p class="calibre1">lambda</p>
+<p class="calibre1">lambda expression</p>
+<p class="calibre1"><b class="calibre3">429</b></p>
+<p class="calibre1"><a id="p452"></a><b class="calibre3">String Methods</b></p>
+<p class="calibre1">Python offers both string  <i class="calibre4">methods</i> (can be used with any str object) and a string module with some useful definitions. Let’s use these test variables:</p>
+<p class="calibre1">&gt;&gt;&gt; s = "OH, my paws and whiskers!" </p>
+<p class="calibre1">&gt;&gt;&gt; t = "I'm late!" </p>
+<p class="calibre1"><b class="calibre3">Change Case</b></p>
+<p class="calibre1">&gt;&gt;&gt; s.capitalize()</p>
+<p class="calibre1">'Oh, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.lower()</p>
+<p class="calibre1">'oh, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.swapcase()</p>
+<p class="calibre1">'oh, MY PAWS AND WHISKERS!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.title()</p>
+<p class="calibre1">'Oh, My Paws And Whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.upper()</p>
+<p class="calibre1">'OH, MY PAWS AND WHISKERS!' </p>
+<p class="calibre1"><b class="calibre3">Search</b></p>
+<p class="calibre1">&gt;&gt;&gt; s.count('w')</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; s.find('w')</p>
+<p class="calibre1">9</p>
+<p class="calibre1">&gt;&gt;&gt; s.index('w')</p>
+<p class="calibre1">9</p>
+<p class="calibre1">&gt;&gt;&gt; s.rfind('w')</p>
+<p class="calibre1">16</p>
+<p class="calibre1">&gt;&gt;&gt; s.rindex('w')</p>
+<p class="calibre1">16</p>
+<p class="calibre1">&gt;&gt;&gt; s.startswith('OH')</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><b class="calibre3">Modify</b></p>
+<p class="calibre1">&gt;&gt;&gt; ''.join(s)</p>
+<p class="calibre1">'OH, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; ' '.join(s)</p>
+<p class="calibre1">'O H ,   m y   p a w s   a n d   w h i s k e r s !' </p>
+<p class="calibre1">&gt;&gt;&gt; ' '.join((s, t))</p>
+<p class="calibre1">"OH, my paws and whiskers! I'm late!" </p>
+<p class="calibre1">&gt;&gt;&gt; s.lstrip('HO')</p>
+<p class="calibre1">', my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.replace('H', 'MG')</p>
+<p class="calibre1">'OMG, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.rsplit()</p>
+<p class="calibre1">['OH,', 'my', 'paws', 'and', 'whiskers!']</p>
+<p class="calibre1">&gt;&gt;&gt; s.rsplit(' ', 1)</p>
+<p class="calibre1"><b class="calibre3">430  |  Appendix F: Cheat Sheets</b></p>
+<p class="calibre1"><a id="p453"></a>['OH, my paws and', 'whiskers!']</p>
+<p class="calibre1">&gt;&gt;&gt; s.split()</p>
+<p class="calibre1">['OH,', 'my', 'paws', 'and', 'whiskers!']</p>
+<p class="calibre1">&gt;&gt;&gt; s.split(' ')</p>
+<p class="calibre1">['OH,', 'my', 'paws', 'and', 'whiskers!']</p>
+<p class="calibre1">&gt;&gt;&gt; s.splitlines()</p>
+<p class="calibre1">['OH, my paws and whiskers!']</p>
+<p class="calibre1">&gt;&gt;&gt; s.strip()</p>
+<p class="calibre1">'OH, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.strip('s!')</p>
+<p class="calibre1">'OH, my paws and whisker' </p>
+<p class="calibre1"><b class="calibre3">Format</b></p>
+<p class="calibre1">&gt;&gt;&gt; s.center(30)</p>
+<p class="calibre1">'  OH, my paws and whiskers!   ' </p>
+<p class="calibre1">&gt;&gt;&gt; s.expandtabs()</p>
+<p class="calibre1">'OH, my paws and whiskers!' </p>
+<p class="calibre1">&gt;&gt;&gt; s.ljust(30)</p>
+<p class="calibre1">'OH, my paws and whiskers!     ' </p>
+<p class="calibre1">&gt;&gt;&gt; s.rjust(30)</p>
+<p class="calibre1">'     OH, my paws and whiskers!' </p>
+<p class="calibre1"><b class="calibre3">String Type</b></p>
+<p class="calibre1">&gt;&gt;&gt; s.isalnum()</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; s.isalpha()</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; s.isprintable()</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; s.istitle()</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; s.isupper()</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; s.isdecimal()</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; s.isnumeric()</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">String Module Attributes</b></p>
+<p class="calibre1">These are class attributes that are used as constant definitions. </p>
+<p class="calibre1"><b class="calibre3">Attribute</b></p>
+<p class="calibre1"><b class="calibre3">Example</b></p>
+<p class="calibre1">ascii_letters</p>
+<p class="calibre1">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ' </p>
+<p class="calibre1">ascii_lowercase 'abcdefghijklmnopqrstuvwxyz' </p>
+<p class="calibre1">ascii_uppercase 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' </p>
+<p class="calibre1">digits</p>
+<p class="calibre1">'0123456789' </p>
+<p class="calibre1"><b class="calibre3">String Module Attributes  |  431</b></p>
+<p class="calibre1"><a id="p454"></a><b class="calibre3">Attribute</b></p>
+<p class="calibre1"><b class="calibre3">Example</b></p>
+<p class="calibre1">hexdigits</p>
+<p class="calibre1">'0123456789abcdefABCDEF' </p>
+<p class="calibre1">octdigits</p>
+<p class="calibre1">'01234567' </p>
+<p class="calibre1">punctuation</p>
+<p class="calibre1">‘'!"#$%&amp;\'()*+,-./:;&lt;=&gt;?@[\]^_\{|}~’</p>
+<p class="calibre1">printable</p>
+<p class="calibre1">‘’0123456789abcdefghijklmnopqrstuvwxyz’ + ‘ABCDEFGHIJKLMNOPQRSTUVWXYZ’ + '!"#$%&amp;\'()*</p>
+<p class="calibre1">+,-./:;&lt;=&gt;?@[\]^_`{|}~’ + ' \t\n\r\x0b\x0c' </p>
+<p class="calibre1">whitespace</p>
+<p class="calibre1">' \t\n\r\x0b\x0c' </p>
+<p class="calibre1"><b class="calibre3">Fin</b></p>
+<p class="calibre1">This page intentionally left blank. </p>
+<p class="calibre1">No, wait…it isn’t. </p>
+<p class="calibre1"><b class="calibre3">432  |  Appendix F: Cheat Sheets</b></p>
+<p class="calibre1"><a id="p455"></a><b class="calibre3">Index</b></p>
+<p class="calibre1"><b class="calibre3">Symbols</b></p>
+<p class="calibre1">\ (continua<a href="index_split_001.html#p92">tion character), 70</a></p>
+<p class="calibre1">!= (inequality operator), <a href="index_split_001.html#p94">72</a></p>
+<p class="calibre1"><a href="index_split_000.html#p53">\' (literal single quote), 31</a></p>
+<p class="calibre1"># (hash character), <a href="index_split_001.html#p91">69</a></p>
+<p class="calibre1"><a href="index_split_000.html#p52">\n (new line), 30</a></p>
+<p class="calibre1">% (modulus (remainder) operator), <a href="index_split_000.html#p41">19, </a><a href="index_split_000.html#p45">23</a></p>
+<p class="calibre1">\t (tab), <a href="index_split_000.html#p53">31</a></p>
+<p class="calibre1">&amp; (set intersection opera<a href="index_split_001.html#p85">tor), 63</a></p>
+<p class="calibre1"><a href="index_split_000.html#p53">\” (literal double quote), 31</a></p>
+<p class="calibre1">() (paren<a href="index_split_001.html#p74">theses), 52</a></p>
+<p class="calibre1"><a href="index_split_000.html#p40">_ (underscores), 18</a>, <a href="index_split_001.html#p125">103</a></p>
+<p class="calibre1"><a href="index_split_000.html#p28">* (asterisk), 6</a>, <a href="index_split_000.html#p54">32, </a><a href="index_split_001.html#p113">91</a></p>
+<p class="calibre1">__init__(), <a href="index_split_002.html#p147">125</a></p>
+<p class="calibre1">* (multiplication opera<a href="index_split_000.html#p41">tor), 19</a></p>
+<p class="calibre1">{ } (curly brackets), <a href="index_split_000.html#p26">4</a>, <a href="index_split_001.html#p76">54, </a><a href="index_split_001.html#p83">61, </a><a href="index_split_002.html#p176">154</a></p>
+<p class="calibre1">** (exponentiation operator), <a href="index_split_000.html#p41">19, </a><a href="index_split_001.html#p114">92</a></p>
+<p class="calibre1">| operator, <a href="index_split_001.html#p86">64</a></p>
+<p class="calibre1">+ (addition operator), <a href="index_split_000.html#p41">19, </a><a href="index_split_000.html#p53">31</a></p>
+<p class="calibre1"><a href="index_split_000.html#p42">+ (plus sign), 20</a></p>
+</i></body></html>

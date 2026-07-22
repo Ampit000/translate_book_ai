@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BKAllocatedSize</key>
+	<integer>7630848</integer>
+	<key>BKDisplayName</key>
+	<string>Linux Basics for Hackers</string>
+	<key>BKGenerationCount</key>
+	<integer>2</integer>
+	<key>BKInsertionDate</key>
+	<integer>568531761</integer>
+	<key>artistName</key>
+	<string>OccupyTheWeb</string>
+	<key>book-info</key>
+	<dict>
+		<key>package-file-hash</key>
+		<string>FB6F5B71C2A8F654AC807C802AE4E7A6</string>
+	</dict>
+	<key>explicit</key>
+	<false/>
+	<key>isPreview</key>
+	<false/>
+	<key>itemName</key>
+	<string>Linux Basics for Hackers</string>
+	<key>versionNumber</key>
+	<real>0.0</real>
+</dict>
+</plist>

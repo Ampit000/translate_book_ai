@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis" xml:lang="en-us" lang="en-us">
+  <head>
+    <title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<h2 class="h2c" id="index"><span epub:type="pagebreak" id="page_205" class="calibre1"></span>INDEX</h2>
+<h3 class="h1" id="lev246"><strong class="calibre2">Symbols &amp; Numbers</strong></h3>
+<p class="indexmain"><span class="literal">"""</span> (comment) characters, <a href="part0025.html#page_190" class="calibre6">190</a></p>
+<p class="indexmain"><span class="literal">#</span> (comment) character, <a href="part0016.html#page_83" class="calibre6">83</a></p>
+<p class="indexmain"><span class="literal">#!</span> (shebang) characters, <a href="part0016.html#page_82" class="calibre6">82</a></p>
+<p class="indexmain"><span class="literal">--help</span> command, <a href="part0009.html#page_8" class="calibre6">8</a>–<a href="part0009.html#page_9" class="calibre6">9</a></p>
+<p class="indexmain"><span class="literal">-?</span> (help) command, <a href="part0009.html#page_9" class="calibre6">9</a></p>
+<p class="indexmain"><span class="literal">-h</span> (help) command, <a href="part0009.html#page_8" class="calibre6">8</a>–<a href="part0009.html#page_9" class="calibre6">9</a></p>
+<p class="indexmain"><span class="literal">.</span> (execute) command, <a href="part0016.html#page_84" class="calibre6">84</a>, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain"><span class="literal">..</span> (move up level) command option, <a href="part0009.html#page_7" class="calibre6">7</a></p>
+<p class="indexmain"><span class="literal">/</span> (forward) command, <a href="part0010.html#page_25" class="calibre6">25</a></p>
+<p class="indexmain">32-bit/64-bit CPU types, <a href="part0008.html#page_xxv" class="calibre6">xxv</a></p>
+<p class="indexmain"><span class="literal">:</span> (return true) command, <a href="part0016.html#page_84" class="calibre6">84</a>, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain"><span class="literal">[</span> (conditional test) command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<h3 class="h1" id="lev247"><strong class="calibre2">A</strong></h3>
+<p class="indexmain">access. <em class="calibre7">See also</em> permissions</p>
+<p class="indexsub">network, <a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexsub">remote databases, <a href="part0020.html#page_132" class="calibre6">132</a>–<a href="part0020.html#page_133" class="calibre6">133</a></p>
+<p class="indexsub">restricted internet, <a href="part0021.html#page_148" class="calibre6">148</a>–<a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">access lists. <em class="calibre7">See also</em> wordlists, <a href="part0020.html#page_125" class="calibre6">125</a></p>
+<p class="indexmain">access points (AP), <a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0022.html#page_154" class="calibre6">154</a>, <a href="part0022.html#page_155" class="calibre6">155</a>–<a href="part0022.html#page_156" class="calibre6">156</a>, <a href="part0022.html#page_157" class="calibre6">157</a></p>
+<p class="indexmain">Advanced Packaging Tool (apt), <a href="part0012.html#page_40" class="calibre6">40</a>–<a href="part0012.html#page_44" class="calibre6">44</a></p>
+<p class="indexmain">aircracking suite, <a href="part0009.html#page_9" class="calibre6">9</a>, <a href="part0022.html#page_157" class="calibre6">157</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain"><span class="literal">aireplay-ng</span> command, <a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain"><span class="literal">airmon-ng</span> command, <a href="part0022.html#page_157" class="calibre6">157</a>–<a href="part0022.html#page_158" class="calibre6">158</a></p>
+<p class="indexmain"><span class="literal">airodump-ng</span> command, <a href="part0022.html#page_158" class="calibre6">158</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain">anonymity</p>
+<p class="indexsub">IP address tracking, <a href="part0021.html#page_140" class="calibre6">140</a>–<a href="part0021.html#page_141" class="calibre6">141</a></p>
+<p class="indexsub">with proxy servers, <a href="part0021.html#page_143" class="calibre6">143</a>–<a href="part0021.html#page_148" class="calibre6">148</a></p>
+<p class="indexsub">with Tor network, <a href="part0021.html#page_141" class="calibre6">141</a>–<a href="part0021.html#page_143" class="calibre6">143</a></p>
+<p class="indexsub">with VPNs, <a href="part0021.html#page_148" class="calibre6">148</a>–<a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">Apache Web Server service, <a href="part0020.html#page_122" class="calibre6">122</a>–<a href="part0020.html#page_125" class="calibre6">125</a></p>
+<p class="indexmain">apt (Advanced Packaging Tool), <a href="part0012.html#page_40" class="calibre6">40</a>–<a href="part0012.html#page_44" class="calibre6">44</a></p>
+<p class="indexmain"><span class="literal">apt-cache</span> command, <a href="part0012.html#page_40" class="calibre6">40</a></p>
+<p class="indexmain"><span class="literal">apt-get</span> command, <a href="part0012.html#page_40" class="calibre6">40</a>–<a href="part0012.html#page_43" class="calibre6">43</a></p>
+<p class="indexmain">archiving, <a href="part0017.html#page_94" class="calibre6">94</a>–<a href="part0017.html#page_96" class="calibre6">96</a>, <a href="part0019.html#page_115" class="calibre6">115</a></p>
+<p class="indexmain">ARM architecture, <a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexmain">arrays, <a href="part0025.html#page_191" class="calibre6">191</a></p>
+<p class="indexmain"><span class="literal">at</span> daemon, <a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexmain">automount, <a href="part0018.html#page_106" class="calibre6">106</a></p>
+<h3 class="h1" id="lev248"><strong class="calibre2">B</strong></h3>
+<p class="indexmain">background processes, <a href="part0014.html#page_68" class="calibre6">68</a>–<a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexmain">backup scheduling task, <a href="part0024.html#page_176" class="calibre6">176</a>–<a href="part0024.html#page_177" class="calibre6">177</a></p>
+<p class="indexmain">bad blocks table, <a href="part0018.html#page_108" class="calibre6">108</a></p>
+<p class="indexmain">banner-grabbing, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_195" class="calibre6">195</a>, <a href="part0025.html#page_199" class="calibre6">199</a>–<a href="part0025.html#page_201" class="calibre6">201</a></p>
+<p class="indexmain">banners, <a href="part0025.html#page_194" class="calibre6">194</a></p>
+<p class="indexmain">bash (Bourne-again shell)</p>
+<p class="indexsub">common commands, <a href="part0016.html#page_90" class="calibre6">90</a>–<a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexsub">overview, <a href="part0009.html#page_2" class="calibre6">2</a>, <a href="part0009.html#page_4" class="calibre6">4</a>, <a href="part0015.html#page_72" class="calibre6">72</a>, <a href="part0016.html#page_82" class="calibre6">82</a></p>
+<p class="indexmain"><span class="literal">Bcast</span> (broadcast address), <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain"><span class="literal">bg</span> (background) command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain"><em class="calibre7">/bin</em> directories, <a href="part0009.html#page_5" class="calibre6">5</a>, <a href="part0015.html#page_76" class="calibre6">76</a></p>
+<p class="indexmain">binaries</p>
+<p class="indexsub">defined, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">in Linux filesystem, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexsub">search commands, <a href="part0009.html#page_10" class="calibre6">10</a></p>
+<p class="indexmain">BIND (Berkeley Internet Name Domain), <a href="part0011.html#page_34" class="calibre6">34</a></p>
+<p class="indexmain">black hat hackers, <a href="part0016.html#page_86" class="calibre6">86</a></p>
+<p class="indexmain">block devices, <a href="part0018.html#page_105" class="calibre6">105</a>–<a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain">Bluetooth, <a href="part0022.html#page_159" class="calibre6">159</a>–<a href="part0022.html#page_164" class="calibre6">164</a></p>
+<p class="indexsub">overview, <a href="part0022.html#page_159" class="calibre6">159</a>–<a href="part0022.html#page_160" class="calibre6">160</a></p>
+<p class="indexsub">scanning, <a href="part0022.html#page_160" class="calibre6">160</a>–<a href="part0022.html#page_164" class="calibre6">164</a></p>
+<p class="indexmain">Bluetooth SIG site, <a href="part0022.html#page_162" class="calibre6">162</a></p>
+<p class="indexmain">BlueZ protocol stack, <a href="part0022.html#page_160" class="calibre6">160</a>–<a href="part0022.html#page_161" class="calibre6">161</a></p>
+<p class="indexmain">bootloader, <a href="part0008.html#page_xxxiv" class="calibre6">xxxiv</a></p>
+<p class="indexmain"><span class="literal">break</span> command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">broadcast address</p>
+<p class="indexsub">changing, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexsub">information, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain"><span class="literal">broadcast</span> command option, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexmain">BSSID (basic service set identifier), <a href="part0022.html#page_154" class="calibre6">154</a>, <a href="part0022.html#page_158" class="calibre6">158</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain"><span class="literal">bunzip2</span> command, <a href="part0017.html#page_97" class="calibre6">97</a></p>
+<p class="indexmain">Butler, Max “Max Vision”, <a href="part0016.html#page_86" class="calibre6">86</a>–<a href="part0016.html#page_87" class="calibre6">87</a></p>
+<p class="indexmain"><span class="literal">bzip2</span> command, <a href="part0017.html#page_97" class="calibre6">97</a></p>
+<h3 class="h1" id="lev249"><strong class="calibre2">C</strong></h3>
+<p class="indexmain">case sensitivity, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexmain"><span class="literal">cat</span> (concatenation) command, <a href="part0009.html#page_13" class="calibre6">13</a>–<a href="part0009.html#page_14" class="calibre6">14</a>, <a href="part0010.html#page_22" class="calibre6">22</a>, <a href="part0023.html#page_167" class="calibre6">167</a></p>
+<p class="indexmain"><span class="literal">cd</span> (change directory) command, <a href="part0009.html#page_7" class="calibre6">7</a></p>
+<p class="indexmain"><span epub:type="pagebreak" id="page_206"></span>channels (CH), Wi-Fi, <a href="part0022.html#page_154" class="calibre6">154</a>, <a href="part0022.html#page_158" class="calibre6">158</a>, <a href="part0022.html#page_158" class="calibre6">158</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain">character devices, <a href="part0018.html#page_105" class="calibre6">105</a></p>
+<p class="indexmain"><span class="literal">chgrp</span> (change group) command, <a href="part0013.html#page_51" class="calibre6">51</a></p>
+<p class="indexmain"><span class="literal">chmod</span> (change mode) command, <a href="part0013.html#page_52" class="calibre6">52</a>–<a href="part0013.html#page_55" class="calibre6">55</a>, <a href="part0013.html#page_56" class="calibre6">56</a>, <a href="part0013.html#page_58" class="calibre6">58</a></p>
+<p class="indexmain"><span class="literal">chown</span> (change owner) command, <a href="part0013.html#page_50" class="calibre6">50</a></p>
+<p class="indexmain">classes and subclasses, <a href="part0025.html#page_193" class="calibre6">193</a>–<a href="part0025.html#page_194" class="calibre6">194</a></p>
+<p class="indexmain">command directories, <a href="part0015.html#page_76" class="calibre6">76</a>–<a href="part0015.html#page_77" class="calibre6">77</a></p>
+<p class="indexmain">command line interface (CLI), <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexmain">comment characters, <a href="part0016.html#page_83" class="calibre6">83</a>, <a href="part0025.html#page_190" class="calibre6">190</a></p>
+<p class="indexmain"><span class="literal">compress</span> command, <a href="part0017.html#page_97" class="calibre6">97</a></p>
+<p class="indexmain">compression, <a href="part0017.html#page_93" class="calibre6">93</a>–<a href="part0017.html#page_94" class="calibre6">94</a>, <a href="part0017.html#page_96" class="calibre6">96</a>–<a href="part0017.html#page_97" class="calibre6">97</a></p>
+<p class="indexmain">concatenation, <a href="part0009.html#page_13" class="calibre6">13</a>–<a href="part0009.html#page_14" class="calibre6">14</a>, <a href="part0010.html#page_22" class="calibre6">22</a>, <a href="part0014.html#page_67" class="calibre6">67</a></p>
+<p class="indexmain">configuration files, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain"><span class="literal">connect</span> method, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_195" class="calibre6">195</a></p>
+<p class="indexmain"><span class="literal">continue</span> command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">control statements, <a href="part0025.html#page_197" class="calibre6">197</a>–<a href="part0025.html#page_199" class="calibre6">199</a></p>
+<p class="indexmain">copy commands</p>
+<p class="indexsub">bit by bit, <a href="part0017.html#page_98" class="calibre6">98</a>–<a href="part0017.html#page_99" class="calibre6">99</a></p>
+<p class="indexsub">file, <a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexmain"><span class="literal">cp</span> (copy file) command, <a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexmain">CPU types, <a href="part0008.html#page_xxv" class="calibre6">xxv</a></p>
+<p class="indexmain"><span class="literal">createuser</span> command, <a href="part0020.html#page_137" class="calibre6">137</a></p>
+<p class="indexmain"><span class="literal">cron</span> daemon, <a href="part0024.html#page_174" class="calibre6">174</a></p>
+<p class="indexmain"><em class="calibre7">cron</em> table, <a href="part0024.html#page_174" class="calibre6">174</a>–<a href="part0024.html#page_178" class="calibre6">178</a></p>
+<p class="indexmain"><span class="literal">crond</span> command, <a href="part0014.html#page_69" class="calibre6">69</a>, <a href="part0024.html#page_174" class="calibre6">174</a></p>
+<p class="indexmain"><span class="literal">crontab</span> command, <a href="part0024.html#page_175" class="calibre6">175</a>–<a href="part0024.html#page_176" class="calibre6">176</a></p>
+<h3 class="h1" id="lev250"><strong class="calibre2">D</strong></h3>
+<p class="indexmain">daemons, <a href="part0011.html#page_32" class="calibre6">32</a>, <a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexmain">dark web, <a href="part0021.html#page_142" class="calibre6">142</a></p>
+<p class="indexmain">databases. <em class="calibre7">See also</em> MySQL databases</p>
+<p class="indexsub">hacking, <a href="part0016.html#page_87" class="calibre6">87</a>, <a href="part0020.html#page_130" class="calibre6">130</a></p>
+<p class="indexmain"><span class="literal">db_status</span> command, <a href="part0020.html#page_137" class="calibre6">137</a></p>
+<p class="indexmain"><span class="literal">dd</span> command, <a href="part0017.html#page_98" class="calibre6">98</a>–<a href="part0017.html#page_99" class="calibre6">99</a></p>
+<p class="indexmain">Debian distribution, <a href="part0008.html#page_xxv" class="calibre6">xxv</a></p>
+<p class="indexmain">deleted file copy, <a href="part0017.html#page_98" class="calibre6">98</a>–<a href="part0017.html#page_99" class="calibre6">99</a></p>
+<p class="indexmain">denial-of-service (DoS) attacks, <a href="part0011.html#page_31" class="calibre6">31</a></p>
+<p class="indexmain"><span class="literal">describe</span> command, <a href="part0020.html#page_134" class="calibre6">134</a></p>
+<p class="indexmain"><em class="calibre7">/dev</em> directory, <a href="part0018.html#page_102" class="calibre6">102</a>–<a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain">device drivers, as hacking target, <a href="part0023.html#page_171" class="calibre6">171</a></p>
+<p class="indexmain"><span class="literal">df</span> (disk free) command, <a href="part0018.html#page_107" class="calibre6">107</a>–<a href="part0018.html#page_108" class="calibre6">108</a></p>
+<p class="indexmain"><span class="literal">dhclient</span> command, <a href="part0011.html#page_33" class="calibre6">33</a></p>
+<p class="indexmain"><span class="literal">dhcp</span> daemon, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexmain"><span class="literal">DHCPDISCOVER</span> request, <a href="part0011.html#page_33" class="calibre6">33</a></p>
+<p class="indexmain"><span class="literal">DHCPOFFER</span> request, <a href="part0011.html#page_33" class="calibre6">33</a></p>
+<p class="indexmain">DHSCP servers, <a href="part0011.html#page_32" class="calibre6">32</a>–<a href="part0011.html#page_33" class="calibre6">33</a>, <a href="part0011.html#page_35" class="calibre6">35</a></p>
+<p class="indexmain"><span class="literal">dict</span> statement, <a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain">dictionaries, <a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain"><span class="literal">dig</span> command, <a href="part0011.html#page_33" class="calibre6">33</a>–<a href="part0011.html#page_34" class="calibre6">34</a></p>
+<p class="indexmain">directories. <em class="calibre7">See also</em> filesystems</p>
+<p class="indexsub">changing, <a href="part0009.html#page_7" class="calibre6">7</a></p>
+<p class="indexsub">creating, <a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexsub">Linux filesystem, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexsub">listing content, <a href="part0009.html#page_7" class="calibre6">7</a>–<a href="part0009.html#page_8" class="calibre6">8</a>, <a href="part0013.html#page_51" class="calibre6">51</a>–<a href="part0013.html#page_52" class="calibre6">52</a></p>
+<p class="indexsub">naming, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">and <span class="literal">PATH</span> variable, <a href="part0015.html#page_76" class="calibre6">76</a>–<a href="part0015.html#page_77" class="calibre6">77</a></p>
+<p class="indexsub">permissions, <a href="part0013.html#page_51" class="calibre6">51</a>–<a href="part0013.html#page_52" class="calibre6">52</a></p>
+<p class="indexsub">present working, <a href="part0009.html#page_6" class="calibre6">6</a></p>
+<p class="indexsub">removing, <a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexsub">searching, <a href="part0009.html#page_11" class="calibre6">11</a>–<a href="part0009.html#page_12" class="calibre6">12</a></p>
+<p class="indexmain">disk space, <a href="part0008.html#page_xxix" class="calibre6">xxix</a>, <a href="part0018.html#page_107" class="calibre6">107</a>–<a href="part0018.html#page_108" class="calibre6">108</a></p>
+<p class="indexmain"><span class="literal">dmesg</span> command, <a href="part0023.html#page_171" class="calibre6">171</a></p>
+<p class="indexmain">DNS (Domain Name System), <a href="part0011.html#page_33" class="calibre6">33</a>–<a href="part0011.html#page_35" class="calibre6">35</a></p>
+<p class="indexsub">changing servers, <a href="part0011.html#page_34" class="calibre6">34</a>–<a href="part0011.html#page_35" class="calibre6">35</a></p>
+<p class="indexsub">information, <a href="part0011.html#page_33" class="calibre6">33</a>–<a href="part0011.html#page_34" class="calibre6">34</a></p>
+<h3 class="h1" id="lev251"><strong class="calibre2">E</strong></h3>
+<p class="indexmain">eavesdropping, <a href="part0021.html#page_150" class="calibre6">150</a>, <a href="part0023.html#page_166" class="calibre6">166</a></p>
+<p class="indexmain"><span class="literal">echo</span> command, <a href="part0011.html#page_35" class="calibre6">35</a>, <a href="part0016.html#page_83" class="calibre6">83</a>, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">email encryption services, <a href="part0021.html#page_150" class="calibre6">150</a></p>
+<p class="indexmain">encryption</p>
+<p class="indexsub">email, <a href="part0021.html#page_150" class="calibre6">150</a></p>
+<p class="indexsub">with VPNs, <a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexsub">wireless security (ENC), <a href="part0022.html#page_158" class="calibre6">158</a></p>
+<p class="indexmain"><span class="literal">env</span> (environment) command, <a href="part0015.html#page_72" class="calibre6">72</a></p>
+<p class="indexmain">environment variables. <em class="calibre7">See also</em> shell variables</p>
+<p class="indexsub">changing values, <a href="part0015.html#page_73" class="calibre6">73</a>–<a href="part0015.html#page_74" class="calibre6">74</a></p>
+<p class="indexsub">command directories, <a href="part0015.html#page_76" class="calibre6">76</a>–<a href="part0015.html#page_77" class="calibre6">77</a></p>
+<p class="indexsub">concepts, <a href="part0015.html#page_71" class="calibre6">71</a>–<a href="part0015.html#page_72" class="calibre6">72</a></p>
+<p class="indexsub">shell prompt, <a href="part0015.html#page_75" class="calibre6">75</a>–<a href="part0015.html#page_76" class="calibre6">76</a></p>
+<p class="indexsub">user-defined, <a href="part0015.html#page_77" class="calibre6">77</a>–<a href="part0015.html#page_78" class="calibre6">78</a></p>
+<p class="indexsub">viewing, <a href="part0015.html#page_72" class="calibre6">72</a>–<a href="part0015.html#page_73" class="calibre6">73</a></p>
+<p class="indexmain">espionage, <a href="part0008.html#page_xxiii" class="calibre6">xxiii</a>, <a href="part0021.html#page_141" class="calibre6">141</a>, <a href="part0021.html#page_148" class="calibre6">148</a>, <a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">ESSID (extended service set identifier), <a href="part0022.html#page_154" class="calibre6">154</a>, <a href="part0022.html#page_158" class="calibre6">158</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain"><em class="calibre7">/etc/apt/sources.list</em> file, <a href="part0012.html#page_43" class="calibre6">43</a></p>
+<p class="indexmain"><em class="calibre7">/etc/crontab</em> file, <a href="part0024.html#page_174" class="calibre6">174</a>–<a href="part0024.html#page_176" class="calibre6">176</a></p>
+<p class="indexmain"><em class="calibre7">/etc</em> directory, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain"><em class="calibre7">/etc/fstab</em> file, <a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexmain"><em class="calibre7">/etc/hosts</em> file, <a href="part0011.html#page_36" class="calibre6">36</a></p>
+<p class="indexmain"><em class="calibre7">/etc/init.d/rc</em> file, <a href="part0024.html#page_179" class="calibre6">179</a></p>
+<p class="indexmain"><em class="calibre7">/etc/logrotate.conf</em> file, <a href="part0019.html#page_115" class="calibre6">115</a>–<a href="part0019.html#page_117" class="calibre6">117</a></p>
+<p class="indexmain"><em class="calibre7">/etc/proxychains.conf</em> file, <a href="part0021.html#page_144" class="calibre6">144</a></p>
+<p class="indexmain"><em class="calibre7">/etc/resolv.conf</em> file, <a href="part0011.html#page_34" class="calibre6">34</a>–<a href="part0011.html#page_35" class="calibre6">35</a></p>
+<p class="indexmain"><em class="calibre7">/etc/rsyslog.conf</em> file, <a href="part0019.html#page_112" class="calibre6">112</a>–<a href="part0019.html#page_115" class="calibre6">115</a></p>
+<p class="indexmain"><em class="calibre7">/etc/shadow</em> file, <a href="part0013.html#page_57" class="calibre6">57</a></p>
+<p class="indexmain"><em class="calibre7">/etc/sysctl.conf</em> file, <a href="part0023.html#page_167" class="calibre6">167</a>, <a href="part0023.html#page_168" class="calibre6">168</a></p>
+<p class="indexmain"><span class="literal">eth0</span> interface, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain">ethical hacking, <a href="part0008.html#page_xxii" class="calibre6">xxii</a>–<a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<p class="indexmain"><span epub:type="pagebreak" id="page_207"></span><span class="literal">eval</span> (evaluate expression) command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">exception handling, <a href="part0025.html#page_201" class="calibre6">201</a></p>
+<p class="indexmain"><span class="literal">exec</span> command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">execute permissions, <a href="part0013.html#page_55" class="calibre6">55</a>–<a href="part0013.html#page_56" class="calibre6">56</a>, <a href="part0013.html#page_57" class="calibre6">57</a>–<a href="part0013.html#page_58" class="calibre6">58</a>, <a href="part0016.html#page_83" class="calibre6">83</a>–<a href="part0016.html#page_84" class="calibre6">84</a></p>
+<p class="indexmain"><span class="literal">exit</span> command, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">exploits, <a href="part0025.html#page_196" class="calibre6">196</a>–<a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain"><span class="literal">export</span> command, <a href="part0015.html#page_74" class="calibre6">74</a>, <a href="part0015.html#page_75" class="calibre6">75</a>–<a href="part0015.html#page_76" class="calibre6">76</a>, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<h3 class="h1" id="lev252"><strong class="calibre2">F</strong></h3>
+<p class="indexmain"><span class="literal">fdisk</span> utility, <a href="part0018.html#page_104" class="calibre6">104</a></p>
+<p class="indexmain"><span class="literal">fg</span> (foreground) command, <a href="part0014.html#page_68" class="calibre6">68</a>–<a href="part0014.html#page_69" class="calibre6">69</a>, <a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">file content. <em class="calibre7">See</em> text</p>
+<p class="indexmain">file types, <a href="part0018.html#page_104" class="calibre6">104</a>–<a href="part0018.html#page_105" class="calibre6">105</a></p>
+<p class="indexmain">files. <em class="calibre7">See also</em> log files; text</p>
+<p class="indexsub">archiving, <a href="part0017.html#page_94" class="calibre6">94</a>–<a href="part0017.html#page_96" class="calibre6">96</a></p>
+<p class="indexsub">compressing, <a href="part0017.html#page_96" class="calibre6">96</a>–<a href="part0017.html#page_97" class="calibre6">97</a></p>
+<p class="indexsub">copying, <a href="part0009.html#page_15" class="calibre6">15</a>, <a href="part0017.html#page_97" class="calibre6">97</a>–<a href="part0017.html#page_98" class="calibre6">98</a></p>
+<p class="indexsub">creating, <a href="part0009.html#page_13" class="calibre6">13</a>–<a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexsub">listing, <a href="part0009.html#page_7" class="calibre6">7</a>–<a href="part0009.html#page_8" class="calibre6">8</a>, <a href="part0013.html#page_51" class="calibre6">51</a>–<a href="part0013.html#page_52" class="calibre6">52</a></p>
+<p class="indexsub">moving, <a href="part0009.html#page_15" class="calibre6">15</a>–<a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexsub">naming, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">ownership, <a href="part0013.html#page_50" class="calibre6">50</a>–<a href="part0013.html#page_51" class="calibre6">51</a></p>
+<p class="indexsub">removing, <a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexsub">renaming, <a href="part0009.html#page_15" class="calibre6">15</a>–<a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexsub">searching for, <a href="part0009.html#page_10" class="calibre6">10</a>–<a href="part0009.html#page_12" class="calibre6">12</a></p>
+<p class="indexmain">filesystems</p>
+<p class="indexsub">Linux structure, <a href="part0009.html#page_4" class="calibre6">4</a>–<a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexsub">monitoring, <a href="part0018.html#page_107" class="calibre6">107</a>–<a href="part0018.html#page_109" class="calibre6">109</a></p>
+<p class="indexsub">navigating, <a href="part0009.html#page_6" class="calibre6">6</a>–<a href="part0009.html#page_8" class="calibre6">8</a></p>
+<p class="indexsub">searching, <a href="part0009.html#page_9" class="calibre6">9</a>–<a href="part0009.html#page_12" class="calibre6">12</a></p>
+<p class="indexsub">storage devices in, <a href="part0018.html#page_102" class="calibre6">102</a>–<a href="part0018.html#page_106" class="calibre6">106</a>, <a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexmain">filtering with keywords, <a href="part0009.html#page_12" class="calibre6">12</a>–<a href="part0009.html#page_13" class="calibre6">13</a>, <a href="part0010.html#page_22" class="calibre6">22</a>–<a href="part0010.html#page_23" class="calibre6">23</a>, <a href="part0014.html#page_63" class="calibre6">63</a>–<a href="part0014.html#page_64" class="calibre6">64</a>, <a href="part0015.html#page_73" class="calibre6">73</a></p>
+<p class="indexmain"><span class="literal">find</span> command, <a href="part0009.html#page_11" class="calibre6">11</a>–<a href="part0009.html#page_12" class="calibre6">12</a>, <a href="part0013.html#page_59" class="calibre6">59</a></p>
+<p class="indexmain">flash drives, <a href="part0018.html#page_104" class="calibre6">104</a>–<a href="part0018.html#page_105" class="calibre6">105</a>, <a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain"><span class="literal">for</span> loop, <a href="part0025.html#page_199" class="calibre6">199</a></p>
+<p class="indexmain">frequency, Wi-Fi, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain"><span class="literal">fsck</span> (filesystem check) command, <a href="part0018.html#page_108" class="calibre6">108</a>–<a href="part0018.html#page_109" class="calibre6">109</a></p>
+<p class="indexmain">ftplib module, <a href="part0025.html#page_201" class="calibre6">201</a>–<a href="part0025.html#page_202" class="calibre6">202</a></p>
+<h3 class="h1" id="lev253"><strong class="calibre2">G</strong></h3>
+<p class="indexmain"><span class="literal">getopts</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">git clone</span> command, <a href="part0012.html#page_46" class="calibre6">46</a>–<a href="part0012.html#page_47" class="calibre6">47</a></p>
+<p class="indexmain">github, <a href="part0012.html#page_46" class="calibre6">46</a></p>
+<p class="indexmain">Google internet tracking, <a href="part0021.html#page_140" class="calibre6">140</a></p>
+<p class="indexmain">Grand Unified Bootloader (GRUB), <a href="part0008.html#page_xxxiv" class="calibre6">xxxiv</a>–<a href="part0008.html#page_xxxv" class="calibre6">xxxv</a></p>
+<p class="indexmain">gray hat hackers, <a href="part0016.html#page_86" class="calibre6">86</a>–<a href="part0016.html#page_87" class="calibre6">87</a></p>
+<p class="indexmain"><span class="literal">grep</span> command, <a href="part0009.html#page_12" class="calibre6">12</a>–<a href="part0009.html#page_13" class="calibre6">13</a>, <a href="part0010.html#page_22" class="calibre6">22</a>, <a href="part0010.html#page_24" class="calibre6">24</a>, <a href="part0014.html#page_63" class="calibre6">63</a>, <a href="part0015.html#page_73" class="calibre6">73</a></p>
+<p class="indexmain">GRUB (Grand Unified Bootloader), <a href="part0008.html#page_xxxiv" class="calibre6">xxxiv</a>–<a href="part0008.html#page_xxxv" class="calibre6">xxxv</a></p>
+<p class="indexmain"><span class="literal">gzip</span> command, <a href="part0017.html#page_96" class="calibre6">96</a>–<a href="part0017.html#page_97" class="calibre6">97</a></p>
+<h3 class="h1" id="lev254"><strong class="calibre2">H</strong></h3>
+<p class="indexmain">hacking</p>
+<p class="indexsub">malicious, <a href="part0016.html#page_86" class="calibre6">86</a>–<a href="part0016.html#page_87" class="calibre6">87</a></p>
+<p class="indexsub">as profession, <a href="part0008.html#page_xxi" class="calibre6">xxi</a>–<a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<p class="indexsub">and scripting skills, <a href="part0025.html#page_183" class="calibre6">183</a></p>
+<p class="indexmain">hard drive partitions, <a href="part0008.html#page_xxxiii" class="calibre6">xxxiii</a></p>
+<p class="indexmain"><span class="literal">hciconfig</span> command, <a href="part0022.html#page_161" class="calibre6">161</a></p>
+<p class="indexmain"><span class="literal">hcidump</span> command, <a href="part0022.html#page_161" class="calibre6">161</a></p>
+<p class="indexmain"><span class="literal">hcitool</span> command, <a href="part0022.html#page_161" class="calibre6">161</a>–<a href="part0022.html#page_162" class="calibre6">162</a></p>
+<p class="indexmain"><span class="literal">head</span> (view file) command, <a href="part0010.html#page_20" class="calibre6">20</a>–<a href="part0010.html#page_21" class="calibre6">21</a>, <a href="part0010.html#page_23" class="calibre6">23</a></p>
+<p class="indexmain">help commands, <a href="part0009.html#page_8" class="calibre6">8</a>–<a href="part0009.html#page_9" class="calibre6">9</a></p>
+<p class="indexmain">hidden file switch, <a href="part0009.html#page_8" class="calibre6">8</a></p>
+<p class="indexmain">history file size, <a href="part0015.html#page_73" class="calibre6">73</a>–<a href="part0015.html#page_74" class="calibre6">74</a></p>
+<p class="indexmain"><span class="literal">HISTSIZE</span> (history file) variable, <a href="part0015.html#page_73" class="calibre6">73</a></p>
+<p class="indexmain">home directory, <a href="part0009.html#page_2" class="calibre6">2</a>, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain"><em class="calibre7">hosts</em> file, <a href="part0011.html#page_36" class="calibre6">36</a></p>
+<p class="indexmain">html code example, <a href="part0020.html#page_124" class="calibre6">124</a>–<a href="part0020.html#page_125" class="calibre6">125</a></p>
+<p class="indexmain">HTTP vs. Torrent, <a href="part0008.html#page_xxv" class="calibre6">xxv</a>–<a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexmain"><span class="literal">HWaddr</span>. <em class="calibre7">See</em> MAC address</p>
+<h3 class="h1" id="lev255"><strong class="calibre2">I</strong></h3>
+<p class="indexmain">IDEs (integrated development environments), <a href="part0025.html#page_187" class="calibre6">187</a></p>
+<p class="indexmain"><span class="literal">if</span> statement, <a href="part0025.html#page_197" class="calibre6">197</a>–<a href="part0025.html#page_198" class="calibre6">198</a></p>
+<p class="indexmain"><span class="literal">ifconfig</span> command, <a href="part0011.html#page_29" class="calibre6">29</a>–<a href="part0011.html#page_30" class="calibre6">30</a>, <a href="part0011.html#page_31" class="calibre6">31</a>–<a href="part0011.html#page_32" class="calibre6">32</a>, <a href="part0022.html#page_154" class="calibre6">154</a>–<a href="part0022.html#page_155" class="calibre6">155</a></p>
+<p class="indexmain"><span class="literal">if...else</span> statement, <a href="part0025.html#page_198" class="calibre6">198</a></p>
+<p class="indexmain"><span class="literal">import</span> statement, <a href="part0025.html#page_192" class="calibre6">192</a></p>
+<p class="indexmain"><em class="calibre7">index.html</em> file, <a href="part0020.html#page_124" class="calibre6">124</a>–<a href="part0020.html#page_125" class="calibre6">125</a></p>
+<p class="indexmain"><span class="literal">init</span> daemon, <a href="part0024.html#page_179" class="calibre6">179</a></p>
+<p class="indexmain"><span class="literal">insmod</span> (insert module) suite, <a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain">IP forwarding, <a href="part0023.html#page_168" class="calibre6">168</a>–<a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain">IP (Internet Protocol) addresses</p>
+<p class="indexsub">analyzing, <a href="part0011.html#page_29" class="calibre6">29</a>–<a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexsub">changing, <a href="part0011.html#page_31" class="calibre6">31</a></p>
+<p class="indexsub">domain name mapping, <a href="part0011.html#page_36" class="calibre6">36</a></p>
+<p class="indexsub">requesting new, <a href="part0011.html#page_32" class="calibre6">32</a>–<a href="part0011.html#page_33" class="calibre6">33</a></p>
+<p class="indexsub">scanner script, <a href="part0016.html#page_87" class="calibre6">87</a>–<a href="part0016.html#page_88" class="calibre6">88</a></p>
+<p class="indexsub">tracking, <a href="part0021.html#page_140" class="calibre6">140</a>–<a href="part0021.html#page_141" class="calibre6">141</a></p>
+<p class="indexmain"><em class="calibre7">.iso</em> file extension, <a href="part0008.html#page_xxx" class="calibre6">xxx</a></p>
+<p class="indexmain">iterable lists, <a href="part0025.html#page_191" class="calibre6">191</a></p>
+<p class="indexmain"><span class="literal">iwconfig</span> command, <a href="part0011.html#page_30" class="calibre6">30</a>–<a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0022.html#page_155" class="calibre6">155</a>, <a href="part0022.html#page_157" class="calibre6">157</a></p>
+<p class="indexmain"><span class="literal">iwlist</span> command, <a href="part0022.html#page_155" class="calibre6">155</a>–<a href="part0022.html#page_156" class="calibre6">156</a></p>
+<h3 class="h1" id="lev256"><span epub:type="pagebreak" id="page_208" class="calibre1"></span><strong class="calibre2">J</strong></h3>
+<p class="indexmain">job scheduling, <a href="part0024.html#page_173" class="calibre6">173</a>–<a href="part0024.html#page_178" class="calibre6">178</a></p>
+<p class="indexmain"><span class="literal">jobs</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<h3 class="h1" id="lev257"><strong class="calibre2">K</strong></h3>
+<p class="indexmain">Kali</p>
+<p class="indexsub">desktop, <a href="part0009.html#page_3" class="calibre6">3</a>–<a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexsub">downloads, <a href="part0008.html#page_xxv" class="calibre6">xxv</a>–<a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexsub">installation, <a href="part0008.html#page_xxix" class="calibre6">xxix</a>–<a href="part0008.html#page_xxxi" class="calibre6">xxxi</a></p>
+<p class="indexsub">login, <a href="part0008.html#page_xxxv" class="calibre6">xxxv</a>–<a href="part0008.html#page_xxxvi" class="calibre6">xxxvi</a></p>
+<p class="indexsub">overview, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">setup, <a href="part0008.html#page_xxxi" class="calibre6">xxxi</a>–<a href="part0008.html#page_xxxv" class="calibre6">xxxv</a></p>
+<p class="indexmain">kernel, <a href="part0014.html#page_62" class="calibre6">62</a>, <a href="part0023.html#page_165" class="calibre6">165</a>–<a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_167" class="calibre6">167</a>–<a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain">kernel modules. <em class="calibre7">See also</em> loadable kernel modules, <a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_169" class="calibre6">169</a>–<a href="part0023.html#page_171" class="calibre6">171</a></p>
+<p class="indexmain"><span class="literal">KEY</span> statements, <a href="part0015.html#page_72" class="calibre6">72</a></p>
+<p class="indexmain"><span class="literal">kill</span> command, <a href="part0014.html#page_67" class="calibre6">67</a>–<a href="part0014.html#page_68" class="calibre6">68</a></p>
+<p class="indexmain">kill signals, <a href="part0014.html#page_67" class="calibre6">67</a></p>
+<p class="indexmain"><span class="literal">killall</span> command, <a href="part0014.html#page_67" class="calibre6">67</a>–<a href="part0014.html#page_68" class="calibre6">68</a></p>
+<h3 class="h1" id="lev258"><strong class="calibre2">L</strong></h3>
+<p class="indexmain"><span class="literal">l2ping</span> command, <a href="part0022.html#page_163" class="calibre6">163</a>–<a href="part0022.html#page_164" class="calibre6">164</a></p>
+<p class="indexmain">LAMP tools, <a href="part0020.html#page_123" class="calibre6">123</a></p>
+<p class="indexmain"><span class="literal">less</span> command, <a href="part0010.html#page_25" class="calibre6">25</a>–<a href="part0010.html#page_26" class="calibre6">26</a></p>
+<p class="indexmain"><em class="calibre7">/lib</em> directory, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain">libraries, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain">Linux</p>
+<p class="indexsub">advantages of, <a href="part0008.html#page_xxiv" class="calibre6">xxiv</a></p>
+<p class="indexsub">case sensitivity, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">distributions, <a href="part0008.html#page_xxv" class="calibre6">xxv</a></p>
+<p class="indexsub">runlevels, <a href="part0024.html#page_179" class="calibre6">179</a></p>
+<p class="indexmain">LKMs. <em class="calibre7">See</em> loadable kernel modules (LKMs)</p>
+<p class="indexmain"><span class="literal">lo</span> (loopback address) information, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain">loadable kernel modules (LKMs). <em class="calibre7">See also</em> kernel modules, <a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_169" class="calibre6">169</a>–<a href="part0023.html#page_171" class="calibre6">171</a>, <a href="part0023.html#page_171" class="calibre6">171</a>–<a href="part0023.html#page_172" class="calibre6">172</a></p>
+<p class="indexmain"><span class="literal">localhost</span>, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain"><span class="literal">locate</span> command, <a href="part0009.html#page_10" class="calibre6">10</a></p>
+<p class="indexmain">log files, <a href="part0019.html#page_115" class="calibre6">115</a>–<a href="part0019.html#page_118" class="calibre6">118</a></p>
+<p class="indexsub">rotating, <a href="part0019.html#page_115" class="calibre6">115</a>–<a href="part0019.html#page_117" class="calibre6">117</a></p>
+<p class="indexsub">shredding, <a href="part0019.html#page_117" class="calibre6">117</a>–<a href="part0019.html#page_118" class="calibre6">118</a></p>
+<p class="indexmain">logging systems</p>
+<p class="indexsub">concepts, <a href="part0019.html#page_111" class="calibre6">111</a></p>
+<p class="indexsub">configuration and rules, <a href="part0019.html#page_112" class="calibre6">112</a>–<a href="part0019.html#page_115" class="calibre6">115</a></p>
+<p class="indexsub">disabling, <a href="part0019.html#page_118" class="calibre6">118</a>–<a href="part0019.html#page_119" class="calibre6">119</a></p>
+<p class="indexmain">login checking, <a href="part0009.html#page_6" class="calibre6">6</a></p>
+<p class="indexmain"><span class="literal">logrotate</span> utility, <a href="part0019.html#page_115" class="calibre6">115</a>–<a href="part0019.html#page_117" class="calibre6">117</a></p>
+<p class="indexmain">loopback address, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain">loops, <a href="part0025.html#page_198" class="calibre6">198</a>–<a href="part0025.html#page_199" class="calibre6">199</a></p>
+<p class="indexmain">lossy vs. lossless compression, <a href="part0017.html#page_94" class="calibre6">94</a></p>
+<p class="indexmain"><span class="literal">ls</span> (list) command, <a href="part0009.html#page_7" class="calibre6">7</a>–<a href="part0009.html#page_8" class="calibre6">8</a>, <a href="part0013.html#page_51" class="calibre6">51</a>–<a href="part0013.html#page_52" class="calibre6">52</a></p>
+<p class="indexmain"><span class="literal">lsblk</span> (list block) command, <a href="part0018.html#page_105" class="calibre6">105</a>–<a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain"><span class="literal">lsmod</span> (list modules) command, <a href="part0023.html#page_169" class="calibre6">169</a></p>
+<h3 class="h1" id="lev259"><strong class="calibre2">M</strong></h3>
+<p class="indexmain">MAC address</p>
+<p class="indexsub">displaying, <a href="part0011.html#page_30" class="calibre6">30</a>, <a href="part0022.html#page_156" class="calibre6">156</a></p>
+<p class="indexsub">spoofing, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexmain">man-in-the-middle (MITM) attacks, <a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_168" class="calibre6">168</a></p>
+<p class="indexmain"><span class="literal">man</span> (manual) command, <a href="part0009.html#page_9" class="calibre6">9</a>, <a href="part0010.html#page_23" class="calibre6">23</a></p>
+<p class="indexmain">managed mode, <a href="part0011.html#page_31" class="calibre6">31</a></p>
+<p class="indexmain">manual pages, <a href="part0009.html#page_9" class="calibre6">9</a></p>
+<p class="indexmain"><span class="literal">Mask</span> information, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain">master mode, <a href="part0022.html#page_155" class="calibre6">155</a></p>
+<p class="indexmain"><em class="calibre7">/media</em> directory, <a href="part0009.html#page_5" class="calibre6">5</a>, <a href="part0018.html#page_106" class="calibre6">106</a>–<a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexmain">message logging. <em class="calibre7">See</em> logging systems</p>
+<p class="indexmain">Metasploit, <a href="part0014.html#page_63" class="calibre6">63</a>, <a href="part0020.html#page_136" class="calibre6">136</a>–<a href="part0020.html#page_137" class="calibre6">137</a></p>
+<p class="indexmain">methods, <a href="part0025.html#page_193" class="calibre6">193</a>–<a href="part0025.html#page_194" class="calibre6">194</a>, <a href="part0025.html#page_195" class="calibre6">195</a></p>
+<p class="indexmain">military hacking, <a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<p class="indexmain">MITM (man-in-the-middle) attacks, <a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_168" class="calibre6">168</a></p>
+<p class="indexmain"><span class="literal">mkdir</span> (make directory) command, <a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexmain"><em class="calibre7">/mnt</em> directory, <a href="part0009.html#page_5" class="calibre6">5</a>, <a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain">mobile devices, <a href="part0008.html#page_xxiv" class="calibre6">xxiv</a>–<a href="part0008.html#page_xxv" class="calibre6">xxv</a>, <a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexmain"><span class="literal">modinfo</span> command, <a href="part0023.html#page_170" class="calibre6">170</a></p>
+<p class="indexmain"><span class="literal">modprobe</span> command, <a href="part0023.html#page_169" class="calibre6">169</a>, <a href="part0023.html#page_170" class="calibre6">170</a>–<a href="part0023.html#page_171" class="calibre6">171</a></p>
+<p class="indexmain">monitor mode, <a href="part0022.html#page_155" class="calibre6">155</a>, <a href="part0022.html#page_157" class="calibre6">157</a>–<a href="part0022.html#page_158" class="calibre6">158</a></p>
+<p class="indexmain"><span class="literal">more</span> command, <a href="part0010.html#page_25" class="calibre6">25</a></p>
+<p class="indexmain">mount points, <a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain">mounting/unmounting devices, <a href="part0018.html#page_106" class="calibre6">106</a>–<a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexmain"><span class="literal">mv</span> (move/rename) file command, <a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexmain">MySQL databases, <a href="part0020.html#page_130" class="calibre6">130</a>–<a href="part0020.html#page_135" class="calibre6">135</a></p>
+<p class="indexsub">accessing, <a href="part0020.html#page_132" class="calibre6">132</a>–<a href="part0020.html#page_133" class="calibre6">133</a></p>
+<p class="indexsub">connecting to, <a href="part0020.html#page_133" class="calibre6">133</a>–<a href="part0020.html#page_134" class="calibre6">134</a></p>
+<p class="indexsub">information, <a href="part0020.html#page_131" class="calibre6">131</a>–<a href="part0020.html#page_132" class="calibre6">132</a></p>
+<p class="indexsub">tables, <a href="part0020.html#page_134" class="calibre6">134</a>–<a href="part0020.html#page_135" class="calibre6">135</a></p>
+<p class="indexmain">MySQL Scanner script</p>
+<p class="indexsub">code example, <a href="part0016.html#page_87" class="calibre6">87</a>–<a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexsub">scheduling, <a href="part0024.html#page_177" class="calibre6">177</a>–<a href="part0024.html#page_178" class="calibre6">178</a></p>
+<p class="indexmain"><span class="literal">mysql</span> service, <a href="part0020.html#page_130" class="calibre6">130</a>–<a href="part0020.html#page_135" class="calibre6">135</a></p>
+<h3 class="h1" id="lev260"><strong class="calibre2">N</strong></h3>
+<p class="indexmain">nameservers, <a href="part0011.html#page_33" class="calibre6">33</a>–<a href="part0011.html#page_35" class="calibre6">35</a></p>
+<p class="indexmain">National Security Agency (NSA), <a href="part0021.html#page_139" class="calibre6">139</a>, <a href="part0021.html#page_143" class="calibre6">143</a></p>
+<p class="indexmain"><span class="literal">netmask</span> command option, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexmain">network cards, <a href="part0022.html#page_155" class="calibre6">155</a>, <a href="part0022.html#page_157" class="calibre6">157</a></p>
+<p class="indexmain"><span epub:type="pagebreak" id="page_209"></span>network connection scripts, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain">network intrusion detection system (NIDS), <a href="part0010.html#page_19" class="calibre6">19</a></p>
+<p class="indexmain">network manager, <a href="part0022.html#page_156" class="calibre6">156</a></p>
+<p class="indexmain">network mask</p>
+<p class="indexsub">changing, <a href="part0011.html#page_32" class="calibre6">32</a></p>
+<p class="indexsub">display, <a href="part0011.html#page_30" class="calibre6">30</a></p>
+<p class="indexmain">networks. <em class="calibre7">See also</em> Wi-Fi networks</p>
+<p class="indexsub">analyzing, <a href="part0011.html#page_29" class="calibre6">29</a>–<a href="part0011.html#page_31" class="calibre6">31</a></p>
+<p class="indexsub">changing information, <a href="part0011.html#page_31" class="calibre6">31</a>–<a href="part0011.html#page_33" class="calibre6">33</a></p>
+<p class="indexmain"><span class="literal">nfnetlink</span> module, <a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain"><span class="literal">nice</span> (process priority) command, <a href="part0014.html#page_65" class="calibre6">65</a>–<a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexmain">NIDS (network intrusion detection system), <a href="part0010.html#page_19" class="calibre6">19</a></p>
+<p class="indexmain"><span class="literal">nl</span> (number lines) command, <a href="part0010.html#page_22" class="calibre6">22</a>, <a href="part0010.html#page_23" class="calibre6">23</a></p>
+<p class="indexmain"><span class="literal">nmap</span> (network map) command, <a href="part0016.html#page_86" class="calibre6">86</a>, <a href="part0016.html#page_87" class="calibre6">87</a>–<a href="part0016.html#page_88" class="calibre6">88</a></p>
+<p class="indexmain"><span class="literal">nmcli</span> (network manager command line interface) command, <a href="part0022.html#page_156" class="calibre6">156</a></p>
+<h3 class="h1" id="lev261"><strong class="calibre2">O</strong></h3>
+<p class="indexmain">object-oriented programming (OOP), <a href="part0025.html#page_192" class="calibre6">192</a>–<a href="part0025.html#page_194" class="calibre6">194</a></p>
+<p class="indexmain">objects, <a href="part0025.html#page_193" class="calibre6">193</a>–<a href="part0025.html#page_194" class="calibre6">194</a>, <a href="part0025.html#page_195" class="calibre6">195</a></p>
+<p class="indexmain">octal digits, <a href="part0013.html#page_53" class="calibre6">53</a></p>
+<p class="indexmain"><em class="calibre7">.onion</em> addresses, <a href="part0021.html#page_142" class="calibre6">142</a></p>
+<p class="indexmain">Onion Router system, <a href="part0021.html#page_141" class="calibre6">141</a>–<a href="part0021.html#page_143" class="calibre6">143</a></p>
+<p class="indexmain">OOP. <em class="calibre7">See</em> object-oriented programming (OOP)</p>
+<p class="indexmain">open source code, <a href="part0008.html#page_xxiv" class="calibre6">xxiv</a>, <a href="part0008.html#page_xxv" class="calibre6">xxv</a></p>
+<p class="indexmain">OpenSSH service, <a href="part0020.html#page_125" class="calibre6">125</a>–<a href="part0020.html#page_126" class="calibre6">126</a></p>
+<h3 class="h1" id="lev262"><strong class="calibre2">P</strong></h3>
+<p class="indexmain">packet forwarding, <a href="part0023.html#page_168" class="calibre6">168</a>–<a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain">pairing Bluetooth, <a href="part0022.html#page_160" class="calibre6">160</a></p>
+<p class="indexmain">partitions</p>
+<p class="indexsub">defined, <a href="part0008.html#page_xxxiii" class="calibre6">xxxiii</a></p>
+<p class="indexsub">labeling system, <a href="part0018.html#page_103" class="calibre6">103</a>–<a href="part0018.html#page_104" class="calibre6">104</a></p>
+<p class="indexmain"><span class="literal">passwd</span> command, <a href="part0009.html#page_4" class="calibre6">4</a></p>
+<p class="indexmain">passwords</p>
+<p class="indexsub">changing, <a href="part0009.html#page_4" class="calibre6">4</a></p>
+<p class="indexsub">cracking, <a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0022.html#page_159" class="calibre6">159</a>, <a href="part0025.html#page_201" class="calibre6">201</a>–<a href="part0025.html#page_203" class="calibre6">203</a></p>
+<p class="indexsub">root user, <a href="part0008.html#page_xxxii" class="calibre6">xxxii</a>–<a href="part0008.html#page_xxxiii" class="calibre6">xxxiii</a>, <a href="part0020.html#page_132" class="calibre6">132</a>–<a href="part0020.html#page_133" class="calibre6">133</a></p>
+<p class="indexmain"><span class="literal">PATH</span> variable, <a href="part0015.html#page_76" class="calibre6">76</a>–<a href="part0015.html#page_77" class="calibre6">77</a></p>
+<p class="indexmain">penetration testing, <a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<p class="indexmain">permissions, <a href="part0013.html#page_49" class="calibre6">49</a>–<a href="part0013.html#page_59" class="calibre6">59</a></p>
+<p class="indexsub">changing, <a href="part0013.html#page_52" class="calibre6">52</a>–<a href="part0013.html#page_57" class="calibre6">57</a></p>
+<p class="indexsub">checking, <a href="part0013.html#page_51" class="calibre6">51</a>–<a href="part0013.html#page_52" class="calibre6">52</a></p>
+<p class="indexsub">concepts, <a href="part0013.html#page_49" class="calibre6">49</a>–<a href="part0013.html#page_50" class="calibre6">50</a></p>
+<p class="indexsub">granting, <a href="part0013.html#page_50" class="calibre6">50</a>–<a href="part0013.html#page_51" class="calibre6">51</a>, <a href="part0016.html#page_83" class="calibre6">83</a>–<a href="part0016.html#page_84" class="calibre6">84</a></p>
+<p class="indexsub">special, <a href="part0013.html#page_57" class="calibre6">57</a>–<a href="part0013.html#page_59" class="calibre6">59</a></p>
+<p class="indexmain">PID (process ID), <a href="part0014.html#page_62" class="calibre6">62</a>, <a href="part0014.html#page_63" class="calibre6">63</a></p>
+<p class="indexmain"><em class="calibre7">pip</em> (Pip Installs Packages) manager, <a href="part0025.html#page_184" class="calibre6">184</a>–<a href="part0025.html#page_185" class="calibre6">185</a></p>
+<p class="indexmain">piping, <a href="part0009.html#page_12" class="calibre6">12</a>–<a href="part0009.html#page_13" class="calibre6">13</a></p>
+<p class="indexmain">ports</p>
+<p class="indexsub">banner-grabbing script, <a href="part0025.html#page_199" class="calibre6">199</a>–<a href="part0025.html#page_201" class="calibre6">201</a></p>
+<p class="indexsub">connecting to, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_195" class="calibre6">195</a></p>
+<p class="indexsub">scanning, <a href="part0016.html#page_86" class="calibre6">86</a>–<a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">PostgreSQL (Postgres) databases, <a href="part0020.html#page_135" class="calibre6">135</a>–<a href="part0020.html#page_137" class="calibre6">137</a></p>
+<p class="indexmain"><span class="literal">postgresql</span> service, <a href="part0020.html#page_136" class="calibre6">136</a>–<a href="part0020.html#page_137" class="calibre6">137</a></p>
+<p class="indexmain">power (PWR) and Wi-Fi, <a href="part0022.html#page_154" class="calibre6">154</a>, <a href="part0022.html#page_158" class="calibre6">158</a>, <a href="part0022.html#page_158" class="calibre6">158</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain">priority</p>
+<p class="indexsub">message logging, <a href="part0019.html#page_114" class="calibre6">114</a>–<a href="part0019.html#page_115" class="calibre6">115</a></p>
+<p class="indexsub">processes, <a href="part0014.html#page_64" class="calibre6">64</a>–<a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexmain">privilege escalation, <a href="part0013.html#page_58" class="calibre6">58</a></p>
+<p class="indexmain"><em class="calibre7">/proc/version</em> file, <a href="part0023.html#page_167" class="calibre6">167</a></p>
+<p class="indexmain">process ID (PID), <a href="part0014.html#page_62" class="calibre6">62</a>, <a href="part0014.html#page_63" class="calibre6">63</a></p>
+<p class="indexmain">processes, <a href="part0014.html#page_61" class="calibre6">61</a>–<a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexsub">background and foreground, <a href="part0014.html#page_68" class="calibre6">68</a>–<a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexsub">concepts, <a href="part0014.html#page_61" class="calibre6">61</a>–<a href="part0014.html#page_62" class="calibre6">62</a></p>
+<p class="indexsub">information on, <a href="part0009.html#page_12" class="calibre6">12</a>–<a href="part0009.html#page_13" class="calibre6">13</a>, <a href="part0014.html#page_62" class="calibre6">62</a>–<a href="part0014.html#page_64" class="calibre6">64</a></p>
+<p class="indexsub">killing, <a href="part0014.html#page_66" class="calibre6">66</a>–<a href="part0014.html#page_68" class="calibre6">68</a></p>
+<p class="indexsub">managing priority of, <a href="part0014.html#page_64" class="calibre6">64</a>–<a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexsub">scheduling, <a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexmain"><em class="calibre7">.profile</em> file, <a href="part0013.html#page_57" class="calibre6">57</a></p>
+<p class="indexmain">promiscuous mode, <a href="part0011.html#page_31" class="calibre6">31</a></p>
+<p class="indexmain">properties, <a href="part0025.html#page_193" class="calibre6">193</a></p>
+<p class="indexmain">ProtonMail, <a href="part0021.html#page_150" class="calibre6">150</a></p>
+<p class="indexmain">proxy servers, <a href="part0021.html#page_143" class="calibre6">143</a>–<a href="part0021.html#page_148" class="calibre6">148</a></p>
+<p class="indexsub">choosing, <a href="part0021.html#page_148" class="calibre6">148</a></p>
+<p class="indexsub">concepts, <a href="part0021.html#page_143" class="calibre6">143</a>–<a href="part0021.html#page_144" class="calibre6">144</a></p>
+<p class="indexsub">setting up, <a href="part0021.html#page_144" class="calibre6">144</a>–<a href="part0021.html#page_148" class="calibre6">148</a></p>
+<p class="indexmain"><span class="literal">proxychains</span> command, <a href="part0021.html#page_143" class="calibre6">143</a>–<a href="part0021.html#page_148" class="calibre6">148</a></p>
+<p class="indexmain"><span class="literal">ps</span> (processes) command, <a href="part0009.html#page_12" class="calibre6">12</a>–<a href="part0009.html#page_13" class="calibre6">13</a>, <a href="part0014.html#page_62" class="calibre6">62</a>–<a href="part0014.html#page_63" class="calibre6">63</a></p>
+<p class="indexmain"><span class="literal">PS1</span> (shell prompt) variable, <a href="part0015.html#page_75" class="calibre6">75</a>–<a href="part0015.html#page_76" class="calibre6">76</a></p>
+<p class="indexmain">PSK (pre-shared key), <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain"><span class="literal">pwd</span> (present working directory) command, <a href="part0009.html#page_6" class="calibre6">6</a></p>
+<p class="indexmain">Python language</p>
+<p class="indexsub">comments, <a href="part0025.html#page_190" class="calibre6">190</a></p>
+<p class="indexsub">functions, <a href="part0025.html#page_190" class="calibre6">190</a>–<a href="part0025.html#page_191" class="calibre6">191</a></p>
+<p class="indexsub">installing, <a href="part0025.html#page_184" class="calibre6">184</a>–<a href="part0025.html#page_186" class="calibre6">186</a></p>
+<p class="indexsub">learning, <a href="part0025.html#page_183" class="calibre6">183</a>–<a href="part0025.html#page_184" class="calibre6">184</a>, <a href="part0025.html#page_187" class="calibre6">187</a>, <a href="part0025.html#page_203" class="calibre6">203</a></p>
+<p class="indexsub">lists, <a href="part0025.html#page_191" class="calibre6">191</a>–<a href="part0025.html#page_192" class="calibre6">192</a></p>
+<p class="indexsub">modules, <a href="part0025.html#page_192" class="calibre6">192</a></p>
+<p class="indexsub">variables, <a href="part0025.html#page_187" class="calibre6">187</a>–<a href="part0025.html#page_190" class="calibre6">190</a></p>
+<p class="indexmain">Python Package Index (PyPI), <a href="part0025.html#page_184" class="calibre6">184</a></p>
+<h3 class="h1" id="lev263"><span epub:type="pagebreak" id="page_210" class="calibre1"></span><strong class="calibre2">R</strong></h3>
+<p class="indexmain">Raspberry Pi</p>
+<p class="indexsub">architecture, <a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexsub">Spy project, <a href="part0020.html#page_125" class="calibre6">125</a>–<a href="part0020.html#page_129" class="calibre6">129</a></p>
+<p class="indexmain">Raspbian operating system, <a href="part0020.html#page_126" class="calibre6">126</a>, <a href="part0020.html#page_129" class="calibre6">129</a></p>
+<p class="indexmain"><span class="literal">raspistill</span> application, <a href="part0020.html#page_129" class="calibre6">129</a></p>
+<p class="indexmain"><em class="calibre7">rc</em> scripts, <a href="part0024.html#page_178" class="calibre6">178</a>–<a href="part0024.html#page_180" class="calibre6">180</a></p>
+<p class="indexmain">rcconf tool, <a href="part0024.html#page_180" class="calibre6">180</a>–<a href="part0024.html#page_181" class="calibre6">181</a></p>
+<p class="indexmain"><span class="literal">read</span> command, <a href="part0016.html#page_85" class="calibre6">85</a>, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">readonly</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain">reconnaissance, <a href="part0022.html#page_160" class="calibre6">160</a>–<a href="part0022.html#page_164" class="calibre6">164</a>, <a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain"><span class="literal">renice</span> command, <a href="part0014.html#page_65" class="calibre6">65</a>, <a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexmain">repositories, <a href="part0012.html#page_40" class="calibre6">40</a>, <a href="part0012.html#page_43" class="calibre6">43</a>–<a href="part0012.html#page_44" class="calibre6">44</a>, <a href="part0025.html#page_185" class="calibre6">185</a></p>
+<p class="indexmain">resource usage, <a href="part0014.html#page_64" class="calibre6">64</a></p>
+<p class="indexmain"><span class="literal">rm</span> (remove) command, <a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexmain"><span class="literal">rmdir</span> (remove directory) command, <a href="part0009.html#page_16" class="calibre6">16</a></p>
+<p class="indexmain"><span class="literal">rmmod</span> (remove module) command, <a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain"><em class="calibre7">/root</em> directory, <a href="part0009.html#page_5" class="calibre6">5</a></p>
+<p class="indexmain">root user</p>
+<p class="indexsub">defined, <a href="part0009.html#page_2" class="calibre6">2</a></p>
+<p class="indexsub">passwords, <a href="part0008.html#page_xxxii" class="calibre6">xxxii</a>–<a href="part0008.html#page_xxxiii" class="calibre6">xxxiii</a>, <a href="part0020.html#page_130" class="calibre6">130</a>–<a href="part0020.html#page_131" class="calibre6">131</a>, <a href="part0020.html#page_132" class="calibre6">132</a></p>
+<p class="indexsub">privileges, <a href="part0009.html#page_5" class="calibre6">5</a>, <a href="part0009.html#page_6" class="calibre6">6</a>, <a href="part0013.html#page_50" class="calibre6">50</a>, <a href="part0014.html#page_65" class="calibre6">65</a>, <a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexmain">rootkits, <a href="part0023.html#page_166" class="calibre6">166</a>, <a href="part0023.html#page_171" class="calibre6">171</a></p>
+<p class="indexmain"><span class="literal">rsyslog</span> daemon, <a href="part0019.html#page_112" class="calibre6">112</a>, <a href="part0019.html#page_119" class="calibre6">119</a></p>
+<p class="indexmain">runlevels, <a href="part0024.html#page_179" class="calibre6">179</a></p>
+<h3 class="h1" id="lev264"><strong class="calibre2">S</strong></h3>
+<p class="indexmain"><em class="calibre7">/sbin</em> directories, <a href="part0015.html#page_76" class="calibre6">76</a></p>
+<p class="indexmain">scheduling</p>
+<p class="indexsub">with <span class="literal">at</span>, <a href="part0014.html#page_69" class="calibre6">69</a></p>
+<p class="indexsub">with <span class="literal">crond</span>, <a href="part0024.html#page_174" class="calibre6">174</a>–<a href="part0024.html#page_178" class="calibre6">178</a></p>
+<p class="indexsub">at startup, <a href="part0024.html#page_178" class="calibre6">178</a>–<a href="part0024.html#page_181" class="calibre6">181</a></p>
+<p class="indexmain">script variables, <a href="part0016.html#page_84" class="calibre6">84</a>–<a href="part0016.html#page_85" class="calibre6">85</a>, <a href="part0016.html#page_89" class="calibre6">89</a></p>
+<p class="indexmain">scripts</p>
+<p class="indexsub">concepts, <a href="part0009.html#page_2" class="calibre6">2</a>, <a href="part0016.html#page_81" class="calibre6">81</a></p>
+<p class="indexsub">examples, <a href="part0016.html#page_86" class="calibre6">86</a>–<a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexsub">executing (running), <a href="part0016.html#page_83" class="calibre6">83</a>–<a href="part0016.html#page_84" class="calibre6">84</a></p>
+<p class="indexsub">scheduling, <a href="part0024.html#page_174" class="calibre6">174</a>–<a href="part0024.html#page_178" class="calibre6">178</a></p>
+<p class="indexsub">writing, <a href="part0016.html#page_82" class="calibre6">82</a>–<a href="part0016.html#page_85" class="calibre6">85</a></p>
+<p class="indexmain">SDP (Service Discovery Protocol), <a href="part0022.html#page_163" class="calibre6">163</a></p>
+<p class="indexmain"><span class="literal">sdptool</span> command, <a href="part0022.html#page_163" class="calibre6">163</a></p>
+<p class="indexmain">security. <em class="calibre7">See also</em> permissions</p>
+<p class="indexsub">and loadable kernel modules, <a href="part0023.html#page_171" class="calibre6">171</a>–<a href="part0023.html#page_172" class="calibre6">172</a></p>
+<p class="indexsub">and surveillance, <a href="part0021.html#page_142" class="calibre6">142</a>–<a href="part0021.html#page_143" class="calibre6">143</a>, <a href="part0021.html#page_148" class="calibre6">148</a>, <a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexsub">Wi-Fi protocol, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain"><span class="literal">sed</span> (stream editor) command, <a href="part0010.html#page_23" class="calibre6">23</a>–<a href="part0010.html#page_24" class="calibre6">24</a></p>
+<p class="indexmain"><span class="literal">SELECT</span> command, <a href="part0020.html#page_135" class="calibre6">135</a></p>
+<p class="indexmain"><span class="literal">service</span> command, <a href="part0019.html#page_119" class="calibre6">119</a>, <a href="part0020.html#page_122" class="calibre6">122</a></p>
+<p class="indexmain">Service Discovery Protocol (SDP), <a href="part0022.html#page_163" class="calibre6">163</a></p>
+<p class="indexmain">services</p>
+<p class="indexsub">defined, <a href="part0020.html#page_121" class="calibre6">121</a></p>
+<p class="indexsub">scheduling at startup, <a href="part0024.html#page_179" class="calibre6">179</a>–<a href="part0024.html#page_181" class="calibre6">181</a></p>
+<p class="indexsub">starting, stopping, restarting, <a href="part0020.html#page_122" class="calibre6">122</a></p>
+<p class="indexmain"><span class="literal">set</span> command, <a href="part0015.html#page_72" class="calibre6">72</a>–<a href="part0015.html#page_73" class="calibre6">73</a>, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">SGID</span> bit, <a href="part0013.html#page_58" class="calibre6">58</a>–<a href="part0013.html#page_59" class="calibre6">59</a></p>
+<p class="indexmain"><em class="calibre7">.sh</em> file extension, <a href="part0016.html#page_85" class="calibre6">85</a></p>
+<p class="indexmain">shebang (#!), <a href="part0016.html#page_82" class="calibre6">82</a></p>
+<p class="indexmain">shell prompt, <a href="part0015.html#page_75" class="calibre6">75</a>–<a href="part0015.html#page_76" class="calibre6">76</a></p>
+<p class="indexmain">shell variables, <a href="part0015.html#page_71" class="calibre6">71</a>–<a href="part0015.html#page_72" class="calibre6">72</a></p>
+<p class="indexmain">shells, <a href="part0009.html#page_2" class="calibre6">2</a>, <a href="part0016.html#page_82" class="calibre6">82</a></p>
+<p class="indexmain"><span class="literal">shift</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">show</span> command, <a href="part0020.html#page_134" class="calibre6">134</a></p>
+<p class="indexmain"><span class="literal">shred</span> command, <a href="part0019.html#page_117" class="calibre6">117</a>–<a href="part0019.html#page_118" class="calibre6">118</a></p>
+<p class="indexmain">Snort, <a href="part0010.html#page_19" class="calibre6">19</a>–<a href="part0010.html#page_20" class="calibre6">20</a>, <a href="part0010.html#page_20" class="calibre6">20</a></p>
+<p class="indexmain"><span class="literal">socket</span> module, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_196" class="calibre6">196</a></p>
+<p class="indexmain">software managers and installers, <a href="part0012.html#page_40" class="calibre6">40</a>, <a href="part0012.html#page_45" class="calibre6">45</a>–<a href="part0012.html#page_46" class="calibre6">46</a></p>
+<p class="indexmain">software packages</p>
+<p class="indexsub">defined, <a href="part0012.html#page_39" class="calibre6">39</a></p>
+<p class="indexsub">installing, <a href="part0012.html#page_40" class="calibre6">40</a>–<a href="part0012.html#page_41" class="calibre6">41</a></p>
+<p class="indexsub">removing, <a href="part0012.html#page_41" class="calibre6">41</a>–<a href="part0012.html#page_42" class="calibre6">42</a></p>
+<p class="indexsub">updating and upgrading, <a href="part0012.html#page_42" class="calibre6">42</a>–<a href="part0012.html#page_43" class="calibre6">43</a></p>
+<p class="indexmain"><em class="calibre7">sources.list</em> file, <a href="part0012.html#page_43" class="calibre6">43</a>–<a href="part0012.html#page_44" class="calibre6">44</a></p>
+<p class="indexmain">spy camera project, <a href="part0020.html#page_125" class="calibre6">125</a>–<a href="part0020.html#page_129" class="calibre6">129</a></p>
+<p class="indexmain">SQL (Structured Query Language) commands, <a href="part0020.html#page_131" class="calibre6">131</a></p>
+<p class="indexmain">SSH (Secure Shell), <a href="part0020.html#page_125" class="calibre6">125</a>–<a href="part0020.html#page_126" class="calibre6">126</a></p>
+<p class="indexmain">SSID (service set identifier), <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain">sticky bit permission bit, <a href="part0013.html#page_58" class="calibre6">58</a></p>
+<p class="indexmain">storage devices, <a href="part0018.html#page_102" class="calibre6">102</a>–<a href="part0018.html#page_109" class="calibre6">109</a></p>
+<p class="indexsub">monitoring and checking, <a href="part0018.html#page_107" class="calibre6">107</a>–<a href="part0018.html#page_109" class="calibre6">109</a></p>
+<p class="indexsub">mounting and unmounting, <a href="part0018.html#page_106" class="calibre6">106</a>–<a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexsub">representation of, <a href="part0018.html#page_102" class="calibre6">102</a>–<a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain"><span class="literal">strip()</span> function, <a href="part0025.html#page_202" class="calibre6">202</a></p>
+<p class="indexmain"><span class="literal">su</span> (switch user) command, <a href="part0020.html#page_136" class="calibre6">136</a></p>
+<p class="indexmain"><span class="literal">SUID</span> bit, <a href="part0013.html#page_57" class="calibre6">57</a>–<a href="part0013.html#page_59" class="calibre6">59</a></p>
+<p class="indexmain">surveillance concerns, <a href="part0021.html#page_142" class="calibre6">142</a>–<a href="part0021.html#page_143" class="calibre6">143</a>, <a href="part0021.html#page_148" class="calibre6">148</a>, <a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">Synaptic Package Manager, <a href="part0012.html#page_45" class="calibre6">45</a>–<a href="part0012.html#page_46" class="calibre6">46</a></p>
+<p class="indexmain"><span class="literal">sysctl</span> command, <a href="part0023.html#page_167" class="calibre6">167</a>–<a href="part0023.html#page_169" class="calibre6">169</a></p>
+<p class="indexmain"><span class="literal">syslogd</span> daemon, <a href="part0019.html#page_112" class="calibre6">112</a></p>
+<p class="indexmain">system administrator. <em class="calibre7">See</em> root user</p>
+<h3 class="h1" id="lev265"><strong class="calibre2">T</strong></h3>
+<p class="indexmain"><span class="literal">tail</span> (view file) command, <a href="part0010.html#page_21" class="calibre6">21</a>–<a href="part0010.html#page_22" class="calibre6">22</a>, <a href="part0010.html#page_23" class="calibre6">23</a></p>
+<p class="indexmain"><span class="literal">tar</span> (archive) command, <a href="part0017.html#page_94" class="calibre6">94</a>–<a href="part0017.html#page_96" class="calibre6">96</a></p>
+<p class="indexmain"><em class="calibre7">.tar</em> file extension, <a href="part0017.html#page_95" class="calibre6">95</a></p>
+<p class="indexmain">tarballs/tar files, <a href="part0017.html#page_94" class="calibre6">94</a>–<a href="part0017.html#page_96" class="calibre6">96</a></p>
+<p class="indexmain">TCP client script, <a href="part0025.html#page_194" class="calibre6">194</a>–<a href="part0025.html#page_195" class="calibre6">195</a></p>
+<p class="indexmain"><span epub:type="pagebreak" id="page_211"></span>TCP connect scan, <a href="part0016.html#page_86" class="calibre6">86</a>, <a href="part0016.html#page_88" class="calibre6">88</a>–<a href="part0016.html#page_90" class="calibre6">90</a></p>
+<p class="indexmain">TCP listening script, <a href="part0025.html#page_195" class="calibre6">195</a>–<a href="part0025.html#page_197" class="calibre6">197</a></p>
+<p class="indexmain">terminals, <a href="part0009.html#page_2" class="calibre6">2</a>, <a href="part0009.html#page_4" class="calibre6">4</a>, <a href="part0014.html#page_68" class="calibre6">68</a></p>
+<p class="indexmain"><span class="literal">test</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain">text</p>
+<p class="indexsub">concatenating to file, <a href="part0009.html#page_13" class="calibre6">13</a>–<a href="part0009.html#page_14" class="calibre6">14</a></p>
+<p class="indexsub">displaying, <a href="part0010.html#page_20" class="calibre6">20</a>–<a href="part0010.html#page_23" class="calibre6">23</a>, <a href="part0010.html#page_24" class="calibre6">24</a>–<a href="part0010.html#page_26" class="calibre6">26</a></p>
+<p class="indexsub">find and replace, <a href="part0010.html#page_23" class="calibre6">23</a>–<a href="part0010.html#page_24" class="calibre6">24</a></p>
+<p class="indexmain">text editors, <a href="part0016.html#page_82" class="calibre6">82</a>, <a href="part0025.html#page_187" class="calibre6">187</a></p>
+<p class="indexmain"><em class="calibre7">.tgz</em> file extension, <a href="part0017.html#page_96" class="calibre6">96</a></p>
+<p class="indexmain"><span class="literal">times</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">top</span> (resource usage) command, <a href="part0014.html#page_64" class="calibre6">64</a>, <a href="part0014.html#page_66" class="calibre6">66</a></p>
+<p class="indexmain">Tor network, <a href="part0021.html#page_141" class="calibre6">141</a>–<a href="part0021.html#page_143" class="calibre6">143</a></p>
+<p class="indexmain">torrent downloads, <a href="part0008.html#page_xxv" class="calibre6">xxv</a>–<a href="part0008.html#page_xxvi" class="calibre6">xxvi</a></p>
+<p class="indexmain"><span class="literal">touch</span> command, <a href="part0009.html#page_14" class="calibre6">14</a>–<a href="part0009.html#page_15" class="calibre6">15</a></p>
+<p class="indexmain"><span class="literal">traceroute</span> command, <a href="part0021.html#page_140" class="calibre6">140</a></p>
+<p class="indexmain"><span class="literal">trap</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">try</span>/<span class="literal">except</span> statements, <a href="part0025.html#page_201" class="calibre6">201</a>–<a href="part0025.html#page_202" class="calibre6">202</a></p>
+<p class="indexmain"><span class="literal">type</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<h3 class="h1" id="lev266"><strong class="calibre2">U</strong></h3>
+<p class="indexmain">UGO (user, group, and others) syntax, <a href="part0013.html#page_54" class="calibre6">54</a>–<a href="part0013.html#page_55" class="calibre6">55</a></p>
+<p class="indexmain"><span class="literal">umask</span> (unmask) values, <a href="part0013.html#page_56" class="calibre6">56</a>–<a href="part0013.html#page_57" class="calibre6">57</a>, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">umount</span> (unmount) command, <a href="part0018.html#page_107" class="calibre6">107</a></p>
+<p class="indexmain"><span class="literal">uname</span> command, <a href="part0023.html#page_167" class="calibre6">167</a></p>
+<p class="indexmain"><span class="literal">uncompress</span> command, <a href="part0017.html#page_97" class="calibre6">97</a></p>
+<p class="indexmain"><span class="literal">unset</span> command, <a href="part0015.html#page_72" class="calibre6">72</a>–<a href="part0015.html#page_73" class="calibre6">73</a>, <a href="part0015.html#page_78" class="calibre6">78</a>, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain"><span class="literal">update-rc.d</span> command, <a href="part0024.html#page_179" class="calibre6">179</a></p>
+<p class="indexmain">USB flash drives, <a href="part0018.html#page_104" class="calibre6">104</a>–<a href="part0018.html#page_105" class="calibre6">105</a>, <a href="part0018.html#page_106" class="calibre6">106</a></p>
+<p class="indexmain"><span class="literal">use</span> command, <a href="part0020.html#page_134" class="calibre6">134</a></p>
+<p class="indexmain">user-defined variables, <a href="part0015.html#page_77" class="calibre6">77</a>–<a href="part0015.html#page_78" class="calibre6">78</a></p>
+<p class="indexmain">user land, <a href="part0023.html#page_165" class="calibre6">165</a></p>
+<p class="indexmain">user types, <a href="part0013.html#page_50" class="calibre6">50</a></p>
+<h3 class="h1" id="lev267"><strong class="calibre2">V</strong></h3>
+<p class="indexmain">variables. <em class="calibre7">See also</em> environment variables</p>
+<p class="indexsub">Python, <a href="part0025.html#page_187" class="calibre6">187</a>–<a href="part0025.html#page_190" class="calibre6">190</a></p>
+<p class="indexsub">script, <a href="part0016.html#page_84" class="calibre6">84</a>–<a href="part0016.html#page_85" class="calibre6">85</a>, <a href="part0016.html#page_89" class="calibre6">89</a></p>
+<p class="indexsub">shell, <a href="part0015.html#page_71" class="calibre6">71</a>–<a href="part0015.html#page_72" class="calibre6">72</a></p>
+<p class="indexmain">virtual machines, concepts and installation, <a href="part0008.html#page_xxvi" class="calibre6">xxvi</a>–<a href="part0008.html#page_xxvii" class="calibre6">xxvii</a></p>
+<p class="indexmain">virtual private networks (VPNs), <a href="part0021.html#page_148" class="calibre6">148</a>–<a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">VirtualBox</p>
+<p class="indexsub">installation and setup, <a href="part0008.html#page_xxvi" class="calibre6">xxvi</a>–<a href="part0008.html#page_xxix" class="calibre6">xxix</a></p>
+<p class="indexsub">installing Kali on, <a href="part0008.html#page_xxix" class="calibre6">xxix</a>–<a href="part0008.html#page_xxxi" class="calibre6">xxxi</a></p>
+<p class="indexmain">virtualization software, <a href="part0008.html#page_xxxi" class="calibre6">xxxi</a></p>
+<p class="indexmain">VPNs (virtual private networks), <a href="part0021.html#page_148" class="calibre6">148</a>–<a href="part0021.html#page_149" class="calibre6">149</a></p>
+<p class="indexmain">vulnerability assessments, <a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<h3 class="h1" id="lev268"><strong class="calibre2">W</strong></h3>
+<p class="indexmain"><span class="literal">wait</span> command, <a href="part0016.html#page_91" class="calibre6">91</a></p>
+<p class="indexmain">web server services, <a href="part0020.html#page_122" class="calibre6">122</a>–<a href="part0020.html#page_125" class="calibre6">125</a></p>
+<p class="indexmain">WEP (Wired Equivalent Privacy) protocol, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain"><span class="literal">wget</span> command, <a href="part0025.html#page_185" class="calibre6">185</a>–<a href="part0025.html#page_186" class="calibre6">186</a></p>
+<p class="indexmain"><span class="literal">whereis</span> command, <a href="part0009.html#page_10" class="calibre6">10</a></p>
+<p class="indexmain"><span class="literal">which</span> command, <a href="part0009.html#page_10" class="calibre6">10</a></p>
+<p class="indexmain"><span class="literal">while</span> loops, <a href="part0025.html#page_198" class="calibre6">198</a></p>
+<p class="indexmain">white hat hacking, <a href="part0008.html#page_xxiii" class="calibre6">xxiii</a></p>
+<p class="indexmain"><span class="literal">whoami</span> command, <a href="part0009.html#page_6" class="calibre6">6</a></p>
+<p class="indexmain">Wi-Fi networks, <a href="part0022.html#page_154" class="calibre6">154</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexsub">basic commands, <a href="part0022.html#page_154" class="calibre6">154</a>–<a href="part0022.html#page_157" class="calibre6">157</a></p>
+<p class="indexsub">hacking, <a href="part0022.html#page_157" class="calibre6">157</a>–<a href="part0022.html#page_159" class="calibre6">159</a></p>
+<p class="indexmain">wildcards, <a href="part0009.html#page_12" class="calibre6">12</a></p>
+<p class="indexmain">Windows vs. Linux, <a href="part0008.html#page_xxiv" class="calibre6">xxiv</a>–<a href="part0008.html#page_xxv" class="calibre6">xxv</a>, <a href="part0018.html#page_101" class="calibre6">101</a></p>
+<p class="indexmain">wireless network devices, <a href="part0011.html#page_30" class="calibre6">30</a>–<a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0022.html#page_153" class="calibre6">153</a></p>
+<p class="indexmain">wireless range, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain"><span class="literal">wlan0</span> interface, <a href="part0011.html#page_30" class="calibre6">30</a>, <a href="part0011.html#page_31" class="calibre6">31</a>, <a href="part0022.html#page_155" class="calibre6">155</a></p>
+<p class="indexmain">wordlists, <a href="part0010.html#page_27" class="calibre6">27</a>, <a href="part0022.html#page_159" class="calibre6">159</a>, <a href="part0025.html#page_202" class="calibre6">202</a></p>
+<p class="indexmain">WPA (Wi-Fi Protected Access) protocol, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<p class="indexmain">WPA2-PSK protocol, <a href="part0022.html#page_154" class="calibre6">154</a></p>
+<h3 class="h1" id="lev269"><strong class="calibre2">Z</strong></h3>
+<p class="indexmain">zombie processes, <a href="part0014.html#page_66" class="calibre6">66</a>, <a href="part0014.html#page_67" class="calibre6">67</a></p>
+</body></html>

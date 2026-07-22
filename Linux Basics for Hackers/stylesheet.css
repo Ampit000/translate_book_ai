@@ -1,0 +1,537 @@
+.ash {
+    color: #939598
+    }
+.author {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.41667em;
+    line-height: 1.2;
+    text-align: center;
+    margin: 5em 0 0.5em
+    }
+.big {
+    font-size: 1.2em;
+    line-height: 1.2
+    }
+.bull {
+    display: block;
+    text-indent: -0.8em;
+    margin: 0.5em 0 0.1em 0.8em
+    }
+.calibre {
+    display: block;
+    font-family: jansontextltstd;
+    font-size: 1em;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0 5pt
+    }
+.calibre1 {
+    line-height: 1.2
+    }
+.calibre2 {
+    font-weight: bold;
+    line-height: 1.2
+    }
+.calibre3 {
+    height: auto;
+    width: auto
+    }
+.calibre4 {
+    font-weight: bold
+    }
+.calibre5 {
+    display: block
+    }
+.calibre6 {
+    text-decoration: none;
+    word-wrap: break-word
+    }
+.calibre7 {
+    font-style: italic
+    }
+.calibre8 {
+    font-style: italic;
+    line-height: 1.2
+    }
+.calibre9 {
+    display: block;
+    line-height: 1.2
+    }
+.calibre10 {
+    font-size: 0.75em
+    }
+.calibre11 {
+    display: block;
+    list-style-type: disc;
+    margin-bottom: 1em;
+    margin-right: 0;
+    margin-top: 1em
+    }
+.calibre12 {
+    color: black;
+    text-decoration: none;
+    word-wrap: break-word
+    }
+.calibre13 {
+    display: block;
+    list-style-type: decimal;
+    margin-bottom: 1em;
+    margin-right: 0;
+    margin-top: 1em
+    }
+.calibre14 {
+    display: table-header-group;
+    vertical-align: middle
+    }
+.calibre15 {
+    display: table-row;
+    vertical-align: inherit
+    }
+.calibre16 {
+    display: table-row-group;
+    vertical-align: middle
+    }
+.calibre17 {
+    font-size: 1em
+    }
+.center {
+    display: block;
+    text-align: center;
+    margin: 1em 0
+    }
+.codeitalic {
+    font-family: "UbuntuMono";
+    font-style: italic
+    }
+.codeitalic1 {
+    font-family: "UbuntuMono";
+    font-size: 0.75em;
+    font-style: italic
+    }
+.codeitalic2 {
+    font-family: "UbuntuMono";
+    font-size: 1em;
+    font-style: italic
+    }
+.codestrong {
+    font-family: "UbuntuMono";
+    font-weight: bold
+    }
+.codestrong1 {
+    font-family: "UbuntuMono";
+    font-size: 0.75em;
+    font-weight: bold
+    }
+.codestrongitalic {
+    font-family: "UbuntuMono";
+    font-style: italic;
+    font-weight: bold
+    }
+.copy {
+    display: block;
+    font-size: 0.75em;
+    margin: 3em 0 0.8em
+    }
+.copy1 {
+    display: block;
+    font-size: 0.75em;
+    margin: 0.8em 0 0.1em
+    }
+.copy2 {
+    display: block;
+    font-size: 0.75em;
+    margin: 2em 0 0.1em
+    }
+.ded {
+    display: block;
+    text-align: center;
+    margin: 8em 0 1em
+    }
+.ent {
+    font-family: "ArialUnicodeMS";
+    src: url(fonts/ARIALUNI.ttf)
+    }
+.figcap {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 0.75em;
+    page-break-before: avoid;
+    text-align: left;
+    margin: 0.2em 0 1em
+    }
+.h {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 2em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin: 1em 0 0.1em
+    }
+.h1 {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.41667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: left;
+    margin: 1.5em 0 0.3em
+    }
+.h2 {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.41667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: left;
+    margin: 1em 0 0.3em
+    }
+.h2a {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.66667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: left;
+    margin: 0.5em 0 1em
+    }
+.h2b {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.66667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0.5em 0 1em
+    }
+.h2c {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.66667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0.5em 0 3em
+    }
+.h3 {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.125em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: left;
+    margin: 1em 0 0.3em
+    }
+.h3c {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.41667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin: 1.5em 0 0.3em
+    }
+.hang {
+    display: block;
+    text-align: justify;
+    margin: 0.5em 0 0.3em 1.5em
+    }
+.highlight {
+    background-color: #E6E7E8;
+    font-family: "UbuntuMono"
+    }
+.image {
+    clear: both;
+    display: block;
+    text-align: center;
+    margin: 1em auto;
+    padding: 0
+    }
+.image1 {
+    clear: both;
+    display: block;
+    text-align: left;
+    margin: 1em auto 0.5em;
+    padding: 0
+    }
+.image2 {
+    clear: both;
+    display: block;
+    text-align: left;
+    margin: 1em auto;
+    padding: 0
+    }
+.imagec {
+    clear: both;
+    display: block;
+    text-align: center;
+    margin: 1em auto 0.5em;
+    padding: 0
+    }
+.indent {
+    display: block;
+    text-align: justify;
+    text-indent: 1.3em;
+    margin: 0.2em 0
+    }
+.indentb {
+    display: block;
+    text-align: justify;
+    text-indent: 1.3em;
+    margin: 0.1em 0 1em
+    }
+.indentt {
+    display: block;
+    text-align: justify;
+    text-indent: 1.3em;
+    margin: 0.8em 0 0.1em
+    }
+.indexmain {
+    display: block;
+    text-align: left;
+    text-indent: -4.3em;
+    margin: 0.2em 0 0.1em 4.3em
+    }
+.indexsub {
+    display: block;
+    text-align: left;
+    text-indent: -2.8em;
+    margin: 0.1em 0 0.1em 4.5em
+    }
+.listing {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 0.75em;
+    page-break-before: avoid;
+    text-align: left;
+    margin: 1em 0
+    }
+.literal {
+    font-family: "UbuntuMono";
+    font-size: 0.75em
+    }
+.literal1 {
+    font-family: "UbuntuMono";
+    font-size: 1em
+    }
+.noindent {
+    display: block;
+    text-align: justify;
+    margin: 0.2em 0 0.1em
+    }
+.noindent1 {
+    display: list-item;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.2em;
+    text-align: justify
+    }
+.noindentt {
+    display: block;
+    text-align: justify;
+    margin: 1em 0 0.2em
+    }
+.note {
+    display: block;
+    margin-bottom: 1em;
+    margin-left: 0;
+    margin-top: 1em;
+    text-align: left;
+    padding: 0 0.5em 0.5em 0;
+    border: black solid 0.1em
+    }
+.notep {
+    display: block;
+    text-align: justify;
+    margin: 0.2em 0.5em 0.1em
+    }
+.notes {
+    background-color: #000;
+    color: #FFF;
+    line-height: 1.2;
+    padding: 0.3em
+    }
+.notet {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.125em;
+    line-height: 1.2;
+    margin: 0.5em 0 0.5em 0.1em
+    }
+.programs {
+    display: block;
+    font-family: "UbuntuMono";
+    font-size: 0.75em;
+    text-align: left;
+    margin: 0.8em 0;
+    padding: 0.5em 0.1em;
+    border-top: black solid 0.1em;
+    border-bottom: black solid 0.1em
+    }
+.programsc {
+    display: block;
+    font-family: "UbuntuMono";
+    font-size: 0.75em;
+    margin: 0.8em 0 0.8em 0.1em
+    }
+.pub {
+    display: block;
+    margin-top: 3em;
+    text-align: center
+    }
+.pub1 {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    text-align: center;
+    margin: 0.8em 0 0.5em
+    }
+.sidebar {
+    background-color: #E6E7E8;
+    border-radius: 1em;
+    display: block;
+    margin-bottom: 1em;
+    margin-top: 1em;
+    padding: 1em;
+    border: currentColor solid 0.15em
+    }
+.sidebart {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    margin: 0.1em 0 0.5em
+    }
+.spara {
+    display: block;
+    font-size: 0.75em;
+    text-align: justify;
+    margin: 0.3em 0
+    }
+.spara1 {
+    display: list-item;
+    font-size: 0.75em;
+    margin-bottom: 0.3em;
+    margin-left: 0;
+    margin-top: 0.3em;
+    text-align: justify
+    }
+.spara2 {
+    display: block;
+    font-size: 0.75em;
+    text-align: justify;
+    text-indent: 1.3em;
+    margin: 0.2em 0
+    }
+.subtitle {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 1.41667em;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0.4em 0 5em
+    }
+.tab_th {
+    display: block;
+    text-align: left;
+    text-indent: 0;
+    margin: 0.1em 0
+    }
+.taba {
+    display: block;
+    text-align: left;
+    margin: 0.2em 0 0.1em
+    }
+.tabcap {
+    display: block;
+    font-family: "TradeGothicLTStd";
+    font-size: 0.75em;
+    page-break-before: avoid;
+    text-align: left;
+    margin: 1em 0 0.4em
+    }
+.table-a {
+    background-color: #D1D3D4;
+    display: table-cell;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.1em;
+    text-align: inherit;
+    vertical-align: top;
+    padding: 1px
+    }
+.table-ab {
+    background-color: #D1D3D4;
+    display: table-cell;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.1em;
+    text-align: inherit;
+    vertical-align: top;
+    padding: 1px;
+    border-bottom: #000 solid 0.1em
+    }
+.table-b {
+    display: table-cell;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.1em;
+    text-align: inherit;
+    vertical-align: top;
+    padding: 1px;
+    border-bottom: #000 solid 0
+    }
+.table-ba {
+    display: table-cell;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.1em;
+    text-align: inherit;
+    vertical-align: top;
+    padding: 1px;
+    border-bottom: #000 solid 0.1em
+    }
+.table-h {
+    display: table-cell;
+    margin-bottom: 0.1em;
+    margin-left: 0;
+    margin-top: 0.1em;
+    text-align: inherit;
+    vertical-align: top;
+    padding: 1px;
+    border-top: #000 solid 0.1em;
+    border-bottom: #000 solid 0.1em
+    }
+.toc {
+    display: block;
+    text-align: left;
+    margin: 0.7em 0 0.1em
+    }
+.tocchap {
+    display: block;
+    font-weight: bold;
+    text-align: left;
+    margin: 1.2em 0 0.3em
+    }
+.tocsec {
+    display: block;
+    text-align: left;
+    margin: 0.1em 0
+    }
+.tocsec1 {
+    display: block;
+    text-align: left;
+    text-indent: -1.8em;
+    margin: 0.1em 0 0.1em 5.5em
+    }
+.topbot-d {
+    border-collapse: collapse;
+    border-spacing: 2px;
+    display: table;
+    margin-bottom: 1.5em;
+    margin-left: 0;
+    margin-top: 0.5em;
+    text-indent: 0
+    }

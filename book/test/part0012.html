@@ -1,0 +1,103 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre">
+zUB9f61QpKadcbsl
+
+
+
+
+
+NxaOy7yyNS36EuQK
+
+
+
+
+56IDNNnVYiAAwyHt
+
+
+
+
+BfTmhLj95Q1QlFgJ
+
+
+
+
+ejKtlYq9HHbxYR7O
+
+
+
+
+36RgJBehRcnWbpOB
+
+
+
+euzc2B9N5iuPHXfg
+
+
+
+G1K6a1uyePHKSNch
+
+
+k6pPOxzbLLUSSCu3
+
+
+tQWveuFNQqoL3Jky
+
+
+
+Jka93BFdTzhWOJrV
+
+
+UXKanJzRUMN39BN9
+
+
+
+
+
+
+
+
+bouRShrKUWi9PnhX
+
+
+
+ZaYvjhXFy1sfhlRG
+
+
+
+rYU7eqQG3uiwFzmw
+
+
+
+<p class="indent">Теперь вы можете найти нужный пакет. Просто нажмите на вкладку <strong class="calibre4">Search</strong>, чтобы открыть окно поиска. Поскольку вы снова ищете Snort, введите <span class="codestrong1">snort</span> в окно поиска и нажмите <strong class="calibre4">Search</strong>. Прокрутите результаты поиска, чтобы найти нужный пакет. Поставьте галочку рядом с <em class="calibre7">snort</em>, а затем нажмите на вкладку <strong class="calibre4">Apply</strong>, как показано на <a class="calibre6" href="part0012.html#ch04fig3">Рисунке 4-3</a>. Synaptic теперь загрузит и установит Snort из репозитория вместе со всеми необходимыми зависимостями.</p><div class="image1"><span epub:type="pagebreak" id="page_46"></span><a class="calibre6" id="ch04fig3"></a><img alt="image" class="calibre3" src="../images/00044.jpeg"/></div><p class="figcap"><em class="calibre7">Рисунок 4-3: Загрузка Snort из менеджера пакетов Synaptic</em></p><h3 class="h1" id="lev78"><strong class="calibre2">Установка программного обеспечения с помощью git</strong></h3>
+
+
+
+<p class="noindent">Иногда желаемое программное обеспечение может отсутствовать в любом из репозиториев — особенно если оно совершенно новое, — но оно может быть доступно на github (<em class="calibre7"><a class="calibre6" href="https://www.github.com/">https://www.github.com/</a></em>), сайте, который позволяет разработчикам делиться своим программным обеспечением с другими для скачивания, использования и предоставления отзывов. Например, если вы хотите bluediving, набор инструментов для Bluetooth-хакинга и пентестинга, и не можете найти его в репозитории Kali, вы можете поискать это ПО на github, введя <em class="calibre7">bluediving</em> в строку поиска. Если оно существует на github, вы должны увидеть соответствующий репозиторий в результатах поиска.</p><p class="indent">Как только вы найдете программное обеспечение на github, вы можете установить его из терминала, введя команду <span class="literal">git clone</span>, за которой следует его URL-адрес на github. Например, bluediving находится по адресу <em class="calibre7"><a class="calibre6" href="https://www.github.com/balle/bluediving.git">https://www.github.com/balle/bluediving.git</a></em>. Чтобы клонировать его в вашу систему, введите команду, показанную в <a class="calibre6" href="part0012.html#ch04list7">Листинге 4-7</a>.</p>
+
+<p class="programs">kali &gt;<span class="codestrong">git clone https://www.github.com/balle/bluediving.git</span><br class="calibre5"/>Cloning into 'bluediving'...<br class="calibre5"/>remote: Counting objects: 131, Done.<br class="calibre5"/>remote: Total 131 (delta 0), reused 0 (delta 0), pack-reused 131<br class="calibre5"/>Receiving objects: 100% (131/131), 900.81 KiB | 646.00 KiB/s, Done.<br class="calibre5"/>Resolving deltas: 100% (9/9), Done.<br class="calibre5"/>Checking connectivity... Done.</p><p class="listing" id="ch04list7"><em class="calibre7">Листинг 4-7: Клонирование bluediving с помощью</em> <span class="codeitalic2">git clone</span></p><p class="indent"><span epub:type="pagebreak" id="page_47"></span>Команда <span class="literal">git clone</span> копирует все данные и файлы из указанного места на вашу систему. Вы можете проверить, что они были успешно загружены, используя команду длинного листинга <span class="literal">ls –l</span> в целевом каталоге, например:</p><p class="programs">kali &gt;<span class="codestrong">ls -l</span></p><p class="indent">Если вы успешно клонировали bluediving на свою систему, вы должны увидеть следующий вывод:</p>
+
+
+
+
+<p class="programs">total 80<br class="calibre5"/>drwxr-xr-x 7 root root  4096 Jan 10 22:19 bluediving<br class="calibre5"/>drwxr-xr-x 2 root root  4096 Dec  5 11:17 Desktop<br class="calibre5"/>drwxr-xr-x 2 root root  4096 Dec  5 11:17 Documents<br class="calibre5"/>drwxr-xr-x 2 root root  4096 Dec  5 11:17 Downloads<br class="calibre5"/>drwxr-xr-x 2 root root  4096 Dec  5 11:17 Music<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p><p class="indent">Как вы можете видеть, bluediving был успешно клонирован в систему, и для его файлов была создана новая директория под названием <em class="calibre7">bluediving</em>.</p><h3 class="h1" id="lev79"><strong class="calibre2">Резюме</strong></h3><p class="noindent">В этой главе вы узнали о нескольких из многочисленных способов загрузки и установки нового программного обеспечения в вашей системе Linux. Менеджеры пакетов (такие как apt), установщики на основе графического интерфейса (GUI-based installers) и клоны git — это самые распространенные и важнейшие методы, которые должен знать начинающий хакер. Вскоре вы сами обнаружите, что знакомитесь с каждым из них.</p>
+
+
+
+<div class="sidebar">
+<p class="sidebart" id="lev79a"><strong class="calibre4">УПРАЖНЕНИЯ</strong></p>
+<p class="spara">Прежде чем перейти к <a class="calibre12" href="part0013.html#ch05">Главе 5</a>, попробуйте применить навыки, полученные в этой главе, выполнив следующие упражнения:</p>
+<ol class="calibre13">
+<li class="spara1" value="1">Установите новый пакет программного обеспечения из репозитория Kali.</li>
+<li class="spara1" value="2">Удалите этот же пакет программного обеспечения.</li>
+<li class="spara1" value="3">Обновите свой репозиторий.</li>
+<li class="spara1" value="4">Обновите (Upgrade) пакеты программного обеспечения.</li>
+<li class="spara1" value="5">Выберите новое программное обеспечение с github и клонируйте его в свою систему.<span epub:type="pagebreak" id="page_48"></span></li>
+</ol>
+</div><p class="sidebart" id="lev79a"><strong class="calibre4">УПРАЖНЕНИЯ</strong></p><p class="spara">Прежде чем перейти к <a class="calibre12" href="part0013.html#ch05">Главе 5</a>, попробуйте применить навыки, полученные в этой главе, выполнив следующие упражнения:</p><li class="spara1" value="1">Установите новый пакет программного обеспечения из репозитория Kali.</li><li class="spara1" value="2">Удалите этот же пакет программного обеспечения.</li><li class="spara1" value="3">Обновите свой репозиторий.</li><li class="spara1" value="4">Обновите (Upgrade) пакеты программного обеспечения.</li><li class="spara1" value="5">Выберите новое программное обеспечение с github и клонируйте его в свою систему.<span epub:type="pagebreak" id="page_48"></span></li>
+</body></html>

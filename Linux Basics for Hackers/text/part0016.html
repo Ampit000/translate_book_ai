@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis" xml:lang="en-us" lang="en-us">
+  <head>
+    <title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body id="F8900-28088674fcd74220a78ea60f2ce2c75c" class="calibre">
+<h2 class="h2b" id="ch08"><span epub:type="pagebreak" id="page_81" class="calibre1"></span><strong class="calibre2"><span class="big">8</span><br class="calibre9"/>BASH SCRIPTING</strong></h2>
+<div class="image"><img src="../images/00015.jpeg" alt="image" class="calibre3"/></div>
+<p class="noindent">Any self-respecting hacker must be able to write scripts. For that matter, any self-respecting Linux administrator must be able to script. Hackers often need to automate commands, sometimes from multiple tools, and this is most efficiently done through short programs they write themselves.</p>
+<p class="indent">In this chapter, we build a few simple bash shell scripts to start you off with scripting. We’ll add capabilities and features as we progress, eventually building a script capable of finding potential attack targets over a range of IP addresses.</p>
+<p class="indent">To become an <em class="calibre7">elite</em> hacker, you also need the ability to script in one of the widely used scripting languages, such as Ruby (Metasploit exploits are written in Ruby), Python (many hacking tools are Python scripts), or Perl (Perl is the best text-manipulation scripting language). I give a brief introduction to Python scripting in <a href="part0025.html#ch17" class="calibre6">Chapter 17</a>.</p>
+<h3 class="h1" id="lev119"><span epub:type="pagebreak" id="page_82" class="calibre1"></span><strong class="calibre2">A Crash Course in Bash</strong></h3>
+<p class="noindent">A <em class="calibre7">shell</em> is an interface between the user and the operating system that enables you to manipulate files and run commands, utilities, programs, and much more. The advantage of a shell is that you perform these tasks immediately from the computer and not through an abstraction, like a GUI, which allows you to customize your task to your needs. A number of different shells are available for Linux, including the Korn shell, the Z shell, the C shell, and the <em class="calibre7">B</em>ourne-<em class="calibre7">a</em>gain <em class="calibre7">sh</em>ell, more widely known as bash.</p>
+<p class="indent">Because the bash shell is available on nearly all Linux and UNIX distributions (including macOS and Kali), we’ll be using the bash shell, exclusively.</p>
+<p class="indent">The bash shell can run any system commands, utilities, or applications your usual command line can run, but it also includes some of its own built-in commands. <a href="part0016.html#ch08tab1" class="calibre6">Table 8-1</a> later in the chapter gives you a reference to some useful commands that reside within the bash shell.</p>
+<p class="indent">In earlier chapters, you used the <span class="literal">cd</span>, <span class="literal">pwd</span>, <span class="literal">set</span>, and <span class="literal">umask</span> commands. In this section, you will be using two more commands: the <span class="literal">echo</span> command, first used in <a href="part0015.html#ch07" class="calibre6">Chapter 7</a>, which displays messages to the screen, and the <span class="literal">read</span> command, which reads in data and stores it somewhere else. Just learning these two commands alone will enable you to build a simple but powerful tool.</p>
+<p class="indent">You’ll need a text editor to create shell scripts. You can use whichever Linux text editor you like best, including vi, vim, emacs, gedit, kate, and so on. I’ll be using Leafpad in these tutorials, as I have in previous chapters. Using a different editor should <em class="calibre7">not</em> make any difference in your script or its functionality.</p>
+<h3 class="h1" id="lev120"><strong class="calibre2">Your First Script: “Hello, Hackers-Arise!”</strong></h3>
+<p class="noindent">For your first script, we will start with a simple program that returns a message to the screen that says <span class="literal">"Hello, Hackers-Arise!"</span> Open your text editor, and let’s go.</p>
+<p class="indent">To start, you need to tell your operating system which interpreter you want to use for the script. To do this, enter a <em class="calibre7">shebang</em>, which is a combination of a hash mark and an exclamation mark, like so:</p>
+<p class="programs"><span class="codestrong">#!</span></p>
+<p class="indent">You then follow the shebang (<span class="literal">#!</span>) with <span class="literal">/bin/bash</span> to indicate that you want the operating system to use the bash shell interpreter. As you’ll see in later chapters, you could also use the shebang to use other interpreters, such as Perl or Python. Here, you want to use the bash interpreter, so enter the following:</p>
+<p class="programs">#! <span class="codestrong">/bin/bash</span></p>
+<p class="indent"><span epub:type="pagebreak" id="page_83"></span>Next, enter the <span class="literal">echo</span> command, which tells the system to simply repeat (or <em class="calibre7">echo</em>) back to your monitor whatever follows the command.</p>
+<p class="indent">In this case, we want the system to echo back to us <span class="literal">"Hello, Hackers-Arise!"</span>, as done in <a href="part0016.html#ch08list1" class="calibre6">Listing 8-1</a>. Note that the text or message we want to echo back must be in double quotation marks.</p>
+<p class="programs">#! /bin/bash<br class="calibre5"/><br class="calibre5"/># This is my first bash script. Wish me luck.<br class="calibre5"/><br class="calibre5"/>echo "Hello, Hackers-Arise!"</p>
+<p class="listing" id="ch08list1"><em class="calibre7">Listing 8-1: Your “Hello, Hackers-Arise!” script</em></p>
+<p class="indent">Here, you also see a line that’s preceded by a hash mark (<span class="literal">#</span>). This is a <em class="calibre7">comment</em>, which is a note you leave to yourself or anyone else reading the code to explain what you’re doing in the script. Programmers use comments in every coding language. These comments are not read or executed by the interpreter, so you don’t need to worry about messing up your code. They are visible only to humans. The bash shell knows a line is a comment if it starts with the <span class="literal">#</span> character.</p>
+<p class="indent">Now, save this file as <em class="calibre7">HelloHackersArise</em> with no extension and exit your text editor.</p>
+<h4 class="h2" id="lev121"><strong class="calibre2"><em class="calibre8">Setting Execute Permissions</em></strong></h4>
+<p class="noindent">By default, a newly created bash script is not executable even by you, the owner. Let’s look at the permissions on our new file in the command line by using <span class="literal">cd</span> to move into the directory and then entering <span class="literal">ls -l</span>. It should look something like this:</p>
+<p class="programs">kali &gt;<span class="codestrong">ls -l</span><br class="calibre5"/>--<span class="codeitalic">snip</span>--<br class="calibre5"/>-rw-r--r-- 1 root root 42 Oct 22 14:32 HelloHackersArise<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p>
+<p class="indent">As you can see, our new file has <span class="literal">rw-r--r--</span> (644) permissions. As you learned in <a href="part0013.html#ch05" class="calibre6">Chapter 5</a>, this means the owner of this file only has read (<span class="literal">r</span>) and write (<span class="literal">w</span>) permissions, but no execute (<span class="literal">x</span>) permissions. The group and all other users have only read permissions. We need to give ourselves execute permissions in order to run this script. We change the permissions with the <span class="literal">chmod</span> command, as you saw in <a href="part0013.html#ch05" class="calibre6">Chapter 5</a>. To give the owner, the group, and all others execute permissions, enter the following:</p>
+<p class="programs">kali &gt;<span class="codestrong">chmod 755 HelloHackersArise</span></p>
+<p class="indent"><span epub:type="pagebreak" id="page_84"></span>Now when we do a long listing on the file, like so, we can see that we have execute permissions:</p>
+<p class="programs">kali &gt;<span class="codestrong">ls -l</span><br class="calibre5"/>--<span class="codeitalic">snip</span>--<br class="calibre5"/>-rwx r-x r-x 1 root root 42 Oct 22 14:32 HelloHackersArise<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p>
+<p class="indent">The script is now ready to execute!</p>
+<h4 class="h2" id="lev122"><strong class="calibre2"><em class="calibre8">Running HelloHackersArise</em></strong></h4>
+<p class="noindent">To run our simple script, enter the following:</p>
+<p class="programs">kali &gt;<span class="codestrong">./HelloHackersArise</span></p>
+<p class="indent">The <span class="literal">./</span> before the filename tells the system that we want to execute this script in the file <em class="calibre7">HelloHackersArise</em> from the current directory. It also tells the system that if there is another file in another directory named <em class="calibre7">HelloHackersArise</em>, please ignore it and only run <em class="calibre7">HelloHackersArise</em> in the current directory. It may seem unlikely that there’s another file with this name on your system, but it’s good practice to use the <span class="literal">./</span> when executing files, as this localizes the file execution to the current directory and many directories will have duplicate filenames, such as <em class="calibre7">start</em> and <em class="calibre7">setup</em>.</p>
+<p class="indent">When we press <small class="calibre10">ENTER</small>, our very simple script returns our message to the monitor:</p>
+<p class="programs">Hello, Hackers-Arise!</p>
+<p class="indent">Success! You just completed your first shell script!</p>
+<h4 class="h2" id="lev123"><strong class="calibre2"><em class="calibre8">Adding Functionality with Variables and User Input</em></strong></h4>
+<p class="noindent">So, now we have a simple script. All it does is echo back a message to standard output. If we want to create more advanced scripts, we will likely need to add some variables.</p>
+<p class="indent">A <em class="calibre7">variable</em> is an area of storage that can hold something in memory. That “something” might be some letters or words (strings) or numbers. It’s known as a variable because the values held within it are changeable; this is an extremely useful feature for adding functionality to a script.</p>
+<p class="indent">In our next script, we will add functionality to prompt the user for their name, place whatever they input into a variable, then prompt the user for the chapter they’re at in this book, and place that keyboard input into a variable. After that, we’ll echo a welcome message that includes their name and the chapter back to the user.</p>
+<p class="indent">Open a new file in your text editor and enter the script shown in <a href="part0016.html#ch08list2" class="calibre6">Listing 8-2</a>.</p>
+<p class="programs"><span class="ent">➊</span> #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➋</span> # This is your second bash script. In this one, you prompt /<br class="calibre5"/>   # the user for input, place the input in a variable, and /<br class="calibre5"/>   # display the variable contents in a string.<br class="calibre5"/><br class="calibre5"/><span class="ent">➌</span> echo "What is your name?"<br class="calibre5"/><br class="calibre5"/>   read name<br class="calibre5"/><br class="calibre5"/><span class="ent">➍</span> echo "What chapter are you on in Linux Basics for Hackers?"<br class="calibre5"/><br class="calibre5"/>   read chapter<br class="calibre5"/><br class="calibre5"/><span class="ent">➎</span> echo "Welcome" $name "to Chapter" $chapter "of Linux Basics for Hackers!"</p>
+<p class="listing" id="ch08list2"><em class="calibre7">Listing 8-2: A simple script making use of variables</em></p>
+<p class="indent">We open with <span class="literal">#! /bin/bash</span> to tell the system we want to use the bash interpreter for this script <span class="ent">➊</span>. We then add a comment that describes the script and its functionality <span class="ent">➋</span>. After that, we prompt the user for their name and ask the interpreter to read the input and place it into a variable we call <span class="literal">name</span> <span class="ent">➌</span>. Then we prompt the user to enter the chapter they are currently working through in this book, and we again read the keyboard input into a variable, this time called <span class="literal">chapter</span> <span class="ent">➍</span>.</p>
+<p class="indent">In the final line, we construct a line of output that welcomes the reader by their name to the chapter they are on <span class="ent">➎</span>. We use the <span class="literal">echo</span> command and provide the text we want to display on the screen in double quotes. Then, to fill in the name and chapter number the user entered, we add the variables where they should appear in the message. As noted in <a href="part0015.html#ch07" class="calibre6">Chapter 7</a>, to use the values contained in the variables, you must precede the variable name with the <span class="literal">$</span> symbol.</p>
+<p class="indent">Save this file as <em class="calibre7">WelcomeScript.sh</em>. The <em class="calibre7">.sh</em> extension is the convention for script files. You might have noticed we didn’t include the extension earlier; it’s not strictly required, and if you leave the extension off, the file will save as a shell script file by default.</p>
+<p class="indent">Now, let’s run this script. Don’t forget to give yourself execute permission with <span class="literal">chmod</span> first; otherwise, the operating system will scold you with a <span class="literal">Permission denied</span> message.</p>
+<p class="programs">kali &gt;<span class="codestrong">./WelcomeScript.sh</span><br class="calibre5"/>What is your name?<br class="calibre5"/><span class="codestrong">OccupytheWeb</span><br class="calibre5"/>What chapter are you on in Linux Basics for Hackers?<br class="calibre5"/><span class="codestrong">8</span><br class="calibre5"/>Welcome OccupytheWeb to <a href="part0016.html#F8900-28088674fcd74220a78ea60f2ce2c75c" class="calibre6">Chapter 8</a> of Linux Basics for Hackers!</p>
+<p class="indent">As you can see, your script took input from the user, placed it into variables, and then used those inputs to make a greeting for the user.</p>
+<p class="indent"><span epub:type="pagebreak" id="page_85"></span>This is a simple script, but it taught you how to use variables and take input from the keyboard. These are both crucial concepts in scripting that you will need to use in more complex scripts in future.</p>
+<h3 class="h1" id="lev124"><strong class="calibre2">Your Very First Hacker Script: Scan for Open Ports</strong></h3>
+<p class="noindent">Now that you have some basic scripting skills, let’s move to some slightly more advanced scripting that has real-world application to hacking. We’ll use an example from the world of black hat hacking. Black hat hackers are those with malicious intentions, such as stealing credit card numbers or defacing websites. White hat hackers are those with good intentions, such as helping software developers or system administrators make their systems more secure. Gray hat hackers are those who tend to move between these two extremes.</p>
+<p class="indent">Before you continue, you need to become familiar with a simple yet essential tool named nmap that comes installed on Kali by default. You’ve likely heard the name; nmap is used to probe a system to see whether it is connected to the network and finds out what ports are open. From the open ports discovered, you can surmise what services are running on the target system. This is a crucial skill for any hacker or system administrator.</p>
+<p class="indent">In its simplest form, the syntax for running an nmap scan looks like this:</p>
+<p class="programs">nmap &lt;type of scan&gt;&lt;target IP&gt;&lt;optionally, target port&gt;</p>
+<p class="indent">Not too difficult. The simplest and most reliable nmap scan is the TCP connect scan, designated with the <span class="literal">-sT</span> switch in nmap. So, if you wanted to scan IP address 192.168.181.1 with a TCP scan, you would enter the following:</p>
+<p class="programs"><span class="codestrong">nmap -sT 192.168.181.1</span></p>
+<p class="indent">To take things a step further, if you wanted to perform a TCP scan of address 192.168.181.1, looking to see whether port 3306 (the default port for MySQL) was open, you could enter this:</p>
+<p class="programs"><span class="codestrong">nmap -sT 192.168.181.1 -p 3306</span></p>
+<p class="indent">Here, <span class="literal">-p</span> designates the port you want to scan for. Go ahead and try it out now on your Kali system.</p>
+<h4 class="h2" id="lev125"><strong class="calibre2"><em class="calibre8">Our Task</em></strong></h4>
+<p class="noindent">At the time of this writing, there is a hacker serving time in US federal prison by the name of Max Butler, also known as Max Vision throughout the hacker world. Max was a kind of gray hat hacker. By day, he was an IT security professional in Silicon Valley, and by night, he was stealing and selling credit card numbers on the black market. At one time, he ran the world’s largest credit card black market, CardersMarket. Now, Max is serving a 13-year prison term <span epub:type="pagebreak" id="page_86"></span>while at the same time assisting the Computer Emergency Response Team (CERT) in Pittsburgh with defending against hackers.</p>
+<p class="indent">A few years before Max was caught, he realized that the Aloha Point of Sale (POS) system used by many small restaurants had a technical support backdoor built into it. In this case, the backdoor enabled tech support to assist their clients. Aloha tech support could access the end user’s system through port 5505 to provide assistance when the user called for help. Max realized that if he found a system connected to the internet with the Aloha POS system, he could access the system with sysadmin privileges through port 5505. Max was able to enter many of these systems and steal tens of thousands of credit card numbers.</p>
+<p class="indent">Eventually, Max wanted to find <em class="calibre7">every</em> system that had port 5505 open so that he could go from stealing thousands of credit card numbers to stealing millions. Max decided to write a script that would scan millions of IP addresses looking for systems with port 5505 open. Of course, most systems do <em class="calibre7">not</em> have port 5505 open so, if they did, it was likely they were running the doomed Aloha POS. He could run this script while at work during the day, then by night hack into those systems identified as having port 5505 open.</p>
+<p class="indent">Our task is to write a script that will be nearly identical to Max’s script, but rather than scan for port 5505 as Max did, our script will scan for systems connected to the ubiquitous online database MySQL. MySQL is an open source database used behind millions of websites; we’ll be working with MySQL in <a href="part0020.html#ch12" class="calibre6">Chapter 12</a>. By default, MySQL uses port 3306. Databases are the “Golden Fleece” that nearly every black hat hacker is seeking, as they often contain credit card numbers and personally identifiable information (PII) that is <em class="calibre7">very</em> valuable on the black market.</p>
+<h4 class="h2" id="lev126"><strong class="calibre2"><em class="calibre8">A Simple Scanner</em></strong></h4>
+<p class="noindent">Before we write the script to scan public IPs across the internet, let’s take on much a smaller task. Instead of scanning the globe, let’s first write a script to scan for port 3306 on a local area network to see whether our script actually works. If it does, we can easily edit it to do the much larger task.</p>
+<p class="indent">In your text editor, enter the script shown in <a href="part0016.html#ch08list3" class="calibre6">Listing 8-3</a>.</p>
+<p class="programs"><span class="ent">➊</span> #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➋</span> # This script is designed to find hosts with MySQL installed<br class="calibre5"/><br class="calibre5"/>   nmap <span class="ent">➌</span>-sT 192.168.181.0/24 <span class="ent">➍</span>-p 3306 <span class="ent">➎</span>&gt;/dev/null <span class="ent">➏</span>-oG MySQLscan<br class="calibre5"/><br class="calibre5"/><span class="ent">➐</span> cat MySQLscan | grep open &gt; MySQLscan2 <span class="ent">➑</span><br class="calibre5"/><br class="calibre5"/>   cat MySQLscan2</p>
+<p class="listing" id="ch08list3"><em class="calibre7">Listing 8-3: The simplified scanner script</em></p>
+<p class="indent">We start with the shebang and the interpreter to use <span class="ent">➊</span>. Let’s follow this with a comment to explain what the script does <span class="ent">➋</span>.</p>
+<p class="indent"><span epub:type="pagebreak" id="page_87"></span>Now let’s use the <span class="literal">nmap</span> command to request a TCP scan <span class="ent">➌</span> on our LAN, looking for port 3306 <span class="ent">➍</span>. (Note that your IP addresses may differ; in your terminal, use the <span class="literal">ifconfig</span> command on Linux or the <span class="literal">ipconfig</span> command on Windows to determine your IP address.) To stay stealthy, we also send the standard nmap output that would usually appear on the screen to a special place in Linux, where it disappears <span class="ent">➎</span>. We’re doing this on a local machine, so it doesn’t matter so much, but if you were to use the script remotely, you’d want to hide the nmap output. We then send the output of the scan to a file named <em class="calibre7">MySQLscan</em> in a grep-able format <span class="ent">➏</span>, meaning a format that grep can work on.</p>
+<p class="indent">The next line displays the <em class="calibre7">MySQLscan</em> file we stored the output in and then pipes that output to <span class="literal">grep</span> to filter for lines that include the keyword <span class="literal">open</span> <span class="ent">➐</span>. Then we put those lines into a file named <em class="calibre7">MySQLscan2</em> <span class="ent">➑</span>.</p>
+<p class="indent">Finally, you display the contents of the file <em class="calibre7">MySQLscan2</em>. This final file should only include lines of output from nmap with hosts that have port 3306 open. Save this file as <em class="calibre7">MySQLscanner.sh</em> and give yourself execute permissions with <span class="literal">chmod 755</span>.</p>
+<p class="indent">Execute the script, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">./MySQLscanner.sh</span><br class="calibre5"/><br class="calibre5"/>host: 192.168.181.69 () Ports: 3306/open/tcp//mysql///</p>
+<p class="indent">As we can see, this script was able to identify the only IP address on my LAN with MySQL running. Your results may differ, depending on whether any ports are running MySQL installations on your local network, of course.</p>
+<h4 class="h2" id="lev127"><strong class="calibre2"><em class="calibre8">Improving the MySQL Scanner</em></strong></h4>
+<p class="noindent">Now we want to adapt this script to make it applicable to more than just your own local network. This script would be much easier to use if it could prompt the user for the range of IP addresses they wanted to scan and the port to look for, and then use that input. Remember, you learned how to prompt the user and put their keyboard input into a variable in “<a href="part0016.html#lev123" class="calibre6">Adding Functionality with Variables and User Input</a>” on <a href="part0016.html#page_84" class="calibre6">page 84</a>.</p>
+<p class="indent">Let’s take a look at how you could use variables to make this script more flexible and efficient.</p>
+<h5 class="h3" id="lev128"><strong class="calibre2">Adding Prompts and Variables to Our Hacker Script</strong></h5>
+<p class="noindent">In your text editor, enter the script shown in <a href="part0016.html#ch08list4" class="calibre6">Listing 8-4</a>.</p>
+<p class="programs">   #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➊</span> echo "Enter the starting IP address : "<br class="calibre5"/><span class="ent">➋</span> read FirstIP<br class="calibre5"/><br class="calibre5"/><span class="ent">➌</span> echo "Enter the last octet of the last IP address : "<br class="calibre5"/>   read LastOctetIP<br class="calibre5"/><br class="calibre5"/><span epub:type="pagebreak" id="page_88"></span><span class="ent">➍</span> echo "Enter the port number you want to scan for : "<br class="calibre5"/>   read port<br class="calibre5"/><br class="calibre5"/><span class="ent">➎</span> nmap -sT $FirstIP-$LastOctetIP -p $port &gt;/dev/null -oG MySQLscan<br class="calibre5"/><br class="calibre5"/><span class="ent">➏</span> cat MySQLscan | grep open &gt; MySQLscan2<br class="calibre5"/><br class="calibre5"/><span class="ent">➐</span> cat MySQLscan2</p>
+<p class="listing" id="ch08list4"><em class="calibre7">Listing 8-4: Your advanced MySQL port scanner</em></p>
+<p class="indent">The first thing we need to do is replace the specified subnet with an IP address range. We’ll create a variable called <span class="literal">FirstIP</span> and a second variable named <span class="literal">LastOctetIP</span> to create the range as well as a variable named <span class="literal">port</span> for the port number (the last octet is the last group of digits after the third period in the IP address. In the IP address 192.168.1.101, the last octet is 101).</p>
+<div class="note">
+<p class="notet"><strong class="calibre2"><span class="notes">NOTE</span></strong></p>
+<p class="notep"><em class="calibre7">The name of the variable is irrelevant, but best practice is to use a variable name that helps you remember what the variable holds.</em></p>
+</div>
+<p class="indent">We also need to prompt the user for these values. We can do this by using the <span class="literal">echo</span> command that we used in <a href="part0016.html#ch08list1" class="calibre6">Listing 8-1</a>.</p>
+<p class="indent">To get a value for the <span class="literal">FirstIP</span> variable, echo <span class="literal">"Enter the starting IP address : "</span> to the screen, asking the user for the first IP address they want to scan <span class="ent">➊</span>. Upon seeing this prompt on the screen, the user will enter the first IP address, so we need to capture that input from the user.</p>
+<p class="indent">We can do this with the <span class="literal">read</span> command followed by the name of the variable we want to store the input in <span class="ent">➋</span>. This command will put the IP address entered by the user into the variable <span class="literal">FirstIP</span>. Then we can use that value in <span class="literal">FirstIP</span> throughout our script.</p>
+<p class="indent">We’ll do the same for the <span class="literal">LastOctetIP</span> <span class="ent">➌</span> and <span class="literal">port</span> <span class="ent">➍</span> variables by prompting the user to enter the information and then using a <span class="literal">read</span> command to capture it.</p>
+<p class="indent">Next, we need to edit the <span class="literal">nmap</span> command in our script to use the variables we just created and filled. To use the value stored in the variable, we simply preface the variable name with <span class="literal">$</span>, as in <span class="literal">$port</span>, for example. So at <span class="ent">➎</span>, we scan a range of IP addresses, starting with the first user-input IP through the second user-input IP, and look for the particular port input by the user. We’ve used the variables in place of the subnet to scan and the port to determine what to scan for. The redirect symbol <span class="literal">&gt;</span> tells the standard nmap output, which usually goes to the screen, to instead go to <em class="calibre7">/dev/null</em> (<em class="calibre7">/dev/null</em> is simply a place to send output so that it disappears). Then, we send the output in a grep-able format to a file we named <em class="calibre7">MySQLscan</em>.</p>
+<p class="indent">The next line remains the same as in our simple scanner: it outputs the contents of the <em class="calibre7">MySQLscan</em> file, pipes it to <span class="literal">grep</span>, where it is filtered for lines that include the keyword <span class="literal">open</span>, and then sends that output to a new file named <em class="calibre7">MySQLscan2</em> <span class="ent">➏</span>. Finally, we display the contents of the <em class="calibre7">MySQLscan2</em> file <span class="ent">➐</span>.</p>
+<p class="indent">If everything works as expected, this script will scan IP addresses from the first input address to the last input address, searching for the input port <span epub:type="pagebreak" id="page_89"></span>and then reporting back with just the IP addresses that have the designated port open. Save your script file as <em class="calibre7">MySQLscannerAdvanced</em>, remembering to give yourself execute permission.</p>
+<h5 class="h3" id="lev129"><strong class="calibre2">A Sample Run</strong></h5>
+<p class="noindent">Now we can run our simple scanner script with the variables that determine what IP address range and port to scan without having to edit the script every time we want to run a scan:</p>
+<p class="programs">kali &gt;<span class="codestrong">./MySQLscannerAdvanced.sh</span><br class="calibre5"/>Enter the starting IP address :<br class="calibre5"/><span class="codestrong">192.168.181.0</span><br class="calibre5"/>Enter the last IP address :<br class="calibre5"/><span class="codestrong">192.168.181.255</span><br class="calibre5"/>Enter the port number you want to scan for :<br class="calibre5"/><span class="codestrong">3306</span><br class="calibre5"/>Host: 192.168.181.254 ()Ports:3306/open/tcp//mysql//</p>
+<p class="indent">The script prompts the user for the first IP address, the last IP address, and then the port to scan for. After collecting this info, the script performs the nmap scan and produces a report of all the IP addresses in the range that have the specified port open. As you can see, even the simplest of scripting can create a powerful tool. You’ll learn even more about scripting in <a href="part0025.html#ch17" class="calibre6">Chapter 17</a>.</p>
+<h3 class="h1" id="lev130"><strong class="calibre2">Common Built-in Bash Commands</strong></h3>
+<p class="noindent">As promised, <a href="part0016.html#ch08tab1" class="calibre6">Table 8-1</a> gives you a list of some useful commands built into bash.</p>
+<p class="tabcap" id="ch08tab1"><span epub:type="pagebreak" id="page_90"></span><strong class="calibre4">Table 8-1:</strong> Built-in Bash Commands</p>
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Command</strong></p></td>
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Function</strong></p></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">:</span></p></td>
+<td class="table-b"><p class="taba">Returns <span class="literal">0</span> or <span class="literal">true</span></p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">.</span></p></td>
+<td class="table-a"><p class="taba">Executes a shell script</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">bg</span></p></td>
+<td class="table-b"><p class="taba">Puts a job in the background</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">break</span></p></td>
+<td class="table-a"><p class="taba">Exits the current loop</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">cd</span></p></td>
+<td class="table-b"><p class="taba">Changes directory</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">continue</span></p></td>
+<td class="table-a"><p class="taba">Resumes the current loop</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">echo</span></p></td>
+<td class="table-b"><p class="taba">Displays the command arguments</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">eval</span></p></td>
+<td class="table-a"><p class="taba">Evaluates the following expression</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">exec</span></p></td>
+<td class="table-b"><p class="taba">Executes the following command without creating a new process</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">exit</span></p></td>
+<td class="table-a"><p class="taba">Quits the shell</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">export</span></p></td>
+<td class="table-b"><p class="taba">Makes a variable or function available to other programs</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">fg</span></p></td>
+<td class="table-a"><p class="taba">Brings a job to the foreground</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span epub:type="pagebreak" id="page_91"></span><span class="literal">getopts</span></p></td>
+<td class="table-b"><p class="taba">Parses arguments to the shell script</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">jobs</span></p></td>
+<td class="table-a"><p class="taba">Lists background (<span class="literal">bg</span>) jobs</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">pwd</span></p></td>
+<td class="table-b"><p class="taba">Displays the current directory</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">read</span></p></td>
+<td class="table-a"><p class="taba">Reads a line from standard input</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">readonly</span></p></td>
+<td class="table-b"><p class="taba">Declares as variable as read-only</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">set</span></p></td>
+<td class="table-a"><p class="taba">Lists all variables</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">shift</span></p></td>
+<td class="table-b"><p class="taba">Moves the parameters to the left</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">test</span></p></td>
+<td class="table-a"><p class="taba">Evaluates arguments</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">[</span></p></td>
+<td class="table-b"><p class="taba">Performs a conditional test</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">times</span></p></td>
+<td class="table-a"><p class="taba">Prints the user and system times</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">trap</span></p></td>
+<td class="table-b"><p class="taba">Traps a signal</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">type</span></p></td>
+<td class="table-a"><p class="taba">Displays how each argument would be interpreted as a command</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">umask</span></p></td>
+<td class="table-b"><p class="taba">Changes the default permissions for a new file</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">unset</span></p></td>
+<td class="table-a"><p class="taba">Deletes values from a variable or function</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ba"><p class="taba"><span class="literal">wait</span></p></td>
+<td class="table-ba"><p class="taba">Waits for a background process to complete</p></td>
+</tr>
+</tbody>
+</table>
+<h3 class="h1" id="lev131"><strong class="calibre2">Summary</strong></h3>
+<p class="noindent">Scripting is an essential skill for any hacker or system administrator. It enables you to automate tasks that would normally take hours of your time, and once the script is saved, it can be used over and over again. Bash scripting is the most basic form of scripting, and you will advance to Python scripting with even more capabilities in <a href="part0025.html#ch17" class="calibre6">Chapter 17</a>.</p>
+<div class="sidebar">
+<p class="sidebart" id="lev131a"><strong class="calibre4">EXERCISES</strong></p>
+<p class="spara">Before you move on to <a href="part0017.html#ch09" class="calibre12">Chapter 9</a>, try out the skills you learned from this chapter by completing the following exercises:</p>
+<ol class="calibre13">
+<li class="spara1" value="1">Create your own greeting script similar to our <em class="calibre7">HelloHackersArise</em> script.</li>
+<li class="spara1" value="2">Create a script similar to <em class="calibre7">MySQLscanner.sh</em> but design it to find systems with Microsoft’s SQL Server database at port 1433. Call it <em class="calibre7">MSSQLscanner</em>.</li>
+<li class="spara1" value="3">Alter that <em class="calibre7">MSSQLscanner</em> script to prompt the user for a starting and ending IP address and the port to search for. Then filter out all the IP addresses where those ports are closed and display only those that are open.<span epub:type="pagebreak" id="page_92"></span></li>
+</ol>
+</div>
+</body></html>

@@ -1,0 +1,2463 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="eng">
+  <head>
+    <meta content="4060ca5f-7a1c-40f9-9709-b98a06f40a00" name="dtb:uid"/>
+    <meta content="4" name="dtb:depth"/>
+    <meta content="calibre (4.23.0)" name="dtb:generator"/>
+    <meta content="0" name="dtb:totalPageCount"/>
+    <meta content="0" name="dtb:maxPageNumber"/>
+  </head>
+  <docTitle>
+    <text>Introducing Python</text>
+  </docTitle>
+  <navMap>
+    <navPoint class="chapter" id="num_1" playOrder="1">
+      <navLabel>
+        <text>Cover</text>
+      </navLabel>
+      <content src="index_split_000.html"/>
+    </navPoint>
+    <navPoint class="chapter" id="num_2" playOrder="2">
+      <navLabel>
+        <text>Copyright</text>
+      </navLabel>
+      <content src="index_split_000.html#p4"/>
+    </navPoint>
+    <navPoint class="chapter" id="num_3" playOrder="3">
+      <navLabel>
+        <text>Table of Contents</text>
+      </navLabel>
+      <content src="index_split_000.html#p7"/>
+    </navPoint>
+    <navPoint class="chapter" id="num_4" playOrder="4">
+      <navLabel>
+        <text>Preface</text>
+      </navLabel>
+      <content src="index_split_000.html#p17"/>
+      <navPoint class="chapter" id="num_5" playOrder="4">
+        <navLabel>
+          <text>Audience</text>
+        </navLabel>
+        <content src="index_split_000.html#p17"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_6" playOrder="5">
+        <navLabel>
+          <text>Outline</text>
+        </navLabel>
+        <content src="index_split_000.html#p18"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_7" playOrder="6">
+        <navLabel>
+          <text>Python Versions</text>
+        </navLabel>
+        <content src="index_split_000.html#p20"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_8" playOrder="6">
+        <navLabel>
+          <text>Conventions Used in This Book</text>
+        </navLabel>
+        <content src="index_split_000.html#p20"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_9" playOrder="7">
+        <navLabel>
+          <text>Using Code Examples</text>
+        </navLabel>
+        <content src="index_split_000.html#p21"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_10" playOrder="7">
+        <navLabel>
+          <text>Safari® Books Online</text>
+        </navLabel>
+        <content src="index_split_000.html#p21"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_11" playOrder="8">
+        <navLabel>
+          <text>How to Contact Us</text>
+        </navLabel>
+        <content src="index_split_000.html#p22"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_12" playOrder="8">
+        <navLabel>
+          <text>Acknowledgments</text>
+        </navLabel>
+        <content src="index_split_000.html#p22"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_13" playOrder="9">
+      <navLabel>
+        <text>Chapter 1. A Taste of Py</text>
+      </navLabel>
+      <content src="index_split_000.html#p23"/>
+      <navPoint class="chapter" id="num_14" playOrder="10">
+        <navLabel>
+          <text>Python in the Real World</text>
+        </navLabel>
+        <content src="index_split_000.html#p27"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_15" playOrder="11">
+        <navLabel>
+          <text>Python versus Language X</text>
+        </navLabel>
+        <content src="index_split_000.html#p28"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_16" playOrder="12">
+        <navLabel>
+          <text>So, Why Python?</text>
+        </navLabel>
+        <content src="index_split_000.html#p31"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_17" playOrder="12">
+        <navLabel>
+          <text>When Not to Use Python</text>
+        </navLabel>
+        <content src="index_split_000.html#p31"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_18" playOrder="13">
+        <navLabel>
+          <text>Python 2 versus Python 3</text>
+        </navLabel>
+        <content src="index_split_000.html#p32"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_19" playOrder="13">
+        <navLabel>
+          <text>Installing Python</text>
+        </navLabel>
+        <content src="index_split_000.html#p32"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_20" playOrder="14">
+        <navLabel>
+          <text>Running Python</text>
+        </navLabel>
+        <content src="index_split_000.html#p33"/>
+        <navPoint class="chapter" id="num_21" playOrder="14">
+          <navLabel>
+            <text>Using the Interactive Interpreter</text>
+          </navLabel>
+          <content src="index_split_000.html#p33"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_22" playOrder="15">
+          <navLabel>
+            <text>Use Python Files</text>
+          </navLabel>
+          <content src="index_split_000.html#p34"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_23" playOrder="16">
+          <navLabel>
+            <text>What’s Next?</text>
+          </navLabel>
+          <content src="index_split_000.html#p35"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_24" playOrder="16">
+        <navLabel>
+          <text>Your Moment of Zen</text>
+        </navLabel>
+        <content src="index_split_000.html#p35"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_25" playOrder="17">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_000.html#p36"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_26" playOrder="18">
+      <navLabel>
+        <text>Chapter 2. Py Ingredients: Numbers, Strings, and Variables</text>
+      </navLabel>
+      <content src="index_split_000.html#p37"/>
+      <navPoint class="chapter" id="num_27" playOrder="18">
+        <navLabel>
+          <text>Variables, Names, and Objects</text>
+        </navLabel>
+        <content src="index_split_000.html#p37"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_28" playOrder="19">
+        <navLabel>
+          <text>Numbers</text>
+        </navLabel>
+        <content src="index_split_000.html#p41"/>
+        <navPoint class="chapter" id="num_29" playOrder="19">
+          <navLabel>
+            <text>Integers</text>
+          </navLabel>
+          <content src="index_split_000.html#p41"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_30" playOrder="20">
+          <navLabel>
+            <text>Precedence</text>
+          </navLabel>
+          <content src="index_split_000.html#p45"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_31" playOrder="21">
+          <navLabel>
+            <text>Bases</text>
+          </navLabel>
+          <content src="index_split_000.html#p46"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_32" playOrder="22">
+          <navLabel>
+            <text>Type Conversions</text>
+          </navLabel>
+          <content src="index_split_000.html#p47"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_33" playOrder="23">
+          <navLabel>
+            <text>How Big Is an int?</text>
+          </navLabel>
+          <content src="index_split_000.html#p48"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_34" playOrder="24">
+          <navLabel>
+            <text>Floats</text>
+          </navLabel>
+          <content src="index_split_000.html#p49"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_35" playOrder="24">
+          <navLabel>
+            <text>Math Functions</text>
+          </navLabel>
+          <content src="index_split_000.html#p49"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_36" playOrder="24">
+        <navLabel>
+          <text>Strings</text>
+        </navLabel>
+        <content src="index_split_000.html#p49"/>
+        <navPoint class="chapter" id="num_37" playOrder="25">
+          <navLabel>
+            <text>Create with Quotes</text>
+          </navLabel>
+          <content src="index_split_000.html#p50"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_38" playOrder="26">
+          <navLabel>
+            <text>Convert Data Types by Using str()</text>
+          </navLabel>
+          <content src="index_split_000.html#p52"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_39" playOrder="26">
+          <navLabel>
+            <text>Escape with \</text>
+          </navLabel>
+          <content src="index_split_000.html#p52"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_40" playOrder="27">
+          <navLabel>
+            <text>Combine with +</text>
+          </navLabel>
+          <content src="index_split_000.html#p53"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_41" playOrder="28">
+          <navLabel>
+            <text>Duplicate with *</text>
+          </navLabel>
+          <content src="index_split_000.html#p54"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_42" playOrder="28">
+          <navLabel>
+            <text>Extract a Character with []</text>
+          </navLabel>
+          <content src="index_split_000.html#p54"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_43" playOrder="29">
+          <navLabel>
+            <text>Slice with [ start : end : step ]</text>
+          </navLabel>
+          <content src="index_split_000.html#p55"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_44" playOrder="30">
+          <navLabel>
+            <text>Get Length with len()</text>
+          </navLabel>
+          <content src="index_split_000.html#p57"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_45" playOrder="30">
+          <navLabel>
+            <text>Split with split()</text>
+          </navLabel>
+          <content src="index_split_000.html#p57"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_46" playOrder="31">
+          <navLabel>
+            <text>Combine with join()</text>
+          </navLabel>
+          <content src="index_split_000.html#p58"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_47" playOrder="31">
+          <navLabel>
+            <text>Playing with Strings</text>
+          </navLabel>
+          <content src="index_split_000.html#p58"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_48" playOrder="32">
+          <navLabel>
+            <text>Case and Alignment</text>
+          </navLabel>
+          <content src="index_split_000.html#p59"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_49" playOrder="33">
+          <navLabel>
+            <text>Substitute with replace()</text>
+          </navLabel>
+          <content src="index_split_000.html#p60"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_50" playOrder="34">
+          <navLabel>
+            <text>More String Things</text>
+          </navLabel>
+          <content src="index_split_000.html#p61"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_51" playOrder="34">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_000.html#p61"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_52" playOrder="35">
+      <navLabel>
+        <text>Chapter 3. Py Filling: Lists, Tuples, Dictionaries, and Sets</text>
+      </navLabel>
+      <content src="index_split_000.html#p63"/>
+      <navPoint class="chapter" id="num_53" playOrder="35">
+        <navLabel>
+          <text>Lists and Tuples</text>
+        </navLabel>
+        <content src="index_split_000.html#p63"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_54" playOrder="36">
+        <navLabel>
+          <text>Lists</text>
+        </navLabel>
+        <content src="index_split_000.html#p64"/>
+        <navPoint class="chapter" id="num_55" playOrder="36">
+          <navLabel>
+            <text>Create with [] or list()</text>
+          </navLabel>
+          <content src="index_split_000.html#p64"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_56" playOrder="37">
+          <navLabel>
+            <text>Convert Other Data Types to Lists with list()</text>
+          </navLabel>
+          <content src="index_split_000.html#p65"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_57" playOrder="37">
+          <navLabel>
+            <text>Get an Item by Using [ offset ]</text>
+          </navLabel>
+          <content src="index_split_000.html#p65"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_58" playOrder="38">
+          <navLabel>
+            <text>Lists of Lists</text>
+          </navLabel>
+          <content src="index_split_000.html#p66"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_59" playOrder="39">
+          <navLabel>
+            <text>Change an Item by [ offset ]</text>
+          </navLabel>
+          <content src="index_split_000.html#p67"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_60" playOrder="39">
+          <navLabel>
+            <text>Get a Slice to Extract Items by Offset Range</text>
+          </navLabel>
+          <content src="index_split_000.html#p67"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_61" playOrder="40">
+          <navLabel>
+            <text>Add an Item to the End with append()</text>
+          </navLabel>
+          <content src="index_split_000.html#p68"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_62" playOrder="40">
+          <navLabel>
+            <text>Combine Lists by Using extend() or +=</text>
+          </navLabel>
+          <content src="index_split_000.html#p68"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_63" playOrder="40">
+          <navLabel>
+            <text>Add an Item by Offset with insert()</text>
+          </navLabel>
+          <content src="index_split_000.html#p68"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_64" playOrder="41">
+          <navLabel>
+            <text>Delete an Item by Offset with del</text>
+          </navLabel>
+          <content src="index_split_000.html#p69"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_65" playOrder="41">
+          <navLabel>
+            <text>Delete an Item by Value with remove()</text>
+          </navLabel>
+          <content src="index_split_000.html#p69"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_66" playOrder="41">
+          <navLabel>
+            <text>Get an Item by Offset and Delete It by Using pop()</text>
+          </navLabel>
+          <content src="index_split_000.html#p69"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_67" playOrder="42">
+          <navLabel>
+            <text>Find an Item’s Offset by Value with index()</text>
+          </navLabel>
+          <content src="index_split_000.html#p70"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_68" playOrder="42">
+          <navLabel>
+            <text>Test for a Value with in</text>
+          </navLabel>
+          <content src="index_split_000.html#p70"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_69" playOrder="43">
+          <navLabel>
+            <text>Count Occurrences of a Value by Using count()</text>
+          </navLabel>
+          <content src="index_split_000.html#p71"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_70" playOrder="43">
+          <navLabel>
+            <text>Convert to a String with join()</text>
+          </navLabel>
+          <content src="index_split_000.html#p71"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_71" playOrder="43">
+          <navLabel>
+            <text>Reorder Items with sort()</text>
+          </navLabel>
+          <content src="index_split_000.html#p71"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_72" playOrder="44">
+          <navLabel>
+            <text>Get Length by Using len()</text>
+          </navLabel>
+          <content src="index_split_000.html#p72"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_73" playOrder="44">
+          <navLabel>
+            <text>Assign with =, Copy with copy()</text>
+          </navLabel>
+          <content src="index_split_000.html#p72"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_74" playOrder="45">
+        <navLabel>
+          <text>Tuples</text>
+        </navLabel>
+        <content src="index_split_001.html#p74"/>
+        <navPoint class="chapter" id="num_75" playOrder="45">
+          <navLabel>
+            <text>Create a Tuple by Using ()</text>
+          </navLabel>
+          <content src="index_split_001.html#p74"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_76" playOrder="46">
+          <navLabel>
+            <text>Tuples versus Lists</text>
+          </navLabel>
+          <content src="index_split_001.html#p75"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_77" playOrder="46">
+        <navLabel>
+          <text>Dictionaries</text>
+        </navLabel>
+        <content src="index_split_001.html#p75"/>
+        <navPoint class="chapter" id="num_78" playOrder="47">
+          <navLabel>
+            <text>Create with {}</text>
+          </navLabel>
+          <content src="index_split_001.html#p76"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_79" playOrder="47">
+          <navLabel>
+            <text>Convert by Using dict()</text>
+          </navLabel>
+          <content src="index_split_001.html#p76"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_80" playOrder="48">
+          <navLabel>
+            <text>Add or Change an Item by [ key ]</text>
+          </navLabel>
+          <content src="index_split_001.html#p77"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_81" playOrder="49">
+          <navLabel>
+            <text>Combine Dictionaries with update()</text>
+          </navLabel>
+          <content src="index_split_001.html#p78"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_82" playOrder="50">
+          <navLabel>
+            <text>Delete an Item by Key with del</text>
+          </navLabel>
+          <content src="index_split_001.html#p79"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_83" playOrder="50">
+          <navLabel>
+            <text>Delete All Items by Using clear()</text>
+          </navLabel>
+          <content src="index_split_001.html#p79"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_84" playOrder="51">
+          <navLabel>
+            <text>Test for a Key by Using in</text>
+          </navLabel>
+          <content src="index_split_001.html#p80"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_85" playOrder="51">
+          <navLabel>
+            <text>Get an Item by [ key ]</text>
+          </navLabel>
+          <content src="index_split_001.html#p80"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_86" playOrder="52">
+          <navLabel>
+            <text>Get All Keys by Using keys()</text>
+          </navLabel>
+          <content src="index_split_001.html#p81"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_87" playOrder="52">
+          <navLabel>
+            <text>Get All Values by Using values()</text>
+          </navLabel>
+          <content src="index_split_001.html#p81"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_88" playOrder="52">
+          <navLabel>
+            <text>Get All Key-Value Pairs by Using items()</text>
+          </navLabel>
+          <content src="index_split_001.html#p81"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_89" playOrder="52">
+          <navLabel>
+            <text>Assign with =, Copy with copy()</text>
+          </navLabel>
+          <content src="index_split_001.html#p81"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_90" playOrder="53">
+        <navLabel>
+          <text>Sets</text>
+        </navLabel>
+        <content src="index_split_001.html#p82"/>
+        <navPoint class="chapter" id="num_91" playOrder="54">
+          <navLabel>
+            <text>Create with set()</text>
+          </navLabel>
+          <content src="index_split_001.html#p83"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_92" playOrder="54">
+          <navLabel>
+            <text>Convert from Other Data Types with set()</text>
+          </navLabel>
+          <content src="index_split_001.html#p83"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_93" playOrder="55">
+          <navLabel>
+            <text>Test for Value by Using in</text>
+          </navLabel>
+          <content src="index_split_001.html#p84"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_94" playOrder="56">
+          <navLabel>
+            <text>Combinations and Operators</text>
+          </navLabel>
+          <content src="index_split_001.html#p85"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_95" playOrder="57">
+        <navLabel>
+          <text>Compare Data Structures</text>
+        </navLabel>
+        <content src="index_split_001.html#p88"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_96" playOrder="57">
+        <navLabel>
+          <text>Make Bigger Data Structures</text>
+        </navLabel>
+        <content src="index_split_001.html#p88"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_97" playOrder="58">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_001.html#p89"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_98" playOrder="59">
+      <navLabel>
+        <text>Chapter 4. Py Crust: Code Structures</text>
+      </navLabel>
+      <content src="index_split_001.html#p91"/>
+      <navPoint class="chapter" id="num_99" playOrder="59">
+        <navLabel>
+          <text>Comment with #</text>
+        </navLabel>
+        <content src="index_split_001.html#p91"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_100" playOrder="60">
+        <navLabel>
+          <text>Continue Lines with \</text>
+        </navLabel>
+        <content src="index_split_001.html#p92"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_101" playOrder="61">
+        <navLabel>
+          <text>Compare with if, elif, and else</text>
+        </navLabel>
+        <content src="index_split_001.html#p93"/>
+        <navPoint class="chapter" id="num_102" playOrder="62">
+          <navLabel>
+            <text>What Is True?</text>
+          </navLabel>
+          <content src="index_split_001.html#p96"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_103" playOrder="63">
+        <navLabel>
+          <text>Repeat with while</text>
+        </navLabel>
+        <content src="index_split_001.html#p97"/>
+        <navPoint class="chapter" id="num_104" playOrder="63">
+          <navLabel>
+            <text>Cancel with break</text>
+          </navLabel>
+          <content src="index_split_001.html#p97"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_105" playOrder="64">
+          <navLabel>
+            <text>Skip Ahead with continue</text>
+          </navLabel>
+          <content src="index_split_001.html#p98"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_106" playOrder="64">
+          <navLabel>
+            <text>Check break Use with else</text>
+          </navLabel>
+          <content src="index_split_001.html#p98"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_107" playOrder="65">
+        <navLabel>
+          <text>Iterate with for</text>
+        </navLabel>
+        <content src="index_split_001.html#p99"/>
+        <navPoint class="chapter" id="num_108" playOrder="66">
+          <navLabel>
+            <text>Cancel with break</text>
+          </navLabel>
+          <content src="index_split_001.html#p100"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_109" playOrder="66">
+          <navLabel>
+            <text>Skip with continue</text>
+          </navLabel>
+          <content src="index_split_001.html#p100"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_110" playOrder="66">
+          <navLabel>
+            <text>Check break Use with else</text>
+          </navLabel>
+          <content src="index_split_001.html#p100"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_111" playOrder="67">
+          <navLabel>
+            <text>Iterate Multiple Sequences with zip()</text>
+          </navLabel>
+          <content src="index_split_001.html#p101"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_112" playOrder="68">
+          <navLabel>
+            <text>Generate Number Sequences with range()</text>
+          </navLabel>
+          <content src="index_split_001.html#p102"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_113" playOrder="69">
+          <navLabel>
+            <text>Other Iterators</text>
+          </navLabel>
+          <content src="index_split_001.html#p103"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_114" playOrder="69">
+        <navLabel>
+          <text>Comprehensions</text>
+        </navLabel>
+        <content src="index_split_001.html#p103"/>
+        <navPoint class="chapter" id="num_115" playOrder="69">
+          <navLabel>
+            <text>List Comprehensions</text>
+          </navLabel>
+          <content src="index_split_001.html#p103"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_116" playOrder="70">
+          <navLabel>
+            <text>Dictionary Comprehensions</text>
+          </navLabel>
+          <content src="index_split_001.html#p105"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_117" playOrder="71">
+          <navLabel>
+            <text>Set Comprehensions</text>
+          </navLabel>
+          <content src="index_split_001.html#p106"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_118" playOrder="71">
+          <navLabel>
+            <text>Generator Comprehensions</text>
+          </navLabel>
+          <content src="index_split_001.html#p106"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_119" playOrder="72">
+        <navLabel>
+          <text>Functions</text>
+        </navLabel>
+        <content src="index_split_001.html#p107"/>
+        <navPoint class="chapter" id="num_120" playOrder="73">
+          <navLabel>
+            <text>Positional Arguments</text>
+          </navLabel>
+          <content src="index_split_001.html#p111"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_121" playOrder="73">
+          <navLabel>
+            <text>Keyword Arguments</text>
+          </navLabel>
+          <content src="index_split_001.html#p111"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_122" playOrder="74">
+          <navLabel>
+            <text>Specify Default Parameter Values</text>
+          </navLabel>
+          <content src="index_split_001.html#p112"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_123" playOrder="75">
+          <navLabel>
+            <text>Gather Positional Arguments with *</text>
+          </navLabel>
+          <content src="index_split_001.html#p113"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_124" playOrder="76">
+          <navLabel>
+            <text>Gather Keyword Arguments with **</text>
+          </navLabel>
+          <content src="index_split_001.html#p114"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_125" playOrder="76">
+          <navLabel>
+            <text>Docstrings</text>
+          </navLabel>
+          <content src="index_split_001.html#p114"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_126" playOrder="77">
+          <navLabel>
+            <text>Functions Are First-Class Citizens</text>
+          </navLabel>
+          <content src="index_split_001.html#p115"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_127" playOrder="78">
+          <navLabel>
+            <text>Inner Functions</text>
+          </navLabel>
+          <content src="index_split_001.html#p117"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_128" playOrder="78">
+          <navLabel>
+            <text>Closures</text>
+          </navLabel>
+          <content src="index_split_001.html#p117"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_129" playOrder="79">
+          <navLabel>
+            <text>Anonymous Functions: the lambda() Function</text>
+          </navLabel>
+          <content src="index_split_001.html#p118"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_130" playOrder="80">
+        <navLabel>
+          <text>Generators</text>
+        </navLabel>
+        <content src="index_split_001.html#p120"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_131" playOrder="81">
+        <navLabel>
+          <text>Decorators</text>
+        </navLabel>
+        <content src="index_split_001.html#p121"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_132" playOrder="82">
+        <navLabel>
+          <text>Namespaces and Scope</text>
+        </navLabel>
+        <content src="index_split_001.html#p123"/>
+        <navPoint class="chapter" id="num_133" playOrder="83">
+          <navLabel>
+            <text>Uses of _ and __ in Names</text>
+          </navLabel>
+          <content src="index_split_001.html#p125"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_134" playOrder="83">
+        <navLabel>
+          <text>Handle Errors with try and except</text>
+        </navLabel>
+        <content src="index_split_001.html#p125"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_135" playOrder="84">
+        <navLabel>
+          <text>Make Your Own Exceptions</text>
+        </navLabel>
+        <content src="index_split_001.html#p127"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_136" playOrder="85">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_001.html#p128"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_137" playOrder="86">
+      <navLabel>
+        <text>Chapter 5. Py Boxes: Modules, Packages, and Programs</text>
+      </navLabel>
+      <content src="index_split_001.html#p131"/>
+      <navPoint class="chapter" id="num_138" playOrder="86">
+        <navLabel>
+          <text>Standalone Programs</text>
+        </navLabel>
+        <content src="index_split_001.html#p131"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_139" playOrder="87">
+        <navLabel>
+          <text>Command-Line Arguments</text>
+        </navLabel>
+        <content src="index_split_001.html#p132"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_140" playOrder="87">
+        <navLabel>
+          <text>Modules and the import Statement</text>
+        </navLabel>
+        <content src="index_split_001.html#p132"/>
+        <navPoint class="chapter" id="num_141" playOrder="87">
+          <navLabel>
+            <text>Import a Module</text>
+          </navLabel>
+          <content src="index_split_001.html#p132"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_142" playOrder="88">
+          <navLabel>
+            <text>Import a Module with Another Name</text>
+          </navLabel>
+          <content src="index_split_002.html#p134"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_143" playOrder="88">
+          <navLabel>
+            <text>Import Only What You Want from a Module</text>
+          </navLabel>
+          <content src="index_split_002.html#p134"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_144" playOrder="89">
+          <navLabel>
+            <text>Module Search Path</text>
+          </navLabel>
+          <content src="index_split_002.html#p135"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_145" playOrder="89">
+        <navLabel>
+          <text>Packages</text>
+        </navLabel>
+        <content src="index_split_002.html#p135"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_146" playOrder="90">
+        <navLabel>
+          <text>The Python Standard Library</text>
+        </navLabel>
+        <content src="index_split_002.html#p136"/>
+        <navPoint class="chapter" id="num_147" playOrder="90">
+          <navLabel>
+            <text>Handle Missing Keys with setdefault() and defaultdict()</text>
+          </navLabel>
+          <content src="index_split_002.html#p136"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_148" playOrder="91">
+          <navLabel>
+            <text>Count Items with Counter()</text>
+          </navLabel>
+          <content src="index_split_002.html#p138"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_149" playOrder="92">
+          <navLabel>
+            <text>Order by Key with OrderedDict()</text>
+          </navLabel>
+          <content src="index_split_002.html#p140"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_150" playOrder="92">
+          <navLabel>
+            <text>Stack + Queue == deque</text>
+          </navLabel>
+          <content src="index_split_002.html#p140"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_151" playOrder="93">
+          <navLabel>
+            <text>Iterate over Code Structures with itertools</text>
+          </navLabel>
+          <content src="index_split_002.html#p141"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_152" playOrder="94">
+          <navLabel>
+            <text>Print Nicely with pprint()</text>
+          </navLabel>
+          <content src="index_split_002.html#p142"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_153" playOrder="95">
+        <navLabel>
+          <text>More Batteries: Get Other Python Code</text>
+        </navLabel>
+        <content src="index_split_002.html#p143"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_154" playOrder="95">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_002.html#p143"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_155" playOrder="96">
+      <navLabel>
+        <text>Chapter 6. Oh Oh: Objects and Classes</text>
+      </navLabel>
+      <content src="index_split_002.html#p145"/>
+      <navPoint class="chapter" id="num_156" playOrder="96">
+        <navLabel>
+          <text>What Are Objects?</text>
+        </navLabel>
+        <content src="index_split_002.html#p145"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_157" playOrder="97">
+        <navLabel>
+          <text>Define a Class with class</text>
+        </navLabel>
+        <content src="index_split_002.html#p146"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_158" playOrder="98">
+        <navLabel>
+          <text>Inheritance</text>
+        </navLabel>
+        <content src="index_split_002.html#p148"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_159" playOrder="99">
+        <navLabel>
+          <text>Override a Method</text>
+        </navLabel>
+        <content src="index_split_002.html#p149"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_160" playOrder="100">
+        <navLabel>
+          <text>Add a Method</text>
+        </navLabel>
+        <content src="index_split_002.html#p150"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_161" playOrder="101">
+        <navLabel>
+          <text>Get Help from Your Parent with super</text>
+        </navLabel>
+        <content src="index_split_002.html#p151"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_162" playOrder="102">
+        <navLabel>
+          <text>In self Defense</text>
+        </navLabel>
+        <content src="index_split_002.html#p152"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_163" playOrder="103">
+        <navLabel>
+          <text>Get and Set Attribute Values with Properties</text>
+        </navLabel>
+        <content src="index_split_002.html#p153"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_164" playOrder="104">
+        <navLabel>
+          <text>Name Mangling for Privacy</text>
+        </navLabel>
+        <content src="index_split_002.html#p155"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_165" playOrder="105">
+        <navLabel>
+          <text>Method Types</text>
+        </navLabel>
+        <content src="index_split_002.html#p156"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_166" playOrder="106">
+        <navLabel>
+          <text>Duck Typing</text>
+        </navLabel>
+        <content src="index_split_002.html#p157"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_167" playOrder="107">
+        <navLabel>
+          <text>Special Methods</text>
+        </navLabel>
+        <content src="index_split_002.html#p159"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_168" playOrder="108">
+        <navLabel>
+          <text>Composition</text>
+        </navLabel>
+        <content src="index_split_002.html#p162"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_169" playOrder="109">
+        <navLabel>
+          <text>When to Use Classes and Objects versus Modules</text>
+        </navLabel>
+        <content src="index_split_002.html#p163"/>
+        <navPoint class="chapter" id="num_170" playOrder="109">
+          <navLabel>
+            <text>Named Tuples</text>
+          </navLabel>
+          <content src="index_split_002.html#p163"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_171" playOrder="110">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_002.html#p165"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_172" playOrder="111">
+      <navLabel>
+        <text>Chapter 7. Mangle Data Like a Pro</text>
+      </navLabel>
+      <content src="index_split_002.html#p167"/>
+      <navPoint class="chapter" id="num_173" playOrder="111">
+        <navLabel>
+          <text>Text Strings</text>
+        </navLabel>
+        <content src="index_split_002.html#p167"/>
+        <navPoint class="chapter" id="num_174" playOrder="111">
+          <navLabel>
+            <text>Unicode</text>
+          </navLabel>
+          <content src="index_split_002.html#p167"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_175" playOrder="112">
+          <navLabel>
+            <text>Format</text>
+          </navLabel>
+          <content src="index_split_002.html#p174"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_176" playOrder="113">
+          <navLabel>
+            <text>Match with Regular Expressions</text>
+          </navLabel>
+          <content src="index_split_002.html#p178"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_177" playOrder="114">
+        <navLabel>
+          <text>Binary Data</text>
+        </navLabel>
+        <content src="index_split_002.html#p185"/>
+        <navPoint class="chapter" id="num_178" playOrder="115">
+          <navLabel>
+            <text>bytes and bytearray</text>
+          </navLabel>
+          <content src="index_split_002.html#p186"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_179" playOrder="116">
+          <navLabel>
+            <text>Convert Binary Data with struct</text>
+          </navLabel>
+          <content src="index_split_002.html#p187"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_180" playOrder="117">
+          <navLabel>
+            <text>Other Binary Data Tools</text>
+          </navLabel>
+          <content src="index_split_002.html#p190"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_181" playOrder="118">
+          <navLabel>
+            <text>Convert Bytes/Strings with binascii()</text>
+          </navLabel>
+          <content src="index_split_002.html#p191"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_182" playOrder="118">
+          <navLabel>
+            <text>Bit Operators</text>
+          </navLabel>
+          <content src="index_split_002.html#p191"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_183" playOrder="119">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_003.html#p192"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_184" playOrder="120">
+      <navLabel>
+        <text>Chapter 8. Data Has to Go Somewhere</text>
+      </navLabel>
+      <content src="index_split_003.html#p195"/>
+      <navPoint class="chapter" id="num_185" playOrder="120">
+        <navLabel>
+          <text>File Input/Output</text>
+        </navLabel>
+        <content src="index_split_003.html#p195"/>
+        <navPoint class="chapter" id="num_186" playOrder="121">
+          <navLabel>
+            <text>Write a Text File with write()</text>
+          </navLabel>
+          <content src="index_split_003.html#p196"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_187" playOrder="122">
+          <navLabel>
+            <text>Read a Text File with read(), readline(), or readlines()</text>
+          </navLabel>
+          <content src="index_split_003.html#p198"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_188" playOrder="123">
+          <navLabel>
+            <text>Write a Binary File with write()</text>
+          </navLabel>
+          <content src="index_split_003.html#p199"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_189" playOrder="124">
+          <navLabel>
+            <text>Read a Binary File with read()</text>
+          </navLabel>
+          <content src="index_split_003.html#p200"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_190" playOrder="124">
+          <navLabel>
+            <text>Close Files Automatically by Using with</text>
+          </navLabel>
+          <content src="index_split_003.html#p200"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_191" playOrder="125">
+          <navLabel>
+            <text>Change Position with seek()</text>
+          </navLabel>
+          <content src="index_split_003.html#p201"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_192" playOrder="126">
+        <navLabel>
+          <text>Structured Text Files</text>
+        </navLabel>
+        <content src="index_split_003.html#p203"/>
+        <navPoint class="chapter" id="num_193" playOrder="126">
+          <navLabel>
+            <text>CSV</text>
+          </navLabel>
+          <content src="index_split_003.html#p203"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_194" playOrder="127">
+          <navLabel>
+            <text>XML</text>
+          </navLabel>
+          <content src="index_split_003.html#p205"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_195" playOrder="128">
+          <navLabel>
+            <text>HTML</text>
+          </navLabel>
+          <content src="index_split_003.html#p207"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_196" playOrder="128">
+          <navLabel>
+            <text>JSON</text>
+          </navLabel>
+          <content src="index_split_003.html#p207"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_197" playOrder="129">
+          <navLabel>
+            <text>YAML</text>
+          </navLabel>
+          <content src="index_split_003.html#p210"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_198" playOrder="130">
+          <navLabel>
+            <text>A Security Note</text>
+          </navLabel>
+          <content src="index_split_003.html#p211"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_199" playOrder="131">
+          <navLabel>
+            <text>Configuration Files</text>
+          </navLabel>
+          <content src="index_split_003.html#p212"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_200" playOrder="132">
+          <navLabel>
+            <text>Other Interchange Formats</text>
+          </navLabel>
+          <content src="index_split_003.html#p213"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_201" playOrder="132">
+          <navLabel>
+            <text>Serialize by Using pickle</text>
+          </navLabel>
+          <content src="index_split_003.html#p213"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_202" playOrder="133">
+        <navLabel>
+          <text>Structured Binary Files</text>
+        </navLabel>
+        <content src="index_split_003.html#p214"/>
+        <navPoint class="chapter" id="num_203" playOrder="133">
+          <navLabel>
+            <text>Spreadsheets</text>
+          </navLabel>
+          <content src="index_split_003.html#p214"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_204" playOrder="133">
+          <navLabel>
+            <text>HDF5</text>
+          </navLabel>
+          <content src="index_split_003.html#p214"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_205" playOrder="134">
+        <navLabel>
+          <text>Relational Databases</text>
+        </navLabel>
+        <content src="index_split_003.html#p215"/>
+        <navPoint class="chapter" id="num_206" playOrder="135">
+          <navLabel>
+            <text>SQL</text>
+          </navLabel>
+          <content src="index_split_003.html#p216"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_207" playOrder="136">
+          <navLabel>
+            <text>DB-API</text>
+          </navLabel>
+          <content src="index_split_003.html#p217"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_208" playOrder="137">
+          <navLabel>
+            <text>SQLite</text>
+          </navLabel>
+          <content src="index_split_003.html#p218"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_209" playOrder="138">
+          <navLabel>
+            <text>MySQL</text>
+          </navLabel>
+          <content src="index_split_003.html#p220"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_210" playOrder="138">
+          <navLabel>
+            <text>PostgreSQL</text>
+          </navLabel>
+          <content src="index_split_003.html#p220"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_211" playOrder="138">
+          <navLabel>
+            <text>SQLAlchemy</text>
+          </navLabel>
+          <content src="index_split_003.html#p220"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_212" playOrder="139">
+        <navLabel>
+          <text>NoSQL Data Stores</text>
+        </navLabel>
+        <content src="index_split_003.html#p226"/>
+        <navPoint class="chapter" id="num_213" playOrder="139">
+          <navLabel>
+            <text>The dbm Family</text>
+          </navLabel>
+          <content src="index_split_003.html#p226"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_214" playOrder="140">
+          <navLabel>
+            <text>Memcached</text>
+          </navLabel>
+          <content src="index_split_003.html#p227"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_215" playOrder="141">
+          <navLabel>
+            <text>Redis</text>
+          </navLabel>
+          <content src="index_split_003.html#p228"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_216" playOrder="142">
+          <navLabel>
+            <text>Other NoSQL</text>
+          </navLabel>
+          <content src="index_split_003.html#p236"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_217" playOrder="142">
+        <navLabel>
+          <text>Full-Text Databases</text>
+        </navLabel>
+        <content src="index_split_003.html#p236"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_218" playOrder="143">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_003.html#p237"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_219" playOrder="144">
+      <navLabel>
+        <text>Chapter 9. The Web, Untangled</text>
+      </navLabel>
+      <content src="index_split_003.html#p239"/>
+      <navPoint class="chapter" id="num_220" playOrder="145">
+        <navLabel>
+          <text>Web Clients</text>
+        </navLabel>
+        <content src="index_split_003.html#p240"/>
+        <navPoint class="chapter" id="num_221" playOrder="146">
+          <navLabel>
+            <text>Test with telnet</text>
+          </navLabel>
+          <content src="index_split_003.html#p241"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_222" playOrder="147">
+          <navLabel>
+            <text>Python’s Standard Web Libraries</text>
+          </navLabel>
+          <content src="index_split_003.html#p242"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_223" playOrder="148">
+          <navLabel>
+            <text>Beyond the Standard Library: Requests</text>
+          </navLabel>
+          <content src="index_split_003.html#p244"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_224" playOrder="149">
+        <navLabel>
+          <text>Web Servers</text>
+        </navLabel>
+        <content src="index_split_003.html#p245"/>
+        <navPoint class="chapter" id="num_225" playOrder="149">
+          <navLabel>
+            <text>The Simplest Python Web Server</text>
+          </navLabel>
+          <content src="index_split_003.html#p245"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_226" playOrder="150">
+          <navLabel>
+            <text>Web Server Gateway Interface</text>
+          </navLabel>
+          <content src="index_split_003.html#p246"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_227" playOrder="151">
+          <navLabel>
+            <text>Frameworks</text>
+          </navLabel>
+          <content src="index_split_003.html#p247"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_228" playOrder="152">
+          <navLabel>
+            <text>Bottle</text>
+          </navLabel>
+          <content src="index_split_003.html#p248"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_229" playOrder="153">
+          <navLabel>
+            <text>Flask</text>
+          </navLabel>
+          <content src="index_split_003.html#p250"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_230" playOrder="154">
+          <navLabel>
+            <text>Non-Python Web Servers</text>
+          </navLabel>
+          <content src="index_split_004.html#p254"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_231" playOrder="155">
+          <navLabel>
+            <text>Other Frameworks</text>
+          </navLabel>
+          <content src="index_split_004.html#p256"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_232" playOrder="156">
+        <navLabel>
+          <text>Web Services and Automation</text>
+        </navLabel>
+        <content src="index_split_004.html#p258"/>
+        <navPoint class="chapter" id="num_233" playOrder="156">
+          <navLabel>
+            <text>The webbrowser Module</text>
+          </navLabel>
+          <content src="index_split_004.html#p258"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_234" playOrder="156">
+          <navLabel>
+            <text>Web APIs and Representational State Transfer</text>
+          </navLabel>
+          <content src="index_split_004.html#p258"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_235" playOrder="157">
+          <navLabel>
+            <text>JSON</text>
+          </navLabel>
+          <content src="index_split_004.html#p259"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_236" playOrder="157">
+          <navLabel>
+            <text>Crawl and Scrape</text>
+          </navLabel>
+          <content src="index_split_004.html#p259"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_237" playOrder="158">
+          <navLabel>
+            <text>Scrape HTML with BeautifulSoup</text>
+          </navLabel>
+          <content src="index_split_004.html#p260"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_238" playOrder="159">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_004.html#p261"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_239" playOrder="160">
+      <navLabel>
+        <text>Chapter 10. Systems</text>
+      </navLabel>
+      <content src="index_split_004.html#p263"/>
+      <navPoint class="chapter" id="num_240" playOrder="160">
+        <navLabel>
+          <text>Files</text>
+        </navLabel>
+        <content src="index_split_004.html#p263"/>
+        <navPoint class="chapter" id="num_241" playOrder="160">
+          <navLabel>
+            <text>Create with open()</text>
+          </navLabel>
+          <content src="index_split_004.html#p263"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_242" playOrder="161">
+          <navLabel>
+            <text>Check Existence with exists()</text>
+          </navLabel>
+          <content src="index_split_004.html#p264"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_243" playOrder="161">
+          <navLabel>
+            <text>Check Type with isfile()</text>
+          </navLabel>
+          <content src="index_split_004.html#p264"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_244" playOrder="162">
+          <navLabel>
+            <text>Copy with copy()</text>
+          </navLabel>
+          <content src="index_split_004.html#p265"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_245" playOrder="162">
+          <navLabel>
+            <text>Change Name with rename()</text>
+          </navLabel>
+          <content src="index_split_004.html#p265"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_246" playOrder="162">
+          <navLabel>
+            <text>Link with link() or symlink()</text>
+          </navLabel>
+          <content src="index_split_004.html#p265"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_247" playOrder="162">
+          <navLabel>
+            <text>Change Permissions with chmod()</text>
+          </navLabel>
+          <content src="index_split_004.html#p265"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_248" playOrder="163">
+          <navLabel>
+            <text>Change Ownership with chown()</text>
+          </navLabel>
+          <content src="index_split_004.html#p266"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_249" playOrder="163">
+          <navLabel>
+            <text>Get a Pathname with abspath()</text>
+          </navLabel>
+          <content src="index_split_004.html#p266"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_250" playOrder="163">
+          <navLabel>
+            <text>Get a symlink Pathname with realpath()</text>
+          </navLabel>
+          <content src="index_split_004.html#p266"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_251" playOrder="163">
+          <navLabel>
+            <text>Delete a File with remove()</text>
+          </navLabel>
+          <content src="index_split_004.html#p266"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_252" playOrder="163">
+        <navLabel>
+          <text>Directories</text>
+        </navLabel>
+        <content src="index_split_004.html#p266"/>
+        <navPoint class="chapter" id="num_253" playOrder="164">
+          <navLabel>
+            <text>Create with mkdir()</text>
+          </navLabel>
+          <content src="index_split_004.html#p267"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_254" playOrder="164">
+          <navLabel>
+            <text>Delete with rmdir()</text>
+          </navLabel>
+          <content src="index_split_004.html#p267"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_255" playOrder="164">
+          <navLabel>
+            <text>List Contents with listdir()</text>
+          </navLabel>
+          <content src="index_split_004.html#p267"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_256" playOrder="165">
+          <navLabel>
+            <text>Change Current Directory with chdir()</text>
+          </navLabel>
+          <content src="index_split_004.html#p268"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_257" playOrder="165">
+          <navLabel>
+            <text>List Matching Files with glob()</text>
+          </navLabel>
+          <content src="index_split_004.html#p268"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_258" playOrder="166">
+        <navLabel>
+          <text>Programs and Processes</text>
+        </navLabel>
+        <content src="index_split_004.html#p269"/>
+        <navPoint class="chapter" id="num_259" playOrder="166">
+          <navLabel>
+            <text>Create a Process with subprocess</text>
+          </navLabel>
+          <content src="index_split_004.html#p269"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_260" playOrder="167">
+          <navLabel>
+            <text>Create a Process with multiprocessing</text>
+          </navLabel>
+          <content src="index_split_004.html#p271"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_261" playOrder="167">
+          <navLabel>
+            <text>Kill a Process with terminate()</text>
+          </navLabel>
+          <content src="index_split_004.html#p271"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_262" playOrder="168">
+        <navLabel>
+          <text>Calendars and Clocks</text>
+        </navLabel>
+        <content src="index_split_004.html#p272"/>
+        <navPoint class="chapter" id="num_263" playOrder="169">
+          <navLabel>
+            <text>The datetime Module</text>
+          </navLabel>
+          <content src="index_split_004.html#p273"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_264" playOrder="170">
+          <navLabel>
+            <text>Using the time Module</text>
+          </navLabel>
+          <content src="index_split_004.html#p276"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_265" playOrder="171">
+          <navLabel>
+            <text>Read and Write Dates and Times</text>
+          </navLabel>
+          <content src="index_split_004.html#p277"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_266" playOrder="172">
+          <navLabel>
+            <text>Alternative Modules</text>
+          </navLabel>
+          <content src="index_split_004.html#p280"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_267" playOrder="173">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_004.html#p281"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_268" playOrder="174">
+      <navLabel>
+        <text>Chapter 11. Concurrency and Networks</text>
+      </navLabel>
+      <content src="index_split_004.html#p283"/>
+      <navPoint class="chapter" id="num_269" playOrder="175">
+        <navLabel>
+          <text>Concurrency</text>
+        </navLabel>
+        <content src="index_split_004.html#p284"/>
+        <navPoint class="chapter" id="num_270" playOrder="176">
+          <navLabel>
+            <text>Queues</text>
+          </navLabel>
+          <content src="index_split_004.html#p285"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_271" playOrder="177">
+          <navLabel>
+            <text>Processes</text>
+          </navLabel>
+          <content src="index_split_004.html#p286"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_272" playOrder="178">
+          <navLabel>
+            <text>Threads</text>
+          </navLabel>
+          <content src="index_split_004.html#p287"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_273" playOrder="179">
+          <navLabel>
+            <text>Green Threads and gevent</text>
+          </navLabel>
+          <content src="index_split_004.html#p289"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_274" playOrder="180">
+          <navLabel>
+            <text>twisted</text>
+          </navLabel>
+          <content src="index_split_004.html#p292"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_275" playOrder="181">
+          <navLabel>
+            <text>asyncio</text>
+          </navLabel>
+          <content src="index_split_004.html#p293"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_276" playOrder="181">
+          <navLabel>
+            <text>Redis</text>
+          </navLabel>
+          <content src="index_split_004.html#p293"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_277" playOrder="182">
+          <navLabel>
+            <text>Beyond Queues</text>
+          </navLabel>
+          <content src="index_split_004.html#p297"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_278" playOrder="183">
+        <navLabel>
+          <text>Networks</text>
+        </navLabel>
+        <content src="index_split_004.html#p298"/>
+        <navPoint class="chapter" id="num_279" playOrder="183">
+          <navLabel>
+            <text>Patterns</text>
+          </navLabel>
+          <content src="index_split_004.html#p298"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_280" playOrder="183">
+          <navLabel>
+            <text>The Publish-Subscribe Model</text>
+          </navLabel>
+          <content src="index_split_004.html#p298"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_281" playOrder="184">
+          <navLabel>
+            <text>TCP/IP</text>
+          </navLabel>
+          <content src="index_split_004.html#p302"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_282" playOrder="185">
+          <navLabel>
+            <text>Sockets</text>
+          </navLabel>
+          <content src="index_split_004.html#p303"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_283" playOrder="186">
+          <navLabel>
+            <text>ZeroMQ</text>
+          </navLabel>
+          <content src="index_split_004.html#p307"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_284" playOrder="187">
+          <navLabel>
+            <text>Scapy</text>
+          </navLabel>
+          <content src="index_split_004.html#p311"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_285" playOrder="188">
+          <navLabel>
+            <text>Internet Services</text>
+          </navLabel>
+          <content src="index_split_004.html#p312"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_286" playOrder="189">
+          <navLabel>
+            <text>Web Services and APIs</text>
+          </navLabel>
+          <content src="index_split_004.html#p313"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_287" playOrder="190">
+          <navLabel>
+            <text>Remote Processing</text>
+          </navLabel>
+          <content src="index_split_004.html#p314"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_288" playOrder="191">
+          <navLabel>
+            <text>Big Fat Data and MapReduce</text>
+          </navLabel>
+          <content src="index_split_004.html#p319"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_289" playOrder="192">
+          <navLabel>
+            <text>Working in the Clouds</text>
+          </navLabel>
+          <content src="index_split_005.html#p320"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_290" playOrder="193">
+        <navLabel>
+          <text>Things to Do</text>
+        </navLabel>
+        <content src="index_split_005.html#p324"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_291" playOrder="194">
+      <navLabel>
+        <text>Chapter 12. Be a Pythonista</text>
+      </navLabel>
+      <content src="index_split_005.html#p325"/>
+      <navPoint class="chapter" id="num_292" playOrder="194">
+        <navLabel>
+          <text>About Programming</text>
+        </navLabel>
+        <content src="index_split_005.html#p325"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_293" playOrder="195">
+        <navLabel>
+          <text>Find Python Code</text>
+        </navLabel>
+        <content src="index_split_005.html#p326"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_294" playOrder="195">
+        <navLabel>
+          <text>Install Packages</text>
+        </navLabel>
+        <content src="index_split_005.html#p326"/>
+        <navPoint class="chapter" id="num_295" playOrder="196">
+          <navLabel>
+            <text>Use pip</text>
+          </navLabel>
+          <content src="index_split_005.html#p327"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_296" playOrder="196">
+          <navLabel>
+            <text>Use a Package Manager</text>
+          </navLabel>
+          <content src="index_split_005.html#p327"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_297" playOrder="197">
+          <navLabel>
+            <text>Install from Source</text>
+          </navLabel>
+          <content src="index_split_005.html#p328"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_298" playOrder="197">
+        <navLabel>
+          <text>Integrated Development Environments</text>
+        </navLabel>
+        <content src="index_split_005.html#p328"/>
+        <navPoint class="chapter" id="num_299" playOrder="197">
+          <navLabel>
+            <text>IDLE</text>
+          </navLabel>
+          <content src="index_split_005.html#p328"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_300" playOrder="197">
+          <navLabel>
+            <text>PyCharm</text>
+          </navLabel>
+          <content src="index_split_005.html#p328"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_301" playOrder="198">
+          <navLabel>
+            <text>IPython</text>
+          </navLabel>
+          <content src="index_split_005.html#p329"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_302" playOrder="198">
+        <navLabel>
+          <text>Name and Document</text>
+        </navLabel>
+        <content src="index_split_005.html#p329"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_303" playOrder="199">
+        <navLabel>
+          <text>Testing Your Code</text>
+        </navLabel>
+        <content src="index_split_005.html#p331"/>
+        <navPoint class="chapter" id="num_304" playOrder="199">
+          <navLabel>
+            <text>Check with pylint, pyflakes, and pep8</text>
+          </navLabel>
+          <content src="index_split_005.html#p331"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_305" playOrder="200">
+          <navLabel>
+            <text>Test with unittest</text>
+          </navLabel>
+          <content src="index_split_005.html#p333"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_306" playOrder="201">
+          <navLabel>
+            <text>Test with doctest</text>
+          </navLabel>
+          <content src="index_split_005.html#p337"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_307" playOrder="202">
+          <navLabel>
+            <text>Test with nose</text>
+          </navLabel>
+          <content src="index_split_005.html#p338"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_308" playOrder="203">
+          <navLabel>
+            <text>Other Test Frameworks</text>
+          </navLabel>
+          <content src="index_split_005.html#p339"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_309" playOrder="203">
+          <navLabel>
+            <text>Continuous Integration</text>
+          </navLabel>
+          <content src="index_split_005.html#p339"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_310" playOrder="203">
+        <navLabel>
+          <text>Debugging Python Code</text>
+        </navLabel>
+        <content src="index_split_005.html#p339"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_311" playOrder="204">
+        <navLabel>
+          <text>Debug with pdb</text>
+        </navLabel>
+        <content src="index_split_005.html#p340"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_312" playOrder="205">
+        <navLabel>
+          <text>Logging Error Messages</text>
+        </navLabel>
+        <content src="index_split_005.html#p346"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_313" playOrder="206">
+        <navLabel>
+          <text>Optimize Your Code</text>
+        </navLabel>
+        <content src="index_split_005.html#p348"/>
+        <navPoint class="chapter" id="num_314" playOrder="207">
+          <navLabel>
+            <text>Measure Timing</text>
+          </navLabel>
+          <content src="index_split_005.html#p349"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_315" playOrder="208">
+          <navLabel>
+            <text>Algorithms and Data Structures</text>
+          </navLabel>
+          <content src="index_split_005.html#p350"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_316" playOrder="209">
+          <navLabel>
+            <text>Cython, NumPy, and C Extensions</text>
+          </navLabel>
+          <content src="index_split_005.html#p351"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_317" playOrder="210">
+          <navLabel>
+            <text>PyPy</text>
+          </navLabel>
+          <content src="index_split_005.html#p352"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_318" playOrder="210">
+        <navLabel>
+          <text>Source Control</text>
+        </navLabel>
+        <content src="index_split_005.html#p352"/>
+        <navPoint class="chapter" id="num_319" playOrder="210">
+          <navLabel>
+            <text>Mercurial</text>
+          </navLabel>
+          <content src="index_split_005.html#p352"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_320" playOrder="210">
+          <navLabel>
+            <text>Git</text>
+          </navLabel>
+          <content src="index_split_005.html#p352"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_321" playOrder="211">
+        <navLabel>
+          <text>Clone This Book</text>
+        </navLabel>
+        <content src="index_split_005.html#p355"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_322" playOrder="211">
+        <navLabel>
+          <text>How You Can Learn More</text>
+        </navLabel>
+        <content src="index_split_005.html#p355"/>
+        <navPoint class="chapter" id="num_323" playOrder="212">
+          <navLabel>
+            <text>Books</text>
+          </navLabel>
+          <content src="index_split_005.html#p356"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_324" playOrder="212">
+          <navLabel>
+            <text>Websites</text>
+          </navLabel>
+          <content src="index_split_005.html#p356"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_325" playOrder="213">
+          <navLabel>
+            <text>Groups</text>
+          </navLabel>
+          <content src="index_split_005.html#p357"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_326" playOrder="213">
+          <navLabel>
+            <text>Conferences</text>
+          </navLabel>
+          <content src="index_split_005.html#p357"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_327" playOrder="213">
+        <navLabel>
+          <text>Coming Attractions</text>
+        </navLabel>
+        <content src="index_split_005.html#p357"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_328" playOrder="214">
+      <navLabel>
+        <text>Appendix A. Py Art</text>
+      </navLabel>
+      <content src="index_split_005.html#p359"/>
+      <navPoint class="chapter" id="num_329" playOrder="214">
+        <navLabel>
+          <text>2-D Graphics</text>
+        </navLabel>
+        <content src="index_split_005.html#p359"/>
+        <navPoint class="chapter" id="num_330" playOrder="214">
+          <navLabel>
+            <text>Standard Library</text>
+          </navLabel>
+          <content src="index_split_005.html#p359"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_331" playOrder="215">
+          <navLabel>
+            <text>PIL and Pillow</text>
+          </navLabel>
+          <content src="index_split_005.html#p360"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_332" playOrder="216">
+          <navLabel>
+            <text>ImageMagick</text>
+          </navLabel>
+          <content src="index_split_005.html#p363"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_333" playOrder="217">
+        <navLabel>
+          <text>Graphical User Interfaces (GUIs)</text>
+        </navLabel>
+        <content src="index_split_005.html#p364"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_334" playOrder="218">
+        <navLabel>
+          <text>3-D Graphics and Animation</text>
+        </navLabel>
+        <content src="index_split_005.html#p365"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_335" playOrder="219">
+        <navLabel>
+          <text>Plots, Graphs, and Visualization</text>
+        </navLabel>
+        <content src="index_split_005.html#p368"/>
+        <navPoint class="chapter" id="num_336" playOrder="219">
+          <navLabel>
+            <text>matplotlib</text>
+          </navLabel>
+          <content src="index_split_005.html#p368"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_337" playOrder="220">
+          <navLabel>
+            <text>bokeh</text>
+          </navLabel>
+          <content src="index_split_005.html#p369"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_338" playOrder="221">
+        <navLabel>
+          <text>Games</text>
+        </navLabel>
+        <content src="index_split_005.html#p370"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_339" playOrder="221">
+        <navLabel>
+          <text>Audio and Music</text>
+        </navLabel>
+        <content src="index_split_005.html#p370"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_340" playOrder="222">
+      <navLabel>
+        <text>Appendix B. Py at Work</text>
+      </navLabel>
+      <content src="index_split_005.html#p373"/>
+      <navPoint class="chapter" id="num_341" playOrder="223">
+        <navLabel>
+          <text>The Microsoft Office Suite</text>
+        </navLabel>
+        <content src="index_split_005.html#p374"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_342" playOrder="224">
+        <navLabel>
+          <text>Carrying Out Business Tasks</text>
+        </navLabel>
+        <content src="index_split_005.html#p375"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_343" playOrder="224">
+        <navLabel>
+          <text>Processing Business Data</text>
+        </navLabel>
+        <content src="index_split_005.html#p375"/>
+        <navPoint class="chapter" id="num_344" playOrder="225">
+          <navLabel>
+            <text>Extracting, Transforming, and Loading</text>
+          </navLabel>
+          <content src="index_split_005.html#p376"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_345" playOrder="226">
+          <navLabel>
+            <text>Additional Sources of Information</text>
+          </navLabel>
+          <content src="index_split_005.html#p379"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_346" playOrder="226">
+        <navLabel>
+          <text>Python in Finance</text>
+        </navLabel>
+        <content src="index_split_005.html#p379"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_347" playOrder="227">
+        <navLabel>
+          <text>Business Data Security</text>
+        </navLabel>
+        <content src="index_split_005.html#p380"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_348" playOrder="227">
+        <navLabel>
+          <text>Maps</text>
+        </navLabel>
+        <content src="index_split_005.html#p380"/>
+        <navPoint class="chapter" id="num_349" playOrder="227">
+          <navLabel>
+            <text>Formats</text>
+          </navLabel>
+          <content src="index_split_005.html#p380"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_350" playOrder="228">
+          <navLabel>
+            <text>Draw a Map</text>
+          </navLabel>
+          <content src="index_split_005.html#p381"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_351" playOrder="229">
+          <navLabel>
+            <text>Applications and Data</text>
+          </navLabel>
+          <content src="index_split_005.html#p385"/>
+        </navPoint>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_352" playOrder="230">
+      <navLabel>
+        <text>Appendix C. Py Sci</text>
+      </navLabel>
+      <content src="index_split_005.html#p387"/>
+      <navPoint class="chapter" id="num_353" playOrder="230">
+        <navLabel>
+          <text>Math and Statistics in the Standard Library</text>
+        </navLabel>
+        <content src="index_split_005.html#p387"/>
+        <navPoint class="chapter" id="num_354" playOrder="230">
+          <navLabel>
+            <text>Math Functions</text>
+          </navLabel>
+          <content src="index_split_005.html#p387"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_355" playOrder="231">
+          <navLabel>
+            <text>Working with Complex Numbers</text>
+          </navLabel>
+          <content src="index_split_005.html#p389"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_356" playOrder="232">
+          <navLabel>
+            <text>Calculate Accurate Floating Point with decimal</text>
+          </navLabel>
+          <content src="index_split_005.html#p390"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_357" playOrder="233">
+          <navLabel>
+            <text>Perform Rational Arithmetic with fractions</text>
+          </navLabel>
+          <content src="index_split_005.html#p391"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_358" playOrder="233">
+          <navLabel>
+            <text>Use Packed Sequences with array</text>
+          </navLabel>
+          <content src="index_split_005.html#p391"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_359" playOrder="233">
+          <navLabel>
+            <text>Handling Simple Stats by Using statistics</text>
+          </navLabel>
+          <content src="index_split_005.html#p391"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_360" playOrder="234">
+          <navLabel>
+            <text>Matrix Multiplication</text>
+          </navLabel>
+          <content src="index_split_005.html#p392"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_361" playOrder="234">
+        <navLabel>
+          <text>Scientific Python</text>
+        </navLabel>
+        <content src="index_split_005.html#p392"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_362" playOrder="234">
+        <navLabel>
+          <text>NumPy</text>
+        </navLabel>
+        <content src="index_split_005.html#p392"/>
+        <navPoint class="chapter" id="num_363" playOrder="235">
+          <navLabel>
+            <text>Make an Array with array()</text>
+          </navLabel>
+          <content src="index_split_005.html#p393"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_364" playOrder="235">
+          <navLabel>
+            <text>Make an Array with arange()</text>
+          </navLabel>
+          <content src="index_split_005.html#p393"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_365" playOrder="236">
+          <navLabel>
+            <text>Make an Array with zeros(), ones(), or random()</text>
+          </navLabel>
+          <content src="index_split_005.html#p394"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_366" playOrder="237">
+          <navLabel>
+            <text>Change an Array’s Shape with reshape()</text>
+          </navLabel>
+          <content src="index_split_005.html#p395"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_367" playOrder="238">
+          <navLabel>
+            <text>Get an Element with []</text>
+          </navLabel>
+          <content src="index_split_006.html#p396"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_368" playOrder="239">
+          <navLabel>
+            <text>Array Math</text>
+          </navLabel>
+          <content src="index_split_006.html#p397"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_369" playOrder="240">
+          <navLabel>
+            <text>Linear Algebra</text>
+          </navLabel>
+          <content src="index_split_006.html#p398"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_370" playOrder="241">
+        <navLabel>
+          <text>The SciPy Library</text>
+        </navLabel>
+        <content src="index_split_006.html#p399"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_371" playOrder="241">
+        <navLabel>
+          <text>The SciKit Library</text>
+        </navLabel>
+        <content src="index_split_006.html#p399"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_372" playOrder="241">
+        <navLabel>
+          <text>The IPython Library</text>
+        </navLabel>
+        <content src="index_split_006.html#p399"/>
+        <navPoint class="chapter" id="num_373" playOrder="242">
+          <navLabel>
+            <text>A Better Interpreter</text>
+          </navLabel>
+          <content src="index_split_006.html#p400"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_374" playOrder="243">
+          <navLabel>
+            <text>IPython Notebook</text>
+          </navLabel>
+          <content src="index_split_006.html#p401"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_375" playOrder="244">
+        <navLabel>
+          <text>Pandas</text>
+        </navLabel>
+        <content src="index_split_006.html#p405"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_376" playOrder="244">
+        <navLabel>
+          <text>Python and Scientific Areas</text>
+        </navLabel>
+        <content src="index_split_006.html#p405"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_377" playOrder="245">
+      <navLabel>
+        <text>Appendix D. Install Python 3</text>
+      </navLabel>
+      <content src="index_split_006.html#p407"/>
+      <navPoint class="chapter" id="num_378" playOrder="246">
+        <navLabel>
+          <text>Install Standard Python</text>
+        </navLabel>
+        <content src="index_split_006.html#p408"/>
+        <navPoint class="chapter" id="num_379" playOrder="247">
+          <navLabel>
+            <text>Mac OS X</text>
+          </navLabel>
+          <content src="index_split_006.html#p411"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_380" playOrder="247">
+          <navLabel>
+            <text>Windows</text>
+          </navLabel>
+          <content src="index_split_006.html#p411"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_381" playOrder="248">
+          <navLabel>
+            <text>Linux or Unix</text>
+          </navLabel>
+          <content src="index_split_006.html#p412"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_382" playOrder="248">
+        <navLabel>
+          <text>Install Anaconda</text>
+        </navLabel>
+        <content src="index_split_006.html#p412"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_383" playOrder="249">
+        <navLabel>
+          <text>Install and Use pip and virtualenv</text>
+        </navLabel>
+        <content src="index_split_006.html#p415"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_384" playOrder="250">
+        <navLabel>
+          <text>Install and Use conda</text>
+        </navLabel>
+        <content src="index_split_006.html#p416"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_385" playOrder="251">
+      <navLabel>
+        <text>Appendix E. Answers to Exercises</text>
+      </navLabel>
+      <content src="index_split_006.html#p417"/>
+      <navPoint class="chapter" id="num_386" playOrder="251">
+        <navLabel>
+          <text>Chapter 1, A Taste of Py</text>
+        </navLabel>
+        <content src="index_split_006.html#p417"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_387" playOrder="252">
+        <navLabel>
+          <text>Chapter 2, Py Ingredients: Numbers, Strings, and Variables</text>
+        </navLabel>
+        <content src="index_split_006.html#p418"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_388" playOrder="252">
+        <navLabel>
+          <text>Chapter 3, Py Filling: Lists, Tuples, Dictionaries, and Sets</text>
+        </navLabel>
+        <content src="index_split_006.html#p418"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_389" playOrder="253">
+        <navLabel>
+          <text>Chapter 4, Py Crust: Code Structures</text>
+        </navLabel>
+        <content src="index_split_006.html#p421"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_390" playOrder="254">
+        <navLabel>
+          <text>Chapter 5, Py Boxes: Modules, Packages, and Programs</text>
+        </navLabel>
+        <content src="index_split_006.html#p424"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_391" playOrder="255">
+        <navLabel>
+          <text>Chapter 6, Oh Oh: Objects and Classes</text>
+        </navLabel>
+        <content src="index_split_006.html#p425"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_392" playOrder="256">
+        <navLabel>
+          <text>Chapter 7, Mangle Data Like a Pro</text>
+        </navLabel>
+        <content src="index_split_006.html#p429"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_393" playOrder="257">
+        <navLabel>
+          <text>Chapter 8, Data Has to Go Somewhere</text>
+        </navLabel>
+        <content src="index_split_006.html#p435"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_394" playOrder="258">
+        <navLabel>
+          <text>Chapter 9, The Web, Untangled</text>
+        </navLabel>
+        <content src="index_split_006.html#p439"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_395" playOrder="259">
+        <navLabel>
+          <text>Chapter 10, Systems</text>
+        </navLabel>
+        <content src="index_split_006.html#p441"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_396" playOrder="260">
+        <navLabel>
+          <text>Chapter 11, Concurrency and Networks</text>
+        </navLabel>
+        <content src="index_split_006.html#p442"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_397" playOrder="261">
+      <navLabel>
+        <text>Appendix F. Cheat Sheets</text>
+      </navLabel>
+      <content src="index_split_006.html#p451"/>
+      <navPoint class="chapter" id="num_398" playOrder="261">
+        <navLabel>
+          <text>Operator Precedence</text>
+        </navLabel>
+        <content src="index_split_006.html#p451"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_399" playOrder="262">
+        <navLabel>
+          <text>String Methods</text>
+        </navLabel>
+        <content src="index_split_006.html#p452"/>
+        <navPoint class="chapter" id="num_400" playOrder="262">
+          <navLabel>
+            <text>Change Case</text>
+          </navLabel>
+          <content src="index_split_006.html#p452"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_401" playOrder="262">
+          <navLabel>
+            <text>Search</text>
+          </navLabel>
+          <content src="index_split_006.html#p452"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_402" playOrder="262">
+          <navLabel>
+            <text>Modify</text>
+          </navLabel>
+          <content src="index_split_006.html#p452"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_403" playOrder="263">
+          <navLabel>
+            <text>Format</text>
+          </navLabel>
+          <content src="index_split_006.html#p453"/>
+        </navPoint>
+        <navPoint class="chapter" id="num_404" playOrder="263">
+          <navLabel>
+            <text>String Type</text>
+          </navLabel>
+          <content src="index_split_006.html#p453"/>
+        </navPoint>
+      </navPoint>
+      <navPoint class="chapter" id="num_405" playOrder="263">
+        <navLabel>
+          <text>String Module Attributes</text>
+        </navLabel>
+        <content src="index_split_006.html#p453"/>
+      </navPoint>
+      <navPoint class="chapter" id="num_406" playOrder="264">
+        <navLabel>
+          <text>Fin</text>
+        </navLabel>
+        <content src="index_split_006.html#p454"/>
+      </navPoint>
+    </navPoint>
+    <navPoint class="chapter" id="num_407" playOrder="265">
+      <navLabel>
+        <text>Index</text>
+      </navLabel>
+      <content src="index_split_006.html#p455"/>
+    </navPoint>
+    <navPoint class="chapter" id="num_408" playOrder="266">
+      <navLabel>
+        <text>About the Author</text>
+      </navLabel>
+      <content src="index_split_007.html#p475"/>
+    </navPoint>
+  </navMap>
+</ncx>

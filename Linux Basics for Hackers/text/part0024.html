@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis" xml:lang="en-us" lang="en-us">
+  <head>
+    <title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<h2 class="h2b" id="ch16"><span epub:type="pagebreak" id="page_173" class="calibre1"></span><strong class="calibre2"><span class="big">16</span><br class="calibre9"/>AUTOMATING TASKS WITH JOB SCHEDULING</strong></h2>
+<div class="image"><img src="../images/00015.jpeg" alt="image" class="calibre3"/></div>
+<p class="noindent">Like anyone using Linux, the hacker often has <em class="calibre7">jobs</em>, scripts or other tasks, that they want to run periodically. You might, for example, want to schedule automatic regular file backups of your system, or maybe you want to rotate log files as we did in <a href="part0019.html#ch11" class="calibre6">Chapter 11</a>. The hacker, on the other hand, may also want to have their system run the <em class="calibre7">MySQLscanner.sh</em> script from <a href="part0016.html#ch08" class="calibre6">Chapter 8</a> every night or while they’re at work or school. These are all examples of scheduling automatic jobs. Scheduling jobs allows you to run tasks without having to think about it, and you can schedule jobs to run when you’re otherwise not using your system so you have plenty of free resources.</p>
+<p class="indent">The Linux admin—or the hacker for that matter—may also want to set certain scripts or services to start automatically when their system boots up. In <a href="part0020.html#ch12" class="calibre6">Chapter 12</a>, we looked at using the PostgreSQL database in association with the hacker/pentest framework Metasploit. Rather than manually <span epub:type="pagebreak" id="page_174"></span>starting the PostgreSQL database every time before starting Metasploit, you can have PostgreSQL—or any service or script—start automatically when the system boots up.</p>
+<p class="indent">In this chapter, you’ll learn more about how to use the <span class="literal">cron</span> daemon and <span class="literal">crontab</span> to set up scripts to run automatically, even while the system is unattended. You’ll also learn how to set up startup scripts that automatically run whenever the system is booted, which will provide you with the necessary services that you’ll need to run during your busy day of hacking.</p>
+<h3 class="h1" id="lev213"><strong class="calibre2">Scheduling an Event or Job to Run on an Automatic Basis</strong></h3>
+<p class="noindent">The <span class="literal">cron</span> daemon and the <span class="literal">cron</span> table (<span class="literal">crontab</span>) are the most useful tools for scheduling regular tasks. The first, <span class="literal">crond</span>, is a daemon that runs in the background. The <span class="literal">cron</span> daemon checks the <span class="literal">cron</span> table for which commands to run at specified times. We can alter the <span class="literal">cron</span> table to schedule a task or job to execute regularly on a particular day or date, at a particular time daily, or every so many weeks or months.</p>
+<p class="indent">To schedule these tasks or jobs, enter them into the <span class="literal">cron</span> table file, located at <em class="calibre7">/etc/crontab</em>. The <span class="literal">cron</span> table has seven fields: the first five are used to schedule the time to run the task, the sixth field specifies the user, and the seventh field is used for the absolute path to the command you want to execute. If we were using the <span class="literal">cron</span> table to schedule a script, we could simply put the absolute path to the script in the seventh field.</p>
+<p class="indent">Each of the five time fields represents a different element of time: the minute, hour, day of the month, month, and day of the week, in that order. Every element of time must be represented numerically, so March is represented as 3 (you cannot simply input “March”). Days of the week begin at 0, which is Sunday, and end at 7, which is also Sunday. <a href="part0024.html#ch16tab1" class="calibre6">Table 16-1</a> summarizes this.</p>
+<p class="tabcap" id="ch16tab1"><strong class="calibre4">Table 16-1:</strong> Time Representations for Use in the <span class="literal1">crontab</span></p>
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Field</strong></p></td>
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Time unit</strong></p></td>
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Representation</strong></p></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-b"><p class="taba">1</p></td>
+<td class="table-b"><p class="taba">Minute</p></td>
+<td class="table-b"><p class="taba">0–59</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">2</p></td>
+<td class="table-b"><p class="taba">Hour</p></td>
+<td class="table-b"><p class="taba">0–23</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">3</p></td>
+<td class="table-b"><p class="taba">Day of the month</p></td>
+<td class="table-b"><p class="taba">1–31</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">4</p></td>
+<td class="table-b"><p class="taba">Month</p></td>
+<td class="table-b"><p class="taba">1–12</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ba"><p class="taba">5</p></td>
+<td class="table-ba"><p class="taba">Day of the week</p></td>
+<td class="table-ba"><p class="taba">0–7</p></td>
+</tr>
+</tbody>
+</table>
+<p class="indent">So, if we had written a script to scan the globe for vulnerable open ports and wanted it to run every night at 2:30 <small class="calibre10">AM</small>, Monday through Friday, we could schedule it in the <em class="calibre7">crontab</em> file. We will walk through the process of how to get this information into the <em class="calibre7">crontab</em> shortly, but first let’s discuss the format we need to follow, shown in <a href="part0024.html#ch16list1" class="calibre6">Listing 16-1</a>.</p>
+<p class="programs"><span epub:type="pagebreak" id="page_175"></span>M  H  DOM  MON  DOW  USER  COMMAND<br class="calibre5"/>30 2  *    *    1-5  root  /root/myscanningscript</p>
+<p class="listing" id="ch16list1"><em class="calibre7">Listing 16-1: The format for scheduling commands</em></p>
+<p class="indent">The <em class="calibre7">crontab</em> file helpfully labels the columns for you. Note that the first field provides the minute (<span class="literal">30</span>), the second field provides the hour (<span class="literal">2</span>), the fifth field provides the days (<span class="literal">1-5</span>, or Monday through Friday), the sixth field defines the user (<span class="literal">root</span>), and the seventh field is the path to the script. The third and fourth fields contain asterisks (<span class="literal">*</span>) because we want this script to run every day Monday through Friday regardless of the day of the month or the month.</p>
+<p class="indent">In <a href="part0024.html#ch16list1" class="calibre6">Listing 16-1</a>, the fifth field defines a range for the day of the week by using a dash (<span class="literal">-</span>) between the numbers. If you want to execute a script on multiple noncontiguous days of the week, you can separate those days with commas (<span class="literal">,</span>). Thus, Tuesday and Thursday would be <span class="literal">2,4</span>.</p>
+<p class="indent">To edit <em class="calibre7">crontab</em>, you can run the <span class="literal">crontab</span> command followed by the <span class="literal">-e</span> (edit) option:</p>
+<p class="programs">kali &gt;<span class="codestrong">crontab -e</span><br class="calibre5"/>Select an editor. To change later, run 'select-editor'.<br class="calibre5"/>1. /bin/nano   &lt;----easiest<br class="calibre5"/>2. /usr/bin/mcedit<br class="calibre5"/>3. /usr/bin/vim.basic<br class="calibre5"/>4. /usr/bin/vim.gtk<br class="calibre5"/>5. /usr/bin/vim.tiny<br class="calibre5"/>Choose 1-5 [1]:</p>
+<p class="indent">The first time you run this command, it will ask which editor you would like to use. The default is <em class="calibre7">/bin/nano</em>, the 1 option. If you choose this option, it will open directly to <em class="calibre7">crontab</em>.</p>
+<p class="indent">Another option, and often a better one for the newcomer to Linux, is to open <em class="calibre7">crontab</em> directly in your favorite text editor, which you can do like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">leafpad /etc/crontab</span></p>
+<p class="indent">I’ve used this command to open <em class="calibre7">crontab</em> in Leafpad. You can see a snippet of the file in <a href="part0024.html#ch16list2" class="calibre6">Listing 16-2</a>.</p>
+<p class="programs"># /etc/crontab: system-wide crontab<br class="calibre5"/># Unlike any other crontab, you don't have to run the 'crontab'<br class="calibre5"/># command to install the new version when you edit this file<br class="calibre5"/># and files in /etc/cron.d. These files also have username fields,<br class="calibre5"/># which no other crontabs do.<br class="calibre5"/><br class="calibre5"/>SHELL=/bin/sh<br class="calibre5"/>PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin<br class="calibre5"/><br class="calibre5"/><span epub:type="pagebreak" id="page_176"></span># m h dom mon dow user command<br class="calibre5"/>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly<br class="calibre5"/>25 6 * * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>47 6 * * 7 root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>52 6 1 * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>#</p>
+<p class="listing" id="ch16list2"><em class="calibre7">Listing 16-2: The</em> crontab <em class="calibre7">file in use in a text editor</em></p>
+<p class="indent">Now, to set a new regularly scheduled task, you simply need to enter a new line and save the file.</p>
+<h4 class="h2" id="lev214"><strong class="calibre2"><em class="calibre8">Scheduling a Backup Task</em></strong></h4>
+<p class="noindent">Let’s view this utility first from the system administrator’s perspective. As a system administrator, you’d often want to run backups of all your files after hours, while the system is not being used and resources are readily available. (System backups tend to require system resources that are in short demand during business hours.) The ideal time might be in the middle of the night on the weekend. Rather than having to log in at 2 <small class="calibre10">AM</small> on Saturday night/Sunday morning (I’m sure you have other priorities at that time), you could schedule the backup to start automatically at that time, even though you’re not at your computer.</p>
+<p class="indent">Note that the hour field uses a 24-hour clock rather than using <small class="calibre10">AM</small> and <small class="calibre10">PM</small>, so 1 <small class="calibre10">PM</small> is, for example, 13:00. Also, note that the days of the week (DOW) start with Sunday (0) and end with Saturday (6).</p>
+<p class="indent">To create a job, you simply need to edit the <em class="calibre7">crontab</em> file by adding a line in the prescribed format. So, say you wanted to create a regular backup job using a user account named “backup.” You would write a script for backing up the system and save it as <em class="calibre7">systembackup.sh</em> in the <em class="calibre7">/bin</em> directory, then schedule this backup to run every Saturday night/Sunday morning at 2 <small class="calibre10">AM</small> by adding the following line to <em class="calibre7">crontab</em>:</p>
+<p class="programs">00 2 * * 0 backup /bin/systembackup.sh</p>
+<p class="indent">Note that the <span class="literal">*</span> wildcard is used to indicate “any,” and using it in place of a digit for the day of the month, month, or day of the week is read as “all” days or months. If you read across this line, it says</p>
+<ol class="calibre13">
+<li class="noindent1" value="1">At the top of the hour (<span class="literal">00</span>),</li>
+<li class="noindent1" value="2">Of the second hour (<span class="literal">2</span>),</li>
+<li class="noindent1" value="3">Of any day of the month (<span class="literal">*</span>),</li>
+<li class="noindent1" value="4">Of any month (<span class="literal">*</span>),</li>
+<li class="noindent1" value="5">On Sunday (<span class="literal">0</span>),</li>
+<li class="noindent1" value="6">As the backup user,</li>
+<li class="noindent1" value="7">Execute the script at <em class="calibre7">/bin/systembackup.sh</em>.</li>
+</ol>
+<p class="indent">The <span class="literal">cron</span> daemon will then execute that script every Sunday morning at 2 <small class="calibre10">AM</small>, every month.</p>
+<p class="indent"><span epub:type="pagebreak" id="page_177"></span>If you only wanted the backup to run on the 15th and 30th of every month, regardless of what days of the week those dates fell on, you could revise the entry in <em class="calibre7">crontab</em> to appear as follows:</p>
+<p class="programs">00 2 15,30 * * backup /root/systembackup.sh</p>
+<p class="indent">Note that the day of the month (DOM) field now has <span class="literal">15,30</span>. This tells the system to run the script <em class="calibre7">only</em> on the 15th and 30th of every month, so around every two weeks. When you want to specify multiple days, hours, or months, you need to list them separated by a comma, as we did here.</p>
+<p class="indent">Next, let’s assume the company requires you to be especially vigilant with its backups. It can’t afford to lose even a day of data in the event of power outage or system crash. You would then need to back up the data every weeknight by adding the following line:</p>
+<p class="programs">00 23 * * 1-5 backup /root/systembackup.sh</p>
+<p class="indent">This job would run at 11 <small class="calibre10">PM</small> (hour 23), every day of the month, every month, but only on Monday through Friday (days 1–5). Especially note that we designated the days Monday through Friday by providing an interval of days (<span class="literal">1-5</span>) separated by a dash (<span class="literal">-</span>). This could have also been designated as <span class="literal">1,2,3,4,5</span>; either way works perfectly fine.</p>
+<h4 class="h2" id="lev215"><strong class="calibre2"><em class="calibre8">Using crontab to Schedule Your MySQLscanner</em></strong></h4>
+<p class="noindent">Now that you understand the basics of scheduling a job with the <span class="literal">crontab</span> command, let’s schedule the <em class="calibre7">MySQLscanner.sh</em> script, which seeks out open MySQL ports, that you built in <a href="part0016.html#ch08" class="calibre6">Chapter 8</a>. This scanner searches for systems running MySQL by looking for open port 3306.</p>
+<p class="indent">To enter your <em class="calibre7">MySQLscanner.sh</em> to the <em class="calibre7">crontab</em> file, edit the file to provide the particulars of this job, just as we did with the system backups. We’ll schedule it to run during the day while you’re at work so it doesn’t take up resources when you’re using your home system. To do this, enter the following line in your <em class="calibre7">crontab</em>:</p>
+<p class="programs">00 9 * * * user /usr/share/MySQLsscanner.sh</p>
+<p class="indent">We’ve set up the job to run at 00 minutes, at the ninth hour, every day of the month (<span class="literal">*</span>), every month (<span class="literal">*</span>), every day of the week (<span class="literal">*</span>), and to run it as a regular user. We simply need to save this <em class="calibre7">crontab</em> file to schedule the job.</p>
+<p class="indent">Now, let’s say you wanted to be particularly careful and only run this scanner on weekends and at 2 <small class="calibre10">AM</small> when it’s less likely that anyone is watching the network traffic. You also only want it to run in the summer, June through August. Your job would now look like this:</p>
+<p class="programs">00 2 * 6-8 0,6 user /usr/share/MySQLsscanner.sh</p>
+<p class="indent"><span epub:type="pagebreak" id="page_178"></span>You would add this to your <em class="calibre7">crontab</em> like so:</p>
+<p class="programs"># /etc/crontab: system-wide crontab<br class="calibre5"/># Unlike any other crontab, you don't have to run the 'crontab'<br class="calibre5"/># command to install the new version when you edit this file<br class="calibre5"/># and files in /etc/cron.d. These files also have username fields,<br class="calibre5"/># which none of the other crontabs do.<br class="calibre5"/><br class="calibre5"/>SHELL=/bin/sh<br class="calibre5"/>PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin<br class="calibre5"/><br class="calibre5"/># m h dom mon dow user command<br class="calibre5"/>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly<br class="calibre5"/>25 6 * * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.daily )<br class="calibre5"/>47 6 * * 7 root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.weekly )<br class="calibre5"/>52 6 1 * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.monthly )<br class="calibre5"/><span class="codestrong">00 2 * 6-8 0,6 user /usr/share/MySQLsscanner.sh</span></p>
+<p class="indent">Now, your <em class="calibre7">MySQLscanner.sh</em> will only run on weekends in June, July, and August at 2 <small class="calibre10">AM</small>.</p>
+<h4 class="h2" id="lev216"><strong class="calibre2"><em class="calibre8">crontab Shortcuts</em></strong></h4>
+<p class="noindent">The <em class="calibre7">crontab</em> file has some built-in shortcuts you can use instead of a specifying the time, day, and month every time. These include the following:</p>
+<ul class="calibre11">
+<li class="noindent1"><span class="literal">@yearly</span></li>
+<li class="noindent1"><span class="literal">@annually</span></li>
+<li class="noindent1"><span class="literal">@monthly</span></li>
+<li class="noindent1"><span class="literal">@weekly</span></li>
+<li class="noindent1"><span class="literal">@daily</span></li>
+<li class="noindent1"><span class="literal">@midnight</span></li>
+<li class="noindent1"><span class="literal">@noon</span></li>
+<li class="noindent1"><span class="literal">@reboot</span></li>
+</ul>
+<p class="indent">So, if you wanted the MySQL scanner to run every night at midnight, you could add the following line to the <em class="calibre7">crontab</em> file:</p>
+<p class="programs">@midnight     user   /usr/share/MySQLsscanner.sh</p>
+<h3 class="h1" id="lev217"><strong class="calibre2">Using rc Scripts to Run Jobs at Startup</strong></h3>
+<p class="noindent">Whenever you start your Linux system, a number of scripts are run to set up the environment for you. These are known as the <em class="calibre7">rc</em> scripts. After the kernel has initialized and loaded all its modules, the kernel starts a daemon known <span epub:type="pagebreak" id="page_179"></span>as <span class="literal">init</span> or <span class="literal">init.d</span>. This daemon then begins to run a number of scripts found in <em class="calibre7">/etc/init.d/rc</em>. These scripts include commands for starting many of the services necessary to run your Linux system as you expect.</p>
+<h4 class="h2" id="lev218"><strong class="calibre2"><em class="calibre8">Linux Runlevels</em></strong></h4>
+<p class="noindent">Linux has multiple runlevels that indicate what services should be started at bootup. For instance, runlevel 1 is single-user mode, and services such as networking are not started in runlevel 1. The <em class="calibre7">rc</em> scripts are set to run depending on what runlevel is selected:</p>
+<p class="hang"><strong class="calibre4">0</strong> Halt the system</p>
+<p class="hang"><strong class="calibre4">1</strong> Single-user/minimal mode</p>
+<p class="hang"><strong class="calibre4">2–5</strong> Multiuser modes</p>
+<p class="hang"><strong class="calibre4">6</strong> Reboot the system</p>
+<h4 class="h2" id="lev219"><strong class="calibre2"><em class="calibre8">Adding Services to rc.d</em></strong></h4>
+<p class="noindent">You can add services for the <em class="calibre7">rc.d</em> script to run at startup using the <span class="literal">update-rc.d</span> command. This command enables you to add or remove services from the <em class="calibre7">rc.d</em> script. The syntax for <span class="literal">update-rc.d</span> is straightforward; you simply list the command followed by the name of the script and then the action to perform, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">update-rc.d &lt;</span><span class="codestrongitalic">name of the script or service</span><span class="codestrong">&gt;</span> <span class="codestrong">&lt;</span><span class="codestrongitalic">remove</span><span class="codestrong">|</span><span class="codestrongitalic">defaults</span><span class="codestrong">|</span><span class="codestrongitalic">disable</span><span class="codestrong">|</span><span class="codestrongitalic">enable</span><span class="codestrong">&gt;</span></p>
+<p class="indent">As an example of how you can use <span class="literal">update-rc.d</span>, let’s assume you always want the PostgreSQL database to start upon system boot so that your Metasploit framework can use it to store pentesting and hacking results. You would use <span class="literal">update-rc.d</span> to add a line to your <em class="calibre7">rc.d</em> script to have it up and running every time you boot your system.</p>
+<p class="indent">Before you do that, let’s check whether PostgreSQL is running on your system already. You can do so using the <span class="literal">ps</span> command and piping it to a filter looking for PostgreSQL using <span class="literal">grep</span>, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">ps aux | grep postgresql</span><br class="calibre5"/>root   3876    0.0     0.0  12720    964pts/1    S+   14.24  0.00 grep postgresql</p>
+<p class="indent">This output tells us that the only process <span class="literal">ps</span> found running for PostgreSQL was the very command we ran looking for it, so there is no PostgreSQL database running on this system presently.</p>
+<p class="indent">Now, let’s update our <em class="calibre7">rc.d</em> to have PostgreSQL run automatically at bootup:</p>
+<p class="programs">kali &gt;<span class="codestrong">update-rc.d postgresql defaults</span></p>
+<p class="indent"><span epub:type="pagebreak" id="page_180"></span>This adds the line to the <em class="calibre7">rc.d</em> file. You need to reboot the system for the change to take place. Once you’ve done that, let’s again use the <span class="literal">ps</span> command with <span class="literal">grep</span> to look for a PostgreSQL process:</p>
+<p class="programs">kali &gt;<span class="codestrong">ps aux | grep postgresql</span><br class="calibre5"/>postgresql  757  0.0  0.1 287636  25180 ?    S  March 14   <br class="calibre5"/>0.00 /usr/lib/postgresql/9.6/bin/postgresql -D  <br class="calibre5"/>/var/lib/postgresql/9.6/main  <br class="calibre5"/>-c config_file=/etc/postgresql/9.6/main/postgresql.conf<br class="calibre5"/>root   3876    0.0     0.0  12720    964pts/1    S+   14.24  0.00 grep postgresql</p>
+<p class="indent">As you can see, PostgreSQL is running without you ever entering any commands manually. It automatically starts when your system boots up, ready and waiting to be used with your Metasploit!</p>
+<h3 class="h1" id="lev220"><strong class="calibre2">Adding Services to Your Bootup via a GUI</strong></h3>
+<p class="noindent">If you’re more comfortable working from a GUI to add services at startup, you can download the rudimentary GUI-based tool rcconf from the Kali repository, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">apt-get install rcconf</span></p>
+<p class="indent">Once it has completed its installation, you can start rcconf by entering the following:</p>
+<p class="programs">kali &gt;<span class="codestrong">rcconf</span></p>
+<p class="indent">This will open a simple GUI like the one in <a href="part0024.html#ch16fig1" class="calibre6">Figure 16-1</a>. You can then scroll through the available services, select the ones you want to start upon bootup, and click OK.</p>
+<div class="image1"><a id="ch16fig1" class="calibre6"></a><img src="../images/00059.jpeg" alt="image" class="calibre3"/></div>
+<p class="figcap"><em class="calibre7">Figure 16-1: The rcconf GUI for adding services to startup</em></p>
+<p class="indent"><span epub:type="pagebreak" id="page_181"></span>In this figure, you can see the PostgreSQL service listed second from last. Press the spacebar to select this service, press <small class="calibre10">TAB</small> to highlight <span class="literal">&lt;Ok&gt;</span>, and then press <small class="calibre10">ENTER</small>. The next time you boot Kali, PostgreSQL will start automatically.</p>
+<h3 class="h1" id="lev221"><strong class="calibre2">Summary</strong></h3>
+<p class="noindent">Both system administrators and hackers often need to schedule services, scripts, and utilities to run at regular intervals. Linux enables you to schedule nearly any script or utility to run on a regular basis using the <span class="literal">cron</span> daemon, which runs these jobs from the <span class="literal">cron</span> table. In addition, you can have services start automatically at bootup by using the command <span class="literal">update-rc.d</span> or the GUI-based tool rcconf to update the <em class="calibre7">rc.d</em> scripts.</p>
+<div class="sidebar">
+<p class="sidebart" id="lev221a"><strong class="calibre4">EXERCISES</strong></p>
+<p class="spara">Before you move on to <a href="part0025.html#ch17" class="calibre12">Chapter 17</a>, try out the skills you learned from this chapter by completing the following exercises:</p>
+<ol class="calibre13">
+<li class="spara1" value="1">Schedule your <em class="calibre7">MySQLscanner.sh</em> script to run every Wednesday at 3 <small class="calibre17">PM</small>.</li>
+<li class="spara1" value="2">Schedule your <em class="calibre7">MySQLscanner.sh</em> script to run every 10th day of the month in April, June, and August.</li>
+<li class="spara1" value="3">Schedule your <em class="calibre7">MySQLscanner.sh</em> script to run every Tuesday through Thursday at 10 <small class="calibre17">AM</small>.</li>
+<li class="spara1" value="4">Schedule your <em class="calibre7">MySQLscanner.sh</em> script to run daily at noon using the shortcuts.</li>
+<li class="spara1" value="5">Update your <em class="calibre7">rc.d</em> script to run PostgreSQL every time your system boots.</li>
+<li class="spara1" value="6">Download and install rcconf and add the PostgreSQL and MySQL databases to start at bootup.<span epub:type="pagebreak" id="page_182"></span></li>
+</ol>
+</div>
+</body></html>

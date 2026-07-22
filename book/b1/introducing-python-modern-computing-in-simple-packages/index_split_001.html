@@ -1,0 +1,1834 @@
+<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+  <head>
+    <title>Introducing Python</title>
+    <meta name="generator" content="pdftohtml 0.36"/>
+    <meta name="date" content="2015-02-20T19:42:15+00:00"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <link href="stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+  <body class="calibre">
+<p class="calibre1">[4.0, 3, 2, 1]</p>
+<p class="calibre1"><b class="calibre3">Get Length by Using len()</b></p>
+<p class="calibre1">len() returns the number of items in a list:</p>
+<p class="calibre1">&gt;&gt;&gt; marxes = ['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">&gt;&gt;&gt; len(marxes)</p>
+<p class="calibre1">3</p>
+<p class="calibre1"><b class="calibre3">Assign with =, Copy with copy()</b></p>
+<p class="calibre1">When you assign one list to more than one variable, changing the list in one place also changes it in the other, as illustrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; a = [1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">[1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; b = a</p>
+<p class="calibre1"><b class="calibre3">50  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p73"></a>&gt;&gt;&gt; b</p>
+<p class="calibre1">[1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; a[0] = 'surprise' </p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">['surprise', 2, 3]</p>
+<p class="calibre1">So what’s in b now? Is it still [1, 2, 3], or ['surprise', 2, 3]? Let’s see:</p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">['surprise', 2, 3]</p>
+<p class="calibre1">Remember the sticky note analogy in <a href="index_split_000.html#p37">Chapter 2? </a>b just refers to the same list object as a; therefore, whether we change the list contents by using the name a or b, it’s reflected in both:</p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">['surprise', 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; b[0] = 'I hate surprises' </p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">['I hate surprises', 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">['I hate surprises', 2, 3]</p>
+<p class="calibre1">You can  <i class="calibre4">copy</i> the values of a list to an independent, fresh list by using any of these methods:</p>
+<p class="calibre1">• The list copy() function</p>
+<p class="calibre1">• The list() conversion function</p>
+<p class="calibre1">• The list slice [:]</p>
+<p class="calibre1">Our original list will be a again. We’ll make b with the list copy() function, c with the list() conversion function, and d with a list slice:</p>
+<p class="calibre1">&gt;&gt;&gt; a = [1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; b = a.copy()</p>
+<p class="calibre1">&gt;&gt;&gt; c = list(a)</p>
+<p class="calibre1">&gt;&gt;&gt; d = a[:]</p>
+<p class="calibre1">Again, b, c, and d are  <i class="calibre4">copies</i> of a: they are new objects with their own values and no connection to the original list object [1, 2, 3] to which a refers. Changing a does  <i class="calibre4">not</i> affect the copies b, c, and d:</p>
+<p class="calibre1">&gt;&gt;&gt; a[0] = 'integer lists are boring' </p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">['integer lists are boring', 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">[1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; c</p>
+<p class="calibre1">[1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; d</p>
+<p class="calibre1">[1, 2, 3]</p>
+<p class="calibre1"><b class="calibre3">Lists  |  51</b></p>
+<p class="calibre1"><a id="p74"></a><b class="calibre3">Tuples</b></p>
+<p class="calibre1">Similar to lists, tuples are sequences of arbitrary items. Unlike lists, tuples are  <i class="calibre4">immutable</i>, meaning you can’t add, delete, or change items after the tuple is defined. So, a tuple is similar to a constant list. </p>
+<p class="calibre1"><b class="calibre3">Create a Tuple by Using ()</b></p>
+<p class="calibre1">The syntax to make tuples is a little inconsistent, as we’ll demonstrate in the examples that follow. </p>
+<p class="calibre1">Let’s begin by making an empty tuple using ():</p>
+<p class="calibre1">&gt;&gt;&gt; empty_tuple = ()</p>
+<p class="calibre1">&gt;&gt;&gt; empty_tuple</p>
+<p class="calibre1">()</p>
+<p class="calibre1">To make a tuple with one or more elements, follow each element with a comma. This works for one-element tuples:</p>
+<p class="calibre1">&gt;&gt;&gt; one_marx = 'Groucho', </p>
+<p class="calibre1">&gt;&gt;&gt; one_marx</p>
+<p class="calibre1">('Groucho',)</p>
+<p class="calibre1">If you have more than one element, follow all but the last one with a comma:</p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple = 'Groucho', 'Chico', 'Harpo' </p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple</p>
+<p class="calibre1">('Groucho', 'Chico', 'Harpo')</p>
+<p class="calibre1">Python includes parentheses when echoing a tuple. You don’t need them—it’s the trailing commas that really define a tuple—but using parentheses doesn’t hurt. You can use them to enclose the values, which helps to make the tuple more visible:</p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple = ('Groucho', 'Chico', 'Harpo')</p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple</p>
+<p class="calibre1">('Groucho', 'Chico', 'Harpo')</p>
+<p class="calibre1">Tuples let you assign multiple variables at once:</p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple = ('Groucho', 'Chico', 'Harpo')</p>
+<p class="calibre1">&gt;&gt;&gt; a, b, c = marx_tuple</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">'Groucho' </p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">'Chico' </p>
+<p class="calibre1">&gt;&gt;&gt; c</p>
+<p class="calibre1">'Harpo' </p>
+<p class="calibre1">This is sometimes called  <i class="calibre4">tuple unpacking</i>. </p>
+<p class="calibre1">You can use tuples to exchange values in one statement without using a temporary variable:</p>
+<p class="calibre1"><b class="calibre3">52  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p75"></a><img src="index-75_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; password = 'swordfish' </p>
+<p class="calibre1">&gt;&gt;&gt; icecream = 'tuttifrutti' </p>
+<p class="calibre1">&gt;&gt;&gt; password, icecream = icecream, password</p>
+<p class="calibre1">&gt;&gt;&gt; password</p>
+<p class="calibre1">'tuttifrutti' </p>
+<p class="calibre1">&gt;&gt;&gt; icecream</p>
+<p class="calibre1">'swordfish' </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">The tuple() conversion function makes tuples from other things:</p>
+<p class="calibre1">&gt;&gt;&gt; marx_list = ['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">&gt;&gt;&gt; tuple(marx_list)</p>
+<p class="calibre1">('Groucho', 'Chico', 'Harpo')</p>
+<p class="calibre1"><b class="calibre3">Tuples versus Lists</b></p>
+<p class="calibre1">You can often use tuples in place of lists, but they have many fewer functions—there is no append(), insert(), and so on—because they can’t be modified after creation. Why not just use lists instead of tuples everywhere? </p>
+<p class="calibre1">• Tuples use less space. </p>
+<p class="calibre1">• You can’t clobber tuple items by mistake. </p>
+<p class="calibre1">• You can use tuples as dictionary keys (see the next section). </p>
+<p class="calibre1">•  <i class="calibre4">Named tuples</i><a href="index_split_002.html#p163"> (see “Named Tuples” on page 141) can be a sim</a>ple alternative to objects. </p>
+<p class="calibre1">• Function arguments are passed as tuples (see <a href="#p107">“Functions” on page 85</a>). </p>
+<p class="calibre1">I won’t go into much more detail about tuples here. In everyday programming, you’ll use lists and dictionaries more. Which is a perfect segue to…</p>
+<p class="calibre1"><b class="calibre3">Dictionaries</b></p>
+<p class="calibre1">A  <i class="calibre4">dictionary</i> is similar to a list, but the order of items doesn’t matter, and they aren’t selected by an offset such as 0 or 1. Instead, you specify a unique  <i class="calibre4">key</i> to associate with each value. This key is often a string, but it can actually be any of Python’s immutable types: boolean, integer, float, tuple, string, and others that you’ll see in later chapters. </p>
+<p class="calibre1">Dictionaries are mutable, so you can add, delete, and change their key-value elements. </p>
+<p class="calibre1">If you’ve worked with languages that support only arrays or lists, you’ll love dictionaries. </p>
+<p class="calibre1">In other languages, dictionaries might be called  <i class="calibre4">associative arrays</i>, </p>
+<p class="calibre1"> <i class="calibre4">hashes</i>, or  <i class="calibre4">hashmaps</i>. In Python, a dictionary is also called a  <i class="calibre4">dict</i> to save syllables. </p>
+<p class="calibre1"><b class="calibre3">Dictionaries  |  53</b></p>
+<p class="calibre1"><a id="p76"></a><img src="index-76_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-76_2.png" class="calibre2"/></p>
+<p class="calibre1"><b class="calibre3">Create with {}</b></p>
+<p class="calibre1">To create a dictionary, you place curly brackets ({}) around comma-separated  <i class="calibre4">key</i> : <i class="calibre4">value</i> pairs. The simplest dictionary is an empty one, containing no keys or values at all:</p>
+<p class="calibre1">&gt;&gt;&gt; empty_dict = {}</p>
+<p class="calibre1">&gt;&gt;&gt; empty_dict</p>
+<p class="calibre1">{}</p>
+<p class="calibre1">Let’s make a small dictionary with quotes from Ambrose Bierce’s  <i class="calibre4">The Devil’s Dictionary</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; bierce = {</p>
+<p class="calibre1">...     "day": "A period of twenty-four hours, mostly misspent", </p>
+<p class="calibre1">...     "positive": "Mistaken at the top of one's voice", </p>
+<p class="calibre1">...     "misfortune": "The kind of fortune that never misses", </p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Typing the dictionary’s name in the interactive interpreter will print its keys and values:</p>
+<p class="calibre1">&gt;&gt;&gt; bierce</p>
+<p class="calibre1">{'misfortune': 'The kind of fortune that never misses', </p>
+<p class="calibre1">'positive': "Mistaken at the top of one's voice", </p>
+<p class="calibre1">'day': 'A period of twenty-four hours, mostly misspent'}</p>
+<p class="calibre1">In Python, it’s okay to leave a comma after the last item of a list, tuple, </p>
+<p class="calibre1">or dictionary. Also, you don’t need to indent, as I did in the preced‐</p>
+<p class="calibre1">ing example, when you’re typing keys and values within the curly</p>
+<p class="calibre1">braces. It just helps readability. </p>
+<p class="calibre1"><b class="calibre3">Convert by Using dict()</b></p>
+<p class="calibre1">You can use the dict() function to convert two-value sequences into a dictionary. (You might run into such key-value sequences at times, such as “Strontium, 90, Carbon, 14”, or “Vikings, 20, Packers, 7”.) The first item in each sequence is used as the key and the second as the value. </p>
+<p class="calibre1">First, here’s a small example using lol (a list of two-item lists):</p>
+<p class="calibre1">&gt;&gt;&gt; lol = [ ['a', 'b'], ['c', 'd'], ['e', 'f'] ]</p>
+<p class="calibre1">&gt;&gt;&gt; dict(lol)</p>
+<p class="calibre1">{'c': 'd', 'a': 'b', 'e': 'f'}</p>
+<p class="calibre1">Remember that the order of keys in a dictionary is arbitrary, and</p>
+<p class="calibre1">might differ depending on how you add items. </p>
+<p class="calibre1"><b class="calibre3">54  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p77"></a>We could have used any sequence containing two-item sequences. Here are other examples. </p>
+<p class="calibre1">A list of two-item tuples:</p>
+<p class="calibre1">&gt;&gt;&gt; lot = [ ('a', 'b'), ('c', 'd'), ('e', 'f') ]</p>
+<p class="calibre1">&gt;&gt;&gt; dict(lot)</p>
+<p class="calibre1">{'c': 'd', 'a': 'b', 'e': 'f'}</p>
+<p class="calibre1">A tuple of two-item lists:</p>
+<p class="calibre1">&gt;&gt;&gt; tol = ( ['a', 'b'], ['c', 'd'], ['e', 'f'] )</p>
+<p class="calibre1">&gt;&gt;&gt; dict(tol)</p>
+<p class="calibre1">{'c': 'd', 'a': 'b', 'e': 'f'}</p>
+<p class="calibre1">A list of two-character strings:</p>
+<p class="calibre1">&gt;&gt;&gt; los = [ 'ab', 'cd', 'ef' ]</p>
+<p class="calibre1">&gt;&gt;&gt; dict(los)</p>
+<p class="calibre1">{'c': 'd', 'a': 'b', 'e': 'f'}</p>
+<p class="calibre1">A tuple of two-character strings:</p>
+<p class="calibre1">&gt;&gt;&gt; tos = ( 'ab', 'cd', 'ef' )</p>
+<p class="calibre1">&gt;&gt;&gt; dict(tos)</p>
+<p class="calibre1">{'c': 'd', 'a': 'b', 'e': 'f'}</p>
+<p class="calibre1">The section <a href="#p101">“Iterate Multiple Sequences with zip()” on page 79</a> introduces you to a function called zip() that makes it easy to create these two-item sequences. </p>
+<p class="calibre1"><b class="calibre3">Add or Change an Item by [  <i class="calibre4">key</i></b><b class="calibre3"> ]</b></p>
+<p class="calibre1">Adding an item to a dictionary is easy. Just refer to the item by its key and assign a value. If the key was already present in the dictionary, the existing value is replaced by the new one. If the key is new, it’s added to the dictionary with its value. Unlike lists, you don’t need to worry about Python throwing an exception during assignment by</p>
+<p class="calibre1">specifying an index that’s out of range. </p>
+<p class="calibre1">Let’s make a dictionary of most of the members of Monty Python, using their last names as keys, and first names as values:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons = {</p>
+<p class="calibre1">...     'Chapman': 'Graham', </p>
+<p class="calibre1">...     'Cleese': 'John', </p>
+<p class="calibre1">...     'Idle': 'Eric', </p>
+<p class="calibre1">...     'Jones': 'Terry', </p>
+<p class="calibre1">...     'Palin': 'Michael', </p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Jones': 'Terry', 'Palin': 'Michael', </p>
+<p class="calibre1">'Chapman': 'Graham', 'Idle': 'Eric'}</p>
+<p class="calibre1"><b class="calibre3">Dictionaries  |  55</b></p>
+<p class="calibre1"><a id="p78"></a>We’re missing one member: the one born in America, Terry Gilliam. Here’s an attempt by an anonymous programmer to add him, but he’s botched the first name:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons['Gilliam'] = 'Gerry' </p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Gilliam': 'Gerry', 'Palin': 'Michael', </p>
+<p class="calibre1">'Chapman': 'Graham', 'Idle': 'Eric', 'Jones': 'Terry'}</p>
+<p class="calibre1">And here’s some repair code by another programmer who is Pythonic in more than one way:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons['Gilliam'] = 'Terry' </p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Gilliam': 'Terry', 'Palin': 'Michael', </p>
+<p class="calibre1">'Chapman': 'Graham', 'Idle': 'Eric', 'Jones': 'Terry'}</p>
+<p class="calibre1">By using the same key ('Gilliam'), we replaced the original value 'Gerry' with</p>
+<p class="calibre1">'Terry'. </p>
+<p class="calibre1">Remember that dictionary keys must be  <i class="calibre4">unique</i>. That’s why we used last names for keys instead of first names here—two members of Monty Python have the first name</p>
+<p class="calibre1">Terry! If you use a key more than once, the last value wins:</p>
+<p class="calibre1">&gt;&gt;&gt; some_pythons = {</p>
+<p class="calibre1">...     'Graham': 'Chapman', </p>
+<p class="calibre1">...     'John': 'Cleese', </p>
+<p class="calibre1">...     'Eric': 'Idle', </p>
+<p class="calibre1">...     'Terry': 'Gilliam', </p>
+<p class="calibre1">...     'Michael': 'Palin', </p>
+<p class="calibre1">...     'Terry': 'Jones', </p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">&gt;&gt;&gt; some_pythons</p>
+<p class="calibre1">{'Terry': 'Jones', 'Eric': 'Idle', 'Graham': 'Chapman', </p>
+<p class="calibre1">'John': 'Cleese', 'Michael': 'Palin'}</p>
+<p class="calibre1">We first assigned the value 'Gilliam' to the key 'Terry' and then replaced it with the value 'Jones'. </p>
+<p class="calibre1"><b class="calibre3">Combine Dictionaries with update()</b></p>
+<p class="calibre1">You can use the update() function to copy the keys and values of one dictionary into another. </p>
+<p class="calibre1">Let’s define the pythons dictionary, with all members:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons = {</p>
+<p class="calibre1">...     'Chapman': 'Graham', </p>
+<p class="calibre1">...     'Cleese': 'John', </p>
+<p class="calibre1">...     'Gilliam': 'Terry', </p>
+<p class="calibre1">...     'Idle': 'Eric', </p>
+<p class="calibre1">...     'Jones': 'Terry', </p>
+<p class="calibre1">...     'Palin': 'Michael', </p>
+<p class="calibre1"><b class="calibre3">56  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p79"></a>...     }</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Gilliam': 'Terry', 'Palin': 'Michael', </p>
+<p class="calibre1">'Chapman': 'Graham', 'Idle': 'Eric', 'Jones': 'Terry'}</p>
+<p class="calibre1">We also have a dictionary of other humorous persons called others:</p>
+<p class="calibre1">&gt;&gt;&gt; others = { 'Marx': 'Groucho', 'Howard': 'Moe' }</p>
+<p class="calibre1">Now, along comes another anonymous programmer who thinks the members of others</p>
+<p class="calibre1">should be members of Monty Python:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons.update(others)</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Howard': 'Moe', 'Gilliam': 'Terry', </p>
+<p class="calibre1">'Palin': 'Michael', 'Marx': 'Groucho', 'Chapman': 'Graham', </p>
+<p class="calibre1">'Idle': 'Eric', 'Jones': 'Terry'}</p>
+<p class="calibre1">What happens if the second dictionary has the same key as the dictionary into which it’s being merged? The value from the second dictionary wins:</p>
+<p class="calibre1">&gt;&gt;&gt; first = {'a': 1, 'b': 2}</p>
+<p class="calibre1">&gt;&gt;&gt; second = {'b': 'platypus'}</p>
+<p class="calibre1">&gt;&gt;&gt; first.update(second)</p>
+<p class="calibre1">&gt;&gt;&gt; first</p>
+<p class="calibre1">{'b': 'platypus', 'a': 1}</p>
+<p class="calibre1"><b class="calibre3">Delete an Item by Key with del</b></p>
+<p class="calibre1">Our anonymous programmer’s code was correct—technically. But, he shouldn’t have</p>
+<p class="calibre1">done it! The members of others, although funny and famous, were not in Monty</p>
+<p class="calibre1">Python. Let’s undo those last two additions:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">del</b> pythons['Marx']</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Howard': 'Moe', 'Gilliam': 'Terry', </p>
+<p class="calibre1">'Palin': 'Michael', 'Chapman': 'Graham', 'Idle': 'Eric', </p>
+<p class="calibre1">'Jones': 'Terry'}</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">del</b> pythons['Howard']</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{'Cleese': 'John', 'Gilliam': 'Terry', 'Palin': 'Michael', </p>
+<p class="calibre1">'Chapman': 'Graham', 'Idle': 'Eric', 'Jones': 'Terry'}</p>
+<p class="calibre1"><b class="calibre3">Delete All Items by Using clear()</b></p>
+<p class="calibre1">To delete all keys and values from a dictionary, use clear() or just reassign an empty dictionary ({}) to the name:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons.clear()</p>
+<p class="calibre1">&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{}</p>
+<p class="calibre1">&gt;&gt;&gt; pythons = {}</p>
+<p class="calibre1"><b class="calibre3">Dictionaries  |  57</b></p>
+<p class="calibre1"><a id="p80"></a>&gt;&gt;&gt; pythons</p>
+<p class="calibre1">{}</p>
+<p class="calibre1"><b class="calibre3">Test for a Key by Using in</b></p>
+<p class="calibre1">If you want to know whether a key exists in a dictionary, use in. Let’s redefine the pythons dictionary again, this time omitting a name or two:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons = {'Chapman': 'Graham', 'Cleese': 'John', </p>
+<p class="calibre1">'Jones': 'Terry', 'Palin': 'Michael'}</p>
+<p class="calibre1">Now let’s see who’s in there:</p>
+<p class="calibre1">&gt;&gt;&gt; 'Chapman' <b class="calibre3">in</b> pythons</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; 'Palin' <b class="calibre3">in</b> pythons</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Did we remember to add Terry Gilliam this time? </p>
+<p class="calibre1">&gt;&gt;&gt; 'Gilliam' <b class="calibre3">in</b> pythons</p>
+<p class="calibre1">False</p>
+<p class="calibre1">Drat. </p>
+<p class="calibre1"><b class="calibre3">Get an Item by [  <i class="calibre4">key</i></b><b class="calibre3"> ]</b></p>
+<p class="calibre1">This is the most common use of a dictionary. You specify the dictionary and key to get the corresponding value:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons['Cleese']</p>
+<p class="calibre1">'John' </p>
+<p class="calibre1">If the key is not present in the dictionary, you’ll get an exception:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons['Marx']</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">KeyError</b>: 'Marx' </p>
+<p class="calibre1">There are two good ways to avoid this. The first is to test for the key at the outset by using in, as you saw in the previous section:</p>
+<p class="calibre1">&gt;&gt;&gt; 'Marx' <b class="calibre3">in</b> pythons</p>
+<p class="calibre1">False</p>
+<p class="calibre1">The second is to use the special dictionary get() function. You provide the dictionary, key, and an optional value. If the key exists, you get its value:</p>
+<p class="calibre1">&gt;&gt;&gt; pythons.get('Cleese')</p>
+<p class="calibre1">'John' </p>
+<p class="calibre1">If not, you get the optional value, if you specified one:</p>
+<p class="calibre1"><b class="calibre3">58  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p81"></a><img src="index-81_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; pythons.get('Marx', 'Not a Python')</p>
+<p class="calibre1">'Not a Python' </p>
+<p class="calibre1">Otherwise, you get None (which displays nothing in the interactive interpreter):</p>
+<p class="calibre1">&gt;&gt;&gt; pythons.get('Marx')</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1"><b class="calibre3">Get All Keys by Using keys()</b></p>
+<p class="calibre1">You can use keys() to get all the keys in a dictionary. We’ll use a different sample dictionary for the next few examples:</p>
+<p class="calibre1">&gt;&gt;&gt; signals = {'green': 'go', 'yellow': 'go faster', 'red': 'smile for the camera'}</p>
+<p class="calibre1">&gt;&gt;&gt; signals.keys()</p>
+<p class="calibre1">dict_keys(['green', 'red', 'yellow'])</p>
+<p class="calibre1">In Python 2, keys() just returns a list. Python 3 returns dict_keys(), </p>
+<p class="calibre1">which is an iterable view of the keys. This is handy with large dic‐</p>
+<p class="calibre1">tionaries because it doesn’t use the time and memory to create and</p>
+<p class="calibre1">store a list that you might not use. But often you actually  <i class="calibre4">do</i> want a</p>
+<p class="calibre1">list. In Python 3, you need to call list() to convert a dict_keys object</p>
+<p class="calibre1">to a list. </p>
+<p class="calibre1">&gt;&gt;&gt; list( signals.keys() )</p>
+<p class="calibre1">['green', 'red', 'yellow']</p>
+<p class="calibre1">In Python 3, you also need to use the list() function to turn the</p>
+<p class="calibre1">results of values() and items() into normal Python lists. I’m using</p>
+<p class="calibre1">that in these examples. </p>
+<p class="calibre1"><b class="calibre3">Get All Values by Using values()</b></p>
+<p class="calibre1">To obtain all the values in a dictionary, use values():</p>
+<p class="calibre1">&gt;&gt;&gt; list( signals.values() )</p>
+<p class="calibre1">['go', 'smile for the camera', 'go faster']</p>
+<p class="calibre1"><b class="calibre3">Get All Key-Value Pairs by Using items()</b></p>
+<p class="calibre1">When you want to get all the key-value pairs from a dictionary, use the items() function:</p>
+<p class="calibre1">&gt;&gt;&gt; list( signals.items() )</p>
+<p class="calibre1">[('green', 'go'), ('red', 'smile for the camera'), ('yellow', 'go faster')]</p>
+<p class="calibre1">Each key and value is returned as a tuple, such as ('green', 'go'). </p>
+<p class="calibre1"><b class="calibre3">Assign with =, Copy with copy()</b></p>
+<p class="calibre1">As with lists, if you make a change to a dictionary, it will be reflected in all the names that refer to it. </p>
+<p class="calibre1"><b class="calibre3">Dictionaries  |  59</b></p>
+<p class="calibre1"><a id="p82"></a>&gt;&gt;&gt; signals = {'green': 'go', 'yellow': 'go faster', 'red': 'smile for the camera'}</p>
+<p class="calibre1">&gt;&gt;&gt; save_signals = signals</p>
+<p class="calibre1">&gt;&gt;&gt; signals['blue'] = 'confuse everyone' </p>
+<p class="calibre1">&gt;&gt;&gt; save_signals</p>
+<p class="calibre1">{'blue': 'confuse everyone', 'green': 'go', </p>
+<p class="calibre1">'red': 'smile for the camera', 'yellow': 'go faster'}</p>
+<p class="calibre1">To actually copy keys and values from a dictionary to another dictionary and avoid this, you can use copy():</p>
+<p class="calibre1">&gt;&gt;&gt; signals = {'green': 'go', 'yellow': 'go faster', 'red': 'smile for the camera'}</p>
+<p class="calibre1">&gt;&gt;&gt; original_signals = signals.copy()</p>
+<p class="calibre1">&gt;&gt;&gt; signals['blue'] = 'confuse everyone' </p>
+<p class="calibre1">&gt;&gt;&gt; signals</p>
+<p class="calibre1">{'blue': 'confuse everyone', 'green': 'go', </p>
+<p class="calibre1">'red': 'smile for the camera', 'yellow': 'go faster'}</p>
+<p class="calibre1">&gt;&gt;&gt; original_signals</p>
+<p class="calibre1">{'green': 'go', 'red': 'smile for the camera', 'yellow': 'go faster'}</p>
+<p class="calibre1"><b class="calibre3">Sets</b></p>
+<p class="calibre1">A  <i class="calibre4">set</i> is like a dictionary with its values thrown away, leaving only the keys. As with a dictionary, each key must be unique. You use a set when you only want to know that something exists, and nothing else about it. Use a dictionary if you want to attach some information to the key as a value. </p>
+<p class="calibre1">At some bygone time, in some places, set theory was taught in elementary school along with basic mathematics. If your school skipped it (or covered it and you were staring out the window as I often did), <a href="#p82">Figure 3-1 shows the ideas of union and in</a>tersection. </p>
+<p class="calibre1">Suppose that you take the union of two sets that have some keys in common. Because a set must contain only one of each item, the union of two sets will contain only one of each key. The  <i class="calibre4">nul </i> or  <i class="calibre4">empty</i> set is a set with zero elements. In <a href="#p82">Figure 3-1, an exam</a>ple of a null set would be female names beginning with X. </p>
+<p class="calibre1"><b class="calibre3">60  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p83"></a><img src="index-83_1.png" class="calibre2"/></p>
+<p class="calibre1"><img src="index-83_2.png" class="calibre2"/></p>
+<p class="calibre1"> <i class="calibre4">Figure 3-1. Common things to do with sets</i></p>
+<p class="calibre1"><b class="calibre3">Create with set()</b></p>
+<p class="calibre1">To create a set, you use the set() function or enclose one or more comma-separated values in curly brackets, as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt; empty_set = set()</p>
+<p class="calibre1">&gt;&gt;&gt; empty_set</p>
+<p class="calibre1">set()</p>
+<p class="calibre1">&gt;&gt;&gt; even_numbers = {0, 2, 4, 6, 8}</p>
+<p class="calibre1">&gt;&gt;&gt; even_numbers</p>
+<p class="calibre1">{0, 8, 2, 4, 6}</p>
+<p class="calibre1">&gt;&gt;&gt; odd_numbers = {1, 3, 5, 7, 9}</p>
+<p class="calibre1">&gt;&gt;&gt; odd_numbers</p>
+<p class="calibre1">{9, 3, 1, 5, 7}</p>
+<p class="calibre1">As with dictionary keys, sets are unordered. </p>
+<p class="calibre1">Because [] creates an empty list, you might expect {} to create an</p>
+<p class="calibre1">empty set. Instead, {} creates an empty dictionary. That’s also why the</p>
+<p class="calibre1">interpreter prints an empty set as set() instead of {}. Why? Diction‐</p>
+<p class="calibre1">aries were in Python first and took possession of the curly brackets. </p>
+<p class="calibre1"><b class="calibre3">Convert from Other Data Types with set()</b></p>
+<p class="calibre1">You can create a set from a list, string, tuple, or dictionary, discarding any duplicate values. </p>
+<p class="calibre1">First, let’s take a look at a string with more than one occurrence of some letters:</p>
+<p class="calibre1">&gt;&gt;&gt; set( 'letters' )</p>
+<p class="calibre1">{'l', 'e', 't', 'r', 's'}</p>
+<p class="calibre1"><b class="calibre3">Sets  |  61</b></p>
+<p class="calibre1"><a id="p84"></a>Notice that the set contains only one 'e' or 't', even though 'letters' contained two of each. </p>
+<p class="calibre1">Now, let’s make a set from a list:</p>
+<p class="calibre1">&gt;&gt;&gt; set( ['Dasher', 'Dancer', 'Prancer', 'Mason-Dixon'] )</p>
+<p class="calibre1">{'Dancer', 'Dasher', 'Prancer', 'Mason-Dixon'}</p>
+<p class="calibre1">This time, a set from a tuple:</p>
+<p class="calibre1">&gt;&gt;&gt; set( ('Ummagumma', 'Echoes', 'Atom Heart Mother') )</p>
+<p class="calibre1">{'Ummagumma', 'Atom Heart Mother', 'Echoes'}</p>
+<p class="calibre1">When you give set() a dictionary, it uses only the keys:</p>
+<p class="calibre1">&gt;&gt;&gt; set( {'apple': 'red', 'orange': 'orange', 'cherry': 'red'} )</p>
+<p class="calibre1">{'apple', 'cherry', 'orange'}</p>
+<p class="calibre1"><b class="calibre3">Test for Value by Using in</b></p>
+<p class="calibre1">This is the most common use of a set. We’ll make a dictionary called drinks. Each key is the name of a mixed drink, and the corresponding value is a set of its ingredients:</p>
+<p class="calibre1">&gt;&gt;&gt; drinks = {</p>
+<p class="calibre1">...     'martini': {'vodka', 'vermouth'}, </p>
+<p class="calibre1">...     'black russian': {'vodka', 'kahlua'}, </p>
+<p class="calibre1">...     'white russian': {'cream', 'kahlua', 'vodka'}, </p>
+<p class="calibre1">...     'manhattan': {'rye', 'vermouth', 'bitters'}, </p>
+<p class="calibre1">...     'screwdriver': {'orange juice', 'vodka'}</p>
+<p class="calibre1">...     }</p>
+<p class="calibre1">Even though both are enclosed by curly braces ({ and }), a set is just a sequence of values, and a dictionary is one or more  <i class="calibre4">key</i> :  <i class="calibre4">value</i> pairs. </p>
+<p class="calibre1">Which drinks contain vodka? (Note that I’m previewing the use of for, if, and, and or from the next chapter for these tests.)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> name, contents <b class="calibre3">in</b> drinks.items():</p>
+<p class="calibre1">... <b class="calibre3">if</b> 'vodka' <b class="calibre3">in</b> contents:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(name)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">screwdriver</p>
+<p class="calibre1">martini</p>
+<p class="calibre1">black russian</p>
+<p class="calibre1">white russian</p>
+<p class="calibre1">We want something with vodka but are lactose intolerant, and think vermouth tastes like kerosene:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> name, contents <b class="calibre3">in</b> drinks.items():</p>
+<p class="calibre1">... <b class="calibre3">if</b> 'vodka' <b class="calibre3">in</b> contents <b class="calibre3">and</b> <b class="calibre3">not</b> ('vermouth' <b class="calibre3">in</b> contents <b class="calibre3">or</b></p>
+<p class="calibre1">...         'cream' <b class="calibre3">in</b> contents):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(name)</p>
+<p class="calibre1">... </p>
+<p class="calibre1"><b class="calibre3">62  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p85"></a>screwdriver</p>
+<p class="calibre1">black russian</p>
+<p class="calibre1">We’ll rewrite this a bit more succinctly in the next section. </p>
+<p class="calibre1"><b class="calibre3">Combinations and Operators</b></p>
+<p class="calibre1">What if you want to check for combinations of set values? Suppose that you want to find any drink that has orange juice or vermouth? We’ll use the  <i class="calibre4">set intersection operator</i>, which is an ampersand (&amp;):</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> name, contents <b class="calibre3">in</b> drinks.items():</p>
+<p class="calibre1">... <b class="calibre3">if</b> contents &amp; {'vermouth', 'orange juice'}:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(name)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">screwdriver</p>
+<p class="calibre1">martini</p>
+<p class="calibre1">manhattan</p>
+<p class="calibre1">The result of the &amp; operator is a set, which contains all the items that appear in both lists that you compare. If neither of those ingredients were in contents, the &amp; returns an empty set, which is considered False. </p>
+<p class="calibre1">Now, let’s rewrite the example from the previous section, in which we wanted vodka but neither cream nor vermouth:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> name, contents <b class="calibre3">in</b> drinks.items():</p>
+<p class="calibre1">... <b class="calibre3">if</b> 'vodka' <b class="calibre3">in</b> contents <b class="calibre3">and</b> <b class="calibre3">not</b> contents &amp; {'vermouth', 'cream'}:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(name)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">screwdriver</p>
+<p class="calibre1">black russian</p>
+<p class="calibre1">Let’s save the ingredient sets for these two drinks in variables, just to save typing in the coming examples:</p>
+<p class="calibre1">&gt;&gt;&gt; bruss = drinks['black russian']</p>
+<p class="calibre1">&gt;&gt;&gt; wruss = drinks['white russian']</p>
+<p class="calibre1">The following are examples of all the set operators. Some have special punctuation, some have special functions, and some have both. We’ll use test sets a (contains 1 and 2) and b (contains 2 and 3):</p>
+<p class="calibre1">&gt;&gt;&gt; a = {1, 2}</p>
+<p class="calibre1">&gt;&gt;&gt; b = {2, 3}</p>
+<p class="calibre1">You get the  <i class="calibre4">intersection</i> (members common to both sets) with the special punctuation symbol &amp; or the set intersection() function, as demonstrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; a &amp; b</p>
+<p class="calibre1">{2}</p>
+<p class="calibre1"><b class="calibre3">Sets  |  63</b></p>
+<p class="calibre1"><a id="p86"></a>&gt;&gt;&gt; a.intersection(b)</p>
+<p class="calibre1">{2}</p>
+<p class="calibre1">This snippet uses our saved drink variables:</p>
+<p class="calibre1">&gt;&gt;&gt; bruss &amp; wruss</p>
+<p class="calibre1">{'kahlua', 'vodka'}</p>
+<p class="calibre1">In this example, you get the  <i class="calibre4">union</i> (members of either set) by using | or the set union() function:</p>
+<p class="calibre1">&gt;&gt;&gt; a | b</p>
+<p class="calibre1">{1, 2, 3}</p>
+<p class="calibre1">&gt;&gt;&gt; a.union(b)</p>
+<p class="calibre1">{1, 2, 3}</p>
+<p class="calibre1">And here’s the alcoholic version:</p>
+<p class="calibre1">&gt;&gt;&gt; bruss | wruss</p>
+<p class="calibre1">{'cream', 'kahlua', 'vodka'}</p>
+<p class="calibre1">The  <i class="calibre4">difference</i> (members of the first set but not the second) is obtained by using the character - or difference():</p>
+<p class="calibre1">&gt;&gt;&gt; a - b</p>
+<p class="calibre1">{1}</p>
+<p class="calibre1">&gt;&gt;&gt; a.difference(b)</p>
+<p class="calibre1">{1}</p>
+<p class="calibre1">&gt;&gt;&gt; bruss - wruss</p>
+<p class="calibre1">set()</p>
+<p class="calibre1">&gt;&gt;&gt; wruss - bruss</p>
+<p class="calibre1">{'cream'}</p>
+<p class="calibre1">By far, the most common set operations are union, intersection, and difference. I’ve included the others for completeness in the examples that follow, but you might never use them. </p>
+<p class="calibre1">The  <i class="calibre4">exclusive or</i> (items in one set or the other, but not both) uses ^ or symmetric_difference():</p>
+<p class="calibre1">&gt;&gt;&gt; a ^ b</p>
+<p class="calibre1">{1, 3}</p>
+<p class="calibre1">&gt;&gt;&gt; a.symmetric_difference(b)</p>
+<p class="calibre1">{1, 3}</p>
+<p class="calibre1">This finds the exclusive ingredient in our two russian drinks:</p>
+<p class="calibre1">&gt;&gt;&gt; bruss ^ wruss</p>
+<p class="calibre1">{'cream'}</p>
+<p class="calibre1">You can check whether one set is a  <i class="calibre4">subset</i> of another (all members of the first set are also in the second set) by using &lt;= or issubset():</p>
+<p class="calibre1"><b class="calibre3">64  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p87"></a>&gt;&gt;&gt; a &lt;= b</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; a.issubset(b)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">Adding cream to a black russian makes a white russian, so wruss is a superset of bruss:</p>
+<p class="calibre1">&gt;&gt;&gt; bruss &lt;= wruss</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Is any set a subset of itself? Yup. </p>
+<p class="calibre1">&gt;&gt;&gt; a &lt;= a</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; a.issubset(a)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">To be a  <i class="calibre4">proper subset</i>, the second set needs to have all the members of the first and more. Calculate it by using &lt;:</p>
+<p class="calibre1">&gt;&gt;&gt; a &lt; b</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; a &lt; a</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; bruss &lt; wruss</p>
+<p class="calibre1">True</p>
+<p class="calibre1">A  <i class="calibre4">superset</i> is the opposite of a subset (all members of the second set are also members of the first). This uses &gt;= or issuperset():</p>
+<p class="calibre1">&gt;&gt;&gt; a &gt;= b</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; a.issuperset(b)</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; wruss &gt;= bruss</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Any set is a superset of itself:</p>
+<p class="calibre1">&gt;&gt;&gt; a &gt;= a</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; a.issuperset(a)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">And finally, you can find a  <i class="calibre4">proper superset</i> (the first set has all members of the second, and more) by using &gt;:</p>
+<p class="calibre1">&gt;&gt;&gt; a &gt; b</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; wruss &gt; bruss</p>
+<p class="calibre1">True</p>
+<p class="calibre1">You can’t be a proper superset of yourself:</p>
+<p class="calibre1"><b class="calibre3">Sets  |  65</b></p>
+<p class="calibre1"><a id="p88"></a>&gt;&gt;&gt; a &gt; a</p>
+<p class="calibre1">False</p>
+<p class="calibre1"><b class="calibre3">Compare Data Structures</b></p>
+<p class="calibre1">To review: you make a list by using square brackets ([]), a tuple by using commas, and a dictionary by using curly brackets ({}). In each case, you access a single element with square brackets:</p>
+<p class="calibre1">&gt;&gt;&gt; marx_list = ['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple = 'Groucho', 'Chico', 'Harpo' </p>
+<p class="calibre1">&gt;&gt;&gt; marx_dict = {'Groucho': 'banjo', 'Chico': 'piano', 'Harpo': 'harp'}</p>
+<p class="calibre1">&gt;&gt;&gt; marx_list[2]</p>
+<p class="calibre1">'Harpo' </p>
+<p class="calibre1">&gt;&gt;&gt; marx_tuple[2]</p>
+<p class="calibre1">'Harpo' </p>
+<p class="calibre1">&gt;&gt;&gt; marx_dict['Harpo']</p>
+<p class="calibre1">'harp' </p>
+<p class="calibre1">For the list and tuple, the value between the square brackets is an integer offset. For the dictionary, it’s a key. For all three, the result is a value. </p>
+<p class="calibre1"><b class="calibre3">Make Bigger Data Structures</b></p>
+<p class="calibre1">We worked up from simple booleans, numbers, and strings to lists, tuples, sets, and dictionaries. You can combine these built-in data structures into bigger, more complex structures of your own. Let’s start with three different lists:</p>
+<p class="calibre1">&gt;&gt;&gt; marxes = ['Groucho', 'Chico', 'Harpo']</p>
+<p class="calibre1">&gt;&gt;&gt; pythons = ['Chapman', 'Cleese', 'Gilliam', 'Jones', 'Palin']</p>
+<p class="calibre1">&gt;&gt;&gt; stooges = ['Moe', 'Curly', 'Larry']</p>
+<p class="calibre1">We can make a tuple that contains each list as an element:</p>
+<p class="calibre1">&gt;&gt;&gt; tuple_of_lists = marxes, pythons, stooges</p>
+<p class="calibre1">&gt;&gt;&gt; tuple_of_lists</p>
+<p class="calibre1">(['Groucho', 'Chico', 'Harpo'], </p>
+<p class="calibre1">['Chapman', 'Cleese', 'Gilliam', 'Jones', 'Palin'], </p>
+<p class="calibre1">['Moe', 'Curly', 'Larry'])</p>
+<p class="calibre1">And, we can make a list that contains the three lists:</p>
+<p class="calibre1">&gt;&gt;&gt; list_of_lists = [marxes, pythons, stooges]</p>
+<p class="calibre1">&gt;&gt;&gt; list_of_lists</p>
+<p class="calibre1">[['Groucho', 'Chico', 'Harpo'], </p>
+<p class="calibre1">['Chapman', 'Cleese', 'Gilliam', 'Jones', 'Palin'], </p>
+<p class="calibre1">['Moe', 'Curly', 'Larry']]</p>
+<p class="calibre1">Finally, let’s create a dictionary of lists. In this example, let’s use the name of the comedy group as the key and the list of members as the value:</p>
+<p class="calibre1"><b class="calibre3">66  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p89"></a>&gt;&gt;&gt; dict_of_lists = {'Marxes': marxes, 'Pythons': pythons, 'Stooges': stooges}</p>
+<p class="calibre1">&gt;&gt; dict_of_lists</p>
+<p class="calibre1">{'Stooges': ['Moe', 'Curly', 'Larry'], </p>
+<p class="calibre1">'Marxes': ['Groucho', 'Chico', 'Harpo'], </p>
+<p class="calibre1">'Pythons': ['Chapman', 'Cleese', 'Gilliam', 'Jones', 'Palin']}</p>
+<p class="calibre1">Your only limitations are those in the data types themselves. For example, dictionary keys need to be immutable, so a list, dictionary, or set can’t be a key for another dictionary. But a tuple can be. For example, you could index sites of interest by GPS coordinates (latitude, longitude, and altitude; see <a href="index_split_005.html#p380">“Maps” on page 358</a> for more mapping examples):</p>
+<p class="calibre1">&gt;&gt;&gt; houses = {</p>
+<p class="calibre1">(44.79, -93.14, 285): 'My House', </p>
+<p class="calibre1">(38.89, -77.03, 13): 'The White House' </p>
+<p class="calibre1">}</p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">In this chapter, you saw more complex data structures: lists, tuples, dictionaries, and sets. U<a href="index_split_000.html#p37">sing these and those from Chapter 2</a> (numbers and strings), you can represent elements in the real world with great variety. </p>
+<p class="calibre1">3.1. Create a list called years_list, starting with the year of your birth, and each year thereafter until the year of your fifth birthday. For example, if you were born in 1980. </p>
+<p class="calibre1">the list would be years_list = [1980, 1981, 1982, 1983, 1984, 1985]. </p>
+<p class="calibre1">If you’re less than five years old and reading this book, I don’t know what to tell you. </p>
+<p class="calibre1">3.2. In which year in years_list was your third birthday? Remember, you were 0 years of age for your first year. </p>
+<p class="calibre1">3.3. In which year in years_list were you the oldest? </p>
+<p class="calibre1">3.4. Make a list called things with these three strings as elements: "mozzarella", "cin derella", "salmonella". </p>
+<p class="calibre1">3.5. Capitalize the element in things that refers to a person and then print the list. Did it change the element in the list? </p>
+<p class="calibre1">3.6. Make the cheesy element of things all uppercase and then print the list. </p>
+<p class="calibre1">3.7. Delete the disease element from things, collect your Nobel Prize, and print the list. </p>
+<p class="calibre1">3.8. Create a list called surprise with the elements "Groucho", "Chico", and "Harpo". </p>
+<p class="calibre1">3.9. Lowercase the last element of the surprise list, reverse it, and then capitalize it. </p>
+<p class="calibre1">3.10. Make an English-to-French dictionary called e2f and print it. Here are your starter words: dog is chien, cat is chat, and walrus is morse. </p>
+<p class="calibre1"><b class="calibre3">Things to Do  |  67</b></p>
+<p class="calibre1"><a id="p90"></a>3.11. Using your three-word dictionary e2f, print the French word for walrus. </p>
+<p class="calibre1">3.12. Make a French-to-English dictionary called f2e from e2f. Use the items method. </p>
+<p class="calibre1">3.13. Using f2e, print the English equivalent of the French word chien. </p>
+<p class="calibre1">3.14. Make and print a set of English words from the keys in e2f. </p>
+<p class="calibre1">3.15. Make a multilevel dictionary called life. Use these strings for the topmost keys:</p>
+<p class="calibre1">'animals', 'plants', and 'other'. Make the 'animals' key refer to another dictionary with the keys 'cats', 'octopi', and 'emus'. Make the 'cats' key refer to a list of strings with the values 'Henri', 'Grumpy', and 'Lucy'. Make all the other keys refer to empty dictionaries. </p>
+<p class="calibre1">3.16. Print the top-level keys of life. </p>
+<p class="calibre1">3.17. Print the keys for life['animals']. </p>
+<p class="calibre1">3.18. Print the values for life['animals']['cats']. </p>
+<p class="calibre1"><b class="calibre3">68  |  Chapter 3: Py Filling: Lists, Tuples, Dictionaries, and Sets</b></p>
+<p class="calibre1"><a id="p91"></a><b class="calibre3">CHAPTER 4</b></p>
+<p class="calibre1"><b class="calibre3">Py Crust: Code Structures</b></p>
+<p class="calibre1">In Chapters <a href="index_split_000.html#p23">1</a> <a href="index_split_000.html#p63">through 3, you</a>’ve seen many examples of data but have not done much with them. Most of the code examples used the interactive interpreter and were short. </p>
+<p class="calibre1">Now you’ll see how to structure Python  <i class="calibre4">code</i>, not just data. </p>
+<p class="calibre1">Many computer languages use characters such as curly braces ({ and }) or keywords such as begin and end to mark off sections of code. In those languages, it’s good practice to use consistent indentation to make your program more readable for yourself and others. There are even tools to make your code line up nicely. </p>
+<p class="calibre1">When he was designing the language that became Python, Guido van Rossum decided</p>
+<p class="calibre1">that the indentation itself was enough to define a program’s structure, and avoided typing all those parentheses and curly braces. Python is unusual in this use of  <i class="calibre4">white</i> <i class="calibre4">space</i> to define program structure. It’s one of the first aspects that newcomers notice, and it can seem odd to those who have experience with other languages. It turns out that after writing Python for a little while, it feels natural and you stop noticing it. You even get used to doing more while typing less. </p>
+<p class="calibre1"><b class="calibre3">Comment with #</b></p>
+<p class="calibre1">A  <i class="calibre4">comment</i> is a piece of text in your program that is ignored by the Python interpreter. You might use comments to clarify nearby Python code, make notes to yourself to fix something someday, or for whatever purpose you like. You mark a comment by using the # character; everything from that point on to the end of the current line is part of the comment. You’ll usually see a comment on a line by itself, as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt;  <i class="calibre4"># 60 sec/min * 60 min/hr * 24 hr/day</i></p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day = 86400</p>
+<p class="calibre1">Or, on the same line as the code it’s commenting:</p>
+<p class="calibre1">&gt;&gt;&gt; seconds_per_day = 86400  <i class="calibre4"># 60 sec/min * 60 min/hr * 24 hr/day</i></p>
+<p class="calibre1"><b class="calibre3">69</b></p>
+<p class="calibre1"><a id="p92"></a>The # character has many names:  <i class="calibre4">hash</i>,  <i class="calibre4">sharp</i>,  <i class="calibre4">pound</i>, or the sinister-sounding  <i class="calibre4">octothorpe</i>.1 Whatever you call it,2 its effect lasts only to the end of the line on which it appears. </p>
+<p class="calibre1">Python does not have a multiline comment. You need to explicitly begin each comment line or section with a #. </p>
+<p class="calibre1">&gt;&gt;&gt;  <i class="calibre4"># I can say anything here, even if Python doesn't like it, </i></p>
+<p class="calibre1">...  <i class="calibre4"># because I'm protected by the awesome</i></p>
+<p class="calibre1">...  <i class="calibre4"># octothorpe. </i></p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">However, if it’s in a text string, the all-powerful octothorpe reverts back to its role as a plain old # character:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>("No comment: quotes make the # harmless.")</p>
+<p class="calibre1">No comment: quotes make the  <i class="calibre4"># harmless. </i></p>
+<p class="calibre1"><b class="calibre3">Continue Lines with \</b></p>
+<p class="calibre1">Programs are more readable when lines are reasonably short. The recommended (not required) maximum line length is 80 characters. If you can’t say everything you want to say in that length, you can use the  <i class="calibre4">continuation character</i>: \ (backslash). Just put \ at the end of a line, and Python will suddenly act as though you’re still on the same line. </p>
+<p class="calibre1">For example, if I wanted to build a long string from smaller ones, I could do it in steps:</p>
+<p class="calibre1">&gt;&gt;&gt; alphabet = '' </p>
+<p class="calibre1">&gt;&gt;&gt; alphabet += 'abcdefg' </p>
+<p class="calibre1">&gt;&gt;&gt; alphabet += 'hijklmnop' </p>
+<p class="calibre1">&gt;&gt;&gt; alphabet += 'qrstuv' </p>
+<p class="calibre1">&gt;&gt;&gt; alphabet += 'wxyz' </p>
+<p class="calibre1">Or, I could do it in one step, using the continuation character:</p>
+<p class="calibre1">&gt;&gt;&gt; alphabet = 'abcdefg' + \</p>
+<p class="calibre1">...      'hijklmnop' + \</p>
+<p class="calibre1">...      'qrstuv' + \</p>
+<p class="calibre1">...      'wxyz' </p>
+<p class="calibre1">1. Like that eight-legged green  <i class="calibre4">thing</i> that’s  <i class="calibre4">right behind you</i>. </p>
+<p class="calibre1">2. Please don’t call it. It might come back. </p>
+<p class="calibre1"><b class="calibre3">70  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p93"></a><img src="index-93_1.png" class="calibre2"/></p>
+<p class="calibre1">Line continuation is also needed if a Python expression spans multiple lines:</p>
+<p class="calibre1">&gt;&gt;&gt; 1 + 2 +</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1</p>
+<p class="calibre1">1 + 2 +</p>
+<p class="calibre1">^</p>
+<p class="calibre1"><b class="calibre3">SyntaxError</b>: invalid syntax</p>
+<p class="calibre1">&gt;&gt;&gt; 1 + 2 + \</p>
+<p class="calibre1">... 3</p>
+<p class="calibre1">6</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1"><b class="calibre3">Compare with if, elif, and else</b></p>
+<p class="calibre1">So far in this book, we’ve talked almost entirely about data structures. Now, we finally take our first step into the  <i class="calibre4">code structures</i> that weave data into programs. (You got a little preview of these in the previous chapter’s section on sets. I hope no lasting damage was done.) Our first example is this tiny Python program that checks the value of the boolean variable disaster and prints an appropriate comment:</p>
+<p class="calibre1">&gt;&gt;&gt; disaster = True</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> disaster:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("Woe!")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("Whee!")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Woe! </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">The if and else lines are Python  <i class="calibre4">statements</i> that check whether a condition (here, the value of disaster) is True. Remember, print() is Python’s built-in  <i class="calibre4">function</i> to print things, normally to your screen. </p>
+<p class="calibre1">If you’ve programmed in other languages, note that you don’t need</p>
+<p class="calibre1">parentheses for the if test. Don’t say something such as if (disas</p>
+<p class="calibre1">ter == True). You do need the colon (:) at the end. If, like me, you</p>
+<p class="calibre1">forget to type the colon at times, Python will display an error message. </p>
+<p class="calibre1">Each print() line is indented under its test. I used four spaces to indent each subsection. </p>
+<p class="calibre1">Although you can use any indentation you like, Python expects you to be consistent with code within a section—the lines need to be indented the same amount, lined up</p>
+<p class="calibre1"><a href="http://bit.ly/pep-8">on the left. The recommended style, called  <i class="calibre4">PEP-8</i>, is to use four spaces. Don</a>’t use tabs, or mix tabs and spaces; it messes up the indent count. </p>
+<p class="calibre1"><b class="calibre3">Compare with if, elif, and else  |  71</b></p>
+<p class="calibre1"><a id="p94"></a>We did a number of things here, which I’ll explain more fully as the chapter progresses:</p>
+<p class="calibre1">• Assigned the boolean value True to the variable named disaster</p>
+<p class="calibre1">• Performed a  <i class="calibre4">conditional comparison</i> by using if and else, executing different code depending on the value of disaster</p>
+<p class="calibre1">•  <i class="calibre4">Cal ed</i> the print()  <i class="calibre4">function</i> to print some text</p>
+<p class="calibre1">You can have tests within tests, as many levels deep as needed:</p>
+<p class="calibre1">&gt;&gt;&gt; furry = True</p>
+<p class="calibre1">&gt;&gt;&gt; small = True</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> furry:</p>
+<p class="calibre1">... <b class="calibre3">if</b> small:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a cat.")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a bear!")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">if</b> small:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a skink!")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a human. Or a hairless bear.")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">It's a cat. </p>
+<p class="calibre1">In Python, indentation determines how the if and else sections are paired. Our first test was to check furry. Because furry is True, Python goes to the indented if small test. Because we had set small to True, if small is evaluated as True. This makes Python run the next line and print It's a cat. </p>
+<p class="calibre1">If there are more than two possibilities to test, use if, elif (meaning  <i class="calibre4">else if</i>), and else:</p>
+<p class="calibre1">&gt;&gt;&gt; color = "puce" </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> color == "red":</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a tomato")</p>
+<p class="calibre1">... <b class="calibre3">elif</b> color == "green":</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's a green pepper")</p>
+<p class="calibre1">... <b class="calibre3">elif</b> color == "bee purple":</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I don't know what it is, but only bees can see it")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("I've never heard of the color", color)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">I've never heard of the color puce</p>
+<p class="calibre1">In the preceding example, we tested for equality with the == operator. Python’s  <i class="calibre4">comparison operators</i> are:</p>
+<p class="calibre1">equality</p>
+<p class="calibre1">==</p>
+<p class="calibre1">inequality</p>
+<p class="calibre1">!=</p>
+<p class="calibre1">less than</p>
+<p class="calibre1">&lt; </p>
+<p class="calibre1"><b class="calibre3">72  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p95"></a>less than or equal</p>
+<p class="calibre1">&lt;=</p>
+<p class="calibre1">greater than</p>
+<p class="calibre1">&gt; </p>
+<p class="calibre1">greater than or equal &gt;=</p>
+<p class="calibre1">membership</p>
+<p class="calibre1">in …</p>
+<p class="calibre1">These return the boolean values True or False. Let’s see how these all work, but first, assign a value to x:</p>
+<p class="calibre1">&gt;&gt;&gt; x = 7</p>
+<p class="calibre1">Now, let’s try some tests:</p>
+<p class="calibre1">&gt;&gt;&gt; x == 5</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; x == 7</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; x &lt; 10</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Note that two equals signs (==) are used to  <i class="calibre4">test equality</i>; remember, a single equals sign (=) is what you use to assign a value to a variable. </p>
+<p class="calibre1">If you need to make multiple comparisons at the same time, you use the  <i class="calibre4">boolean operators</i> and, or, and not to determine the final boolean result. </p>
+<p class="calibre1">Boolean operators have lower  <i class="calibre4">precedence</i> than the chunks of code that they’re comparing. This means that the chunks are calculated first, then compared. In this example, because we set x to 7, 5 &lt; x is calculated to be True and x &lt; 10 is also True, so we finally end up with True and True:</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x <b class="calibre3">and</b> x &lt; 10</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><a href="index_split_000.html#p45">As “Precedence” on page 23</a> points out, the easiest way to avoid confusion about precedence is to add parentheses:</p>
+<p class="calibre1">&gt;&gt;&gt; (5 &lt; x) <b class="calibre3">and</b> (x &lt; 10)</p>
+<p class="calibre1">True</p>
+<p class="calibre1">Here are some other tests:</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x <b class="calibre3">or</b> x &lt; 10</p>
+<p class="calibre1">True</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x <b class="calibre3">and</b> x &gt; 10</p>
+<p class="calibre1">False</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x <b class="calibre3">and</b> <b class="calibre3">not</b> x &gt; 10</p>
+<p class="calibre1">True</p>
+<p class="calibre1">If you’re and-ing multiple comparisons with one variable, Python lets you do this: <b class="calibre3">Compare with if, elif, and else  |  73</b></p>
+<p class="calibre1"><a id="p96"></a>&gt;&gt;&gt; 5 &lt; x &lt; 10</p>
+<p class="calibre1">True</p>
+<p class="calibre1">It’s the same as 5 &lt; x and x &lt; 10. You can also write longer comparisons:</p>
+<p class="calibre1">&gt;&gt;&gt; 5 &lt; x &lt; 10 &lt; 999</p>
+<p class="calibre1">True</p>
+<p class="calibre1"><b class="calibre3">What Is True? </b></p>
+<p class="calibre1">What if the element we’re checking isn’t a boolean? What does Python consider True and False? </p>
+<p class="calibre1">A false value doesn’t necessarily need to explicitly be False. For example, these are all considered False:</p>
+<p class="calibre1">boolean</p>
+<p class="calibre1">False</p>
+<p class="calibre1">null</p>
+<p class="calibre1">None</p>
+<p class="calibre1">zero integer 0</p>
+<p class="calibre1">zero float</p>
+<p class="calibre1">0.0</p>
+<p class="calibre1">empty string '' </p>
+<p class="calibre1">empty list</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">empty tuple ()</p>
+<p class="calibre1">empty dict</p>
+<p class="calibre1">{}</p>
+<p class="calibre1">empty set</p>
+<p class="calibre1">set()</p>
+<p class="calibre1">Anything else is considered True. Python programs use this definition of “truthiness” </p>
+<p class="calibre1">(or in this case, “falsiness”) to check for empty data structures as well as False conditions:</p>
+<p class="calibre1">&gt;&gt;&gt; some_list = []</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> some_list:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("There's something in here")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("Hey, it's empty!")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Hey, it's empty! </p>
+<p class="calibre1">If what you’re testing is an expression rather than a simple variable, Python evaluates the expression and returns a boolean result. So, if you type the following:</p>
+<p class="calibre1"><b class="calibre3">if</b> color == "red":</p>
+<p class="calibre1">Python evaluates color == "red". In our example, we assigned the string "puce" to color earlier, so color == "red" is False, and Python moves on to the next test: <b class="calibre3">elif</b> color == "green":</p>
+<p class="calibre1"><b class="calibre3">74  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p97"></a><b class="calibre3">Repeat with while</b></p>
+<p class="calibre1">Testing with if, elif, and else runs from top to bottom. Sometimes, we need to do something more than once. We need a  <i class="calibre4">loop</i>, and the simplest looping mechanism in Python is while. Using the interactive interpreter, try this next example, which is a simple loop that prints the numbers from 1 to 5:</p>
+<p class="calibre1">&gt;&gt;&gt; count = 1</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> count &lt;= 5:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(count)</p>
+<p class="calibre1">...     count += 1</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">3</p>
+<p class="calibre1">4</p>
+<p class="calibre1">5</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">We first assigned the value 1 to count. The while loop compared the value of count to 5 and continued if count was less than or equal to 5. Inside the loop, we printed the value of count and then  <i class="calibre4">incremented</i> its value by one with the statement count += 1. </p>
+<p class="calibre1">Python goes back to the top of the loop, and again compares count with 5. The value of count is now 2, so the contents of the while loop are again executed, and count is incremented to 3. </p>
+<p class="calibre1">This continues until count is incremented from 5 to 6 at the bottom of the loop. On the next trip to the top, count &lt;= 5 is now False, and the while loop ends. Python moves on to the next lines. </p>
+<p class="calibre1"><b class="calibre3">Cancel with break</b></p>
+<p class="calibre1">If you want to loop until something occurs, but you’re not sure when that might happen, you can use an  <i class="calibre4">infinite loop</i> with a break statement. This time we’ll read a line of input from the keyboard via Python’s input() function and then print it with the first letter capitalized. We break out of the loop when a line containing only the letter q is typed:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> True:</p>
+<p class="calibre1">...     stuff = input("String to capitalize [type q to quit]: ")</p>
+<p class="calibre1">... <b class="calibre3">if</b> stuff == "q":</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">... <b class="calibre3">print</b>(stuff.capitalize())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">String to capitalize [type q to quit]: test</p>
+<p class="calibre1">Test</p>
+<p class="calibre1">String to capitalize [type q to quit]: hey, it works</p>
+<p class="calibre1">Hey, it works</p>
+<p class="calibre1">String to capitalize [type q to quit]: q</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1"><b class="calibre3">Repeat with while  |  75</b></p>
+<p class="calibre1"><a id="p98"></a><b class="calibre3">Skip Ahead with continue</b></p>
+<p class="calibre1">Sometimes you don’t want to break out of a loop but just want to skip ahead to the next iteration for some reason. Here’s a contrived example: let’s read an integer, print its square if it’s odd, and skip it if it’s even. We even added a few comments. Again, we’ll use q to stop the loop:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> True:</p>
+<p class="calibre1">...     value = input("Integer, please [q to quit]: ")</p>
+<p class="calibre1">... <b class="calibre3">if</b> value == 'q':       <i class="calibre4"># quit</i></p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">...     number = int(value)</p>
+<p class="calibre1">... <b class="calibre3">if</b> number % 2 == 0:    <i class="calibre4"># an even number</i></p>
+<p class="calibre1">... <b class="calibre3">continue</b></p>
+<p class="calibre1">... <b class="calibre3">print</b>(number, "squared is", number*number)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Integer, please [q to quit]: 1</p>
+<p class="calibre1">1 squared <b class="calibre3">is</b> 1</p>
+<p class="calibre1">Integer, please [q to quit]: 2</p>
+<p class="calibre1">Integer, please [q to quit]: 3</p>
+<p class="calibre1">3 squared <b class="calibre3">is</b> 9</p>
+<p class="calibre1">Integer, please [q to quit]: 4</p>
+<p class="calibre1">Integer, please [q to quit]: 5</p>
+<p class="calibre1">5 squared <b class="calibre3">is</b> 25</p>
+<p class="calibre1">Integer, please [q to quit]: q</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1"><b class="calibre3">Check break Use with else</b></p>
+<p class="calibre1">If the while loop ended normally (no break call), control passes to an optional else. </p>
+<p class="calibre1">You use this when you’ve coded a while loop to check for something, and breaking as soon as it’s found. The else would be run if the while loop completed but the object was not found:</p>
+<p class="calibre1">&gt;&gt;&gt; numbers = [1, 3, 5]</p>
+<p class="calibre1">&gt;&gt;&gt; position = 0</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> position &lt; len(numbers):</p>
+<p class="calibre1">...     number = numbers[position]</p>
+<p class="calibre1">... <b class="calibre3">if</b> number % 2 == 0:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Found even number', number)</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">...     position += 1</p>
+<p class="calibre1">... <b class="calibre3">else</b>:   <i class="calibre4"># break not called</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>('No even number found')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">No even number found</p>
+<p class="calibre1"><b class="calibre3">76  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p99"></a><img src="index-99_1.png" class="calibre2"/></p>
+<p class="calibre1">This use of else might seem nonintuitive. Consider it a  <i class="calibre4">break checker</i>. </p>
+<p class="calibre1"><b class="calibre3">Iterate with for</b></p>
+<p class="calibre1">Python makes frequent use of  <i class="calibre4">iterators</i>, for good reason. They make it possible for you to traverse data structures without knowing how large they are or how they are implemented. You can even iterate over data that is created on the fly, allowing processing of data  <i class="calibre4">streams</i> that would otherwise not fit in the computer’s memory all at once. </p>
+<p class="calibre1">It’s legal Python to step through a sequence like this:</p>
+<p class="calibre1">&gt;&gt;&gt; rabbits = ['Flopsy', 'Mopsy', 'Cottontail', 'Peter']</p>
+<p class="calibre1">&gt;&gt;&gt; current = 0</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> current &lt; len(rabbits):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(rabbits[current])</p>
+<p class="calibre1">...     current += 1</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Flopsy</p>
+<p class="calibre1">Mopsy</p>
+<p class="calibre1">Cottontail</p>
+<p class="calibre1">Peter</p>
+<p class="calibre1">But there’s a better, more Pythonic way:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> rabbit <b class="calibre3">in</b> rabbits:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(rabbit)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Flopsy</p>
+<p class="calibre1">Mopsy</p>
+<p class="calibre1">Cottontail</p>
+<p class="calibre1">Peter</p>
+<p class="calibre1">Lists such as rabbits are one of Python’s  <i class="calibre4">iterable</i> objects, along with strings, tuples, dictionaries, sets, and some other elements. Tuple or list iteration produces an item at a time. String iteration produces a character at a time, as shown here:</p>
+<p class="calibre1">&gt;&gt;&gt; word = 'cat' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> letter <b class="calibre3">in</b> word:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(letter)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">c</p>
+<p class="calibre1">a</p>
+<p class="calibre1">t</p>
+<p class="calibre1">Iterating over a dictionary (or its keys() function) returns the keys. In this example, the keys are the types of cards in the board game Clue (Cluedo outside of North</p>
+<p class="calibre1">America):</p>
+<p class="calibre1"><b class="calibre3">Iterate with for  |  77</b></p>
+<p class="calibre1"><a id="p100"></a>&gt;&gt;&gt; accusation = {'room': 'ballroom', 'weapon': 'lead pipe', </p>
+<p class="calibre1">'person': 'Col. Mustard'}</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> card <b class="calibre3">in</b> accusation:   <i class="calibre4">#  or, for card in accusation.keys():</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>(card)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">room</p>
+<p class="calibre1">weapon</p>
+<p class="calibre1">person</p>
+<p class="calibre1">To iterate over the values rather than the keys, you use the dictionary’s values() function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> value <b class="calibre3">in</b> accusation.values():</p>
+<p class="calibre1">... <b class="calibre3">print</b>(value)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">ballroom</p>
+<p class="calibre1">lead pipe</p>
+<p class="calibre1">Col. Mustard</p>
+<p class="calibre1">To return both the key and value in a tuple, you can use the items() function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> item <b class="calibre3">in</b> accusation.items():</p>
+<p class="calibre1">... <b class="calibre3">print</b>(item)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">('room', 'ballroom')</p>
+<p class="calibre1">('weapon', 'lead pipe')</p>
+<p class="calibre1">('person', 'Col. Mustard')</p>
+<p class="calibre1">Remember that you can assign to a tuple in one step. For each tuple returned by</p>
+<p class="calibre1">items(), assign the first value (the key) to card and the second (the value) to contents:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> card, contents <b class="calibre3">in</b> accusation.items():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Card', card, 'has the contents', contents)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Card weapon has the contents lead pipe</p>
+<p class="calibre1">Card person has the contents Col. Mustard</p>
+<p class="calibre1">Card room has the contents ballroom</p>
+<p class="calibre1"><b class="calibre3">Cancel with break</b></p>
+<p class="calibre1">A break in a for loop breaks out of the loop, as it does for a while loop. </p>
+<p class="calibre1"><b class="calibre3">Skip with continue</b></p>
+<p class="calibre1">Inserting a continue in a for loop jumps to the next iteration of the loop, as it does for a while loop. </p>
+<p class="calibre1"><b class="calibre3">Check break Use with else</b></p>
+<p class="calibre1">Similar to while, for has an optional else that checks if the for completed normally. </p>
+<p class="calibre1">If break was  <i class="calibre4">not</i> called, the else statement is run. </p>
+<p class="calibre1"><b class="calibre3">78  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p101"></a><img src="index-101_1.png" class="calibre2"/></p>
+<p class="calibre1">This is useful when you want to verify that the previous for loop ran to completion, instead of being stopped early with a break. The for loop in the following example prints the name of the cheese and breaks if any cheese is found in the cheese shop:</p>
+<p class="calibre1">&gt;&gt;&gt; cheeses = []</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> cheese <b class="calibre3">in</b> cheeses:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('This shop has some lovely', cheese)</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">... <b class="calibre3">else</b>:   <i class="calibre4"># no break means no cheese</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>('This is not much of a cheese shop, is it?')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">This <b class="calibre3">is</b> <b class="calibre3">not</b> much of a cheese shop, <b class="calibre3">is</b> it? </p>
+<p class="calibre1">As with while, the use of else with for might seem nonintuitive. It</p>
+<p class="calibre1">makes more sense if you think of the for as looking for something, </p>
+<p class="calibre1">and else being called if you didn’t find it. To get the same effect</p>
+<p class="calibre1">without else, use some variable to indicate whether you found what</p>
+<p class="calibre1">you wanted in the for loop, as demonstrated here:</p>
+<p class="calibre1">&gt;&gt;&gt; cheeses = []</p>
+<p class="calibre1">&gt;&gt;&gt; found_one = False</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> cheese <b class="calibre3">in</b> cheeses:</p>
+<p class="calibre1">...     found_one = True</p>
+<p class="calibre1">... <b class="calibre3">print</b>('This shop has some lovely', cheese)</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> <b class="calibre3">not</b> found_one:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('This is not much of a cheese shop, is it?')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">This <b class="calibre3">is</b> <b class="calibre3">not</b> much of a cheese shop, <b class="calibre3">is</b> it? </p>
+<p class="calibre1"><b class="calibre3">Iterate Multiple Sequences with zip()</b></p>
+<p class="calibre1">There’s one more nice iteration trick: iterating over multiple sequences in parallel by using the zip() function:</p>
+<p class="calibre1">&gt;&gt;&gt; days = ['Monday', 'Tuesday', 'Wednesday']</p>
+<p class="calibre1">&gt;&gt;&gt; fruits = ['banana', 'orange', 'peach']</p>
+<p class="calibre1">&gt;&gt;&gt; drinks = ['coffee', 'tea', 'beer']</p>
+<p class="calibre1">&gt;&gt;&gt; desserts = ['tiramisu', 'ice cream', 'pie', 'pudding']</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> day, fruit, drink, dessert <b class="calibre3">in</b> zip(days, fruits, drinks, desserts):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(day, ": drink", drink, "- eat", fruit, "- enjoy", dessert)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Monday : drink coffee - eat banana - enjoy tiramisu</p>
+<p class="calibre1">Tuesday : drink tea - eat orange - enjoy ice cream</p>
+<p class="calibre1">Wednesday : drink beer - eat peach - enjoy pie</p>
+<p class="calibre1">zip() stops when the shortest sequence is done. One of the lists (desserts) was longer than the others, so no one gets any pudding unless we extend the other lists. </p>
+<p class="calibre1"><b class="calibre3">Iterate with for  |  79</b></p>
+<p class="calibre1"><a id="p102"></a><a href="#p75">“Dictionaries” on page 53</a> shows you how the dict() function can create dictionaries from two-item sequences like tuples, lists, or strings. You can use zip() to walk through multiple sequences and make tuples from items at the same offsets. Let’s make two tuples of corresponding English and French words:</p>
+<p class="calibre1">&gt;&gt;&gt; english = 'Monday', 'Tuesday', 'Wednesday' </p>
+<p class="calibre1">&gt;&gt;&gt; french = 'Lundi', 'Mardi', 'Mercredi' </p>
+<p class="calibre1">Now, use zip() to pair these tuples. The value returned by zip() is itself not a tuple or list, but an iterable value that can be turned into one:</p>
+<p class="calibre1">&gt;&gt;&gt; list( zip(english, french) )</p>
+<p class="calibre1">[('Monday', 'Lundi'), ('Tuesday', 'Mardi'), ('Wednesday', 'Mercredi')]</p>
+<p class="calibre1">Feed the result of zip() directly to dict() and voilà: a tiny English-French dictionary! </p>
+<p class="calibre1">&gt;&gt;&gt; dict( zip(english, french) )</p>
+<p class="calibre1">{'Monday': 'Lundi', 'Tuesday': 'Mardi', 'Wednesday': 'Mercredi'}</p>
+<p class="calibre1"><b class="calibre3">Generate Number Sequences with range()</b></p>
+<p class="calibre1">The range() function returns a stream of numbers within a specified range. without first having to create and store a large data structure such as a list or tuple. This lets you create huge ranges without using all the memory in your computer and crashing your program. </p>
+<p class="calibre1">You use range() similar to how to you use slices: range(  <i class="calibre4">start</i>,  <i class="calibre4">stop</i>,  <i class="calibre4">step</i> ). If you omit  <i class="calibre4">start</i>, the range begins at 0. The only required value is  <i class="calibre4">stop</i>; as with slices, the last value created will be just before  <i class="calibre4">stop</i>. The default value of  <i class="calibre4">step</i> is 1, but you can go backward with -1. </p>
+<p class="calibre1">Like zip(), range() returns an  <i class="calibre4">iterable</i> object, so you need to step through the values with for ... in, or convert the object to a sequence like a list. Let’s make the range 0, 1, 2:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> x <b class="calibre3">in</b> range(0,3):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(x)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">0</p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">&gt;&gt;&gt; list( range(0, 3) )</p>
+<p class="calibre1">[0, 1, 2]</p>
+<p class="calibre1">Here’s how to make a range from 2 down to 0:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> x <b class="calibre3">in</b> range(2, -1, -1):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(x)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">2</p>
+<p class="calibre1">1</p>
+<p class="calibre1"><b class="calibre3">80  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p103"></a>0</p>
+<p class="calibre1">&gt;&gt;&gt; list( range(2, -1, -1) )</p>
+<p class="calibre1">[2, 1, 0]</p>
+<p class="calibre1">The following snippet uses a step size of 2 to get the even numbers from 0 to 10:</p>
+<p class="calibre1">&gt;&gt;&gt; list( range(0, 11, 2) )</p>
+<p class="calibre1">[0, 2, 4, 6, 8, 10]</p>
+<p class="calibre1"><b class="calibre3">Other Iterators</b></p>
+<p class="calibre1"><a href="index_split_003.html#p195">Chapter 8</a> shows itera<a href="index_split_002.html#p145">tion over files. In Chapter 6, you can see how to enable itera</a>tion over objects that you’ve defined yourself. </p>
+<p class="calibre1"><b class="calibre3">Comprehensions</b></p>
+<p class="calibre1">A  <i class="calibre4">comprehension</i> is a compact way of creating a Python data structure from one or more iterators. Comprehensions make it possible for you to combine loops and conditional tests with a less verbose syntax. Using a comprehension is sometimes taken as a sign that you know Python at more than a beginner’s level. In other words, it’s more Pythonic. </p>
+<p class="calibre1"><b class="calibre3">List Comprehensions</b></p>
+<p class="calibre1">You could build a list of integers from 1 to 5, one item at a time, like this:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = []</p>
+<p class="calibre1">&gt;&gt;&gt; number_list.append(1)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list.append(2)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list.append(3)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list.append(4)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list.append(5)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[1, 2, 3, 4, 5]</p>
+<p class="calibre1">Or, you could also use an iterator and the range() function:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = []</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1, 6):</p>
+<p class="calibre1">...     number_list.append(number)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[1, 2, 3, 4, 5]</p>
+<p class="calibre1">Or, you could just turn the output of range() into a list directly:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = list(range(1, 6))</p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[1, 2, 3, 4, 5]</p>
+<p class="calibre1"><b class="calibre3">Comprehensions  |  81</b></p>
+<p class="calibre1"><a id="p104"></a>All of these approaches are valid Python code and will produce the same result. However, a more Pythonic way to build a list is by using a  <i class="calibre4">list comprehension</i>. The simplest form of list comprehension is:</p>
+<p class="calibre1">[  <i class="calibre4">expression</i> for  <i class="calibre4">item</i> in  <i class="calibre4">iterable</i> ]</p>
+<p class="calibre1">Here’s how a list comprehension would build the integer list:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = [number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1,6)]</p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[1, 2, 3, 4, 5]</p>
+<p class="calibre1">In the first line, you need the first number variable to produce values for the list: that is, to put a result of the loop into number_list. The second number is part of the for loop. </p>
+<p class="calibre1">To show that the first number is an expression, try this variant:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = [number-1 <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1,6)]</p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[0, 1, 2, 3, 4]</p>
+<p class="calibre1">The list comprehension moves the loop inside the square brackets. This comprehension example really wasn’t simpler than the previous example, but there’s more. A list comprehension can include a conditional expression, looking something like this:</p>
+<p class="calibre1">[  <i class="calibre4">expression</i> for  <i class="calibre4">item</i> in  <i class="calibre4">iterable</i> if  <i class="calibre4">condition</i> ]</p>
+<p class="calibre1">Let’s make a new comprehension that builds a list of only the odd numbers between 1</p>
+<p class="calibre1">and 5 (remember that number % 2 is True for odd numbers and False for even</p>
+<p class="calibre1">numbers):</p>
+<p class="calibre1">&gt;&gt;&gt; a_list = [number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1,6) <b class="calibre3">if</b> number % 2 == 1]</p>
+<p class="calibre1">&gt;&gt;&gt; a_list</p>
+<p class="calibre1">[1, 3, 5]</p>
+<p class="calibre1">Now, the comprehension is a little more compact than its traditional counterpart:</p>
+<p class="calibre1">&gt;&gt;&gt; a_list = []</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1,6):</p>
+<p class="calibre1">... <b class="calibre3">if</b> number % 2 == 1:</p>
+<p class="calibre1">...         a_list.append(number)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt;  a_list</p>
+<p class="calibre1">[1, 3, 5]</p>
+<p class="calibre1">Finally, just as there can be nested loops, there can be more than one set of for ... </p>
+<p class="calibre1">clauses in the corresponding comprehension. To show this, let’s first try a plain, old nested loop and print the results:</p>
+<p class="calibre1">&gt;&gt;&gt; rows = range(1,4)</p>
+<p class="calibre1">&gt;&gt;&gt; cols = range(1,3)</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row <b class="calibre3">in</b> rows:</p>
+<p class="calibre1">... <b class="calibre3">for</b> col <b class="calibre3">in</b> cols:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row, col)</p>
+<p class="calibre1"><b class="calibre3">82  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p105"></a>... </p>
+<p class="calibre1">1 1</p>
+<p class="calibre1">1 2</p>
+<p class="calibre1">2 1</p>
+<p class="calibre1">2 2</p>
+<p class="calibre1">3 1</p>
+<p class="calibre1">3 2</p>
+<p class="calibre1">Now, let’s use a comprehension and assign it to the variable cells, making it a list of (row, col) tuples:</p>
+<p class="calibre1">&gt;&gt;&gt; rows = range(1,4)</p>
+<p class="calibre1">&gt;&gt;&gt; cols = range(1,3)</p>
+<p class="calibre1">&gt;&gt;&gt; cells = [(row, col) <b class="calibre3">for</b> row <b class="calibre3">in</b> rows <b class="calibre3">for</b> col <b class="calibre3">in</b> cols]</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> cell <b class="calibre3">in</b> cells:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(cell)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">(1, 1)</p>
+<p class="calibre1">(1, 2)</p>
+<p class="calibre1">(2, 1)</p>
+<p class="calibre1">(2, 2)</p>
+<p class="calibre1">(3, 1)</p>
+<p class="calibre1">(3, 2)</p>
+<p class="calibre1">By the way, you can also use tuple unpacking to yank the row and col values from each tuple as you iterate over the cells list:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> row, col <b class="calibre3">in</b> cells:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(row, col)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1 1</p>
+<p class="calibre1">1 2</p>
+<p class="calibre1">2 1</p>
+<p class="calibre1">2 2</p>
+<p class="calibre1">3 1</p>
+<p class="calibre1">3 2</p>
+<p class="calibre1">The for row ... and for col ... fragments in the list comprehension could also have had their own if tests. </p>
+<p class="calibre1"><b class="calibre3">Dictionary Comprehensions</b></p>
+<p class="calibre1">Not to be outdone by mere lists, dictionaries also have comprehensions. The simplest form looks familiar:</p>
+<p class="calibre1">{  <i class="calibre4">key_expression</i> :  <i class="calibre4">value_expression</i> for  <i class="calibre4">expression</i> in  <i class="calibre4">iterable</i> }</p>
+<p class="calibre1">Similar to list comprehensions, dictionary comprehensions can also have if tests and multiple for clauses:</p>
+<p class="calibre1">&gt;&gt;&gt; word = 'letters' </p>
+<p class="calibre1">&gt;&gt;&gt; letter_counts = {letter: word.count(letter) <b class="calibre3">for</b> letter <b class="calibre3">in</b> word}</p>
+<p class="calibre1"><b class="calibre3">Comprehensions  |  83</b></p>
+<p class="calibre1"><a id="p106"></a>&gt;&gt;&gt; letter_counts</p>
+<p class="calibre1">{'l': 1, 'e': 2, 't': 2, 'r': 1, 's': 1}</p>
+<p class="calibre1">We are running a loop over each of the seven letters in the string 'letters' and counting how many times that letter appears. Two of our uses of word.count(letter) are a waste of time because we have to count all the e’s twice and all the t’s twice. But, when we count the e’s the second time, we do no harm because we just replace the entry in the dictionary that was already there; the same goes for counting the t’s. So, the following would have been a teeny bit more Pythonic:</p>
+<p class="calibre1">&gt;&gt;&gt; word = 'letters' </p>
+<p class="calibre1">&gt;&gt;&gt; letter_counts = {letter: word.count(letter) <b class="calibre3">for</b> letter <b class="calibre3">in</b> set(word)}</p>
+<p class="calibre1">&gt;&gt;&gt; letter_counts</p>
+<p class="calibre1">{'t': 2, 'l': 1, 'e': 2, 'r': 1, 's': 1}</p>
+<p class="calibre1">The dictionary’s keys are in a different order than the previous example, because iterating set(word) returns letters in a different order than iterating the string word. </p>
+<p class="calibre1"><b class="calibre3">Set Comprehensions</b></p>
+<p class="calibre1">No one wants to be left out, so even sets have comprehensions. The simplest version looks like the list and dictionary comprehensions that you’ve just seen:</p>
+<p class="calibre1">{  <i class="calibre4">expression</i> for  <i class="calibre4">expression</i> in  <i class="calibre4">iterable</i> }</p>
+<p class="calibre1">The longer versions (if tests, multiple for clauses) are also valid for sets:</p>
+<p class="calibre1">&gt;&gt;&gt; a_set = {number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1,6) <b class="calibre3">if</b> number % 3 == 1}</p>
+<p class="calibre1">&gt;&gt;&gt; a_set</p>
+<p class="calibre1">{1, 4}</p>
+<p class="calibre1"><b class="calibre3">Generator Comprehensions</b></p>
+<p class="calibre1">Tuples do not have comprehensions! You might have thought that changing the square brackets of a list comprehension to parentheses would create a tuple comprehension. </p>
+<p class="calibre1">And it would appear to work because there’s no exception if you type this:</p>
+<p class="calibre1">&gt;&gt;&gt; number_thing = (number <b class="calibre3">for</b> number <b class="calibre3">in</b> range(1, 6))</p>
+<p class="calibre1">The thing between the parentheses is a  <i class="calibre4">generator comprehension</i>, and it returns a  <i class="calibre4">generator object</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; type(number_thing)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">generator</b>'&gt; </p>
+<p class="calibre1">I’ll get into genera<a href="#p120">tors in more detail in “Generators” on page 98. A genera</a>tor is one way to provide data to an iterator. </p>
+<p class="calibre1">You can iterate over this generator object directly, as illustrated here:</p>
+<p class="calibre1"><b class="calibre3">84  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p107"></a><img src="index-107_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> number <b class="calibre3">in</b> number_thing:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(number)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">3</p>
+<p class="calibre1">4</p>
+<p class="calibre1">5</p>
+<p class="calibre1">Or, you can wrap a list() call around a generator comprehension to make it work like a list comprehension:</p>
+<p class="calibre1">&gt;&gt;&gt; number_list = list(number_thing)</p>
+<p class="calibre1">&gt;&gt;&gt; number_list</p>
+<p class="calibre1">[1, 2, 3, 4, 5]</p>
+<p class="calibre1">A generator can be run only once. Lists, sets, strings, and dictionar‐</p>
+<p class="calibre1">ies exist in memory, but a generator creates its values on the fly and</p>
+<p class="calibre1">hands them out one at a time through an iterator. It doesn’t remem‐</p>
+<p class="calibre1">ber them, so you can’t restart or back up a generator. </p>
+<p class="calibre1">If you try to re-iterate this generator, you’ll find that it’s tapped out:</p>
+<p class="calibre1">&gt;&gt;&gt; try_again = list(number_thing)</p>
+<p class="calibre1">&gt;&gt;&gt; try_again</p>
+<p class="calibre1">[]</p>
+<p class="calibre1">You can create a generator from a generator comprehension, as we did here, or from a <i class="calibre4">generator function</i>. We’ll talk about functions in general first, and then we’ll get to the special case of generator functions. </p>
+<p class="calibre1"><b class="calibre3">Functions</b></p>
+<p class="calibre1">So far, all our Python code examples have been little fragments. These are good for small tasks, but no one wants to retype fragments all the time. We need some way of organizing larger code into manageable pieces. </p>
+<p class="calibre1">The first step to code reuse is the  <i class="calibre4">function</i>: a named piece of code, separate from all others. A function can take any number and type of input  <i class="calibre4">parameters</i> and return any number and type of output  <i class="calibre4">results</i>. </p>
+<p class="calibre1">You can do two things with a function:</p>
+<p class="calibre1">•  <i class="calibre4">Define</i> it</p>
+<p class="calibre1">•  <i class="calibre4">Cal </i> it</p>
+<p class="calibre1"><b class="calibre3">Functions  |  85</b></p>
+<p class="calibre1"><a id="p108"></a>To define a Python function, you type def, the function name, parentheses enclosing any input parameters to the function, and then finally, a colon (:). Function names have the same rules as variable names (they must start with a letter or _ and contain only letters, numbers, or _). </p>
+<p class="calibre1">Let’s take things one step at a time, and first define and call a function that has no parameters. Here’s the simplest Python function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> do_nothing():</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">Even for a function with no parameters like this one, you still need the parentheses and the colon in its definition. The next line needs to be indented, just as you would indent code under an if statement. Python requires the pass statement to show that this function does nothing. It’s the equivalent of  <i class="calibre4">This page intentional y left blank</i> (even though it isn’t anymore). </p>
+<p class="calibre1">You call this function just by typing its name and parentheses. It works as advertised, doing nothing very well:</p>
+<p class="calibre1">&gt;&gt;&gt; do_nothing()</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Now, let’s define and call another function that has no parameters but prints a single word:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> make_a_sound():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('quack')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; make_a_sound()</p>
+<p class="calibre1">quack</p>
+<p class="calibre1">When you called the make_a_sound() function, Python ran the code inside its definition. In this case, it printed a single word and returned to the main program. </p>
+<p class="calibre1">Let’s try a function that has no parameters but  <i class="calibre4">returns</i> a value:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> agree():</p>
+<p class="calibre1">... <b class="calibre3">return</b> True</p>
+<p class="calibre1">... </p>
+<p class="calibre1">You can call this function and test its returned value by using if:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> agree():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Splendid!')</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('That was unexpected.')</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Splendid! </p>
+<p class="calibre1">You’ve just made a big step. The combination of functions with tests such as if and loops such as while make it possible for you to do things that you could not do before. </p>
+<p class="calibre1"><b class="calibre3">86  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p109"></a>At this point, it’s time to put something between those parentheses. Let’s define the function echo() with one parameter called anything. It uses the return statement to send the value of anything back to its caller twice, with a space between:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> echo(anything):</p>
+<p class="calibre1">... <b class="calibre3">return</b> anything + ' ' + anything</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Now let’s call echo() with the string 'Rumplestiltskin':</p>
+<p class="calibre1">&gt;&gt;&gt; echo('Rumplestiltskin')</p>
+<p class="calibre1">'Rumplestiltskin Rumplestiltskin' </p>
+<p class="calibre1">The values you pass into the function when you call it are known as  <i class="calibre4">arguments</i>. When you call a function with arguments, the values of those arguments are copied to their corresponding  <i class="calibre4">parameters</i> inside the function. In the previous example, the function echo() was called with the argument string 'Rumplestiltskin'. This value was copied within echo() to the parameter anything, and then returned (in this case doubled, with a space) to the caller. </p>
+<p class="calibre1">These function examples were pretty basic. Let’s write a function that takes an input argument and actually does something with it. We’ll adapt the earlier code fragment that comments on a color. Call it commentary and have it take an input string parameter called color. Make it return the string description to its caller, which can decide what to do with it:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> commentary(color):</p>
+<p class="calibre1">... <b class="calibre3">if</b> color == 'red':</p>
+<p class="calibre1">... <b class="calibre3">return</b> "It's a tomato." </p>
+<p class="calibre1">... <b class="calibre3">elif</b> color == "green":</p>
+<p class="calibre1">... <b class="calibre3">return</b> "It's a green pepper." </p>
+<p class="calibre1">... <b class="calibre3">elif</b> color == 'bee purple':</p>
+<p class="calibre1">... <b class="calibre3">return</b> "I don't know what it is, but only bees can see it." </p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">return</b> "I've never heard of the color "  + color +  "." </p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">Call the function commentary() with the string argument 'blue'. </p>
+<p class="calibre1">&gt;&gt;&gt; comment = commentary('blue')</p>
+<p class="calibre1">The function does the following:</p>
+<p class="calibre1">• Assigns the value 'blue' to the function’s internal color parameter</p>
+<p class="calibre1">• Runs through the if-elif-else logic chain</p>
+<p class="calibre1">• Returns a string</p>
+<p class="calibre1"><b class="calibre3">Functions  |  87</b></p>
+<p class="calibre1"><a id="p110"></a>• Assigns the string to the variable comment</p>
+<p class="calibre1">What do we get back? </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(comment)</p>
+<p class="calibre1">I've never heard of the color blue. </p>
+<p class="calibre1">A function can take any number of input arguments (including zero) of any type. It can return any number of output results (also including zero) of any type. If a function doesn’t call return explicitly, the caller gets the result None. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(do_nothing())</p>
+<p class="calibre1">None</p>
+<p class="calibre1"><b class="calibre3">None Is Useful</b></p>
+<p class="calibre1">None is a special Python value that holds a place when there is nothing to say. It is not the same as the boolean value False, although it looks false when evaluated as a boolean. </p>
+<p class="calibre1">Here’s an example:</p>
+<p class="calibre1">&gt;&gt;&gt; thing = None</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> thing:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's some thing")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's no thing")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">It's no thing</p>
+<p class="calibre1">To distinguish None from a boolean False value, use Python’s is operator:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">if</b> thing <b class="calibre3">is</b> None:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's nothing")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's something")</p>
+<p class="calibre1">... </p>
+<p class="calibre1">It's nothing</p>
+<p class="calibre1">This seems like a subtle distinction, but it’s important in Python. You’ll need None to distinguish a missing value from an empty value. Remember that zero-valued integers or floats, empty strings (''), lists ([]), tuples ((,)), dictionaries ({}), and sets(set()) are all False, but are not equal to None. </p>
+<p class="calibre1">Let’s write a quick function that prints whether its argument is None:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> is_none(thing):</p>
+<p class="calibre1">... <b class="calibre3">if</b> thing <b class="calibre3">is</b> None:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's None")</p>
+<p class="calibre1">... <b class="calibre3">elif</b> thing:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's True")</p>
+<p class="calibre1">... <b class="calibre3">else</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>("It's False")</p>
+<p class="calibre1">... </p>
+<p class="calibre1"><b class="calibre3">88  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p111"></a>Now, let’s run some tests:</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(None)</p>
+<p class="calibre1">It's None</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(True)</p>
+<p class="calibre1">It's True</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(False)</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(0)</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(0.0)</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(())</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none([])</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none({})</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1">&gt;&gt;&gt; is_none(set())</p>
+<p class="calibre1">It's False</p>
+<p class="calibre1"><b class="calibre3">Positional Arguments</b></p>
+<p class="calibre1">Python handles function arguments in a manner that’s unusually flexible, when compared to many languages. The most familiar types of arguments are  <i class="calibre4">positional arguments</i>, whose values are copied to their corresponding parameters in order. </p>
+<p class="calibre1">This function builds a dictionary from its positional input arguments and returns it:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> menu(wine, entree, dessert):</p>
+<p class="calibre1">... <b class="calibre3">return</b> {'wine': wine, 'entree': entree, 'dessert': dessert}</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; menu('chardonnay', 'chicken', 'cake')</p>
+<p class="calibre1">{'dessert': 'cake', 'wine': 'chardonnay', 'entree': 'chicken'}</p>
+<p class="calibre1">Although very common, a downside of positional arguments is that you need to re‐</p>
+<p class="calibre1">member the meaning of each position. If we forgot and called menu() with wine as the last argument instead of the first, the meal would be very different:</p>
+<p class="calibre1">&gt;&gt;&gt; menu('beef', 'bagel', 'bordeaux')</p>
+<p class="calibre1">{'dessert': 'bordeaux', 'wine': 'beef', 'entree': 'bagel'}</p>
+<p class="calibre1"><b class="calibre3">Keyword Arguments</b></p>
+<p class="calibre1">To avoid positional argument confusion, you can specify arguments by the names of their corresponding parameters, even in a different order from their definition in the function:</p>
+<p class="calibre1">&gt;&gt;&gt; menu(entree='beef', dessert='bagel', wine='bordeaux')</p>
+<p class="calibre1">{'dessert': 'bagel', 'wine': 'bordeaux', 'entree': 'beef'}</p>
+<p class="calibre1"><b class="calibre3">Functions  |  89</b></p>
+<p class="calibre1"><a id="p112"></a><img src="index-112_1.png" class="calibre2"/></p>
+<p class="calibre1">You can mix positional and keyword arguments. Let’s specify the wine first, but use keyword arguments for the entree and dessert:</p>
+<p class="calibre1">&gt;&gt;&gt; menu('frontenac', dessert='flan', entree='fish')</p>
+<p class="calibre1">{'entree': 'fish', 'dessert': 'flan', 'wine': 'frontenac'}</p>
+<p class="calibre1">If you call a function with both positional and keyword arguments, the positional arguments need to come first. </p>
+<p class="calibre1"><b class="calibre3">Specify Default Parameter Values</b></p>
+<p class="calibre1">You can specify default values for parameters. The default is used if the caller does not provide a corresponding argument. This bland-sounding feature can actually be quite useful. Using the previous example:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> menu(wine, entree, dessert='pudding'):</p>
+<p class="calibre1">... <b class="calibre3">return</b> {'wine': wine, 'entree': entree, 'dessert': dessert}</p>
+<p class="calibre1">This time, try calling menu() without the dessert argument:</p>
+<p class="calibre1">&gt;&gt;&gt; menu('chardonnay', 'chicken')</p>
+<p class="calibre1">{'dessert': 'pudding', 'wine': 'chardonnay', 'entree': 'chicken'}</p>
+<p class="calibre1">If you do provide an argument, it’s used instead of the default:</p>
+<p class="calibre1">&gt;&gt;&gt; menu('dunkelfelder', 'duck', 'doughnut')</p>
+<p class="calibre1">{'dessert': 'doughnut', 'wine': 'dunkelfelder', 'entree': 'duck'}</p>
+<p class="calibre1">Default argument values are calculated when the function is  <i class="calibre4">defined</i>, </p>
+<p class="calibre1">not when it is run. A common error with new (and sometimes not-</p>
+<p class="calibre1">so-new) Python programmers is to use a mutable data type such as a</p>
+<p class="calibre1">list or dictionary as a default argument. </p>
+<p class="calibre1">In the following test, the buggy() function is expected to run each time with a fresh empty result list, add the arg argument to it, and then print a single-item list. However, there’s a bug: it’s empty only the first time it’s called. The second time, result still has one item from the previous call:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> buggy(arg, result=[]):</p>
+<p class="calibre1">...     result.append(arg)</p>
+<p class="calibre1">... <b class="calibre3">print</b>(result)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; buggy('a')</p>
+<p class="calibre1">['a']</p>
+<p class="calibre1">&gt;&gt;&gt; buggy('b')    <i class="calibre4"># expect ['b']</i></p>
+<p class="calibre1">['a', 'b']</p>
+<p class="calibre1">It would have worked if it had been written like this:</p>
+<p class="calibre1"><b class="calibre3">90  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p113"></a>&gt;&gt;&gt; <b class="calibre3">def</b> works(arg):</p>
+<p class="calibre1">...     result = []</p>
+<p class="calibre1">...     result.append(arg)</p>
+<p class="calibre1">... <b class="calibre3">return</b> result</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; works('a')</p>
+<p class="calibre1">['a']</p>
+<p class="calibre1">&gt;&gt;&gt; works('b')</p>
+<p class="calibre1">['b']</p>
+<p class="calibre1">The fix is to pass in something else to indicate the first call:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> nonbuggy(arg, result=None):</p>
+<p class="calibre1">... <b class="calibre3">if</b> result <b class="calibre3">is</b> None:</p>
+<p class="calibre1">...         result = []</p>
+<p class="calibre1">...     result.append(arg)</p>
+<p class="calibre1">... <b class="calibre3">print</b>(result)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; nonbuggy('a')</p>
+<p class="calibre1">['a']</p>
+<p class="calibre1">&gt;&gt;&gt; nonbuggy('b')</p>
+<p class="calibre1">['b']</p>
+<p class="calibre1"><b class="calibre3">Gather Positional Arguments with *</b></p>
+<p class="calibre1">If you’ve programmed in C or C++, you might assume that an asterisk (*) in a Python program has something to do with a pointer. Nope, Python doesn’t have pointers. </p>
+<p class="calibre1">When used inside the function with a parameter, an asterisk groups a variable number of positional arguments into a tuple of parameter values. In the following example, args is the parameter tuple that resulted from the arguments that were passed to the function print_args():</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> print_args(*args):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Positional argument tuple:', args)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">If you call it with no arguments, you get nothing in *args:</p>
+<p class="calibre1">&gt;&gt;&gt; print_args()</p>
+<p class="calibre1">Positional argument tuple: ()</p>
+<p class="calibre1">Whatever you give it will be printed as the args tuple:</p>
+<p class="calibre1">&gt;&gt;&gt; print_args(3, 2, 1, 'wait!', 'uh...')</p>
+<p class="calibre1">Positional argument tuple: (3, 2, 1, 'wait!', 'uh...')</p>
+<p class="calibre1">This is useful for writing functions such as print() that accept a variable number of arguments. If your function has required positional arguments as well, *args goes at the end and grabs all the rest:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> print_more(required1, required2, *args):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Need this one:', required1)</p>
+<p class="calibre1"><b class="calibre3">Functions  |  91</b></p>
+<p class="calibre1"><a id="p114"></a>... <b class="calibre3">print</b>('Need this one too:', required2)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('All the rest:', args)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; print_more('cap', 'gloves', 'scarf', 'monocle', 'mustache wax')</p>
+<p class="calibre1">Need this one: cap</p>
+<p class="calibre1">Need this one too: gloves</p>
+<p class="calibre1">All the rest: ('scarf', 'monocle', 'mustache wax')</p>
+<p class="calibre1">When using *, you don’t need to call the tuple parameter args, but it’s a common idiom in Python. </p>
+<p class="calibre1"><b class="calibre3">Gather Keyword Arguments with **</b></p>
+<p class="calibre1">You can use two asterisks (**) to group keyword arguments into a dictionary, where the argument names are the keys, and their values are the corresponding dictionary values. The following example defines the function print_kwargs() to print its keyword arguments:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> print_kwargs(**kwargs):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Keyword arguments:', kwargs)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Now, try calling it with some keyword arguments:</p>
+<p class="calibre1">&gt;&gt;&gt; print_kwargs(wine='merlot', entree='mutton', dessert='macaroon')</p>
+<p class="calibre1">Keyword arguments: {'dessert': 'macaroon', 'wine': 'merlot', 'entree': 'mutton'}</p>
+<p class="calibre1">Inside the function, kwargs is a dictionary. </p>
+<p class="calibre1">If you mix positional parameters with *args and **kwargs, they need to occur in that order. As with args, you don’t need to call this keyword parameter kwargs, but it’s common usage. </p>
+<p class="calibre1"><b class="calibre3">Docstrings</b></p>
+<p class="calibre1"> <i class="calibre4">Readability counts</i>, says the Zen of Python. You can attach documentation to a function definition by including a string at the beginning of the function body. This is the function’s  <i class="calibre4">docstring</i>:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> echo(anything):</p>
+<p class="calibre1">...     'echo returns its input argument' </p>
+<p class="calibre1">... <b class="calibre3">return</b> anything</p>
+<p class="calibre1">You can make a docstring quite long and even add rich formatting, if you want, as is demonstrated in the following:</p>
+<p class="calibre1"><b class="calibre3">def</b> print_if_true(thing, check):</p>
+<p class="calibre1"> <i class="calibre4">''' </i></p>
+<p class="calibre1"> <i class="calibre4">    Prints the first argument if a second argument is true. </i></p>
+<p class="calibre1"> <i class="calibre4">    The operation is:</i></p>
+<p class="calibre1"> <i class="calibre4">        1. Check whether the *second* argument is true. </i></p>
+<p class="calibre1"><b class="calibre3">92  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p115"></a> <i class="calibre4">        2. If it is, print the *first* argument. </i></p>
+<p class="calibre1"> <i class="calibre4">    ''' </i></p>
+<p class="calibre1"><b class="calibre3">if</b> check:</p>
+<p class="calibre1"><b class="calibre3">print</b>(thing)</p>
+<p class="calibre1">To print a function’s docstring, call the Python help() function. Pass the function’s name to get a listing of arguments along with the nicely formatted docstring:</p>
+<p class="calibre1">&gt;&gt;&gt; help(echo)</p>
+<p class="calibre1">Help on function echo <b class="calibre3">in</b> module __main__:</p>
+<p class="calibre1">echo(anything)</p>
+<p class="calibre1">echo returns its input argument</p>
+<p class="calibre1">If you want to see just the raw docstring, without the formatting:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>(echo.__doc__)</p>
+<p class="calibre1">echo returns its input argument</p>
+<p class="calibre1">That odd-looking __doc__ is the internal name of the docstring as a variable within the</p>
+<p class="calibre1"><a href="#p125">function. “Uses of _ and __ in Names” on page 103 </a>explains the reason behind all those underscores. </p>
+<p class="calibre1"><b class="calibre3">Functions Are First-Class Citizens</b></p>
+<p class="calibre1">I’ve mentioned the Python mantra,  <i class="calibre4">everything is an object</i>. This includes numbers, strings, tuples, lists, dictionaries—and functions, as well. Functions are first-class citizens in Python. You can assign them to variables, use them as arguments to other functions, and return them from functions. This gives you the capability to do some things in Python that are difficult-to-impossible to carry out in many other languages. </p>
+<p class="calibre1">To test this, let’s define a simple function called answer() that doesn’t have any arguments; it just prints the number 42:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> answer():</p>
+<p class="calibre1">... <b class="calibre3">print</b>(42)</p>
+<p class="calibre1">If you run this function, you know what you’ll get:</p>
+<p class="calibre1">&gt;&gt;&gt; answer()</p>
+<p class="calibre1">42</p>
+<p class="calibre1">Now, let’s define another function named run_something. It has one argument called func, a function to run. Once inside, it just calls the function. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> run_something(func):</p>
+<p class="calibre1">...     func()</p>
+<p class="calibre1">If we pass answer to run_something(), we’re using a function as data, just as with anything else:</p>
+<p class="calibre1">&gt;&gt;&gt; run_something(answer)</p>
+<p class="calibre1">42</p>
+<p class="calibre1"><b class="calibre3">Functions  |  93</b></p>
+<p class="calibre1"><a id="p116"></a>Notice that you passed answer, not answer(). In Python, those parentheses mean  <i class="calibre4">cal</i> <i class="calibre4">this function</i>. With no parentheses, Python just treats the function like any other object. </p>
+<p class="calibre1">That’s because, like everything else in Python, it  <i class="calibre4">is</i> an object:</p>
+<p class="calibre1">&gt;&gt;&gt; type(run_something)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">function</b>'&gt; </p>
+<p class="calibre1">Let’s try running a function with arguments. Define a function add_args() that prints the sum of its two numeric arguments, arg1 and arg2:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> add_args(arg1, arg2):</p>
+<p class="calibre1">... <b class="calibre3">print</b>(arg1 + arg2)</p>
+<p class="calibre1">And what is add_args()? </p>
+<p class="calibre1">&gt;&gt;&gt; type(add_args)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">function</b>'&gt; </p>
+<p class="calibre1">At this point, let’s define a function called run_something_with_args() that takes three arguments:</p>
+<p class="calibre1">• func—The function to run</p>
+<p class="calibre1">• arg1—The first argument for func</p>
+<p class="calibre1">• arg2—The second argument for func</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> run_something_with_args(func, arg1, arg2):</p>
+<p class="calibre1">...     func(arg1, arg2)</p>
+<p class="calibre1">When you call run_something_with_args(), the function passed by the caller is assigned to the func parameter, whereas arg1 and arg2 get the values that follow in the argument list. Then, running func(arg1, arg2) executes that function with those arguments because the parentheses told Python to do so. </p>
+<p class="calibre1">Let’s test it by passing the function name add_args and the arguments 5 and 9 to run_something_with_args():</p>
+<p class="calibre1">&gt;&gt;&gt; run_something_with_args(add_args, 5, 9)</p>
+<p class="calibre1">14</p>
+<p class="calibre1">Within the function run_something_with_args(), the function name argument</p>
+<p class="calibre1">add_args was assigned to the parameter func, 5 to arg1, and 9 to arg2. This ended up running:</p>
+<p class="calibre1">add_args(5, 9)</p>
+<p class="calibre1">You can combine this with the *args and **kwargs techniques. </p>
+<p class="calibre1">Let’s define a test function that takes any number of positional arguments, calculates their sum by using the sum() function, and then returns that sum:</p>
+<p class="calibre1"><b class="calibre3">94  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p117"></a>&gt;&gt;&gt; <b class="calibre3">def</b> sum_args(*args):</p>
+<p class="calibre1">... <b class="calibre3">return</b> sum(args)</p>
+<p class="calibre1">I haven’t mentioned sum() before. It’s a built-in Python function that calculates the sum of the values in its iterable numeric (int or float) argument. </p>
+<p class="calibre1">We’ll define the new function run_with_positional_args(), which takes a function and any number of positional arguments to pass to it:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> run_with_positional_args(func, *args):</p>
+<p class="calibre1">... <b class="calibre3">return</b> func(*args)</p>
+<p class="calibre1">Now, go ahead and call it:</p>
+<p class="calibre1">&gt;&gt;&gt; run_with_positional_args(sum_args, 1, 2, 3, 4)</p>
+<p class="calibre1">10</p>
+<p class="calibre1">You can use functions as elements of lists, tuples, sets, and dictionaries. Functions are immutable, so you can also use them as dictionary keys. </p>
+<p class="calibre1"><b class="calibre3">Inner Functions</b></p>
+<p class="calibre1">You can define a function within another function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> outer(a, b):</p>
+<p class="calibre1">... <b class="calibre3">def</b> inner(c, d):</p>
+<p class="calibre1">... <b class="calibre3">return</b> c + d</p>
+<p class="calibre1">... <b class="calibre3">return</b> inner(a, b)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; outer(4, 7)</p>
+<p class="calibre1">11</p>
+<p class="calibre1">An inner function can be useful when performing some complex task more than once within another function, to avoid loops or code duplication. For a string example, this inner function adds some text to its argument:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> knights(saying):</p>
+<p class="calibre1">... <b class="calibre3">def</b> inner(quote):</p>
+<p class="calibre1">... <b class="calibre3">return</b> "We are the knights who say: '%s'" % quote</p>
+<p class="calibre1">... <b class="calibre3">return</b> inner(saying)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; knights('Ni!')</p>
+<p class="calibre1">"We are the knights who say: 'Ni!'" </p>
+<p class="calibre1"><b class="calibre3">Closures</b></p>
+<p class="calibre1">An inner function can act as a  <i class="calibre4">closure</i>. This is a function that is dynamically generated by another function and can both change and remember the values of variables that were created outside the function. </p>
+<p class="calibre1"><b class="calibre3">Functions  |  95</b></p>
+<p class="calibre1"><a id="p118"></a>The following example builds on the previous knights() example. Let’s call the new one knights2(), because we have no imagination, and turn the inner() function into a closure called inner2(). Here are the differences:</p>
+<p class="calibre1">• inner2() uses the outer saying parameter directly instead of getting it as an argument. </p>
+<p class="calibre1">• knights2() returns the inner2 function name instead of calling it. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> knights2(saying):</p>
+<p class="calibre1">... <b class="calibre3">def</b> inner2():</p>
+<p class="calibre1">... <b class="calibre3">return</b> "We are the knights who say: '%s'" % saying</p>
+<p class="calibre1">... <b class="calibre3">return</b> inner2</p>
+<p class="calibre1">... </p>
+<p class="calibre1">The inner2() function knows the value of saying that was passed in and remembers it. The line return inner2 returns this specialized copy of the inner2 function (but doesn’t call it). That’s a closure: a dynamically created function that remembers where it came from. </p>
+<p class="calibre1">Let’s call knights2() twice, with different arguments:</p>
+<p class="calibre1">&gt;&gt;&gt; a = knights2('Duck')</p>
+<p class="calibre1">&gt;&gt;&gt; b = knights2('Hasenpfeffer')</p>
+<p class="calibre1">Okay, so what are a and b? </p>
+<p class="calibre1">&gt;&gt;&gt; type(a)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">function</b>'&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; type(b)</p>
+<p class="calibre1">&lt; <b class="calibre3">class</b> ' <b class="calibre3">function</b>'&gt; </p>
+<p class="calibre1">They’re functions, but they’re also closures:</p>
+<p class="calibre1">&gt;&gt;&gt; a</p>
+<p class="calibre1">&lt;function knights2.&lt;locals&gt;.inner2 at 0x10193e158&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; b</p>
+<p class="calibre1">&lt;function knights2.&lt;locals&gt;.inner2 at 0x10193e1e0&gt; </p>
+<p class="calibre1">If we call them, they remember the saying that was used when they were created by knights2:</p>
+<p class="calibre1">&gt;&gt;&gt; a()</p>
+<p class="calibre1">"We are the knights who say: 'Duck'" </p>
+<p class="calibre1">&gt;&gt;&gt; b()</p>
+<p class="calibre1">"We are the knights who say: 'Hasenpfeffer'" </p>
+<p class="calibre1"><b class="calibre3">Anonymous Functions: the lambda() Function</b></p>
+<p class="calibre1">In Python, a  <i class="calibre4">lambda function</i> is an anonymous function expressed as a single statement. You can use it instead of a normal tiny function. </p>
+<p class="calibre1"><b class="calibre3">96  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p119"></a>To illustrate it, let’s first make an example that uses normal functions. To begin, we’ll define the function edit_story(). Its arguments are the following:</p>
+<p class="calibre1">• words—a list of words</p>
+<p class="calibre1">• func—a function to apply to each word in words</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> edit_story(words, func):</p>
+<p class="calibre1">... <b class="calibre3">for</b> word <b class="calibre3">in</b> words:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(func(word))</p>
+<p class="calibre1">Now, we need a list of words and a function to apply to each word. For the words, here’s a list of (hypothetical) sounds made by my cat if he (hypothetically) missed one of the stairs:</p>
+<p class="calibre1">&gt;&gt;&gt; stairs = ['thud', 'meow', 'thud', 'hiss']</p>
+<p class="calibre1">And for the function, this will capitalize each word and append an exclamation point, perfect for feline tabloid newspaper headlines:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> enliven(word):    <i class="calibre4"># give that prose more punch</i></p>
+<p class="calibre1">... <b class="calibre3">return</b> word.capitalize() + '!' </p>
+<p class="calibre1">Mixing our ingredients:</p>
+<p class="calibre1">&gt;&gt;&gt; edit_story(stairs, enliven)</p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">Meow! </p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">Hiss! </p>
+<p class="calibre1">Finally, we get to the lambda. The enliven() function was so brief that we could replace it with a lambda:</p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">&gt;&gt;&gt; edit_story(stairs, <b class="calibre3">lambda</b> word: word.capitalize() + '!')</p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">Meow! </p>
+<p class="calibre1">Thud! </p>
+<p class="calibre1">Hiss! </p>
+<p class="calibre1">&gt;&gt;&gt; </p>
+<p class="calibre1">The lambda takes one argument, which we call word here. Everything between the colon and the terminating parenthesis is the definition of the function. </p>
+<p class="calibre1">Often, using real functions such as enliven() is much clearer than using lambdas. </p>
+<p class="calibre1">Lambdas are mostly useful for cases in which you would otherwise need to define many tiny functions and remember what you called them all. In particular, you can use lambdas in graphical user interfaces to define  <i class="calibre4">cal back functions</i>; see <a href="index_split_005.html#p359">Appendix A</a> for examples. </p>
+<p class="calibre1"><b class="calibre3">Functions  |  97</b></p>
+<p class="calibre1"><a id="p120"></a><b class="calibre3">Generators</b></p>
+<p class="calibre1">A  <i class="calibre4">generator</i> is a Python sequence creation object. With it, you can iterate through potentially huge sequences without creating and storing the entire sequence in memory at once. Generators are often the source of data for iterators. If you recall, we already used one of them, range(), in earlier code examples to generate a series of integers. In Python 2, range() returns a list, which limits it to fit in memory. Python 2 also has the generator xrange(), which became the normal range() in Python 3. This example adds all the integers from 1 to 100:</p>
+<p class="calibre1">&gt;&gt;&gt; sum(range(1, 101))</p>
+<p class="calibre1">5050</p>
+<p class="calibre1">Every time you iterate through a generator, it keeps track of where it was the last time it was called and returns the next value. This is different from a normal function, which has no memory of previous calls and always starts at its first line with the same state. </p>
+<p class="calibre1">If you want to create a potentially large sequence, and the code is too large for a generator comprehension, write a  <i class="calibre4">generator function</i>. It’s a normal function, but it returns its value with a yield statement rather than return. Let’s write our own version of range():</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> my_range(first=0, last=10, step=1):</p>
+<p class="calibre1">...     number = first</p>
+<p class="calibre1">... <b class="calibre3">while</b> number &lt; last:</p>
+<p class="calibre1">... <b class="calibre3">yield</b> number</p>
+<p class="calibre1">...         number += step</p>
+<p class="calibre1">... </p>
+<p class="calibre1">It’s a normal function:</p>
+<p class="calibre1">&gt;&gt;&gt; my_range</p>
+<p class="calibre1">&lt;function my_range at 0x10193e268&gt; </p>
+<p class="calibre1">And it returns a generator object:</p>
+<p class="calibre1">&gt;&gt;&gt; ranger = my_range(1, 5)</p>
+<p class="calibre1">&gt;&gt;&gt; ranger</p>
+<p class="calibre1">&lt;generator object my_range at 0x101a0a168&gt; </p>
+<p class="calibre1">We can iterate over this generator object:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> x <b class="calibre3">in</b> ranger:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(x)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">3</p>
+<p class="calibre1">4</p>
+<p class="calibre1"><b class="calibre3">98  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p121"></a><b class="calibre3">Decorators</b></p>
+<p class="calibre1">Sometimes, you want to modify an existing function without changing its source</p>
+<p class="calibre1">code. A common example is adding a debugging statement to see what arguments were passed in. </p>
+<p class="calibre1">A  <i class="calibre4">decorator</i> is a function that takes one function as input and returns another function. </p>
+<p class="calibre1">We’ll dig into our bag of Python tricks and use the following:</p>
+<p class="calibre1">• *args and **kwargs</p>
+<p class="calibre1">• Inner functions</p>
+<p class="calibre1">• Functions as arguments</p>
+<p class="calibre1">The function document_it() defines a decorator that will do the following:</p>
+<p class="calibre1">• Print the function’s name and the values of its arguments</p>
+<p class="calibre1">• Run the function with the arguments</p>
+<p class="calibre1">• Print the result</p>
+<p class="calibre1">• Return the modified function for use</p>
+<p class="calibre1">Here’s what the code looks like:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> document_it(func):</p>
+<p class="calibre1">... <b class="calibre3">def</b> new_function(*args, **kwargs):</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Running function:', func.__name__)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Positional arguments:', args)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Keyword arguments:', kwargs)</p>
+<p class="calibre1">...         result = func(*args, **kwargs)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Result:', result)</p>
+<p class="calibre1">... <b class="calibre3">return</b> result</p>
+<p class="calibre1">... <b class="calibre3">return</b> new_function</p>
+<p class="calibre1">Whatever func you pass to document_it(), you get a new function that includes the extra statements that document_it() adds. A decorator doesn’t actually have to run any code from func, but document_it() calls func part way through so that you get the results of func as well as all the extras. </p>
+<p class="calibre1">So, how do you use this? You can apply the decorator manually:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> add_ints(a, b):</p>
+<p class="calibre1">... <b class="calibre3">return</b> a + b</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; add_ints(3, 5)</p>
+<p class="calibre1">8</p>
+<p class="calibre1">&gt;&gt;&gt; cooler_add_ints = document_it(add_ints)   <i class="calibre4"># manual decorator assignment</i></p>
+<p class="calibre1">&gt;&gt;&gt; cooler_add_ints(3, 5)</p>
+<p class="calibre1">Running function: add_ints</p>
+<p class="calibre1"><b class="calibre3">Decorators  |  99</b></p>
+<p class="calibre1"><a id="p122"></a>Positional arguments: (3, 5)</p>
+<p class="calibre1">Keyword arguments: {}</p>
+<p class="calibre1">Result: 8</p>
+<p class="calibre1">8</p>
+<p class="calibre1">As an alternative to the manual decorator assignment above, just add @ <i class="calibre4">decorator_name</i> before the function that you want to decorate:</p>
+<p class="calibre1">&gt;&gt;&gt; @document_it</p>
+<p class="calibre1">... <b class="calibre3">def</b> add_ints(a, b):</p>
+<p class="calibre1">... <b class="calibre3">return</b> a + b</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; add_ints(3, 5)</p>
+<p class="calibre1">Start function add_ints</p>
+<p class="calibre1">Positional arguments: (3, 5)</p>
+<p class="calibre1">Keyword arguments: {}</p>
+<p class="calibre1">Result: 8</p>
+<p class="calibre1">8</p>
+<p class="calibre1">You can have more than one decorator for a function. Let’s write another decorator called square_it() that squares the result:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> square_it(func):</p>
+<p class="calibre1">... <b class="calibre3">def</b> new_function(*args, **kwargs):</p>
+<p class="calibre1">...         result = func(*args, **kwargs)</p>
+<p class="calibre1">... <b class="calibre3">return</b> result * result</p>
+<p class="calibre1">... <b class="calibre3">return</b> new_function</p>
+<p class="calibre1">... </p>
+<p class="calibre1">The decorator that’s used closest to the function (just above the def) runs first and then the one above it. Either order gives the same end result, but you can see how the intermediate steps change:</p>
+<p class="calibre1">&gt;&gt;&gt; @document_it</p>
+<p class="calibre1">... @square_it</p>
+<p class="calibre1">... <b class="calibre3">def</b> add_ints(a, b):</p>
+<p class="calibre1">... <b class="calibre3">return</b> a + b</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; add_ints(3, 5)</p>
+<p class="calibre1">Running function: new_function</p>
+<p class="calibre1">Positional arguments: (3, 5)</p>
+<p class="calibre1">Keyword arguments: {}</p>
+<p class="calibre1">Result: 64</p>
+<p class="calibre1">64</p>
+<p class="calibre1">Let’s try reversing the decorator order:</p>
+<p class="calibre1">&gt;&gt;&gt; @square_it</p>
+<p class="calibre1">... @document_it</p>
+<p class="calibre1">... <b class="calibre3">def</b> add_ints(a, b):</p>
+<p class="calibre1">... <b class="calibre3">return</b> a + b</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; add_ints(3, 5)</p>
+<p class="calibre1">Running function: add_ints</p>
+<p class="calibre1"><b class="calibre3">100  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p123"></a>Positional arguments: (3, 5)</p>
+<p class="calibre1">Keyword arguments: {}</p>
+<p class="calibre1">Result: 8</p>
+<p class="calibre1">64</p>
+<p class="calibre1"><b class="calibre3">Namespaces and Scope</b></p>
+<p class="calibre1">A name can refer to different things, depending on where it’s used. Python programs have various  <i class="calibre4">namespaces</i>—sections within which a particular name is unique and unrelated to the same name in other namespaces. </p>
+<p class="calibre1">Each function defines its own namespace. If you define a variable called x in a main program and another variable called x in a function, they refer to different things. But the walls can be breached: if you need to, you can access names in other namespaces in various ways. </p>
+<p class="calibre1">The main part of a program defines the  <i class="calibre4">global</i> namespace; thus, the variables in that namespace are  <i class="calibre4">global variables</i>. </p>
+<p class="calibre1">You can get the value of a global variable from within a function:</p>
+<p class="calibre1">&gt;&gt;&gt; animal = 'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> print_global():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside print_global:', animal)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>('at the top level:', animal)</p>
+<p class="calibre1">at the top level: fruitbat</p>
+<p class="calibre1">&gt;&gt;&gt; print_global()</p>
+<p class="calibre1">inside print_global: fruitbat</p>
+<p class="calibre1">But, if you try to get the value of the global variable  <i class="calibre4">and</i> change it within the function, you get an error:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> change_and_print_global():</p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside change_and_print_global:', animal)</p>
+<p class="calibre1">...     animal = 'wombat' </p>
+<p class="calibre1">... <b class="calibre3">print</b>('after the change:', animal)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; change_and_print_global()</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">File "&lt;stdin&gt;", line 2, <b class="calibre3">in</b> change_and_report_it</p>
+<p class="calibre1"><b class="calibre3">UnboundLocalError</b>: local variable 'animal' referenced before assignment</p>
+<p class="calibre1">If you just change it, it changes a different variable also named animal, but this variable is inside the function:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> change_local():</p>
+<p class="calibre1">...     animal = 'wombat' </p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside change_local:', animal, id(animal))</p>
+<p class="calibre1">... </p>
+<p class="calibre1"><b class="calibre3">Namespaces and Scope  |  101</b></p>
+<p class="calibre1"><a id="p124"></a>&gt;&gt;&gt; change_local()</p>
+<p class="calibre1">inside change_local: wombat 4330406160</p>
+<p class="calibre1">&gt;&gt;&gt; animal</p>
+<p class="calibre1">'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; id(animal)</p>
+<p class="calibre1">4330390832</p>
+<p class="calibre1">What happened here? The first line assigned the string 'fruitbat' to a global variable named animal. The change_local() function also has a variable named animal, but</p>
+<p class="calibre1">that’s in its local namespace. </p>
+<p class="calibre1">We used the Python function id() here to print the unique value for each object and prove that the variable animal inside change_local() is not the same as animal at the main level of the program. </p>
+<p class="calibre1">To access the global variable rather than the local one within a function, you need to be explicit and use the global keyword (you knew this was coming:  <i class="calibre4">explicit is better than</i> <i class="calibre4">implicit</i>):</p>
+<p class="calibre1">&gt;&gt;&gt; animal = 'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> change_and_print_global():</p>
+<p class="calibre1">... <b class="calibre3">global</b> animal</p>
+<p class="calibre1">...     animal = 'wombat' </p>
+<p class="calibre1">... <b class="calibre3">print</b>('inside change_and_print_global:', animal)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; animal</p>
+<p class="calibre1">'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; change_and_print_global()</p>
+<p class="calibre1">inside change_and_print_global: wombat</p>
+<p class="calibre1">&gt;&gt;&gt; animal</p>
+<p class="calibre1">'wombat' </p>
+<p class="calibre1">If you don’t say global within a function, Python uses the local namespace and the variable is local. It goes away after the function completes. </p>
+<p class="calibre1">Python provides two functions to access the contents of your namespaces:</p>
+<p class="calibre1">• locals() returns a dictionary of the contents of the local namespace. </p>
+<p class="calibre1">• globals() returns a dictionary of the contents of the global namespace. </p>
+<p class="calibre1">And, here they are in use:</p>
+<p class="calibre1">&gt;&gt;&gt; animal = 'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> change_local():</p>
+<p class="calibre1">...     animal = 'wombat'  <i class="calibre4"># local variable</i></p>
+<p class="calibre1">... <b class="calibre3">print</b>('locals:', locals())</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; animal</p>
+<p class="calibre1">'fruitbat' </p>
+<p class="calibre1">&gt;&gt;&gt; change_local()</p>
+<p class="calibre1">locals: {'animal': 'wombat'}</p>
+<p class="calibre1"><b class="calibre3">102  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p125"></a>&gt;&gt;&gt; <b class="calibre3">print</b>('globals:', globals())  <i class="calibre4"># reformatted a little for presentation</i> globals: {'animal': 'fruitbat', </p>
+<p class="calibre1">'__doc__': None, </p>
+<p class="calibre1">'change_local': &lt;function change_it at 0x1006c0170&gt;, </p>
+<p class="calibre1">'__package__': None, </p>
+<p class="calibre1">'__name__': '__main__', </p>
+<p class="calibre1">'__loader__': &lt; <b class="calibre3">class</b> ' <b class="calibre3">_frozen_importlib</b>.BuiltinImporter'&gt;, </p>
+<p class="calibre1">'__builtins__': &lt;module 'builtins'&gt;}</p>
+<p class="calibre1">&gt;&gt;&gt; animal</p>
+<p class="calibre1">'fruitbat' </p>
+<p class="calibre1">The local namespace within change_local() contained only the local variable</p>
+<p class="calibre1">animal. The global namespace contained the separate global variable animal and a number of other things. </p>
+<p class="calibre1"><b class="calibre3">Uses of _ and __ in Names</b></p>
+<p class="calibre1">Names that begin and end with two underscores (__) are reserved for use within Python, so you should not use them with your own variables. This naming pattern was chosen because it seemed unlikely to be selected by application developers for their own variables. </p>
+<p class="calibre1">For instance, the name of a function is in the system variable  <i class="calibre4">function</i> .__name__, and its documentation string is  <i class="calibre4">function</i> .__doc__:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">def</b> amazing():</p>
+<p class="calibre1">...     '''This is the amazing function. </p>
+<p class="calibre1">...     Want to see it again?''' </p>
+<p class="calibre1">... <b class="calibre3">print</b>('This function is named:', amazing.__name__)</p>
+<p class="calibre1">... <b class="calibre3">print</b>('And its docstring is:', amazing.__doc__)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">&gt;&gt;&gt; amazing()</p>
+<p class="calibre1">This function <b class="calibre3">is</b> named: amazing</p>
+<p class="calibre1">And its docstring <b class="calibre3">is</b>: This <b class="calibre3">is</b> the amazing function. </p>
+<p class="calibre1">Want to see it again? </p>
+<p class="calibre1">As you saw in the earlier globals printout, the main program is assigned the special name __main__. </p>
+<p class="calibre1"><b class="calibre3">Handle Errors with try and except</b></p>
+<p class="calibre1">Do, or do not. There is no try. </p>
+<p class="calibre1">— Yoda</p>
+<p class="calibre1">In some languages, errors are indicated by special function return values. Python uses <i class="calibre4">exceptions</i>: code that is executed when an associated error occurs. </p>
+<p class="calibre1">You’ve seen some of these already, such as accessing a list or tuple with an out-of-range position, or a dictionary with a nonexistent key. When you run code that might fail <b class="calibre3">Handle Errors with try and except  |  103</b></p>
+<p class="calibre1"><a id="p126"></a>under some circumstances, you also need appropriate  <i class="calibre4">exception handlers</i> to intercept any potential errors. </p>
+<p class="calibre1">It’s good practice to add exception handling anywhere an exception might occur to let the user know what is happening. You might not be able to fix the problem, but at least you can note the circumstances and shut your program down gracefully. If an exception occurs in some function and is not caught there, it  <i class="calibre4">bubbles up</i> until it is caught by a matching handler in some calling function. If you don’t provide your own exception handler, Python prints an error message and some information about where the error occurred and then terminates the program, as demonstrated in the following snippet. </p>
+<p class="calibre1">&gt;&gt;&gt; short_list = [1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; position = 5</p>
+<p class="calibre1">&gt;&gt;&gt; short_list[position]</p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 1, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1"><b class="calibre3">IndexError</b>: list index out of range</p>
+<p class="calibre1">Rather than leaving it to chance, use try to wrap your code, and except to provide the error handling:</p>
+<p class="calibre1">&gt;&gt;&gt; short_list = [1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; position = 5</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">try</b>:</p>
+<p class="calibre1">...     short_list[position]</p>
+<p class="calibre1">... <b class="calibre3">except</b>:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Need a position between 0 and', len(short_list)-1, ' but got', </p>
+<p class="calibre1">...            position)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Need a position between 0 <b class="calibre3">and</b> 2 but got 5</p>
+<p class="calibre1">The code inside the try block is run. If there is an error, an exception is raised and the code inside the except block runs. If there are no errors, the except block is skipped. </p>
+<p class="calibre1">Specifying a plain except with no arguments, as we did here, is a catchall for any exception type. If more than one type of exception could occur, it’s best to provide a separate exception handler for each. No one forces you to do this; you can use a bare except to catch all exceptions, but your treatment of them would probably be generic (something akin to printing  <i class="calibre4">Some error occurred</i>). You can use any number of specific exception handlers. </p>
+<p class="calibre1">Sometimes, you want exception details beyond the type. You get the full exception object in the variable  <i class="calibre4">name</i> if you use the form:</p>
+<p class="calibre1"><b class="calibre3">except</b>  <i class="calibre4">exceptiontype</i> <b class="calibre3">as</b>  <i class="calibre4">name</i></p>
+<p class="calibre1">The example that follows looks for an IndexError first, because that’s the exception type raised when you provide an illegal position to a sequence. It saves an IndexError exception in the variable err, and any other exception in the variable other. The example prints everything stored in other to show what you get in that object. </p>
+<p class="calibre1"><b class="calibre3">104  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p127"></a><img src="index-127_1.png" class="calibre2"/></p>
+<p class="calibre1">&gt;&gt;&gt; short_list = [1, 2, 3]</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">while</b> True:</p>
+<p class="calibre1">...     value = input('Position [q to quit]? ')</p>
+<p class="calibre1">... <b class="calibre3">if</b> value == 'q':</p>
+<p class="calibre1">... <b class="calibre3">break</b></p>
+<p class="calibre1">... <b class="calibre3">try</b>:</p>
+<p class="calibre1">...         position = int(value)</p>
+<p class="calibre1">... <b class="calibre3">print</b>(short_list[position])</p>
+<p class="calibre1">... <b class="calibre3">except</b> <b class="calibre3">IndexError</b> <b class="calibre3">as</b> err:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Bad index:', position)</p>
+<p class="calibre1">... <b class="calibre3">except</b> <b class="calibre3">Exception</b> <b class="calibre3">as</b> other:</p>
+<p class="calibre1">... <b class="calibre3">print</b>('Something else broke:', other)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Position [q to quit]? 1</p>
+<p class="calibre1">2</p>
+<p class="calibre1">Position [q to quit]? 0</p>
+<p class="calibre1">1</p>
+<p class="calibre1">Position [q to quit]? 2</p>
+<p class="calibre1">3</p>
+<p class="calibre1">Position [q to quit]? 3</p>
+<p class="calibre1">Bad index: 3</p>
+<p class="calibre1">Position [q to quit]? 2</p>
+<p class="calibre1">3</p>
+<p class="calibre1">Position [q to quit]? two</p>
+<p class="calibre1">Something <b class="calibre3">else</b> broke: invalid literal <b class="calibre3">for</b> int() <b class="calibre3">with</b> base 10: 'two' </p>
+<p class="calibre1">Position [q to quit]? q</p>
+<p class="calibre1">Inputting position 3 raised an IndexError as expected. Entering two annoyed the int() function, which we handled in our second, catchall except code. </p>
+<p class="calibre1"><b class="calibre3">Make Your Own Exceptions</b></p>
+<p class="calibre1">The previous section discussed handling exceptions, but all of the exceptions (such as IndexError) were predefined in Python or its standard library. You can use any of these for your own purposes. You can also define your own exception types to handle special situations that might arise in your own programs. </p>
+<p class="calibre1">This requires defining a new object type with a  <i class="calibre4">class</i>—something we</p>
+<p class="calibre1">don’t get into until <a href="index_split_002.html#p145">Chapter 6. </a> So, if you’re unfamiliar with classes, you might want to return to this section later. </p>
+<p class="calibre1">An exception is a class. It is a child of the class Exception. Let’s make an exception called UppercaseException and raise it when we encounter an uppercase word in a string. </p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">class</b> <b class="calibre3">UppercaseException</b>(<b class="calibre3">Exception</b>):</p>
+<p class="calibre1">... <b class="calibre3">pass</b></p>
+<p class="calibre1">... </p>
+<p class="calibre1"><b class="calibre3">Make Your Own Exceptions  |  105</b></p>
+<p class="calibre1"><a id="p128"></a>&gt;&gt;&gt; words = ['eeenie', 'meenie', 'miny', 'MO']</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">for</b> word <b class="calibre3">in</b> words:</p>
+<p class="calibre1">... <b class="calibre3">if</b> word.isupper():</p>
+<p class="calibre1">... <b class="calibre3">raise</b> UppercaseException(word)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">Traceback (most recent call last):</p>
+<p class="calibre1">File "&lt;stdin&gt;", line 3, <b class="calibre3">in</b> &lt;module&gt; </p>
+<p class="calibre1">__main__.UppercaseException: MO</p>
+<p class="calibre1">We didn’t even define any behavior for UppercaseException (notice we just used</p>
+<p class="calibre1">pass), letting its parent class Exception figure out what to print when the exception was raised. </p>
+<p class="calibre1">You can access the exception object itself and print it:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">try</b>:</p>
+<p class="calibre1">... <b class="calibre3">raise</b> OopsException('panic')</p>
+<p class="calibre1">... <b class="calibre3">except</b> OopsException <b class="calibre3">as</b> exc:</p>
+<p class="calibre1">... <b class="calibre3">print</b>(exc)</p>
+<p class="calibre1">... </p>
+<p class="calibre1">panic</p>
+<p class="calibre1"><b class="calibre3">Things to Do</b></p>
+<p class="calibre1">4.1 Assign the value 7 to the variable guess_me. Then, write the conditional tests (if, else, and elif) to print the string 'too low' if guess_me is less than 7, 'too high' if greater than 7, and 'just right' if equal to 7. </p>
+<p class="calibre1">4.2 Assign the value 7 to the variable guess_me and the value 1 to the variable start. </p>
+<p class="calibre1">Write a while loop that compares start with guess_me. Print too low if start is less than guess me. If start equals guess_me, print 'found it!' and exit the loop. If start is greater than guess_me, print 'oops' and exit the loop. Increment start at the end of the loop. </p>
+<p class="calibre1">4.3 Use a for loop to print the values of the list [3, 2, 1, 0]. </p>
+<p class="calibre1">4.4 Use a list comprehension to make a list of the even numbers in range(10). </p>
+<p class="calibre1">4.5 Use a dictionary comprehension to create the dictionary squares. Use range(10) to return the keys, and use the square of each key as its value. </p>
+<p class="calibre1">4.6 Use a set comprehension to create the set odd from the odd numbers in range(10). </p>
+<p class="calibre1">4.7 Use a generator comprehension to return the string 'Got ' and a number for the numbers in range(10). Iterate through this by using a for loop. </p>
+<p class="calibre1">4.8 Define a function called good that returns the list ['Harry', 'Ron', 'Hermione']. </p>
+<p class="calibre1">4.9 Define a generator function called get_odds that returns the odd numbers from range(10). Use a for loop to find and print the third value returned. </p>
+<p class="calibre1"><b class="calibre3">106  |  Chapter 4: Py Crust: Code Structures</b></p>
+<p class="calibre1"><a id="p129"></a>4.10 Define a decorator called test that prints 'start' when a function is called and</p>
+<p class="calibre1">'end' when it finishes. </p>
+<p class="calibre1">4.11 Define an exception called OopsException. Raise this exception to see what happens. Then write the code to catch this exception and print 'Caught an oops'. </p>
+<p class="calibre1">4.12 Use zip() to make a dictionary called movies that pairs these lists: titles =</p>
+<p class="calibre1">['Creature of Habit', 'Crewel Fate'] and plots = ['A nun turns into a mon</p>
+<p class="calibre1">ster', 'A haunted yarn shop']. </p>
+<p class="calibre1"><b class="calibre3">Things to Do  |  107</b></p>
+<p class="calibre1"><a id="p130"></a>
+<a id="p131"></a><img src="index-131_1.png" class="calibre2"/></p>
+<p class="calibre1"><b class="calibre3">CHAPTER 5</b></p>
+<p class="calibre1"><b class="calibre3">Py Boxes: Modules, Packages, </b></p>
+<p class="calibre1"><b class="calibre3">and Programs</b></p>
+<p class="calibre1">During your bottom-up climb, you’ve progressed from built-in data types to constructing ever-larger data and code structures. In this chapter, you’ll finally get down to brass tacks and learn how to write realistic, large programs in Python. </p>
+<p class="calibre1"><b class="calibre3">Standalone Programs</b></p>
+<p class="calibre1">Thus far, you’ve been writing and running code fragments such as the following within Python’s interactive interpreter:</p>
+<p class="calibre1">&gt;&gt;&gt; <b class="calibre3">print</b>("This interactive snippet works.")</p>
+<p class="calibre1">This interactive snippet works. </p>
+<p class="calibre1">Now let’s make your first standalone program. On your computer, create a file called <i class="calibre4">test1.py</i> containing this single line of Python code:</p>
+<p class="calibre1"><b class="calibre3">print</b>("This standalone program works!")</p>
+<p class="calibre1">Notice that there’s no &gt;&gt;&gt; prompt, just a single line of Python code. Ensure that there is no indentation in the line before print. </p>
+<p class="calibre1">If you’re running Python in a text terminal or terminal window, type the name of your Python program followed by the program filename:</p>
+<p class="calibre1">$ <b class="calibre3">python test1.py</b></p>
+<p class="calibre1">This standalone program works! </p>
+<p class="calibre1">You can save all of the interactive snippets that you’ve seen in this</p>
+<p class="calibre1">book so far to files and run them directly. If you’re cutting and past‐</p>
+<p class="calibre1">ing, ensure that you delete the initial &gt;&gt;&gt; and … (include the final</p>
+<p class="calibre1">space). </p>
+<p class="calibre1"><b class="calibre3">109</b></p>
+<p class="calibre1"><a id="p132"></a><b class="calibre3">Command-Line Arguments</b></p>
+<p class="calibre1">On your computer, create a file called  <i class="calibre4">test2.py</i> that contains these two lines: <b class="calibre3">import</b> <b class="calibre3">sys</b></p>
+<p class="calibre1"><b class="calibre3">print</b>('Program arguments:', sys.argv)</p>
+<p class="calibre1">Now, use your version of Python to run this program. Here’s how it might look in a Linux or Mac OS X terminal window using a standard shell program:</p>
+<p class="calibre1">$ <b class="calibre3">python test2.py</b></p>
+<p class="calibre1">Program arguments: ['test2.py']</p>
+<p class="calibre1">$ <b class="calibre3">python test2.py tra la la</b></p>
+<p class="calibre1">Program arguments: ['test2.py', 'tra', 'la', 'la']</p>
+<p class="calibre1"><b class="calibre3">Modules and the import Statement</b></p>
+<p class="calibre1">We’re going to step up another level, creating and using Python code in more than one file. A  <i class="calibre4">module</i> is just a file of Python code. </p>
+<p class="calibre1">The text of this book is organized in a hierarchy: words, sentences, paragraphs, and chapters. Otherwise, it would be unreadable after a page or two. Code has a roughly similar bottom-up organization: data types are like words, statements are like sentences, functions are like paragraphs, and modules are like chapters. To continue the analogy, in this book, when I say that something will be explained in Chapter 8, in programming, that’s like referring to code in another module. </p>
+<p class="calibre1">We refer to code of other modules by using the import statement. This makes the code and variables in the imported module available to your program. </p>
+<p class="calibre1"><b class="calibre3">Import a Module</b></p>
+<p class="calibre1">The simplest use of the import statement is import  <i class="calibre4">module</i>, where  <i class="calibre4">module</i> is the name of another Python file, without the  <i class="calibre4">.py</i> extension. Let’s simulate a weather station and print a weather report. One main program prints the report, and a separate module with a single function returns the weather description used by the report. </p>
+<p class="calibre1">Here’s the main program (call it  <i class="calibre4">weatherman.py</i>):</p>
+<p class="calibre1"><b class="calibre3">import</b> <b class="calibre3">report</b></p>
+<p class="calibre1">description = report.get_description()</p>
+</body></html>

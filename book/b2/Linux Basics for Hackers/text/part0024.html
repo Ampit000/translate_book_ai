@@ -1,0 +1,158 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre">
+<h2 class="h2b" id="ch16"><span class="calibre1" epub:type="pagebreak" id="page_173"></span><strong class="calibre2"><span class="big">16</span><br class="calibre9"/>АВТОМАТИЗАЦИЯ ЗАДАЧ С ПОМОЩЬЮ ШЕДУЛИНГА (PLANИРОВАНИЯ)</strong></h2>
+<div class="image"><img alt="image" class="calibre3" src="../images/00015.jpeg"/></div>
+<p class="noindent">Как и любой пользователь Linux, хакер часто имеет <em class="calibre7">задачи</em> (jobs), скрипты или другие операции, которые он хочет выполнять периодически. Например, вы можете захотеть запланировать автоматическое регулярное резервное копирование файлов вашей системы, или, возможно, вы хотите ротировать файлы журналов (log files), как мы делали в <a class="calibre6" href="part0019.html#ch11">Главе 11</a>. Хакер, с другой стороны, может также захотеть, чтобы его система запускала скрипт <em class="calibre7">MySQLscanner.sh</em> из <a class="calibre6" href="part0016.html#ch08">Главы 8</a> каждую ночь, пока он на работе или в школе. Все это примеры планирования автоматических задач. Планирование задач позволяет выполнять операции, не задумываясь об этом, и вы можете запланировать их выполнение на то время, когда вы в противном случае не используете свою систему, что дает вам много свободных ресурсов.</p>
+<p class="indent">Системный администратор Linux — или хакер, если говорить о нем — также может захотеть настроить определенные скрипты или службы на автоматический запуск при загрузке системы. В <a class="calibre6" href="part0020.html#ch12">Главе 12</a> мы рассмотрели использование базы данных PostgreSQL в связке с фреймворком для хакинга/пентестинга Metasploit. Вместо того чтобы вручную <span epub:type="pagebreak" id="page_174"></span>запускать базу данных PostgreSQL каждый раз перед запуском Metasploit, вы можете настроить PostgreSQL — или любую другую службу или скрипт — на автоматический запуск при загрузке системы.</p>
+<p class="indent">В этой главе вы узнаете больше о том, как использовать демон <span class="literal">cron</span> и <span class="literal">crontab</span> для настройки автоматического выполнения скриптов, даже когда система работает без присмотра. Вы также узнаете, как настроить скрипты запуска, которые автоматически выполняются при каждой загрузке системы, что обеспечит вам необходимые службы для работы в течение вашего напряженного дня хакинга.</p>
+<h3 class="h1" id="lev213"><strong class="calibre2">Планирование события или задачи для автоматического выполнения</strong></h3>
+<p class="noindent">Демон <span class="literal">cron</span> и таблица <span class="literal">cron</span> (<span class="literal">crontab</span>) — самые полезные инструменты для планирования регулярных задач. Первый, <span class="literal">crond</span>, — это демон, который работает в фоновом режиме. Демон <span class="literal">cron</span> проверяет таблицу <span class="literal">cron</span>, чтобы узнать, какие команды нужно запустить в указанное время. Мы можем изменить таблицу <span class="literal">cron</span>, чтобы запланировать задачу или задание для регулярного выполнения в определенный день или дату, в определенное время ежедневно или каждые несколько недель или месяцев.</p>
+<p class="indent">Чтобы запланировать эти задачи или задания, введите их в файл таблицы <span class="literal">cron</span>, расположенный по адресу <em class="calibre7">/etc/crontab</em>. Таблица <span class="literal">cron</span> имеет семь полей: первые пять используются для планирования времени выполнения задачи, шестое поле указывает пользователя, а седьмое поле используется для абсолютного пути к команде, которую вы хотите выполнить. Если бы мы использовали таблицу <span class="literal">cron</span> для планирования скрипта, мы могли бы просто указать абсолютный путь к скрипту в седьмом поле.</p>
+<p class="indent">Каждое из пяти полей времени представляет собой другой элемент времени: минуту, час, день месяца, месяц и день недели, соответственно. Каждый элемент времени должен быть представлен числовым значением, поэтому март представляется как 3 (вы не можете просто ввести «March»). Дни недели начинаются с 0, что соответствует воскресенью, и заканчиваются 7, что также соответствует воскресенью. <a class="calibre6" href="part0024.html#ch16tab1">Таблица 16-1</a> обобщает эту информацию.</p>
+<p class="tabcap" id="ch16tab1"><strong class="calibre4">Таблица 16-1:</strong> Представление времени для использования в <span class="literal1">crontab</span></p>
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Поле</strong></p></td>
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Единица времени</strong></p></td>
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Представление</strong></p></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-b"><p class="taba">1</p></td>
+<td class="table-b"><p class="taba">Минута</p></td>
+<td class="table-b"><p class="taba">0–59</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">2</p></td>
+<td class="table-b"><p class="taba">Час</p></td>
+<td class="table-b"><p class="taba">0–23</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">3</p></td>
+<td class="table-b"><p class="taba">День месяца</p></td>
+<td class="table-b"><p class="taba">1–31</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"><p class="taba">4</p></td>
+<td class="table-b"><p class="taba">Месяц</p></td>
+<td class="table-b"><p class="taba">1–12</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ba"><p class="taba">5</p></td>
+<td class="table-ba"><p class="taba">День недели</p></td>
+<td class="table-ba"><p class="taba">0–7</p></td>
+</tr>
+</tbody>
+</table>
+<p class="indent">So, if we had written a script to scan the globe for vulnerable open ports and wanted it to run every night at 2:30 <small class="calibre10">AM</small>, Monday through Friday, we could schedule it in the <em class="calibre7">crontab</em> file. We will walk through the process of how to get this information into the <em class="calibre7">crontab</em> shortly, but first let’s discuss the format we need to follow, shown in <a class="calibre6" href="part0024.html#ch16list1">Listing 16-1</a>.</p>
+<p class="programs"><span epub:type="pagebreak" id="page_175"></span>M  H  DOM  MON  DOW  USER  COMMAND<br class="calibre5"/>30 2  *    *    1-5  root  /root/myscanningscript</p>
+<p class="listing" id="ch16list1"><em class="calibre7">Listing 16-1: The format for scheduling commands</em></p>
+<p class="indent">The <em class="calibre7">crontab</em> file helpfully labels the columns for you. Note that the first field provides the minute (<span class="literal">30</span>), the second field provides the hour (<span class="literal">2</span>), the fifth field provides the days (<span class="literal">1-5</span>, or Monday through Friday), the sixth field defines the user (<span class="literal">root</span>), and the seventh field is the path to the script. The third and fourth fields contain asterisks (<span class="literal">*</span>) because we want this script to run every day Monday through Friday regardless of the day of the month or the month.</p>
+<p class="indent">В <a class="calibre6" href="part0024.html#ch16list1">Листинге 16-1</a> пятое поле определяет диапазон дней недели, используя дефис (<span class="literal">-</span>) между числами. Если вы хотите выполнить скрипт в несколько не следующих подряд дней недели, вы можете разделить эти дни запятыми (<span class="literal">,</span>). Таким образом, вторник и четверг будут <span class="literal">2,4</span>.</p>
+<p class="indent">Чтобы отредактировать <em class="calibre7">crontab</em>, вы можете запустить команду <span class="literal">crontab</span> с опцией <span class="literal">-e</span> (редактировать):</p>
+<p class="programs">kali &gt;<span class="codestrong">crontab -e</span><br class="calibre5"/>Выберите редактор. Чтобы изменить позже, выполните 'select-editor'.<br class="calibre5"/>1. /bin/nano &lt;----самый простой<br class="calibre5"/>2. /usr/bin/mcedit<br class="calibre5"/>3. /usr/bin/vim.basic<br class="calibre5"/>4. /usr/bin/vim.gtk<br class="calibre5"/>5. /usr/bin/vim.tiny<br class="calibre5"/>Выберите 1-5 [1]:</p>
+<p class="indent">При первом запуске этой команды система спросит, какой редактор вы хотите использовать. По умолчанию это <em class="calibre7">/bin/nano</em>, опция 1. Если вы выберете эту опцию, она откроется непосредственно в <em class="calibre7">crontab</em>.</p>
+<p class="indent">Другой вариант, который часто лучше подходит новичку в Linux, — это открыть <em class="calibre7">crontab</em> напрямую в вашем любимом текстовом редакторе, что можно сделать следующим образом:</p>
+<p class="programs">kali &gt;<span class="codestrong">leafpad /etc/crontab</span></p>
+<p class="indent">Я использовал эту команду, чтобы открыть <em class="calibre7">crontab</em> в Leafpad. Вы можете увидеть фрагмент файла в <a class="calibre6" href="part0024.html#ch16list2">Листинге 16-2</a>.</p>
+<p class="programs"># /etc/crontab: системный crontab<br class="calibre5"/># В отличие от любого другого crontab, вам не нужно запускать команду 'crontab'<br class="calibre5"/># для установки новой версии при редактировании этого файла<br class="calibre5"/># и файлов в /etc/cron.d. Эти файлы также имеют поля с именем пользователя,<br class="calibre5"/># которых нет в других crontab.<br class="calibre5"/><br class="calibre5"/>SHELL=/bin/sh<br class="calibre5"/>PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin<br class="calibre5"/><br class="calibre5"/><span epub:type="pagebreak" id="page_176"></span># m h dom mon dow user command<br class="calibre5"/>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly<br class="calibre5"/>25 6 * * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>47 6 * * 7 root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>52 6 1 * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts<br class="calibre5"/>#</p>
+<p class="listing" id="ch16list2"><em class="calibre7">Листинг 16-2: Файл</em> crontab <em class="calibre7">в текстовом редакторе</em></p>
+<p class="indent">Теперь, чтобы настроить новую задачу с регулярным расписанием, вам просто нужно ввести новую строку и сохранить файл.</p>
+<h4 class="h2" id="lev214"><strong class="calibre2"><em class="calibre8">Планирование задачи резервного копирования</em></strong></h4>
+<p class="noindent">Давайте сначала рассмотрим эту утилиту с точки зрения системного администратора. Как системный администратор, вы часто захотите выполнять резервное копирование всех своих файлов после рабочего дня, когда система не используется и ресурсы легко доступны. (Системные резервные копии, как правило, требуют системных ресурсов, которые востребованы в короткие промежутки времени в рабочие часы.) Идеальное время может быть посреди ночи в выходные. Вместо того чтобы входить в систему в 2 <small class="calibre10">AM</small> в субботу вечером/воскресенье утром (уверен, у вас есть другие приоритеты в это время), вы можете запланировать начало резервного копирования на это время, даже если вы не за компьютером.</p>
+<p class="indent">Обратите внимание, что поле часа использует 24-часовой формат, а не <small class="calibre10">AM</small> и <small class="calibre10">PM</small>, поэтому 1 <small class="calibre10">PM</small>, например, это 13:00. Также обратите внимание, что дни недели (DOW) начинаются с воскресенья (0) и заканчиваются субботой (6).</p>
+<p class="indent">Чтобы создать задание (job), вам просто нужно отредактировать файл <em class="calibre7">crontab</em>, добавив строку в предписанном формате. Допустим, вы хотите создать обычное задание резервного копирования, используя учетную запись пользователя с именем “backup”. Вы напишете скрипт для резервного копирования системы и сохраните его как <em class="calibre7">systembackup.sh</em> в директории <em class="calibre7">/bin</em>, а затем запланируете запуск этого резервного копирования каждую субботу ночью/воскресенье утром в 2 <small class="calibre10">AM</small>, добавив следующую строку в <em class="calibre7">crontab</em>:</p>
+<p class="programs">00 2 * * 0 backup /bin/systembackup.sh</p>
+<p class="indent">Обратите внимание, что подстановочный знак <span class="literal">*</span> используется для обозначения «любого», и его использование вместо цифры для дня месяца, месяца или дня недели интерпретируется как «все» дни или месяцы. Если прочитать эту строку, она гласит:</p>
+<ol class="calibre13">
+<li class="noindent1" value="1">В начале часа (<span class="literal">00</span>),</li>
+<li class="noindent1" value="2">Второй час (<span class="literal">2</span>),</li>
+<li class="noindent1" value="3">Любой день месяца (<span class="literal">*</span>),</li>
+<li class="noindent1" value="4">Любой месяц (<span class="literal">*</span>),</li>
+<li class="noindent1" value="5">В воскресенье (<span class="literal">0</span>),</li>
+<li class="noindent1" value="6">Как пользователь резервного копирования,</li>
+<li class="noindent1" value="7">Выполнить скрипт по адресу <em class="calibre7">/bin/systembackup.sh</em>.</li>
+</ol>
+<p class="indent">Демон <span class="literal">cron</span> затем будет выполнять этот скрипт каждое воскресенье утром в 2 <small class="calibre10">AM</small> каждого месяца.</p>
+<p class="indent"><span epub:type="pagebreak" id="page_177"></span>Если вы хотите, чтобы резервное копирование запускалось только 15-го и 30-го числа каждого месяца, независимо от того, какой день недели приходится на эти даты, вы можете изменить запись в <em class="calibre7">crontab</em> следующим образом:</p>
+<p class="programs">00 2 15,30 * * backup /root/systembackup.sh</p>
+<p class="indent">Обратите внимание, что поле дня месяца (DOM) теперь содержит <span class="literal">15,30</span>. Это указывает системе запускать скрипт <em class="calibre7">только</em> 15-го и 30-го числа каждого месяца, то есть примерно каждые две недели. Когда вы хотите указать несколько дней, часов или месяцев, вам необходимо перечислить их через запятую, как мы сделали здесь.</p>
+<p class="indent">Далее предположим, что компания требует от вас особой бдительности в отношении резервного копирования. Она не может позволить себе потерять даже один день данных в случае отключения питания или сбоя системы. В таком случае вам потребуется выполнять резервное копирование данных каждую буднюю ночь, добавив следующую строку:</p>
+<p class="programs">00 23 * * 1-5 backup /root/systembackup.sh</p>
+<p class="indent">Эта задача будет выполняться в 11 <small class="calibre10">PM</small> (час 23) каждый день месяца, каждый месяц, но только с понедельника по пятницу (дни 1–5). Особое внимание следует уделить тому, что мы указали дни с понедельника по пятницу, предоставив интервал дней (<span class="literal">1-5</span>), разделенный дефисом (<span class="literal">-</span>). Это также можно было указать как <span class="literal">1,2,3,4,5</span>; в любом случае это сработает идеально.</p>
+<h4 class="h2" id="lev215"><strong class="calibre2"><em class="calibre8">Использование crontab для планирования MySQLscanner</em></strong></h4>
+<p class="noindent">Теперь, когда вы поняли основы планирования задачи с помощью команды <span class="literal">crontab</span>, давайте запланируем скрипт <em class="calibre7">MySQLscanner.sh</em>, который ищет открытые порты MySQL, который вы создали в <a class="calibre6" href="part0016.html#ch08">Главе 8</a>. Этот сканер ищет системы, работающие с MySQL, путем поиска открытого порта 3306.</p>
+<p class="indent">Чтобы добавить ваш <em class="calibre7">MySQLscanner.sh</em> в файл <em class="calibre7">crontab</em>, отредактируйте этот файл, указав детали этой задачи, точно так же, как мы делали это для резервного копирования системы. Мы запланируем его выполнение в течение дня, пока вы на работе, чтобы он не занимал ресурсы, когда вы используете свою домашнюю систему. Для этого введите следующую строку в ваш <em class="calibre7">crontab</em>:</p>
+<p class="programs">00 9 * * * user /usr/share/MySQLsscanner.sh</p>
+<p class="indent">Мы настроили задание так, чтобы оно запускалось в 00 минут, в девятый час, каждый день месяца (<span class="literal">*</span>), каждый месяц (<span class="literal">*</span>), каждый день недели (<span class="literal">*</span>), и чтобы оно выполнялось от имени обычного пользователя. Нам просто нужно сохранить этот файл <em class="calibre7">crontab</em>, чтобы запланировать задание.</p>
+<p class="indent">Теперь, скажем, вы хотите быть особенно осторожным и запускать этот сканер только по выходным и в 2 <small class="calibre10">AM</small>, когда с меньшей вероятностью кто-либо следит за сетевым трафиком. Вы также хотите, чтобы он запускался только летом, с июня по август. Ваше задание теперь будет выглядеть так:</p>
+<p class="programs">00 2 * 6-8 0,6 user /usr/share/MySQLsscanner.sh</p>
+<p class="indent"><span epub:type="pagebreak" id="page_178"></span>Вы добавите это в свой <em class="calibre7">crontab</em> следующим образом:</p>
+<p class="programs"># /etc/crontab: системный crontab<br class="calibre5"/># В отличие от любого другого crontab, вам не нужно выполнять команду 'crontab'<br class="calibre5"/># для установки новой версии при редактировании этого файла<br class="calibre5"/># и файлов в /etc/cron.d. Эти файлы также имеют поля с именем пользователя,<br class="calibre5"/># которых нет ни в одном из других crontab.<br class="calibre5"/><br class="calibre5"/>SHELL=/bin/sh<br class="calibre5"/>PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin<br class="calibre5"/><br class="calibre5"/># мин час день_месяца месяц день_недели пользователь команда<br class="calibre5"/>17 * * * * root cd / &amp;&amp; run-parts --report /etc/cron.hourly<br class="calibre5"/>25 6 * * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.daily )<br class="calibre5"/>47 6 * * 7 root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.weekly )<br class="calibre5"/>52 6 1 * * root test -x /usr/sbin/anacron II ( cd / &amp;&amp; run-parts --report /etc/cron.monthly )<br class="calibre5"/><span class="codestrong">00 2 * 6-8 0,6 user /usr/share/MySQLsscanner.sh</span></p>
+<p class="indent">Теперь ваш <em class="calibre7">MySQLscanner.sh</em> будет запускаться только по выходным в июне, июле и августе в 2 <small class="calibre10">AM</small>.</p>
+<h4 class="h2" id="lev216"><strong class="calibre2"><em class="calibre8">Сокращения crontab</em></strong></h4>
+<p class="noindent">В файле <em class="calibre7">crontab</em> есть встроенные сокращения, которые можно использовать вместо указания времени, дня и месяца каждый раз. К ним относятся следующие:</p>
+<ul class="calibre11">
+<li class="noindent1"><span class="literal">@yearly</span></li>
+<li class="noindent1"><span class="literal">@annually</span></li>
+<li class="noindent1"><span class="literal">@monthly</span></li>
+<li class="noindent1"><span class="literal">@weekly</span></li>
+<li class="noindent1"><span class="literal">@daily</span></li>
+<li class="noindent1"><span class="literal">@midnight</span></li>
+<li class="noindent1"><span class="literal">@noon</span></li>
+<li class="noindent1"><span class="literal">@reboot</span></li>
+</ul>
+<p class="indent">Таким образом, если вы хотите, чтобы сканер MySQL запускался каждую ночь в полночь, вы можете добавить следующую строку в файл <em class="calibre7">crontab</em>:</p>
+<p class="programs">@midnight     user   /usr/share/MySQLsscanner.sh</p>
+<h3 class="h1" id="lev217"><strong class="calibre2">Использование rc-скриптов для запуска задач при старте</strong></h3>
+<p class="noindent">Каждый раз, когда вы запускаете свою систему Linux, выполняется ряд скриптов для настройки среды. Их называют скриптами <em class="calibre7">rc</em>. После того как ядро инициализируется и загружает все свои модули, ядро запускает демон, известный как <span epub:type="pagebreak" id="page_179"></span> <span class="literal">init</span> или <span class="literal">init.d</span>. Затем этот демон начинает выполнять ряд скриптов, находящихся в <em class="calibre7">/etc/init.d/rc</em>. Эти скрипты включают команды для запуска многих служб, необходимых для работы вашей системы Linux так, как вы ожидаете.</p>
+<h4 class="h2" id="lev218"><strong class="calibre2"><em class="calibre8">Уровни работы Linux</em></strong></h4>
+<p class="noindent">Linux имеет несколько уровней работы (runlevels), которые указывают, какие службы должны быть запущены при загрузке. Например, уровень работы 1 — это режим одного пользователя, и в режиме 1 не запускаются такие службы, как сетевые. Скрипты <em class="calibre7">rc</em> настраиваются в зависимости от выбранного уровня работы:</p>
+<p class="hang"><strong class="calibre4">0</strong> Остановка системы</p>
+<p class="hang"><strong class="calibre4">1</strong> Режим одного пользователя/минимальный режим</p>
+<p class="hang"><strong class="calibre4">2–5</strong> Многопользовательские режимы</p>
+<p class="hang"><strong class="calibre4">6</strong> Перезагрузка системы</p>
+<h4 class="h2" id="lev219"><strong class="calibre2"><em class="calibre8">Добавление служб в rc.d</em></strong></h4>
+<p class="noindent">Вы можете добавить службы для скрипта <em class="calibre7">rc.d</em>, которые будут запускаться при старте системы, используя команду <span class="literal">update-rc.d</span>. Эта команда позволяет вам добавлять или удалять службы из скрипта <em class="calibre7">rc.d</em>. Синтаксис для <span class="literal">update-rc.d</span> прост: вы просто перечисляете команду, за которой следует имя скрипта, а затем действие, которое необходимо выполнить, например:</p>
+<p class="programs">kali &gt;<span class="codestrong">update-rc.d &lt;</span><span class="codestrongitalic">имя скрипта или службы</span><span class="codestrong">&gt;</span> &lt;<span class="codestrongitalic">remove</span>|<span class="codestrongitalic">defaults</span>|<span class="codestrongitalic">disable</span>|<span class="codestrongitalic">enable</span>&gt;</p>
+<p class="indent">В качестве примера того, как можно использовать <span class="literal">update-rc.d</span>, предположим, что вы всегда хотите, чтобы база данных PostgreSQL запускалась при загрузке системы, чтобы ваш фреймворк Metasploit мог использовать ее для хранения результатов пентестинга и хакинга. Вы бы использовали <span class="literal">update-rc.d</span>, чтобы добавить строку в ваш скрипт <em class="calibre7">rc.d</em>, обеспечивая его запуск при каждой загрузке системы.</p>
+<p class="indent">Прежде чем это сделать, давайте проверим, запущен ли PostgreSQL в вашей системе. Вы можете сделать это с помощью команды <span class="literal">ps</span> и перенаправив ее в фильтр, ищущий PostgreSQL, например, так:</p>
+<p class="programs">kali &gt;<span class="codestrong">ps aux | grep postgresql</span><br class="calibre5"/>root   3876    0.0     0.0 12720    964pts/1    S+   14.24  0.00 grep postgresql</p>
+<p class="indent">Этот вывод говорит нам о том, что единственный процесс, который <span class="literal">ps</span> нашел запущенным для PostgreSQL, — это сама команда, которую мы выполнили для поиска, то есть в данный момент на этой системе не запущен никакой базы данных PostgreSQL.</p>
+<p class="indent">Теперь давайте обновим наш <em class="calibre7">rc.d</em>, чтобы PostgreSQL запускался автоматически при загрузке:</p>
+<p class="programs">kali &gt;<span class="codestrong">update-rc.d postgresql defaults</span></p>
+<p class="indent"><span epub:type="pagebreak" id="page_180"></span>Это добавляет строку в файл <em class="calibre7">rc.d</em>. Вам необходимо перезагрузить систему, чтобы изменения вступили в силу. Как только вы это сделаете, давайте снова воспользуемся командой <span class="literal">ps</span> с <span class="literal">grep</span>, чтобы найти процесс PostgreSQL:</p>
+<p class="programs">kali &gt;<span class="codestrong">ps aux | grep postgresql</span><br class="calibre5"/>postgresql  757  0.0  0.1 287636  25180 ?    S  March 14   <br class="calibre5"/>0.00 /usr/lib/postgresql/9.6/bin/postgresql -D  <br class="calibre5"/>/var/lib/postgresql/9.6/main  <br class="calibre5"/>-c config_file=/etc/postgresql/9.6/main/postgresql.conf<br class="calibre5"/>root   3876    0.0     0.0  12720    964pts/1    S+   14.24  0.00 grep postgresql</p>
+<p class="indent">As you can see, PostgreSQL is running without you ever entering any commands manually. It automatically starts when your system boots up, ready and waiting to be used with your Metasploit!</p>
+<h3 class="h1" id="lev220"><strong class="calibre2">Adding Services to Your Bootup via a GUI</strong></h3>
+<p class="noindent">If you’re more comfortable working from a GUI to add services at startup, you can download the rudimentary GUI-based tool rcconf from the Kali repository, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">apt-get install rcconf</span></p>
+<p class="indent">Once it has completed its installation, you can start rcconf by entering the following:</p>
+<p class="programs">kali &gt;<span class="codestrong">rcconf</span></p>
+<p class="indent">This will open a simple GUI like the one in <a class="calibre6" href="part0024.html#ch16fig1">Figure 16-1</a>. You can then scroll through the available services, select the ones you want to start upon bootup, and click OK.</p>
+<div class="image1"><a class="calibre6" id="ch16fig1"></a><img alt="image" class="calibre3" src="../images/00059.jpeg"/></div>
+<p class="figcap"><em class="calibre7">Рисунок 16-1: Графический интерфейс rcconf для добавления служб в автозагрузку</em></p>
+<p class="indent"><span epub:type="pagebreak" id="page_181"></span>На этой иллюстрации вы можете увидеть службу PostgreSQL, которая указана предпоследней. Нажмите пробел, чтобы выбрать эту службу, нажмите <small class="calibre10">TAB</small>, чтобы выделить <span class="literal">&lt;Ok&gt;</span>, а затем нажмите <small class="calibre10">ENTER</small>. В следующий раз при загрузке Kali PostgreSQL запустится автоматически.</p>
+<h3 class="h1" id="lev221"><strong class="calibre2">Краткое изложение</strong></h3>
+<p class="noindent">Как системные администраторы, так и хакеры часто нуждаются в планировании запуска служб, скриптов и утилит через регулярные промежутки времени. Linux позволяет планировать запуск практически любого скрипта или утилиты на регулярной основе с помощью демона <span class="literal">cron</span>, который выполняет эти задания из таблицы <span class="literal">cron</span>. Кроме того, вы можете настроить автоматический запуск служб при загрузке, используя команду <span class="literal">update-rc.d</span> или инструмент на основе графического интерфейса rcconf для обновления скриптов <em class="calibre7">rc.d</em>.</p>
+<div class="sidebar">
+<p class="sidebart" id="lev221a"><strong class="calibre4">УПРАЖНЕНИЯ</strong></p>
+<p class="spara">Прежде чем переходить к <a class="calibre12" href="part0025.html#ch17">Главе 17</a>, попробуйте применить навыки, полученные в этой главе, выполнив следующие упражнения:</p>
+<ol class="calibre13">
+<li class="spara1" value="1">Настройте запуск вашего скрипта <em class="calibre7">MySQLscanner.sh</em> каждую среду в 3 <small class="calibre17">PM</small>.</li>
+<li class="spara1" value="2">Настройте запуск вашего скрипта <em class="calibre7">MySQLscanner.sh</em> каждые 10-е число месяца в апреле, июне и августе.</li>
+<li class="spara1" value="3">Настройте запуск вашего скрипта <em class="calibre7">MySQLscanner.sh</em> каждый вторник — четверг в 10 <small class="calibre17">AM</small>.</li>
+<li class="spara1" value="4">Настройте ежедневный запуск вашего скрипта <em class="calibre7">MySQLscanner.sh</em> в полдень, используя ярлыки.</li>
+<li class="spara1" value="5">Обновите ваш скрипт <em class="calibre7">rc.d</em>, чтобы PostgreSQL запускался при каждой загрузке системы.</li>
+<li class="spara1" value="6">Скачайте и установите rcconf, а также добавьте базы данных PostgreSQL и MySQL для автоматического запуска при загрузке.<span epub:type="pagebreak" id="page_182"></span></li>
+</ol>
+</div>
+</body></html>

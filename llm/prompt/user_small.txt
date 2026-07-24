@@ -1,0 +1,7 @@
+<english_original>
+{html_to_translate}
+</english_original>
+
+<translated_russian>
+{res_translate}
+</translated_russian>

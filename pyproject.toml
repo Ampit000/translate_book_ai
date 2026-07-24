@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
+    "asyncpg>=0.31.0",
     "bs4>=0.0.2",
     "huggingface-hub[cli]>=1.23.0",
     "kafka-python-ng>=2.2.3",

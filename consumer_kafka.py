@@ -21,9 +21,6 @@ def kafka_consumer():
                 if len(parts) == 4:
                     end_text = parts[0].strip()
                     rus_text = parts[1].strip()
-                    # print(end_text)
-                    # print("///////////////////////////////////////////////////////////////")
-                    # print(rus_text)
                     path_to_file = parts[2].strip()
                     key = parts[3].strip()
                 else:

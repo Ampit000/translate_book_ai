@@ -1,44 +1,63 @@
 import os
-import psycopg
-from psycopg_pool import ConnectionPool
+import asyncio
+import asyncpg
+from dotenv import load_dotenv
 from typing import Any, Sequence
-
+load_dotenv()
 class Database:
     def __init__(self) -> None:
-        # Собираем DSN-строку подключения
-        self.conninfo = (
-            f"host={os.getenv('POSTGRES_HOST', 'localhost')} "
-            f"port={os.getenv('POSTGRES_PORT', '5432')} "
-            f"dbname={os.getenv('POSTGRES_DB')} "
-            f"user={os.getenv('POSTGRES_USER')} "
-            f"password={os.getenv('POSTGRES_PASSWORD')}"
-        )
-        # Инициализируем пул
-        self.pool = ConnectionPool(conninfo=self.conninfo, open=False)
+        self.connection_kwargs = {
+            "host": os.getenv("POSTGRES_HOST", "localhost"),
+            "port": int(os.getenv("POSTGRES_PORT", "5432")),  # Порт должен быть числом
+            "database": os.getenv("POSTGRES_DB","mydatabase"),
+            "user": os.getenv("POSTGRES_USER", "myuser"),
+            "password": os.getenv("POSTGRES_PASSWORD","mypassword"),
+        }
+        self.pool: asyncpg.Pool | None = None
+        # Блокировка для безопасного создания пула в конкурентной среде
+        self._lock = asyncio.Lock()
 
-    def open(self) -> None:
-        """Открывает пул соединений при старте приложения."""
-        self.pool.open()
+    async def _get_pool(self) -> asyncpg.Pool:
+        """Внутренний метод: возвращает пул или создает его, если он еще не готов."""
+        if self.pool is not None:
+            return self.pool
 
-    def close(self) -> None:
+        # Используем lock, чтобы параллельные запросы не создали пул дважды
+        async with self._lock:
+            # Повторная проверка внутри лока (double-checked locking)
+            if self.pool is None:
+                self.pool = await asyncpg.create_pool(
+                    **self.connection_kwargs,
+                    min_size=1,
+                    max_size=10
+                )
+            return self.pool
+
+    async def check_connection(self) -> bool:
+        try:
+            pool = await self._get_pool()
+            await pool.fetchval("SELECT 1")
+            print("Подключение к БД успешно установлено!")
+            return True
+        except Exception as e:
+            print(f"Ошибка при подключении к БД: {e}")
+            return False
+
+    async def close(self) -> None:
         """Закрывает пул соединений при завершении приложения."""
-        self.pool.close()
+        async with self._lock:
+            if self.pool is not None:
+                await self.pool.close()
+                self.pool = None
 
-    def fetch_all(self, query: str, params: Sequence[Any] | None = None) -> list[tuple[Any, ...]]:
-        """
-        Выполняет SELECT-запрос и возвращает все строки.
-        Безопасен к SQL-инъекциям благодаря параметрам query.
-        """
-        with self.pool.connection() as conn:
-            with conn.cursor() as cursor:
-                cursor.execute(query, params)
-                return cursor.fetchall()
+    async def fetch_all(self, query: str, params: Sequence[Any] | None = None) -> list[asyncpg.Record]:
+        """Получает все строки из БД. Пул создается автоматически при вызове."""
+        pool = await self._get_pool()
+        args = params if params is not None else []
+        return await pool.fetch(query, *args)
 
-    def execute(self, query: str, params: Sequence[Any] | None = None) -> None:
-        """
-        Выполняет INSERT / UPDATE / DELETE с авто-коммитом транзакции.
-        """
-        with self.pool.connection() as conn:
-            with conn.cursor() as cursor:
-                cursor.execute(query, params)
-                conn.commit()
+    async def execute(self, query: str, params: Sequence[Any] | None = None) -> str:
+        """Выполняет INSERT / UPDATE / DELETE. Пул создается автоматически при вызове."""
+        pool = await self._get_pool()
+        args = params if params is not None else []
+        return await pool.execute(query, *args)

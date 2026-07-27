@@ -1,9 +1,7 @@
-from kafka import KafkaProducer
+from kafka_directory.producer import Producer
 
-producer = KafkaProducer(bootstrap_servers=['localhost:9092'],)
-topic = "test_v2"
+p = Producer()
 
-def kafka_producer(message):
-    producer.send(topic, value=message.encode('utf-8'))
-    producer.flush()
+def kafka_producer_send(message: str):
+    p.kafka_producer(message)
     print("Сообщение отправлено в consumer")

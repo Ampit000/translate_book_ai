@@ -28,7 +28,7 @@ class LLM:
             base_url=self.url_llm,
             api_key="Gemma-4",
             model="Gemma-4-E4B",
-            max_tokens=1000,
+            max_tokens=2048,
             temperature=0.1,
             presence_penalty=0.0,
             frequency_penalty=0.0,
@@ -38,7 +38,7 @@ class LLM:
             base_url=self.url_llm_small,
             api_key="MiniCPM5",
             model="MiniCPM5-1B",
-            max_tokens=1000,
+            max_tokens=2048,
             temperature=0.1,
             presence_penalty=0.0,
             frequency_penalty=0.0,
@@ -54,7 +54,7 @@ class LLM:
             ("system",self.prompt_main),
             ("user", self.prompt_user_main),
             ])
-            return self.prompt
+            return prompt
         else:
             prompt = ChatPromptTemplate.from_messages([
                 ("system", self.prompt_small),

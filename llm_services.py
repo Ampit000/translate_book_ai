@@ -3,7 +3,6 @@ from llm.llm import LLM
 text_to_translate = """<div class="user-card"><h2 id="header-1">Save your settings</h2><p>Click <a href="/dashboard" class="btn-link">here</a> to apply changes immediately.</p></div>"""
 text_rus = """<div class="user-card"><h2 id="header-1">Сохраните Ваши Сеттинги</h2><p>Кликните <a href="/dashboard" class="btn-link">тут</a> чтобы применить изменения немедленно.</p></div>"""
 validate = True
-
 @call_time
 def llm_translate_validation(text_to_translate: str, validate: bool, text_rus: str | None=None):
     a = LLM()
@@ -22,5 +21,3 @@ def llm_translate_validation(text_to_translate: str, validate: bool, text_rus: s
                 print("Перевод не удался")
                 return text_to_translate
 
-if __name__ == "__main__":
-    llm_translate_validation(text_to_translate,validate,text_rus)

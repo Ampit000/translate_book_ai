@@ -1,9 +1,5 @@
 from database.db import Database
 import asyncio
-html_to_translate= "123"
-res_translate= "123"
-path_to_file= "123"
-key = "123"
 
 async def db_table_write(html_to_translate,res_translate,path_to_file,key):
     db = Database()
@@ -25,8 +21,7 @@ async def db_table_write(html_to_translate,res_translate,path_to_file,key):
     except Exception as e:
         print(f"Ошибка подключения к бд{e}")
 
-if __name__ == "__main__":
-    asyncio.run(db_table_write(html_to_translate, res_translate, path_to_file, key))
+
 
 
 

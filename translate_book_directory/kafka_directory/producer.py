@@ -8,3 +8,8 @@ class Producer:
     def kafka_producer(self,message: str) -> None:
         self.producer.send(self.topic, value=message.encode('utf-8'))
         self.producer.flush()
+
+    def kafka_producer_send(message: str):
+        p = Producer()
+        p.kafka_producer(message)
+        print("Сообщение отправлено в consumer")

@@ -5,12 +5,14 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableSerializable
 from langchain_openai import ChatOpenAI
 from typing import Any
+from translate_book_directory.string_classes.any_to_string import AnyToString
+
 load_dotenv()
 
 class LLM:
     def __init__(self):
         self.url_llm = os.getenv("LLM_BASE_URL","http://localhost:8082/v1")
-        self.url_llm_small = os.getenv("LLM_BASE_URL_SMALL", "http://localhost:8081/v1")
+
 
         with open('llm/prompt/main.txt', 'r') as f:
             self.prompt_main = f.read()
@@ -34,19 +36,6 @@ class LLM:
             frequency_penalty=0.0,
             top_p=0.9
         )
-        self.small_llm = ChatOpenAI(
-            base_url=self.url_llm_small,
-            api_key="MiniCPM5",
-            model="MiniCPM5-1B",
-            max_tokens=2048,
-            temperature=0.1,
-            presence_penalty=0.0,
-            frequency_penalty=0.0,
-            top_p=0.95,
-            extra_body={
-                "enable_thinking": True
-            }
-        )
     # Динамически выбираю промт для llm
     def prompt_create(self, validate: bool) -> ChatPromptTemplate:
         if not validate:
@@ -68,7 +57,7 @@ class LLM:
             model = self.llm.bind(stop=["</ru_html>"])
             chain = prompt | model
         else:
-            model = self.small_llm
+            model = self.llm
             chain = prompt | model
 
         return chain
@@ -87,7 +76,35 @@ class LLM:
             })
         return response
 
-    # очищаю content от стоп тега и мусора
-    def clear_content(self, content: str) -> str:
-        cleared_content = content.replace("<ru_html>", "").strip()
-        return cleared_content
+    def llm_validation(text_to_translate: str, validate: bool, text_rus: str):
+        a = LLM()
+        s = AnyToString()
+        for i in range(4):
+            try:
+                print(f"Отправляю запрос на валидацию: {len(text_to_translate) + len(text_rus)} символов")
+                response = a.call_to_llm(text_to_translate, validate, text_rus)
+                response_content = response.content
+                final_content = s.clear_tags(response_content)
+                return final_content
+            except Exception as e:
+                print(f"Ошибка номер {i + 1} при обращении к llama.cpp: {e}")
+                if i + 1 == 3:
+                    print("Валидация не удалась")
+                    return text_to_translate
+
+    def llm_translate(text_to_translate: str, validate: bool, text_rus: str | None = None):
+        a = LLM()
+        s = AnyToString()
+        for i in range(4):
+            try:
+
+                print(f"Отправляю запрос на перевод: {len(text_to_translate)} символов")
+                response = a.call_to_llm(text_to_translate, validate, text_rus)
+                response_content = response.content
+                final_content = s.clear_tags(response_content)
+                return final_content
+            except Exception as e:
+                print(f"Ошибка номер {i + 1} при обращении к llama.cpp: {e}")
+                if i + 1 == 3:
+                    print("Перевод не удался")
+                    return text_to_translate

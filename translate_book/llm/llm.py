@@ -5,7 +5,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableSerializable
 from langchain_openai import ChatOpenAI
 from typing import Any
-from translate_book_directory.string_classes.any_to_string import AnyToString
+from translate_book.string_classes.any_to_string import AnyToString
 
 load_dotenv()
 
@@ -14,16 +14,16 @@ class LLM:
         self.url_llm = os.getenv("LLM_BASE_URL","http://localhost:8082/v1")
 
 
-        with open('llm/prompt/main.txt', 'r') as f:
+        with open('translate_book/llm/prompt/main.txt', 'r') as f:
             self.prompt_main = f.read()
 
-        with open('llm/prompt/small.txt', 'r') as f:
+        with open('translate_book/llm/prompt/small.txt', 'r') as f:
             self.prompt_small = f.read()
 
-        with open('llm/prompt/user_main.txt', 'r') as f:
+        with open('translate_book/llm/prompt/user_main.txt', 'r') as f:
             self.prompt_user_main = f.read()
 
-        with open('llm/prompt/user_small.txt', 'r') as f:
+        with open('translate_book/llm/prompt/user_small.txt', 'r') as f:
             self.prompt_user_small = f.read()
 
         self.llm = ChatOpenAI(
@@ -76,7 +76,7 @@ class LLM:
             })
         return response
 
-    def llm_validation(text_to_translate: str, validate: bool, text_rus: str):
+    def llm_validation(self,text_to_translate: str, validate: bool, text_rus: str):
         a = LLM()
         s = AnyToString()
         for i in range(4):
@@ -92,7 +92,7 @@ class LLM:
                     print("Валидация не удалась")
                     return text_to_translate
 
-    def llm_translate(text_to_translate: str, validate: bool, text_rus: str | None = None):
+    def llm_translate(self,text_to_translate: str, validate: bool, text_rus: str | None = None):
         a = LLM()
         s = AnyToString()
         for i in range(4):

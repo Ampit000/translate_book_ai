@@ -9,5 +9,5 @@ class CreateSoup:
         soup = BeautifulSoup(text, 'lxml')
         return soup
     def create_soup_block(self, soup: BeautifulSoup) -> BeautifulSoup:
-        blocks = soup.find_all(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li'])
+        blocks = soup.find_all(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li'])
         return blocks

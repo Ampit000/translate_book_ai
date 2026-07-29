@@ -20,8 +20,8 @@ class Writer:
         final_content = content.replace(key, russia_text)
         return final_content
 
-    def numeration_html(path_to_file: str, soup: BeautifulSoup, current_chunk_original_objects: list, key: str) -> None:
-        f =Writer()
+    def numeration_html(self,path_to_file: str, soup: BeautifulSoup, current_chunk_original_objects: list, key: str) -> None:
+        f = Writer()
         if not current_chunk_original_objects:
             return
         first_block = current_chunk_original_objects[0]
@@ -30,7 +30,7 @@ class Writer:
             block.extract()
         f.soup_write_to_file(path_to_file, soup)
 
-    def replace_html(path_to_file: str, russia_text: str, key: str) -> None:
+    def replace_html(self,path_to_file: str, russia_text: str, key: str) -> None:
         f = Writer()
         content = f.text_read_file(path_to_file)
         if key in content:

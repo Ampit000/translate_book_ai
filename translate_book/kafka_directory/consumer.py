@@ -1,10 +1,10 @@
 from kafka import KafkaConsumer
 import asyncio
 
-from translate_book_directory.database.db import Database
-from translate_book_directory.llm.llm import LLM
-from translate_book_directory.soup.create import CreateSoup
-from translate_book_directory.string_classes.any_to_string import AnyToString
+from translate_book.database.db import Database
+from translate_book.llm.llm import LLM
+from translate_book.soup.create import CreateSoup
+from translate_book.string_classes.any_to_string import AnyToString
 
 
 

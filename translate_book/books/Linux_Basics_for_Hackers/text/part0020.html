@@ -1,0 +1,220 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre">
+v0BgVtJj5p83p9mm
+<div class="image"><img alt="image" class="calibre3" src="../images/00015.jpeg"/></div>
+
+
+YYWSsH8GMUpNfHjQ
+
+
+
+
+
+
+dvAWGQOaVbDGhfsJ
+
+
+
+
+CfGCyQrTubEnugKS
+
+4M340oij3XLdQIWW
+
+7LqtLcOKMn4mgsol
+1aZfYzggsAQyMehE
+
+
+<div class="image1"><a class="calibre6" id="ch12fig1"></a><img alt="image" class="calibre3" src="../images/00049.jpeg"/></div>
+
+2dggpub0yEpqrvPh
+
+
+F3Laa0ZMmNXpGy0G
+PYlBTvudC435Xr5y
+
+
+
+
+l6U7B3LVdbOIEy00
+
+YGvXFiTYIWhO1wCm
+
+
+<div class="image1"><a class="calibre6" id="ch12fig2"></a><img alt="image" class="calibre3" src="../images/00050.jpeg"/></div>
+
+rQrjZp1fKVzfF6x5
+
+
+6X4A9pajj3sI2uiA
+
+
+ftYbLkFXZkeDmHWB
+
+
+viLt2kj8F8XvWXSK
+92YIzyj6gdc6Ygdk
+
+corQhRn6aJQe5cbQ
+
+
+aEugIRMYOv8RVRS8
+
+qPoHwJYW8QrRQ5qF
+
+
+
+PEy4epmQ82pNMqX9
+
+
+HYrEeiZ6ZduysVYn
+
+
+<div class="image1"><span epub:type="pagebreak" id="page_128"></span><a class="calibre6" id="ch12fig3"></a><img alt="image" class="calibre3" src="../images/00051.jpeg"/></div>
+
+
+<div class="image1"><a class="calibre6" id="ch12fig4"></a><img alt="image" class="calibre3" src="../images/00052.jpeg"/></div>
+
+1ekvn7UiLrQfjyVO
+<div class="image1"><a class="calibre6" id="ch12fig5"></a><img alt="image" class="calibre3" src="../images/00053.jpeg"/></div>
+
+
+
+
+pCDyAB9nI2NMI3wn
+
+
+5Xxpr7MXfxwcyPf8
+
+V5Duqeez05C90Xmr
+
+
+6XJLZEAS2x4ViNsK
+
+
+
+2iE0BX1km4uE1bKc
+
+
+
+
+xrNvHc72flyEwdzS
+
+ErSi4LP7mtMAuKXV
+<div class="sidebar">
+
+nJktqS7H5CjoUGz7
+</div>
+
+cbrA5Jnh5YukHuVL
+
+
+
+
+
+
+yZomfuFHEJ1rnIXi
+
+
+
+
+oe92kTrvuuLIHNU8
+dhZ0ujHrCI0ZNBos
+
+65WTheaL0HOFku3G
+
+
+3G6ltW5OOqKe8iOm
+
+
+
+
+
+9iUvKQwSOliGvScN
+
+lprpkEclBpT7bjL3
+<div class="note">
+
+
+</div>
+SJYa5IS4DnBd4nYr
+
+
+DIs2Ts5DKovwSvSZ
+
+hrhsH0bOD0U9H7ro
+
+
+
+UuAX0kq6Dw3jI3yJ
+
+
+FmT7Vxyg5GsV5FCL
+
+
+kLizw058BqitvYVE
+<p class="indent"><span epub:type="pagebreak" id="page_135"></span>MySQL responds with the critical information on the structure of our table of interest. We can see the name of each field as well as the data type it holds (often the text type <span class="literal">varchar</span> or integer type <span class="literal">int</span>). We can also see whether it will accept <span class="literal">NULL</span> values; the key, if any exists (the key links tables); any default values a field might have; and any extra information at the end, such as notes.</p>
+<h4 class="h2" id="lev178"><strong class="calibre2"><em class="calibre8">Examining the Data</em></strong></h4>
+<p class="noindent">To actually see the data in the table, we use the <span class="literal">SELECT</span> command. The <span class="literal">SELECT</span> command requires you to know the following information:</p>
+<ul class="calibre11">
+<li class="noindent1">The table that holds the data you want to view</li>
+<li class="noindent1">The columns within that table that hold the data you want to view</li>
+</ul>
+<p class="indent">We lay this out in the following format:</p>
+<p class="programs">SELECT <span class="codeitalic">columns</span> FROM <span class="codeitalic">table</span></p>
+<p class="indent">As a handy shortcut to look at data from all the columns, we can use an asterisk as a wildcard instead of typing out every column name we want to look at. So, to see a dump of all the data from the <span class="literal">cardnumbers</span> table, we enter the following:</p>
+<p class="programs">mysql &gt;<span class="codestrong">SELECT * FROM cardnumbers;</span><br class="calibre5"/>+-----------+---------------+-------------+---------+--------------+<br class="calibre5"/>| customers | address       | city        | state   | cc           |<br class="calibre5"/>+-----------+---------------+-------------+---------+--------------+<br class="calibre5"/>| Jones     |  1 Wall St    | NY          | NY      |   12345678   |<br class="calibre5"/>| Sawyer    | 12 Piccadilly | London      | UK      |  234567890   |<br class="calibre5"/>| Doe       | 25 Front St   | Los Angeles | CA      | 4567898877   |<br class="calibre5"/>+-----------+---------------+-------------+---------+--------------+</p>
+<p class="indent">As you can see, MySQL has displayed all the information from the <span class="literal">cardnumbers</span> table to our screen. We have found the hacker’s golden fleece!</p>
+<h4 class="h2" id="lev179"><strong class="calibre2"><em class="calibre8">PostgreSQL with Metasploit</em></strong></h4>
+<p class="noindent">PostgreSQL, or just Postgres, is another open source relational database often used in very large, internet-facing applications due to its ability to scale easily and handle heavy workloads. It was first released in July 1996 and is maintained by a substantial group of developers known as the PostgreSQL Global Development Group.</p>
+<p class="indent">PostgreSQL is also installed by default in Kali, but if you are using another Linux distribution, it will likely be in your repository and you can install it by entering the following command:</p>
+<p class="programs">kali &gt;<span class="codestrong">apt-get postgres install</span></p>
+<p class="indent"><span epub:type="pagebreak" id="page_136"></span>As a hacker, you will find PostgreSQL particularly important because it is the default database of the most widely used penetration testing and hacking framework, Metasploit. Metasploit uses PostgreSQL to store its modules, as well as the results of scans and exploits, for ease of use in a penetration test or hack. For that reason, we will be using PostgreSQL here in the context of Metasploit.</p>
+<p class="indent">As with nearly all the services in Linux, we can start PostgreSQL by entering <span class="literal">service</span> <span class="codeitalic">application</span><span class="literal"> start</span>, like so:</p>
+<p class="programs">kali &gt;<span class="codestrong">service postgresql start</span></p>
+<p class="indent">With PostgreSQL up and running, let’s start Metasploit:</p>
+<p class="programs">kali &gt;<span class="codestrong">msfconsole</span></p>
+<p class="indent">Note that when Metasploit has completed starting up, you will see an <span class="literal">msf &gt;</span> prompt.</p>
+<p class="indent">Teaching you how to use Metasploit for hacking and exploitation purposes is beyond the scope of this book, but here we’ll set up the database that Metasploit will store its information in.</p>
+<p class="indent">With Metasploit running, we can set up PostgreSQL with the following command so that it stores data from any Metasploit activity on your system:</p>
+<p class="programs">msf &gt;<span class="codestrong">msfdb init</span><br class="calibre5"/>[*] exec :msfdb init<br class="calibre5"/>Creating database use 'msf'<br class="calibre5"/>Enter password for new role<br class="calibre5"/>Enter it again:<br class="calibre5"/>Creating databases 'msf' and 'msf_test'<br class="calibre5"/>Creating configuration file /usr/share/metasploit-framework/config/database.yml<br class="calibre5"/>Creating initial database schema</p>
+<p class="indent">Next, we need to log in to Postgres as root. Here, we precede the command with <span class="literal">su</span>, the “switch user” command, to obtain root privileges:</p>
+<p class="programs">msf &gt;<span class="codestrong">su postgres</span><br class="calibre5"/>[*] su postgres<br class="calibre5"/>postgres@kali:/root$</p>
+<p class="indent">When you log in to Postgres, you will see that the prompt has changed to <span class="literal">postgres@kali:/root$</span>, representing the application, the hostname, and the user.</p>
+<p class="indent">In the next step, we need to create a user and password, like so:</p>
+<p class="programs">postgres@kali:<span class="codestrong">/root$ createuser msf_user -P</span><br class="calibre5"/>Enter Password for new role:<br class="calibre5"/>Enter it again:</p>
+<p class="indent"><span epub:type="pagebreak" id="page_137"></span>We create the username <em class="calibre7">msf_user</em> using the <span class="literal">–P</span> option with the <span class="literal">createuser</span> command. Then enter your desired password twice. Next, you need to create the database and grant permissions for <em class="calibre7">msf_user</em>. Name the database <em class="calibre7">hackers_arise_db</em>, as shown here:</p>
+<p class="programs">postgres@kali:<span class="codestrong">/root$ createdb --owner=msf_user hackers_arise_db</span><br class="calibre5"/>postgres@kali:<span class="codestrong">/root$ exit</span></p>
+<p class="indent">When you exit from Postgres with the <span class="literal">exit</span> command, the terminal will fall back into the <span class="literal">msf &gt;</span> prompt.</p>
+<p class="indent">Next, we have to connect our Metasploit console, msfconsole, to our PostgreSQL database by defining the following:</p>
+<ul class="calibre11">
+<li class="noindent1">The user</li>
+<li class="noindent1">The password</li>
+<li class="noindent1">The host</li>
+<li class="noindent1">The database name</li>
+</ul>
+<p class="indent">In our case, we can connect msfconsole to our database with the following command:</p>
+<p class="programs">msf &gt;<span class="codestrong">db_connect msf_user:password@127.0.0.1/hackers_arise_db</span></p>
+<p class="indent">You will, of course, need to provide the password you used earlier. The IP address is that of your local system (localhost), so you can use 127.0.0.1 unless you built this database on a remote system.</p>
+<p class="indent">Lastly, we can check the status of the PostgreSQL database to make sure it’s connected:</p>
+<p class="programs">msf &gt;<span class="codestrong">db_status</span><br class="calibre5"/>[*] postgresql connected to msf</p>
+<p class="indent">As you can see, Metasploit responds that the PostgreSQL database is connected and ready to use. Now when we do a system scan or run exploits with Metasploit, the results will be stored in our PostgreSQL database. In addition, Metasploit now stores its modules in our Postgres database, making searches for the right module much easier and faster!</p>
+<h3 class="h1" id="lev180"><strong class="calibre2">Summary</strong></h3>
+<p class="noindent">Linux has numerous services that run in the background until the user needs them. The Apache Web Server is the most widely used, but a hacker should be familiar with MySQL, SSH, and PostgreSQL for various tasks, too. In this chapter, we covered the absolute basics of getting started with these services. Once you’re comfortable with your Linux system, I urge you to go out and explore each of these services further.</p>
+<div class="sidebar">
+<p class="sidebart" id="lev180a"><span epub:type="pagebreak" id="page_138"></span><strong class="calibre4">EXERCISES</strong></p>
+<p class="spara">Before you move on to <a class="calibre12" href="part0021.html#ch13">Chapter 13</a>, try out the skills you learned from this chapter by completing the following exercises:</p>
+<ol class="calibre13">
+<li class="spara1" value="1">Start your apache2 service through the command line.</li>
+<li class="spara1" value="2">Using the <em class="calibre7">index.html</em> file, create a simple website announcing your arrival into the exciting world of hacking.</li>
+<li class="spara1" value="3">Start your SSH service via the command line. Now connect to your Kali system from another system on your LAN.</li>
+<li class="spara1" value="4">Start your MySQL database service and change the root user password to <em class="calibre7">hackers-arise</em>. Change to the <span class="literal1">mysql</span> database.</li>
+<li class="spara1" value="5">Start your PostgreSQL database service. Set it up as described in this chapter to be used by Metasploit.</li>
+</ol>
+</div>
+</body></html>

@@ -1,0 +1,201 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre">
+<h2 class="h2b" id="ch06"><span class="calibre1" epub:type="pagebreak" id="page_61"></span><strong class="calibre2"><span class="big">6</span><br class="calibre9"/>УПРАВЛЕНИЕ ПРОЦЕССАМИ</strong></h2>
+<div class="image"><img alt="image" class="calibre3" src="../images/00015.jpeg"/></div>
+<p class="noindent">В любой момент времени в системе Linux обычно одновременно выполняется сотни, а иногда и тысячи процессов. <em class="calibre7">Процесс</em> — это, по сути, запущенная программа, использующая ресурсы. Он может включать терминал, веб-сервер, любые запущенные команды, любые базы данных, графический интерфейс (GUI) и многое другое. Любой хороший системный администратор Linux — и особенно хакер — должен понимать, как управлять своими процессами для оптимизации системы. Например, как только хакер получает контроль над целевой системой, он может захотеть найти и остановить определенный процесс, такой как антивирусное приложение или брандмауэр (firewall). Для этого хакеру сначала нужно знать, как найти этот процесс. Хакер также может захотеть настроить скрипт сканирования для периодического запуска, чтобы находить уязвимые системы, поэтому мы также рассмотрим, как планировать такой скрипт.</p>
+<p class="indent">В этой главе вы узнаете, как управлять этими процессами. Сначала вы научитесь просматривать и находить процессы, а также определять, какие процессы потребляют больше всего ресурсов. Затем вы узнаете, как управлять процессами, <span epub:type="pagebreak" id="page_62"></span>запуская их в фоновом режиме, устанавливая приоритеты и завершая их при необходимости (без лишней крови). Наконец, вы научитесь планировать запуск процессов на указанные дни и даты и в определенное время.</p><h3 class="h1" id="lev96"><strong class="calibre2">Просмотр процессов</strong></h3><p class="noindent">В большинстве случаев первый шаг в управлении процессами — это просмотр того, какие процессы запущены в вашей системе. Основным инструментом для просмотра процессов — и одним из лучших друзей администратора Linux — является команда <span class="literal">ps</span>. Запустите ее в командной строке, чтобы увидеть активные процессы:</p>
+
+
+<p class="programs">kali &gt;<span class="codestrong">ps</span><br class="calibre5"/>PID    TTY      TIME      CMD<br class="calibre5"/>39659  pts/0    00:00:01  bash<br class="calibre5"/>39665  pts/0    00:00:00  ps</p><p class="indent">Ядро Linux (<em class="calibre7">kernel</em>), внутренняя основа операционной системы, которая контролирует практически всё, последовательно присваивает уникальный <em class="calibre7">идентификатор процесса (PID)</em> каждому процессу по мере его создания. При работе с этими процессами в Linux часто необходимо указывать их PID, поэтому гораздо важнее запомнить PID процесса, чем его имя.</p>
+
+<p class="indent">Один сам по себе, команда <span class="literal">ps</span> не предоставляет вам особо много информации. Запуск команды <span class="literal">ps</span> без каких-либо опций перечисляет процессы, запущенные (говорят, <em class="calibre7">вызванные</em>) текущим вошедшим пользователем (в нашем случае, root), а также те процессы, которые запущены в этом терминале. Здесь она просто сообщает, что оболочка bash открыта и запущена, и что <em class="calibre7">мы</em> выполнили команду <span class="literal">ps</span>. Нам и нужно, и требуется гораздо больше информации, особенно о тех процессах, которые запущены другими пользователями и системой в фоновом режиме. Без этой информации мы знаем очень мало о том, что на самом деле происходит в нашей системе.</p>
+<p class="indent">Выполнение команды <span class="literal">ps</span> с опциями <span class="literal">aux</span> покажет <em class="calibre7">все</em> процессы, запущенные в системе для <em class="calibre7">всех</em> пользователей, как показано в <a class="calibre6" href="part0014.html#ch06list1">Листинге 6-1</a>. Обратите внимание, что эти опции не префиксируются дефисом (<span class="literal">-</span>) и что все написано строчными буквами; поскольку Linux чувствителен к регистру, использование опций заглавными буквами даст вам значительно иные результаты.</p>
+<p class="programs">kali &gt;<span class="codestrong">ps aux</span><br class="calibre5"/>USER  PID   %CPU  %MEM    VSZ    RSS TTY    STAT START   TIME   COMMAND<br class="calibre5"/>Root    1    0.0   0.4    202540  6396 ?    Ss   Apr24    0:46  /sbin/init<br class="calibre5"/>Root    2    0.0   0.0         0     0 ?    S    Apr24    0:00  [kthreadd]<br class="calibre5"/>Root    3    0.0   0.0         0     0 ?    S    Apr24    0:26  [ksoftirqd/0]<br class="calibre5"/>--<span class="codeitalic">snip</span>--<br class="calibre5"/>root  39706  0.0  0.2  36096  3204 pts/0    R+ 15:05  0:00    ps aux</p><p class="listing" id="ch06list1"><em class="calibre7">Listing 6-1: Using the</em> <span class="codeitalic2">aux</span> <em class="calibre7">options to see processes for all users</em></p>
+
+<p class="indent">Как вы можете видеть, эта команда теперь выводит так много процессов, что они, вероятно, выходят за пределы вашего экрана. Первый процесс — <span class="literal">init</span>, указанный в последнем столбце, а последний процесс — это команда, которую мы выполнили для отображения, <span class="literal">ps aux</span>. <span epub:type="pagebreak" id="page_63"></span>Многие из деталей (<span class="literal">PID</span>, <span class="literal">%CPU</span>, <span class="literal">TIME</span>, <span class="literal">COMMAND</span> и так далее) могут отличаться в вашей системе, но должны иметь одинаковый формат. Для наших целей вот самые важные столбцы в этом выводе:</p><p class="hang"><span class="codestrong1">USER</span> Пользователь, запустивший процесс</p><p class="hang"><span class="codestrong1">PID</span> Идентификатор процесса</p><p class="hang"><span class="codestrong1">%CPU</span> Процент использования ЦП этим процессом</p>
+
+
+
+<p class="hang"><span class="codestrong1">%MEM</span> Процент памяти, который использует этот процесс</p><p class="hang"><span class="codestrong1">COMMAND</span> Имя команды, запустившей процесс</p><p class="indentt">В общем случае, чтобы выполнить какое-либо действие над процессом, мы должны указать его PID. Давайте посмотрим, как использовать этот идентификатор в наших интересах.</p><h4 class="h2" id="lev97"><strong class="calibre2"><em class="calibre8">Фильтрация по имени процесса</em></strong></h4><p class="noindent">Когда мы запрашиваем информацию о процессах или выполняем над ними какое-либо действие, мы обычно не хотим, чтобы на экране отображались все процессы. Это просто проблема избытка информации. Чаще всего мы хотим найти информацию об <em class="calibre7">отдельном</em> процессе. Для этого мы можем использовать команду фильтрации <span class="literal">grep</span>, которую я представил в <a class="calibre6" href="part0009.html#ch01">Главе 1</a>.</p>
+
+
+
+
+<p class="indent">Для демонстрации мы воспользуемся фреймворком эксплойтов Metasploit — самым широко используемым фреймворком для эксплойтов и лучшим другом почти каждого хакера. Он уже установлен в вашей системе Kali, поэтому запустите Metasploit следующей командой:</p><p class="programs">kali &gt;<span class="codestrong">msfconsole</span></p><p class="indent">После запуска фреймворка эксплойтов давайте посмотрим, можем ли мы найти его в списке процессов. Для этого используйте команду <span class="literal">ps aux</span>, а затем передайте ее (<span class="literal">|</span>) в <span class="literal">grep</span>, ища строку <span class="literal">msfconsole</span>, как в <a class="calibre6" href="part0014.html#ch06list2">Листинге 6-2</a>.</p>
+
+
+<p class="programs">kali &gt;<span class="codestrong">ps aux | grep msfconsole</span><br class="calibre5"/>root 39756  0.0  0.0  4304  716  pts/2 Ss+  15:13  0:00 sh -c service<br class="calibre5"/>postgresql start &amp;&amp; msfdb init &amp; msfconsole<br class="calibre5"/>root 39759  35.1  15.2  4304  227888  pts/2 Sl+  15:13  1:36 ruby /usr/bin/<br class="calibre5"/>msfconsole<br class="calibre5"/>root 39892  0.0  0.0  4304  940  pts/2 S+  15:18  0:00 grep msfconsole</p><p class="listing" id="ch06list2"><em class="calibre7">Листинг 6-2: Фильтрация</em> <span class="codeitalic2">ps</span> <em class="calibre7">для поиска определенного процесса</em></p>
+
+<p class="indent">В отфильтрованном выводе этого листинга вы должны увидеть все процессы, соответствующие термину <span class="literal">msfconsole</span>. Сначала показана база данных PostgreSQL, которую использует Metasploit, затем сам процесс <span class="literal">msfconsole</span> из <em class="calibre7">/usr/bin/msfconsole</em>. Наконец, вы должны увидеть команду <span class="literal">grep</span>, которую вы использовали для поиска <span class="literal">msfconsole</span>. Обратите внимание, что вывод не включает заголовок столбцов от <span class="literal">ps</span>. Поскольку ключевое слово, <span class="literal">msfconsole</span>, отсутствует в заголовке, оно не отображается. Тем не менее, результаты отображаются в том же формате.</p>
+<p class="indent">Из этого вы можете узнать важную информацию. Например, если вам нужно узнать, сколько ресурсов использует Metasploit, вы можете обратиться к третьей колонке (колонке CPU), чтобы увидеть, что он использует 35,1 процента вашего ЦП, и обратиться к четвертой колонке, чтобы увидеть, что он использует 15,2 процента системной памяти. Это довольно много. Это требовательный зверь!</p><h4 class="h2" id="lev98"><strong class="calibre2"><em class="calibre8">Поиск самых прожорливых процессов с помощью top</em></strong></h4><p class="noindent">Когда вы вводите команду <span class="literal">ps</span>, процессы отображаются в порядке их запуска, а поскольку ядро присваивает PID в порядке их запуска, вы видите процессы, отсортированные по номеру PID.</p>
+
+
+<p class="indent">Во многих случаях мы хотим знать, какие процессы используют <em class="calibre7">больше всего</em> ресурсов. Здесь нам пригождается команда <span class="literal">top</span>, поскольку она отображает процессы, отсортированные по использованным ресурсам, начиная с самых ресурсоемких. В отличие от команды <span class="literal">ps</span>, которая предоставляет нам одномоментный снимок процессов, <span class="literal">top</span> динамически обновляет список — по умолчанию каждые 10 секунд. Вы можете наблюдать и отслеживать эти "прожорливые" процессы, как показано в <a class="calibre6" href="part0014.html#ch06list3">Листинге 6-3</a>.</p>
+<p class="programs">kali &gt;<span class="codestrong">top</span><br class="calibre5"/>top - 15:31:17 up 2 days, ^;50, 4 users, load average: 0.00, 0.04, 0.09<br class="calibre5"/>Tasks: 176 total, 1 running, 175 sleeping, 0 stopped, 0 zombie<br class="calibre5"/>%Cpu(s): 1.3 us, 0.7 sy, ).) ni, 97.4 id, 0.0 wa, 0.0 hi 0.0 si 0.0<br class="calibre5"/>KiB Mem : 1491220 total,  64848 free, 488272 used, 938100 buff/cache<br class="calibre5"/>KiB Swap : 1046524 total, 1044356 free, 2168 used. 784476 avail MEM<br class="calibre5"/><br class="calibre5"/>PID   USER  PR  NI   VIRT    RES     SHR    S  %CPU  %MEM   TIME+    COMMAND<br class="calibre5"/>39759 root  20   0   893180  247232  11488  S  0.7   16.6   1:47.88  ruby<br class="calibre5"/>39859 root  20   0   27308   16796   14272  S  0.3   1.2    1:47.88  postgres<br class="calibre5"/>39933 root  20   0   293936  61500   29108  S  0.7   4.1    1:47.88  Xorg<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p>
+<p class="listing" id="ch06list3"><em class="calibre7">Листинг 6-3: Поиск самых "жадных" процессов с помощью</em> <span class="codeitalic2">top</span></p><p class="indent">Системные администраторы часто оставляют <span class="literal">top</span> запущенным в терминале для мониторинга использования ресурсов процессов. Как хакер, вы, возможно, захотите сделать то же самое, особенно если у вас запущено несколько задач в системе. Пока у вас запущен <span class="literal">top</span>, нажатие клавиш H или ? выведет список интерактивных команд, а нажатие Q завершит работу <span class="literal">top</span>. Вы снова воспользуетесь <span class="literal">top</span>, чтобы управлять своими процессами в разделе «<a class="calibre6" href="part0014.html#lev100">Изменение приоритета процесса с помощью nice</a>» на <a class="calibre6" href="part0014.html#page_65">странице 65</a> и «<a class="calibre6" href="part0014.html#lev103">Завершение процессов</a>» на <a class="calibre6" href="part0014.html#page_66">странице 66</a>.</p>
+
+<h3 class="h1" id="lev99"><strong class="calibre2">Управление процессами</strong></h3><p class="noindent">Хакеры часто нуждаются в многопроцессности, и операционная система вроде Kali идеально подходит для этого. Хакер может запустить сканер портов, одновременно работая сканером уязвимостей и эксплойтом. Это требует, чтобы хакер эффективно управлял этими процессами, чтобы наилучшим образом использовать системные ресурсы и выполнить задачу. В этом разделе я покажу вам, как управлять несколькими процессами.</p><h4 class="h2" id="lev100"><span class="calibre1" epub:type="pagebreak" id="page_65"></span><strong class="calibre2"><em class="calibre8">Изменение приоритета процесса с помощью nice</em></strong></h4>
+
+
+<p class="noindent">Слово <em class="calibre7">nice</em> нечасто используется в контексте хакеров, но здесь вы услышите его. Команда <span class="literal">nice</span> используется для влияния на приоритет процесса в ядре. Как вы видели, когда мы запускали команду <span class="literal">ps</span>, на системе одновременно работают многочисленные процессы, и все они борются за доступные ресурсы. Ядро будет иметь последнее слово в отношении приоритета процесса, но вы можете использовать <span class="literal">nice</span>, чтобы <em class="calibre7">предложить</em>, что процесс должен иметь повышенный приоритет.</p><p class="indent">Идея использования термина <em class="calibre7">nice</em> заключается в том, что, используя его, вы определяете, насколько «приятным» вы будете для <em class="calibre7">других</em> пользователей: если ваш процесс использует большую часть системных ресурсов, вы не проявляете особой вежливости.</p>
+
+<p class="indent">Значения для <span class="literal">nice</span> варьируются от –20 до +19, при этом ноль является значением по умолчанию (см. <a class="calibre6" href="part0014.html#ch06fig1">Рисунок 6-1</a>). Высокое значение <span class="literal">nice</span> соответствует низкому приоритету, а низкое значение <span class="literal">nice</span> соответствует высокому приоритету (когда вы не проявляете такую доброту к другим пользователям и процессам). При запуске процесс наследует значение <span class="literal">nice</span> своего родительского процесса. Владелец процесса может понизить приоритет процесса, но не может повысить его. Разумеется, суперпользователь или пользователь root может произвольно установить значение <span class="literal">nice</span> на любое желаемое.</p><p class="figcap"><em class="calibre7">Рисунок 6-1: Значения приоритета niceness</em></p>
+<div class="image1"><a class="calibre6" id="ch06fig1"></a><img alt="image" class="calibre3" src="../images/00046.jpeg"/></div>
+
+<p class="indent">При запуске процесса вы можете установить уровень приоритета с помощью команды <span class="literal">nice</span>, а затем изменить этот приоритет после того, как процесс начнет выполняться, с помощью команды <span class="literal">renice</span>. Синтаксис этих двух команд немного отличается и может сбивать с толку. Команда <span class="literal">nice</span> требует, чтобы вы <em class="calibre7">увеличили</em> значение <span class="literal">nice</span>, тогда как команда <span class="literal">renice</span> ожидает <em class="calibre7">абсолютное значение</em> "niceness" (приятности/уступчивости). Давайте рассмотрим пример, чтобы продемонстрировать это.</p><h5 class="h3" id="lev101"><strong class="calibre2">Установка приоритета при запуске процесса</strong></h5>
+
+<p class="noindent">Для демонстрационных целей предположим, что у нас есть процесс с именем <span class="literal">slowprocess</span>, расположенный по адресу <em class="calibre7">/bin/slowprocess</em>. Если бы мы хотели ускорить его завершение, мы могли бы запустить процесс с помощью команды <span class="literal">nice</span>:</p><p class="programs">kali &gt;<span class="codestrong">nice  -n -10 /bin/slowprocess</span></p><p class="indent">Эта команда увеличит значение <span class="literal">nice</span> на <span class="literal">-10</span>, повышая его приоритет и выделяя ему больше ресурсов.</p><p class="indent">С другой стороны, если мы хотим проявить вежливость к нашим коллегам-пользователям и процессам и дать <span class="literal">slowprocess</span> более низкий приоритет, мы можем увеличить его значение <span class="literal">nice</span> положительным числом <span class="literal">10</span>:</p><p class="programs">kali &gt;<span class="codestrong">nice -n 10 /bin/slowprocess</span></p>
+
+
+
+
+<p class="indent"><span epub:type="pagebreak" id="page_66"></span>Попробуйте это на процессе, который у вас запущен в данный момент, а затем выполните <span class="literal">ps</span>, чтобы увидеть, как он изменился, если изменился вообще.</p><h5 class="h3" id="lev102"><strong class="calibre2">Изменение приоритета запущенного процесса с помощью renice</strong></h5>
+
+<p class="noindent">Команда <span class="literal">renice</span> принимает абсолютные значения от –20 до 19 и устанавливает приоритет на конкретный уровень, а не увеличивает или уменьшает его относительно уровня, с которого он стартовал. Кроме того, <span class="literal">renice</span> требует PID процесса, на который вы нацеливаетесь, а не его имени. Таким образом, если <span class="literal">slowprocess</span> потребляет непомерное количество ресурсов в вашей системе, и вы хотите понизить его приоритет, тем самым позволив другим процессам получить более высокий приоритет и больше ресурсов, вы можете выполнить <span class="literal">renice</span> для <span class="literal">slowprocess</span> (у которого PID равен 6996) и присвоить ему гораздо более высокое значение <span class="literal">nice</span>, например:</p><p class="programs">kali &gt;<span class="codestrong">renice 20 6996</span></p>
+
+<p class="indent">Как и в случае с <span class="literal">nice</span>, только пользователь root может изменить приоритет процесса на отрицательное значение с помощью <span class="literal">renice</span>, чтобы повысить его приоритет, но любой пользователь может снизить приоритет с помощью <span class="literal">renice</span>.</p><p class="indentb">Вы также можете использовать утилиту <span class="literal">top</span> для изменения значения <span class="literal">nice</span>. При запущенной утилите <span class="literal">top</span> просто нажмите клавишу R, а затем введите PID и значение <span class="literal">nice</span>. В <a class="calibre6" href="part0014.html#ch06list4">Листинге 6-4</a> показана запущенная утилита <span class="literal">top</span>. Когда я нажимаю клавишу R и ввожу PID и значение <span class="literal">nice</span>, я получаю следующий вывод:</p>
+
+<div class="image1"><img alt="image" class="calibre3" src="../images/00047.jpeg"/></div>
+<p class="listing" id="ch06list4"><em class="calibre7">Листинг 6-4: Изменение</em> <span class="codeitalic2">nice</span> <em class="calibre7">значения, когда</em> <span class="codeitalic2">top</span> <em class="calibre7">используется</em></p><p class="indent">Когда я нажимаю клавишу R, меня просят ввести PID <span class="ent">➊</span> с текстом <span class="literal">renice PID [value] to value</span>. Затем вывод должен измениться, чтобы отразить новые приоритеты.</p><h4 class="h2" id="lev103"><strong class="calibre2"><em class="calibre8">Завершение процессов</em></strong></h4><p class="noindent">Иногда процесс потребляет слишком много системных ресурсов, демонстрирует необычное поведение или — в худшем случае — зависает. Процесс, который демонстрирует такой тип поведения, часто называют <em class="calibre7">зомби-процессом</em>. Для вас, вероятно, наиболее проблемным симптомом будет растрата ресурсов, используемых зомби, которые можно было бы лучше выделить полезным процессам.</p>
+
+
+
+<p class="indent"><span epub:type="pagebreak" id="page_67"></span>Когда вы обнаружили проблемный процесс, вы можете захотеть остановить его с помощью команды <span class="literal">kill</span>. Существует множество различных способов завершения работы программы, и каждый из них имеет свой собственный сигнал завершения (kill number).</p><p class="indent">Команда <span class="literal">kill</span> имеет 64 различных сигнала завершения, и каждый из них выполняет немного разную функцию. Здесь мы сосредоточимся на нескольких, которые, скорее всего, окажутся для вас наиболее полезными. Синтаксис команды <span class="literal">kill</span> выглядит как <span class="literal">kill-</span><span class="codeitalic1">signal</span> <span class="codeitalic1">PID</span>, при этом переключатель сигнала является необязательным. Если вы не указываете флаг сигнала, по умолчанию используется <span class="literal">SIGTERM</span>. В <a class="calibre6" href="part0014.html#ch06tab1">Таблице 6-1</a> перечислены распространенные сигналы завершения.</p><p class="tabcap" id="ch06tab1"><strong class="calibre4">Таблица 6-1:</strong> Общепринятые сигналы завершения</p>
+
+
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Имя сигнала</strong></p><p class="tab_th"><strong class="calibre4">Номер опции</strong></p><p class="tab_th"><strong class="calibre4">Описание</strong></p><p class="taba"><span class="literal">SIGHUP</span></p><p class="taba">1</p><p class="taba">Этот сигнал известен как <em class="calibre7">Hangup (HUP)</em>. Он останавливает указанный процесс и перезапускает его с тем же PID.</p><p class="taba"><span class="literal">SIGINT</span></p><p class="taba">2</p><p class="taba">Это сигнал <em class="calibre7">Interrupt (INT)</em>. Это слабый сигнал завершения работы, который не гарантированно срабатывает, но работает в большинстве случаев.</p><p class="taba"><span class="literal">SIGQUIT</span></p><p class="taba">3</p></td>
+<td class="table-h"></td>
+<td class="table-h"></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+<td class="table-a"><p class="taba">Это известно как <em class="calibre7">core dump</em> (дамп ядра). Он завершает процесс и сохраняет информацию о процессе в памяти, а затем сохраняет эту информацию в текущей рабочей директории в файл с именем <em class="calibre7">core</em>. (Причины этого выходят за рамки данной книги.)</p><p class="taba"><span class="literal">SIGTERM</span></p><p class="taba">15</p><p class="taba">Это сигнал <em class="calibre7">Завершение (TERM)</em>. Это сигнал по умолчанию, который используется командой <span class="literal">kill</span>.</p><p class="taba"><span class="literal">SIGKILL</span></p><p class="taba">9</p><p class="taba">Это абсолютный сигнал завершения. Он принудительно останавливает процесс, отправляя ресурсы процесса в специальное устройство — <em class="calibre7">/dev/null</em>.</p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ab"></td>
+<td class="table-ab"></td>
+<td class="table-ab"></td>
+</tr>
+</tbody>
+</table>
+<p class="indent">Используя команду <span class="literal">top</span>, вы можете определить, какие процессы потребляют слишком много ресурсов; часто эти процессы являются легитимными, но могут присутствовать и вредоносные процессы, потребляющие ресурсы, которые вы захотите завершить.</p><p class="indent">Если вы просто хотите перезапустить процесс с помощью сигнала HUP, введите опцию <span class="literal">-1</span> с командой <span class="literal">kill</span>, как показано ниже:</p><p class="programs">kali &gt;<span class="codestrong">kill -1 6996</span></p><p class="indent">В случае зомби-процесса или вредоносного процесса, скорее всего, вы захотите отправить процессу сигнал <span class="literal">kill -9</span> — абсолютный сигнал завершения (kill signal). Это гарантирует, что процесс будет принудительно остановлен.</p><p class="programs">kali &gt;<span class="codestrong">kill -9 6996</span></p>
+
+
+
+
+<p class="indent">Если вы не знаете PID процесса, вы можете использовать команду <span class="literal">killall</span> для его завершения. Эта команда принимает имя процесса, а не PID, в качестве аргумента.</p><p class="indent"><span epub:type="pagebreak" id="page_68"></span>Например, вы можете завершить гипотетический <span class="literal">zombieprocess</span> следующим образом:</p><p class="programs">kali &gt;<span class="codestrong">killall -9 zombieprocess</span></p><p class="indent">Наконец, вы также можете завершить процесс в команде <span class="literal">top</span>. Просто нажмите клавишу K, а затем введите PID проблемного процесса.</p><h4 class="h2" id="lev104"><strong class="calibre2"><em class="calibre8">Запущенные процессы в фоновом режиме</em></strong></h4>
+
+
+
+
+<p class="noindent">В Linux, работая как из командной строки, так и из графического интерфейса (GUI), вы работаете внутри оболочки (shell). Все выполняемые команды исполняются внутри этой оболочки, даже если они запускаются из графического интерфейса. Когда вы выполняете команду, оболочка ожидает ее завершения, прежде чем предложить новый приглашение командной строки.</p><p class="indent">Иногда вы можете захотеть, чтобы процесс выполнялся в фоновом режиме, а не ждал своего завершения в этом терминале. Например, предположим, мы хотим поработать над скриптом в текстовом редакторе, и мы вызываем наш текстовый редактор (leafpad), введя следующее:</p><p class="programs">kali &gt;<span class="codestrong">leafpad newscript</span></p>
+
+
+<p class="indent">В этом случае оболочка bash откроет текстовый редактор leafpad для создания <em class="calibre7">newscript</em>. Пока мы работаем в текстовом редакторе, терминал занят выполнением этого редактора. Если мы вернемся в терминал, мы увидим, что он запущен нашим текстовым редактором, и у нас нет нового приглашения (prompt), чтобы ввести дополнительные команды.</p><p class="indent">Конечно, мы могли бы открыть другой терминал для выполнения дополнительных команд, но лучшим вариантом для экономии ресурсов и места на экране является запуск текстового редактора в фоновом режиме. Запуск процесса в фоновом режиме просто означает, что он продолжит работать, не требуя терминала. Таким образом, терминал освобождается для других задач.</p><p class="indent">Чтобы запустить текстовый редактор в фоновом режиме, просто добавьте амперсанд (<span class="literal">&amp;</span>) в конец команды, как показано ниже:</p><p class="programs">kali &gt;<span class="codestrong">leafpad newscript &amp;</span></p>
+
+
+
+<p class="indent">Теперь, когда текстовый редактор открывается, терминал возвращает новый командный приглашение, чтобы мы могли вводить другие команды в нашей системе, одновременно редактируя наш <em class="calibre7">newscript</em>. Это эффективно для любого процесса, который может выполняться в течение значительного времени, когда вы хотите использовать терминал. Как хакер, вы найдете это полезным для запуска нескольких терминалов с несколькими задачами, чтобы экономить ресурсы и пространство экрана.</p><h4 class="h2" id="lev105"><strong class="calibre2"><em class="calibre8">Перемещение процесса на передний план</em></strong></h4><p class="noindent">Если вы хотите переместить процесс, работающий в фоновом режиме, на передний план, вы можете использовать команду <span class="literal">fg</span> (foreground). Команда <span class="literal">fg</span> требует PID процесса, который вы хотите вернуть на передний план, как показано ниже.</p><p class="programs"><span epub:type="pagebreak" id="page_69"></span>kali &gt;<span class="codestrong">fg 1234</span></p>
+
+
+
+<p class="indent">Если вы не знаете PID, вы можете использовать команду <span class="literal">ps</span>, чтобы найти его.</p><h3 class="h1" id="lev106"><strong class="calibre2">Планирование процессов</strong></h3><p class="noindent">Как системные администраторы Linux, так и хакеры часто нуждаются в планировании процессов для выполнения в определенное время суток. Системный администратор может захотеть запланировать резервное копирование системы на каждую субботу в 2 <small class="calibre10">AM</small>, например. Хакер может захотеть настроить скрипт для выполнения разведки на регулярной основе, поиска открытых портов или уязвимостей. В Linux это можно сделать как минимум двумя способами: с помощью <span class="literal">at</span> и <span class="literal">crond</span>.</p>
+
+
+<p class="indent">Команда <span class="literal">at</span> — это <em class="calibre7">демон</em> — фоновый процесс, полезный для планирования выполнения задачи в определенный момент в будущем. <span class="literal">crond</span> больше подходит для планирования задач, которые должны выполняться ежедневно, еженедельно или ежемесячно, и мы подробно рассмотрим это в <a class="calibre6" href="part0024.html#ch16">Главе 16</a>.</p><p class="indent">Мы используем демон <span class="literal">at</span> для планирования выполнения команды или набора команд в будущем. Синтаксис заключается просто в команде <span class="literal">at</span>, за которой следует время выполнения процесса. Аргумент времени может быть указан в различных форматах. В <a class="calibre6" href="part0014.html#ch06tab2">Таблице 6-2</a> приведены наиболее распространенные форматы времени для <span class="literal">at</span>.</p><p class="tabcap" id="ch06tab2"><strong class="calibre4">Таблица 6-2:</strong> Форматы времени, принимаемые командой <span class="literal1">at</span></p>
+
+
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"><p class="tab_th"><strong class="calibre4">Формат времени</strong></p><p class="tab_th"><strong class="calibre4">Значение</strong></p><p class="taba"><span class="literal">at 7:20pm</span></p><p class="taba">Запланировано к запуску в 7:20 <small class="calibre10">PM</small> в текущий день</p><p class="taba"><span class="literal">at 7:20pm June 25</span></p><p class="taba">Запланировано к запуску в 7:20 <small class="calibre10">PM</small> 25 июня</p><p class="taba"><span class="literal">at noon</span></p><p class="taba">Запланировано к запуску в полдень в текущий день</p><p class="taba"><span class="literal">at noon June 25</span></p><p class="taba">Запланировано к запуску в полдень 25 июня</p><p class="taba"><span class="literal">at tomorrow</span></p><p class="taba">Запланировано к запуску завтра</p><p class="taba"><span class="literal">at now + 20 minutes</span></p><p class="taba">Запланировано к запуску через 20 минут от текущего времени</p><p class="taba"><span class="literal">at now + 10 hours</span></p></td>
+<td class="table-h"></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"><p class="taba">Запланировано к запуску через 10 часов от текущего времени</p><p class="taba"><span class="literal">at now + 5 days</span></p><p class="taba">Запланировано к запуску через пять дней от текущей даты</p><p class="taba"><span class="literal">at now + 3 weeks</span></p><p class="taba">Запланировано к запуску через три недели от текущей даты</p><p class="taba"><span class="literal">at 7:20pm 06/25/2019</span></p><p class="taba">Запланировано к запуску в 7:20 <small class="calibre10">PM</small> 25 июня 2019 года</p><p class="indent">Когда вы вводите демона <span class="literal">at</span> с указанным временем, <span class="literal">at</span> переходит в интерактивный режим, и вас встречает приглашение <span class="literal">at&gt;</span>. Именно здесь вы вводите команду, которую хотите выполнить в указанное время:</p><p class="programs">kali &gt;<span class="codestrong">at 7:20am</span><br class="calibre5"/>at &gt;<span class="codestrong">/root/myscanningscript</span></p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ab"></td>
+<td class="table-ab"></td>
+</tr>
+</tbody>
+</table>
+
+
+<p class="indent">Этот Листинг запланирует <em class="calibre7">myscanningscript</em> для выполнения сегодня в 7:20 <small class="calibre10">AM</small>.</p><h3 class="h1" id="lev107"><span class="calibre1" epub:type="pagebreak" id="page_70"></span><strong class="calibre2">Краткое содержание</strong></h3><p class="noindent">Управление процессами в Linux — это ключевой навык для каждого пользователя и хакера Linux. Вы должны уметь просматривать, находить, завершать (kill), приоритизировать и планировать процессы, чтобы оптимально управлять вашей инсталляцией Linux. Хакеру часто потребуется найти процессы на целевой системе, которые он хочет завершить, например, антивирусное ПО или брандмауэр. Ему также потребуется управлять несколькими процессами во время атаки и приоритизировать их.</p><p class="sidebart" id="lev107a"><strong class="calibre4">УПРАЖНЕНИЯ</strong></p><p class="spara">Прежде чем переходить к <a class="calibre12" href="part0015.html#ch07">Главе 7</a>, попробуйте применить навыки, полученные в этой главе, выполнив следующие упражнения:</p>
+
+
+<div class="sidebar">
+
+
+<ol class="calibre13">
+<li class="spara1" value="1">Выполните команду <span class="literal1">ps</span> с опциями <span class="literal1">aux</span> в вашей системе и отметьте, какой процесс идет первым, а какой — последним.</li><li class="spara1" value="2">Выполните команду <span class="literal1">top</span> и отметьте два процесса, использующих наибольшее количество ваших ресурсов.</li><li class="spara1" value="3">Используйте команду <span class="literal1">kill</span>, чтобы завершить процесс, использующий наибольшее количество ресурсов.</li><li class="spara1" value="4">Используйте команду <span class="literal1">renice</span>, чтобы понизить приоритет запущенного процесса до +19.</li><li class="spara1" value="5">Создайте скрипт под названием <span class="literal1">myscanning</span> (содержание не имеет значения) с помощью текстового редактора, а затем запланируйте его запуск на следующую среду в 1 <small class="calibre17">AM</small>.</li>
+
+
+
+
+</ol>
+</div>
+</body></html>

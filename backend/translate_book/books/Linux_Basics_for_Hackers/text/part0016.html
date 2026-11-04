@@ -1,0 +1,243 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre" id="F8900-28088674fcd74220a78ea60f2ce2c75c">
+<h2 class="h2b" id="ch08"><span class="calibre1" epub:type="pagebreak" id="page_81"></span><strong class="calibre2"><span class="big">8</span><br class="calibre9"/>СКРИПТИНГ В BASH</strong></h2><p class="noindent">Любой самодостаточный хакер должен уметь писать скрипты. Более того, любой уважающий себя администратор Linux должен уметь работать со скриптами. Хакерам часто необходимо автоматизировать команды, иногда из нескольких инструментов, и это наиболее эффективно делается с помощью коротких программ, написанных ими самими.</p><p class="indent">В этой главе мы создадим несколько простых скриптов оболочки bash, чтобы начать знакомство со скриптингом. По мере продвижения мы будем добавлять возможности и функции, в конечном итоге создав скрипт, способный находить потенциальные цели для атаки в диапазоне IP-адресов.</p>
+<div class="image"><img alt="image" class="calibre3" src="../images/00015.jpeg"/></div>
+
+
+<p class="indent">Чтобы стать <em class="calibre7">элитным</em> хакером, вам также необходима способность писать скрипты на одном из широко используемых языков сценариев, таких как Ruby (эксплойты Metasploit пишутся на Ruby), Python (многие инструменты для хакинга — это скрипты на Python) или Perl (Perl — лучший язык сценариев для манипуляции текстом). Я даю краткое введение в скриптинг на Python в <a class="calibre6" href="part0025.html#ch17">Главе 17</a>.</p><h3 class="h1" id="lev119"><span class="calibre1" epub:type="pagebreak" id="page_82"></span><strong class="calibre2">Курс по Bash для начинающих</strong></h3>
+
+<p class="noindent"><em>Shell</em> — это интерфейс между пользователем и операционной системой, который позволяет вам манипулировать файлами и выполнять команды, утилиты, программы и многое другое. Преимущество shell заключается в том, что вы выполняете эти задачи непосредственно в компьютере, а не через абстракцию, такую как GUI, что позволяет вам адаптировать задачу под свои нужды. Для Linux доступно множество различных shell, включая Korn shell, Z shell, C shell и <em class="calibre7">B</em>ourne-<em class="calibre7">a</em>gain <em class="calibre7">sh</em>ell, более широко известный как bash.</p><p class="indent">Поскольку bash shell доступен практически во всех дистрибутивах Linux и UNIX (включая macOS и Kali), мы будем использовать исключительно bash shell.</p>
+
+<p class="indent">Шелл bash может выполнять любые системные команды, утилиты или приложения, которые может запустить ваша обычная командная строка, но он также включает в себя некоторые собственные встроенные команды. В <a class="calibre6" href="part0016.html#ch08tab1">Таблице 8-1</a>, которая находится позже в главе, вы найдете справочник по некоторым полезным командам, которые находятся внутри шелла bash.</p><p class="indent">В предыдущих главах вы использовали команды <span class="literal">cd</span>, <span class="literal">pwd</span>, <span class="literal">set</span> и <span class="literal">umask</span>. В этом разделе вы будете использовать еще две команды: команду <span class="literal">echo</span>, впервые использованную в <a class="calibre6" href="part0015.html#ch07">Главе 7</a>, которая выводит сообщения на экран, и команду <span class="literal">read</span>, которая считывает данные и сохраняет их где-либо еще. Изучение только этих двух команд позволит вам создать простой, но мощный инструмент.</p>
+
+<p class="indent">Для создания shell-скриптов вам понадобится текстовый редактор. Вы можете использовать любой текстовый редактор Linux, который вам больше нравится, включая vi, vim, emacs, gedit, kate и так далее. В этих учебных пособиях я буду использовать Leafpad, как и в предыдущих главах. Использование другого редактора <em class="calibre7">не должно</em> оказать никакого влияния на ваш скрипт или его функциональность.</p><h3 class="h1" id="lev120"><strong class="calibre2">Ваш первый скрипт: «Привет, хакеры-возникли!»</strong></h3><p class="noindent">Для первого скрипта мы начнем с простой программы, которая выводит на экран сообщение: <span class="literal">"Hello, Hackers-Arise!"</span> Откройте ваш текстовый редактор, и давайте начнем.</p><p class="indent">Для начала вам нужно сообщить вашей операционной системе, какой интерпретатор вы хотите использовать для скрипта. Для этого введите <em class="calibre7">shebang</em> — это комбинация знака решетки (#) и восклицательного знака (!), например:</p>
+
+
+
+<p class="programs"><span class="codestrong">#!</span></p><p class="indent">Затем вы указываете шебанг (<span class="literal">#!</span>) с <span class="literal">/bin/bash</span>, чтобы сообщить операционной системе, что вы хотите использовать интерпретатор оболочки bash. Как вы увидите в последующих главах, вы также можете использовать шебанг для использования других интерпретаторов, таких как Perl или Python. Здесь вы хотите использовать интерпретатор bash, поэтому введите следующее:</p><p class="programs">#! <span class="codestrong">/bin/bash</span></p><p class="indent"><span epub:type="pagebreak" id="page_83"></span>Далее введите команду <span class="literal">echo</span>, которая сообщает системе просто повторить (или <em class="calibre7">echo</em>) на ваш монитор все, что следует за командой.</p>
+
+
+
+<p class="indent">В этом случае мы хотим, чтобы система вывела нам обратно <span class="literal">"Hello, Hackers-Arise!"</span>, как это сделано в <a class="calibre6" href="part0016.html#ch08list1">Листинге 8-1</a>. Обратите внимание, что текст или сообщение, которое мы хотим вывести, должно быть заключено в двойные кавычки.</p><p class="programs">#! /bin/bash<br class="calibre5"/><br class="calibre5"/># Это мой первый bash-скрипт. Пожелайте мне удачи.<br class="calibre5"/><br class="calibre5"/>echo "Hello, Hackers-Arise!"</p><p class="listing" id="ch08list1"><em class="calibre7">Листинг 8-1: Ваш скрипт "Hello, Hackers-Arise!"</em></p>
+
+
+<p class="indent">Здесь вы также видите строку, которая предшествует символом решетки (<span class="literal">#</span>). Это <em class="calibre7">комментарий</em>, то есть заметка, которую вы оставляете себе или любому другому читателю кода, чтобы объяснить, что вы делаете в скрипте. Программисты используют комментарии в любом языке программирования. Эти комментарии не считываются и не выполняются интерпретатором, поэтому вам не нужно беспокоиться о том, что вы испортите свой код. Они видны только людям. Bash-оболочка знает, что строка является комментарием, если она начинается с символа <span class="literal">#</span>.</p><p class="indent">Теперь сохраните этот файл как <em class="calibre7">HelloHackersArise</em> без расширения и выйдите из текстового редактора.</p><h4 class="h2" id="lev121"><strong class="calibre2"><em class="calibre8">Установка прав на выполнение</em></strong></h4>
+
+
+<p class="noindent">По умолчанию, только что созданный bash-скрипт не является исполняемым даже для вас, владельца. Давайте посмотрим на права доступа к нашему новому файлу в командной строке, используя <span class="literal">cd</span>, чтобы перейти в каталог, а затем введя <span class="literal">ls -l</span>. Он должен выглядеть примерно так:</p><p class="programs">kali &gt;<span class="codestrong">ls -l</span><br class="calibre5"/>--<span class="codeitalic">snip</span>--<br class="calibre5"/>-rw-r--r-- 1 root root 42 Oct 22 14:32 HelloHackersArise<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p>
+
+<p class="indent">Как вы можете видеть, наш новый файл имеет права доступа <span class="literal">rw-r--r--</span> (644). Как вы узнали в <a class="calibre6" href="part0013.html#ch05">Главе 5</a>, это означает, что владелец этого файла имеет только права на чтение (<span class="literal">r</span>) и запись (<span class="literal">w</span>), но не имеет прав на выполнение (<span class="literal">x</span>). У группы и всех остальных пользователей есть только права на чтение. Нам необходимо предоставить себе права на выполнение, чтобы запустить этот скрипт. Мы меняем права с помощью команды <span class="literal">chmod</span>, как вы видели в <a class="calibre6" href="part0013.html#ch05">Главе 5</a>. Чтобы предоставить владельцу, группе и всем остальным права на выполнение, введите следующее:</p><p class="programs">kali &gt;<span class="codestrong">chmod 755 HelloHackersArise</span></p>
+
+<p class="indent"><span epub:type="pagebreak" id="page_84"></span>Теперь, когда мы выполняем длинный листинг файла, как показано ниже, мы можем увидеть, что у него есть права на выполнение:</p><p class="programs">kali &gt;<span class="codestrong">ls -l</span><br class="calibre5"/>--<span class="codeitalic">snip</span>--<br class="calibre5"/>-rwx r-x r-x 1 root root 42 Oct 22 14:32 HelloHackersArise<br class="calibre5"/>--<span class="codeitalic">snip</span>--</p><p class="indent">Скрипт теперь готов к выполнению!</p><h4 class="h2" id="lev122"><strong class="calibre2"><em class="calibre8">Запуск HelloHackersArise</em></strong></h4><p class="noindent">Чтобы запустить наш простой скрипт, введите следующее:</p><p class="programs">kali &gt;<span class="codestrong">./HelloHackersArise</span></p>
+
+
+
+
+
+<p class="indent">Символ <span class="literal">./</span> перед именем файла сообщает системе, что мы хотим выполнить этот скрипт в файле <em class="calibre7">HelloHackersArise</em> из текущего каталога. Он также указывает системе, что если в другом каталоге есть другой файл с именем <em class="calibre7">HelloHackersArise</em>, следует проигнорировать его и запустить только <em class="calibre7">HelloHackersArise</em> в текущем каталоге. Может показаться маловероятным, что в вашей системе есть другой файл с таким именем, но хорошей практикой является использование <span class="literal">./</span> при выполнении файлов, поскольку это локализует выполнение файла в текущем каталоге, а во многих каталогах могут встречаться дублирующиеся имена файлов, такие как <em class="calibre7">start</em> и <em class="calibre7">setup</em>.</p><p class="indent">Когда мы нажимаем <small class="calibre10">ENTER</small>, наш очень простой скрипт выводит сообщение на монитор:</p><p class="programs">Hello, Hackers-Arise!</p>
+
+
+<p class="indent">Успех! Вы только что завершили свой первый shell-скрипт!</p><h4 class="h2" id="lev123"><strong class="calibre2"><em class="calibre8">Добавление функциональности с помощью переменных и пользовательского ввода</em></strong></h4><p class="noindent">Итак, у нас теперь есть простой скрипт. Он просто выводит сообщение в стандартный вывод. Если мы хотим создать более продвинутые скрипты, нам, вероятно, потребуется добавить некоторые переменные.</p><p class="indent"><em>Переменная</em> — это область хранения, которая может содержать что-либо в памяти. Это «что-то» может быть какими-то буквами или словами (строками) или числами. Она называется переменной, потому что значения, хранящиеся в ней, можно изменять; это чрезвычайно полезная функция для добавления функциональности в скрипт.</p>
+
+
+
+<p class="indent">В нашем следующем скрипте мы добавим функциональность для запроса у пользователя его имени, сохраним введенные данные в переменную, затем запросим у пользователя номер главы, в которой он находится в этой книге, и сохраним этот ввод с клавиатуры в другую переменную. После этого мы выведем приветственное сообщение, включающее имя пользователя и номер главы.</p><p class="indent">Откройте новый файл в вашем текстовом редакторе и введите скрипт, представленный в <a class="calibre6" href="part0016.html#ch08list2">Листинге 8-2</a>.</p>
+
+<p class="programs"><span class="ent">➊</span> #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➋</span> # Это ваш второй bash-скрипт. В нем вы запрашиваете у пользователя ввод, помещаете ввод в переменную и<br class="calibre5"/>   # отображаете содержимое переменной в строке.<br class="calibre5"/><br class="calibre5"/><span class="ent">➌</span> echo "What is your name?"<br class="calibre5"/><br class="calibre5"/>   read name<br class="calibre5"/><br class="calibre5"/><span class="ent">➍</span> echo "What chapter are you on in Linux Basics for Hackers?"<br class="calibre5"/><br class="calibre5"/>   read chapter<br class="calibre5"/><br class="calibre5"/><span class="ent">➎</span> echo "Welcome" $name "to Chapter" $chapter "of Linux Basics for Hackers!"</p><p class="listing" id="ch08list2"><em class="calibre7">Листинг 8-2: Простой скрипт, использующий переменные</em></p>
+
+<p class="indent">Мы начинаем с <span class="literal">#! /bin/bash</span>, чтобы сообщить системе, что мы хотим использовать интерпретатор bash для этого скрипта <span class="ent">➊</span>. Затем мы добавляем комментарий, описывающий скрипт и его функциональность <span class="ent">➋</span>. После этого мы запрашиваем у пользователя его имя и просим интерпретатор прочитать ввод и поместить его в переменную, которую мы называем <span class="literal">name</span> <span class="ent">➌</span>. Затем мы просим пользователя ввести главу, над которой он в настоящее время работает в этой книге, и снова считываем ввод с клавиатуры в переменную, на этот раз называемую <span class="literal">chapter</span> <span class="ent">➍</span>.</p>
+<p class="indent">В последней строке мы конструируем строку вывода, которая приветствует читателя по имени в главе, в которой он находится <span class="ent">➎</span>. Мы используем команду <span class="literal">echo</span> и передаем текст, который хотим отобразить на экране, в двойных кавычках. Затем, чтобы подставить имя и номер главы, введенные пользователем, мы добавляем переменные в те места, где они должны появиться в сообщении. Как отмечено в <a class="calibre6" href="part0015.html#ch07">Главе 7</a>, чтобы использовать значения, содержащиеся в переменных, необходимо предшествовать имени переменной символом <span class="literal">$</span>.</p><p class="indent">Сохраните этот файл как <em class="calibre7">WelcomeScript.sh</em>. Расширение <em class="calibre7">.sh</em> — это общепринятая конвенция для скриптовых файлов. Возможно, вы заметили, что мы не включали расширение ранее; это не строго обязательно, и если вы опустите расширение, файл по умолчанию сохранится как скрипт оболочки (shell script).</p>
+
+<p class="indent">Теперь давайте запустим этот скрипт. Не забудьте сначала предоставить ему права на выполнение с помощью <span class="literal">chmod</span>; в противном случае операционная система выведет вам сообщение <span class="literal">Permission denied</span> (Отказано в доступе).</p><p class="programs">kali &gt;<span class="codestrong">./WelcomeScript.sh</span><br class="calibre5"/>Как вас зовут?<br class="calibre5"/><span class="codestrong">OccupytheWeb</span><br class="calibre5"/>На каком вы главе Linux Basics for Hackers?<br class="calibre5"/><span class="codestrong">8</span><br class="calibre5"/>Добро пожаловать, OccupytheWeb, в <a class="calibre6" href="part0016.html#F8900-28088674fcd74220a78ea60f2ce2c75c">Главу 8</a> Linux Basics for Hackers!</p><p class="indent">Как вы можете видеть, ваш скрипт принял ввод от пользователя, сохранил его в переменные, а затем использовал эти данные для создания приветствия для пользователя.</p>
+
+
+<p class="indent"><span epub:type="pagebreak" id="page_85"></span>Это простой скрипт, но он научил вас, как использовать переменные и принимать ввод с клавиатуры. Это два важнейших понятия в скриптинге, которые вам понадобятся в более сложных скриптах в будущем.</p><h3 class="h1" id="lev124"><strong class="calibre2">Ваш самый первый хакерский скрипт: Сканирование открытых портов</strong></h3><p class="noindent">Теперь, когда у вас есть базовые навыки скриптинга, давайте перейдем к немного более продвинутому скриптингу, который имеет реальное применение в хакинге. Мы воспользуемся примером из мира "черной шляпы" (black hat hacking). Хакеры "черной шляпы" — это те, кто имеет злонамеренные намерения, например, кражу номеров кредитных карт или "дефейс" (defacing) веб-сайтов. Хакеры "белой шляпы" (white hat hacking) — это те, кто имеет благие намерения, например, помогает разработчикам программного обеспечения или системным администраторам сделать их системы более защищенными. Хакеры "серой шляпы" (gray hat hacking) — это те, кто склонен перемещаться между этими двумя крайностями.</p>
+
+
+<p class="indent">Прежде чем продолжить, вам необходимо ознакомиться с простым, но жизненно важным инструментом под названием nmap, который по умолчанию установлен в Kali. Вы, вероятно, слышали это имя; nmap используется для зондирования системы, чтобы проверить, подключена ли она к сети, и выяснить, какие порты открыты. Из обнаруженных открытых портов можно предположить, какие службы работают на целевой системе. Это важнейший навык для любого хакера или системного администратора.</p><p class="indent">В самой простой форме синтаксис для запуска сканирования nmap выглядит следующим образом:</p><p class="programs">nmap &lt;type of scan&gt;&lt;target IP&gt;&lt;optionally, target port&gt;</p><p class="indent">Не слишком сложно. Самое простое и надежное сканирование nmap — это TCP connect scan, обозначаемый переключателем <span class="literal">-sT</span> в nmap. Таким образом, если вы хотите отсканировать IP-адрес 192.168.181.1 с помощью TCP-сканирования, вы введете следующее:</p>
+
+
+
+<p class="programs"><span class="codestrong">nmap -sT 192.168.181.1</span></p><p class="indent">Чтобы зайти дальше, если вы захотите выполнить TCP-сканирование адреса 192.168.181.1, чтобы проверить, открыт ли порт 3306 (порт по умолчанию для MySQL), вы можете ввести следующее:</p><p class="programs"><span class="codestrong">nmap -sT 192.168.181.1 -p 3306</span></p><p class="indent">Здесь <span class="literal">-p</span> обозначает порт, который вы хотите отсканировать. Попробуйте это прямо сейчас в вашей системе Kali.</p><h4 class="h2" id="lev125"><strong class="calibre2"><em class="calibre8">Наша задача</em></strong></h4>
+
+
+
+
+<p class="noindent">На момент написания этой статьи в федеральной тюрьме США отбывает срок хакер по имени Макс Батлер, известный в мире хакинга как Max Vision. Макс был своего рода хакером "серой шляпы". Днем он работал специалистом по ИТ-безопасности в Кремниевой долине, а по ночам воровал и продавал номера кредитных карт на черном рынке. Однажды он управлял крупнейшим в мире черным рынком кредитных карт — CardersMarket. Сейчас Макс отбывает 13-летний тюремный срок <span epub:type="pagebreak" id="page_86"></span>, одновременно помогая Группе реагирования на компьютерные инциденты (CERT) в Питтсбурге в защите от хакеров.</p>
+<p class="indent">За несколько лет до того, как Макс был пойман, он понял, что в системе точек продаж (POS) Aloha, используемой многими небольшими ресторанами, была встроена техническая лазейка (backdoor). В данном случае эта лазейка позволяла технической поддержке помогать своим клиентам. Техническая поддержка Aloha могла получить доступ к системе конечного пользователя через порт 5505, чтобы оказать помощь, когда пользователь запрашивал ее. Макс понял, что если он найдет систему, подключенную к интернету с системой Aloha POS, он сможет получить доступ к этой системе с привилегиями системного администратора (sysadmin) через порт 5505. Макс смог проникнуть во многие из этих систем и украсть десятки тысяч номеров кредитных карт.</p>
+<p class="indent">В конце концов, Макс захотел найти <em class="calibre7">каждую</em> систему, у которой был открыт порт 5505, чтобы перейти от кражи тысяч номеров кредитных карт к краже миллионов. Макс решил написать скрипт, который будет сканировать миллионы IP-адресов в поисках систем с открытым портом 5505. Конечно, у большинства систем порт 5505 <em class="calibre7">не</em> открыт, поэтому, если он был открыт, то, скорее всего, они запускали обреченную систему Aloha POS. Он мог запустить этот скрипт на работе в течение дня, а затем по ночам взламывать те системы, которые были идентифицированы как имеющие открытый порт 5505.</p>
+<p class="indent">Наша задача — написать скрипт, который будет почти идентичен скрипту Макса, но вместо сканирования порта 5505, как делал Макс, наш скрипт будет сканировать системы, подключенные к вездесущей онлайн-базе данных MySQL. MySQL — это база данных с открытым исходным кодом, используемая за миллионами веб-сайтов; мы будем работать с MySQL в <a class="calibre6" href="part0020.html#ch12">Главе 12</a>. По умолчанию MySQL использует порт 3306. Базы данных — это «Золотой руно», которое ищет почти каждый хакер-черный шляпник, поскольку они часто содержат номера кредитных карт и персонально идентифицируемую информацию (PII), которая <em class="calibre7">очень</em> ценна на черном рынке.</p><h4 class="h2" id="lev126"><strong class="calibre2"><em class="calibre8">Простой сканер</em></strong></h4>
+
+<p class="noindent">Прежде чем писать скрипт для сканирования публичных IP-адресов по всему интернету, давайте возьмемся за гораздо более простую задачу. Вместо того чтобы сканировать весь земной шар, давайте сначала напишем скрипт для сканирования порта 3306 в локальной сети, чтобы проверить, работает ли наш скрипт вообще. Если он работает, мы можем легко отредактировать его для выполнения гораздо более масштабной задачи.</p><p class="indent">В вашем текстовом редакторе введите скрипт, представленный в <a class="calibre6" href="part0016.html#ch08list3">Листинге 8-3</a>.</p>
+
+<p class="programs"><span class="ent">➊</span> #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➋</span> # Этот скрипт предназначен для поиска хостов с установленным MySQL<br class="calibre5"/><br class="calibre5"/>   nmap <span class="ent">➌</span>-sT 192.168.181.0/24 <span class="ent">➍</span>-p 3306 <span class="ent">➎</span>&gt;/dev/null <span class="ent">➏</span>-oG MySQLscan<br class="calibre5"/><br class="calibre5"/><span class="ent">➐</span> cat MySQLscan | grep open &gt; MySQLscan2 <span class="ent">➑</span><br class="calibre5"/><br class="calibre5"/>   cat MySQLscan2</p><p class="listing" id="ch08list3"><em class="calibre7">Листинг 8-3: Упрощенный скрипт сканера</em></p><p class="indent">Начнем с шебанга и интерпретатора, который мы используем <span class="ent">➊</span>. Затем давайте добавим комментарий, чтобы объяснить, что делает скрипт <span class="ent">➋</span>.</p>
+
+
+<p class="indent"><span epub:type="pagebreak" id="page_87"></span>Теперь давайте воспользуемся командой <span class="literal">nmap</span>, чтобы запросить TCP-сканирование <span class="ent">➌</span> нашей локальной сети (LAN), ищем порт 3306 <span class="ent">➍</span>. (Обратите внимание, что ваши IP-адреса могут отличаться; в терминале используйте команду <span class="literal">ifconfig</span> в Linux или команду <span class="literal">ipconfig</span> в Windows, чтобы определить свой IP-адрес.) Чтобы оставаться незаметными, мы также отправляем стандартный вывод nmap, который обычно появляется на экране, в специальное место в Linux, где он исчезает <span class="ent">➎</span>. Мы делаем это на локальной машине, так что это не так уж важно, но если бы вы использовали скрипт удаленно, вы бы захотели скрыть вывод nmap. Затем мы отправляем вывод сканирования в файл с именем <em class="calibre7">MySQLscan</em> в формате, пригодном для grep <span class="ent">➏</span>, то есть в формате, с которым может работать grep.</p>
+<p class="indent">Следующая строка отображает файл <em class="calibre7">MySQLscan</em>, в который мы сохранили вывод, а затем передает этот вывод в <span class="literal">grep</span> для фильтрации строк, содержащих ключевое слово <span class="literal">open</span> <span class="ent">➐</span>. Затем мы помещаем эти строки в файл с именем <em class="calibre7">MySQLscan2</em> <span class="ent">➑</span>.</p><p class="indent">Наконец, вы отображаете содержимое файла <em class="calibre7">MySQLscan2</em>. В этом конечном файле должны остаться только строки вывода от nmap с хостами, у которых порт 3306 открыт. Сохраните этот файл как <em class="calibre7">MySQLscanner.sh</em> и предоставьте ему права на выполнение с помощью <span class="literal">chmod 755</span>.</p><p class="indent">Выполните скрипт следующим образом:</p><p class="programs">kali &gt;<span class="codestrong">./MySQLscanner.sh</span><br class="calibre5"/><br class="calibre5"/>host: 192.168.181.69 () Ports: 3306/open/tcp//mysql///</p>
+
+
+
+<p class="indent">Как мы видим, этот скрипт смог определить единственный IP-адрес в моей локальной сети (LAN), на котором запущен MySQL. Ваши результаты могут отличаться в зависимости от того, запущены ли на вашей локальной сети какие-либо порты с установками MySQL, разумеется.</p><h4 class="h2" id="lev127"><strong class="calibre2"><em class="calibre8">Улучшение сканера MySQL</em></strong></h4><p class="noindent">Теперь мы хотим адаптировать этот скрипт, чтобы он подходил не только для вашей собственной локальной сети. Этот скрипт стал бы намного удобнее, если бы он мог запрашивать у пользователя диапазон IP-адресов, которые нужно сканировать, и порт, который нужно искать, а затем использовать эти входные данные. Напомним, вы узнали, как запрашивать у пользователя данные и помещать их ввод с клавиатуры в переменную в разделе «<a class="calibre6" href="part0016.html#lev123">Добавление функциональности с помощью переменных и пользовательского ввода</a>» на <a class="calibre6" href="part0016.html#page_84">странице 84</a>.</p>
+
+
+<p class="indent">Давайте посмотрим, как можно использовать переменные, чтобы сделать этот скрипт более гибким и эффективным.</p><h5 class="h3" id="lev128"><strong class="calibre2">Добавление запросов (Prompts) и переменных в наш хакерский скрипт</strong></h5><p class="noindent">В вашем текстовом редакторе введите скрипт, представленный в <a class="calibre6" href="part0016.html#ch08list4">Листинге 8-4</a>.</p>
+
+
+<p class="programs">   #! /bin/bash<br class="calibre5"/><br class="calibre5"/><span class="ent">➊</span> echo "Enter the starting IP address : "<br class="calibre5"/><span class="ent">➋</span> read FirstIP<br class="calibre5"/><br class="calibre5"/><span class="ent">➌</span> echo "Enter the last octet of the last IP address : "<br class="calibre5"/>   read LastOctetIP<br class="calibre5"/><br class="calibre5"/><span epub:type="pagebreak" id="page_88"></span><span class="ent">➍</span> echo "Enter the port number you want to scan for : "<br class="calibre5"/>   read port<br class="calibre5"/><br class="calibre5"/><span class="ent">➎</span> nmap -sT $FirstIP-$LastOctetIP -p $port &gt;/dev/null -oG MySQLscan<br class="calibre5"/><br class="calibre5"/><span class="ent">➏</span> cat MySQLscan | grep open &gt; MySQLscan2<br class="calibre5"/><br class="calibre5"/><span class="ent">➐</span> cat MySQLscan2</p>
+<p class="listing" id="ch08list4"><em class="calibre7">Листинг 8-4: Ваш продвинутый сканер портов MySQL</em></p><p class="indent">Первое, что нам нужно сделать, — это заменить указанную подсеть диапазоном IP-адресов. Мы создадим переменную под названием <span class="literal">FirstIP</span> и вторую переменную с именем <span class="literal">LastOctetIP</span> для создания диапазона, а также переменную с именем <span class="literal">port</span> для номера порта (последний октет — это последняя группа цифр после третьей точки в IP-адресе. В IP-адресе 192.168.1.101 последний октет — это 101).</p><p class="notet"><strong class="calibre2"><span class="notes">ПРИМЕЧАНИЕ</span></strong></p><p class="notep"><em class="calibre7">Название переменной не имеет значения, но лучшей практикой является использование имени переменной, которое помогает вам вспомнить, что она хранит.</em></p>
+
+<div class="note">
+
+
+</div>
+<p class="indent">Нам также необходимо запросить у пользователя эти значения. Мы можем сделать это, используя команду <span class="literal">echo</span>, которую мы использовали в <a class="calibre6" href="part0016.html#ch08list1">Листинге 8-1</a>.</p><p class="indent">Чтобы получить значение для переменной <span class="literal">FirstIP</span>, нужно вывести на экран <span class="literal">"Enter the starting IP address : "</span>, запросив у пользователя первый IP-адрес, который он хочет сканировать <span class="ent">➊</span>. Увидев этот запрос на экране, пользователь введет первый IP-адрес, поэтому нам необходимо захватить этот ввод от пользователя.</p>
+
+<p class="indent">Мы можем сделать это с помощью команды <span class="literal">read</span>, за которой следует имя переменной, в которую мы хотим сохранить ввод <span class="ent">➋</span>. Эта команда поместит IP-адрес, введенный пользователем, в переменную <span class="literal">FirstIP</span>. Затем мы сможем использовать это значение в <span class="literal">FirstIP</span> на протяжении всего нашего скрипта.</p><p class="indent">Мы сделаем то же самое для переменных <span class="literal">LastOctetIP</span> <span class="ent">➌</span> и <span class="literal">port</span> <span class="ent">➍</span>, запросив у пользователя эту информацию, а затем используя команду <span class="literal">read</span> для ее захвата.</p>
+
+<p class="indent">Далее нам необходимо отредактировать команду <span class="literal">nmap</span> в нашем скрипте, чтобы использовать переменные, которые мы только что создали и заполнили. Чтобы использовать значение, хранящееся в переменной, мы просто ставим перед именем переменной префикс <span class="literal">$</span>, как, например, <span class="literal">$port</span>. Таким образом, на <span class="ent">➎</span> мы сканируем диапазон IP-адресов, начиная с первого IP-адреса, введенного пользователем, до второго IP-адреса, введенного пользователем, и ищем конкретный порт, указанный пользователем. Мы использовали переменные вместо подсети для сканирования и порта для определения того, что сканировать. Символ перенаправления <span class="literal">&gt;</span> указывает стандартному выводу nmap, который обычно идет на экран, вместо этого перенаправляться в <em class="calibre7">/dev/null</em> (<em class="calibre7">/dev/null</em> — это просто место для отправки вывода, чтобы он исчез). Затем мы отправляем вывод в формате, пригодном для обработки через grep, в файл, который назвали <em class="calibre7">MySQLscan</em>.</p>
+<p class="indent">Следующая строка остается такой же, как в нашем простом сканере: она выводит содержимое файла <em class="calibre7">MySQLscan</em>, передает его в <span class="literal">grep</span>, где он фильтруется по строкам, содержащим ключевое слово <span class="literal">open</span>, а затем отправляет этот вывод в новый файл с именем <em class="calibre7">MySQLscan2</em> <span class="ent">➏</span>. Наконец, мы отображаем содержимое файла <em class="calibre7">MySQLscan2</em> <span class="ent">➐</span>.</p><p class="indent">Если все работает, как ожидалось, этот скрипт будет сканировать IP-адреса от первого входного адреса до последнего входного адреса, ища указанный входной порт <span epub:type="pagebreak" id="page_89"></span>, а затем сообщать только теми IP-адресами, у которых этот порт открыт. Сохраните файл вашего скрипта как <em class="calibre7">MySQLscannerAdvanced</em>, не забывая предоставить себе права на выполнение.</p>
+
+<h5 class="h3" id="lev129"><strong class="calibre2">Пример выполнения</strong></h5><p class="noindent">Теперь мы можем запустить наш простой скрипт сканера с переменными, которые определяют диапазон IP-адресов и порт для сканирования, без необходимости редактировать скрипт каждый раз, когда мы хотим выполнить сканирование:</p><p class="programs">kali &gt;<span class="codestrong">./MySQLscannerAdvanced.sh</span><br class="calibre5"/>Введите начальный IP-адрес :<br class="calibre5"/><span class="codestrong">192.168.181.0</span><br class="calibre5"/>Введите конечный IP-адрес :<br class="calibre5"/><span class="codestrong">192.168.181.255</span><br class="calibre5"/>Введите номер порта, который вы хотите отсканировать :<br class="calibre5"/><span class="codestrong">3306</span><br class="calibre5"/>Хост: 192.168.181.254 ()Порты:3306/open/tcp//mysql//</p>
+
+
+<p class="indent">Скрипт запрашивает у пользователя первый IP-адрес, последний IP-адрес, а затем порт для сканирования. После сбора этой информации скрипт выполняет сканирование с помощью nmap и формирует отчет обо всех IP-адресах в заданном диапазоне, у которых открыт указанный порт. Как видите, даже самый простой скрипт может создать мощный инструмент. Вы узнаете еще больше о скриптинге в <a class="calibre6" href="part0025.html#ch17">Главе 17</a>.</p><h3 class="h1" id="lev130"><strong class="calibre2">Общие встроенные команды Bash</strong></h3><p class="noindent">Как и обещано, <a class="calibre6" href="part0016.html#ch08tab1">Таблица 8-1</a> представляет вам список некоторых полезных команд, встроенных в bash.</p><p class="tabcap" id="ch08tab1"><span epub:type="pagebreak" id="page_90"></span><strong class="calibre4">Таблица 8-1:</strong> Встроенные команды Bash</p><p class="tab_th"><strong class="calibre4">Команда</strong></p><p class="tab_th"><strong class="calibre4">Функция</strong></p>
+
+
+
+<table class="topbot-d">
+<thead class="calibre14">
+<tr class="calibre15">
+<td class="table-h"></td>
+<td class="table-h"></td>
+</tr>
+</thead>
+<tbody class="calibre16">
+<tr class="calibre15">
+<td class="table-b"><p class="taba"><span class="literal">:</span></p><p class="taba">Возвращает <span class="literal">0</span> или <span class="literal">true</span></p><p class="taba"><span class="literal">.</span></p><p class="taba">Выполняет скрипт оболочки</p><p class="taba"><span class="literal">bg</span></p><p class="taba">Помещает задачу в фоновый режим</p><p class="taba"><span class="literal">break</span></p><p class="taba">Выходит из текущего цикла</p><p class="taba"><span class="literal">cd</span></p><p class="taba">Изменяет каталог</p><p class="taba"><span class="literal">continue</span></p><p class="taba">Возобновляет текущий цикл</p><p class="taba"><span class="literal">echo</span></p><p class="taba">Отображает аргументы команды</p><p class="taba"><span class="literal">eval</span></p><p class="taba">Вычисляет следующее выражение</p><p class="taba"><span class="literal">exec</span></p><p class="taba">Выполняет следующую команду без создания нового процесса</p></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"><p class="taba"><span class="literal">exit</span></p><p class="taba">Завершает работу оболочки (shell)</p><p class="taba"><span class="literal">export</span></p><p class="taba">Делает переменную или функцию доступной для других программ</p><p class="taba"><span class="literal">fg</span></p><p class="taba">Выводит задачу на передний план</p><p class="taba"><span epub:type="pagebreak" id="page_91"></span><span class="literal">getopts</span></p><p class="taba">Парсит аргументы для скрипта оболочки</p><p class="taba"><span class="literal">jobs</span></p><p class="taba">Выводит фоновые (<span class="literal">bg</span>) задачи</p><p class="taba"><span class="literal">pwd</span></p><p class="taba">Отображает текущий каталог</p><p class="taba"><span class="literal">read</span></p><p class="taba">Считывает строку из стандартного ввода</p><p class="taba"><span class="literal">readonly</span></p><p class="taba">Объявляет переменную как доступную только для чтения</p><p class="taba"><span class="literal">set</span></p></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"><p class="taba">Выводит все переменные</p><p class="taba"><span class="literal">shift</span></p><p class="taba">Сдвигает параметры влево</p><p class="taba"><span class="literal">test</span></p><p class="taba">Выполняет проверку аргументов</p><p class="taba"><span class="literal">[</span></p><p class="taba">Выполняет условную проверку</p><p class="taba"><span class="literal">times</span></p><p class="taba">Выводит время пользователя и системы</p><p class="taba"><span class="literal">trap</span></p><p class="taba">Перехватывает сигнал</p><p class="taba"><span class="literal">type</span></p><p class="taba">Отображает, как каждый аргумент будет интерпретирован как команда</p><p class="taba"><span class="literal">umask</span></p><p class="taba">Изменяет права доступа по умолчанию для нового файла</p><p class="taba"><span class="literal">unset</span></p><p class="taba">Удаляет значения из переменной или функции</p><p class="taba"><span class="literal">wait</span></p></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-b"></td>
+<td class="table-b"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-a"></td>
+<td class="table-a"></td>
+</tr>
+<tr class="calibre15">
+<td class="table-ba"></td>
+<td class="table-ba"><p class="taba">Ожидает завершения фонового процесса</p><h3 class="h1" id="lev131"><strong class="calibre2">Обзор</strong></h3><p class="noindent">Скриптинг — это важнейший навык для любого хакера или системного администратора. Он позволяет автоматизировать задачи, которые обычно занимают часы вашего времени, и после сохранения скрипта его можно использовать снова и снова. Bash-скриптинг — это самая базовая форма скриптинга, и вы перейдете к Python-скриптингу с еще большим количеством возможностей в <a class="calibre6" href="part0025.html#ch17">Главе 17</a>.</p><p class="sidebart" id="lev131a"><strong class="calibre4">УПРАЖНЕНИЯ</strong></p><p class="spara">Прежде чем переходить к <a class="calibre12" href="part0017.html#ch09">Главе 9</a>, попробуйте применить навыки, полученные в этой главе, выполнив следующие упражнения:</p><li class="spara1" value="1">Создайте собственный скрипт приветствия, похожий на наш скрипт <em class="calibre7">HelloHackersArise</em>.</li></td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="sidebar">
+
+
+<ol class="calibre13">
+
+<li class="spara1" value="2">Создайте скрипт, аналогичный <em class="calibre7">MySQLscanner.sh</em>, но разработайте его таким образом, чтобы он находил системы с базой данных Microsoft SQL Server на порту 1433. Назовите его <em class="calibre7">MSSQLscanner</em>.</li><li class="spara1" value="3">Измените этот скрипт <em class="calibre7">MSSQLscanner</em>, чтобы он запрашивал у пользователя начальный и конечный IP-адрес, а также порт для поиска. Затем отфильтруйте все IP-адреса, где эти порты закрыты, и отображайте только те, которые открыты.<span epub:type="pagebreak" id="page_92"></span></li>
+
+</ol>
+</div>
+</body></html>

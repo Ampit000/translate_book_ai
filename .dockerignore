@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+.cache
+.idea
+.superpowers
+__pycache__
+**/__pycache__
+*.py[cod]
+book
+llama.cpp
+frontend/node_modules
+frontend/dist
+backend/translate_book/books

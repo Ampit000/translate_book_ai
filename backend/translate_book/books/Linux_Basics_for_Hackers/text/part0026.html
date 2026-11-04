@@ -1,0 +1,608 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre">
+<h2 class="h2c" id="index"><span class="calibre1" epub:type="pagebreak" id="page_205"></span>Индекс</h2><h3 class="h1" id="lev246"><strong class="calibre2">Символы и числа</strong></h3><p class="indexmain"><span class="literal">"""</span> (символ комментария), <a class="calibre6" href="part0025.html#page_190">190</a></p><p class="indexmain"><span class="literal">#</span> (символ комментария), <a class="calibre6" href="part0016.html#page_83">83</a></p><p class="indexmain"><span class="literal">#!</span> (символ шебанга), <a class="calibre6" href="part0016.html#page_82">82</a></p><p class="indexmain"><span class="literal">--help</span> команда, <a class="calibre6" href="part0009.html#page_8">8</a>–<a class="calibre6" href="part0009.html#page_9">9</a></p><p class="indexmain"><span class="literal">-?</span> (команда справки), <a class="calibre6" href="part0009.html#page_9">9</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">-h</span> (help) команда, <a class="calibre6" href="part0009.html#page_8">8</a>–<a class="calibre6" href="part0009.html#page_9">9</a></p><p class="indexmain"><span class="literal">.</span> (execute) команда, <a class="calibre6" href="part0016.html#page_84">84</a>, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain"><span class="literal">..</span> (переход на уровень выше) опция команды, <a class="calibre6" href="part0009.html#page_7">7</a></p><p class="indexmain"><span class="literal">/</span> (вперед) команда, <a class="calibre6" href="part0010.html#page_25">25</a></p><p class="indexmain">Типы процессоров 32-бит/64-бит, <a class="calibre6" href="part0008.html#page_xxv">xxv</a></p><p class="indexmain"><span class="literal">:</span> (возврат true) команда, <a class="calibre6" href="part0016.html#page_84">84</a>, <a class="calibre6" href="part0016.html#page_90">90</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">[</span> (условный тест) команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><h3 class="h1" id="lev247"><strong class="calibre2">A</strong></h3><p class="indexmain">доступ (access). <em class="calibre7">См. также</em> права доступа (permissions)</p><p class="indexsub">сеть (network), <a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexsub">удаленные базы данных (remote databases), <a class="calibre6" href="part0020.html#page_132">132133</a></p><p class="indexsub">ограниченный интернет (restricted internet), <a class="calibre6" href="part0021.html#page_148">148149</a></p><p class="indexmain">списки доступа (access lists). <em class="calibre7">См. также</em> списки слов (wordlists), <a class="calibre6" href="part0020.html#page_125">125</a></p>
+
+
+
+
+
+
+<p class="indexmain">точки доступа (AP), <a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0022.html#page_154">154</a>, <a class="calibre6" href="part0022.html#page_155">155</a>–<a class="calibre6" href="part0022.html#page_156">156</a>, <a class="calibre6" href="part0022.html#page_157">157</a></p><p class="indexmain">Advanced Packaging Tool (apt), <a class="calibre6" href="part0012.html#page_40">40</a>–<a class="calibre6" href="part0012.html#page_44">44</a></p><p class="indexmain">aircracking suite, <a class="calibre6" href="part0009.html#page_9">9</a>, <a class="calibre6" href="part0022.html#page_157">157</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain"><span class="literal">aireplay-ng</span> команда, <a class="calibre6" href="part0022.html#page_159">159</a></p>
+
+
+
+<p class="indexmain"><span class="literal">airmon-ng</span> команда, <a class="calibre6" href="part0022.html#page_157">157</a>–<a class="calibre6" href="part0022.html#page_158">158</a></p><p class="indexmain"><span class="literal">airodump-ng</span> команда, <a class="calibre6" href="part0022.html#page_158">158</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain">анонимность</p><p class="indexsub">отслеживание IP-адресов, <a class="calibre6" href="part0021.html#page_140">140</a>–<a class="calibre6" href="part0021.html#page_141">141</a></p><p class="indexsub">с использованием прокси-серверов, <a class="calibre6" href="part0021.html#page_143">143</a>–<a class="calibre6" href="part0021.html#page_148">148</a></p><p class="indexsub">с использованием сети Tor, <a class="calibre6" href="part0021.html#page_141">141</a>–<a class="calibre6" href="part0021.html#page_143">143</a></p>
+
+
+
+
+
+<p class="indexsub">с VPN, <a class="calibre6" href="part0021.html#page_148">148</a>–<a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexmain">Сервис Apache Web Server, <a class="calibre6" href="part0020.html#page_122">122</a>–<a class="calibre6" href="part0020.html#page_125">125</a></p><p class="indexmain">apt (Advanced Packaging Tool) — инструмент для управления пакетами, <a class="calibre6" href="part0012.html#page_40">40</a>–<a class="calibre6" href="part0012.html#page_44">44</a></p><p class="indexmain">команда <span class="literal">apt-cache</span>, <a class="calibre6" href="part0012.html#page_40">40</a></p><p class="indexmain">команда <span class="literal">apt-get</span>, <a class="calibre6" href="part0012.html#page_40">40</a>–<a class="calibre6" href="part0012.html#page_43">43</a></p><p class="indexmain">архивирование, <a class="calibre6" href="part0017.html#page_94">94</a>–<a class="calibre6" href="part0017.html#page_96">96</a>, <a class="calibre6" href="part0019.html#page_115">115</a></p>
+
+
+
+
+
+<p class="indexmain">Архитектура ARM, <a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexmain">массивы, <a class="calibre6" href="part0025.html#page_191">191</a></p><p class="indexmain"><span class="literal">at</span> демон, <a class="calibre6" href="part0014.html#page_69">69</a></p><p class="indexmain">automount, <a class="calibre6" href="part0018.html#page_106">106</a></p><h3 class="h1" id="lev248"><strong class="calibre2">B</strong></h3><p class="indexmain">фоновые процессы, <a class="calibre6" href="part0014.html#page_68">68</a>–<a class="calibre6" href="part0014.html#page_69">69</a></p><p class="indexmain">задание планирования резервного копирования, <a class="calibre6" href="part0024.html#page_176">176</a>–<a class="calibre6" href="part0024.html#page_177">177</a></p><p class="indexmain">таблица плохих блоков, <a class="calibre6" href="part0018.html#page_108">108</a></p>
+
+
+
+
+
+
+
+<p class="indexmain">захват баннера (banner-grabbing), <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_195">195</a>, <a class="calibre6" href="part0025.html#page_199">199</a>–<a class="calibre6" href="part0025.html#page_201">201</a></p><p class="indexmain">баннеры (banners), <a class="calibre6" href="part0025.html#page_194">194</a></p><p class="indexmain">bash (оболочка Bourne-again)</p><p class="indexsub">общие команды (common commands), <a class="calibre6" href="part0016.html#page_90">90</a>–<a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexsub">обзор (overview), <a class="calibre6" href="part0009.html#page_2">2</a>, <a class="calibre6" href="part0009.html#page_4">4</a>, <a class="calibre6" href="part0015.html#page_72">72</a>, <a class="calibre6" href="part0016.html#page_82">82</a></p><p class="indexmain"><span class="literal">Bcast</span> (адрес широковещательной рассылки), <a class="calibre6" href="part0011.html#page_30">30</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">bg</span> (background) команда, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain"><em class="calibre7">/bin</em> каталоги, <a class="calibre6" href="part0009.html#page_5">5</a>, <a class="calibre6" href="part0015.html#page_76">76</a></p><p class="indexmain">бинарные файлы</p><p class="indexsub">определенные, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">в файловой системе Linux, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexsub">команды поиска, <a class="calibre6" href="part0009.html#page_10">10</a></p><p class="indexmain">BIND (Berkeley Internet Name Domain), <a class="calibre6" href="part0011.html#page_34">34</a></p><p class="indexmain">черные хакеры (black hat hackers), <a class="calibre6" href="part0016.html#page_86">86</a></p><p class="indexmain">блочные устройства, <a class="calibre6" href="part0018.html#page_105">105</a>–<a class="calibre6" href="part0018.html#page_106">106</a></p>
+
+
+
+
+
+
+
+
+<p class="indexmain">Bluetooth, <a class="calibre6" href="part0022.html#page_159">159</a>–<a class="calibre6" href="part0022.html#page_164">164</a></p><p class="indexsub">обзор (overview), <a class="calibre6" href="part0022.html#page_159">159</a>–<a class="calibre6" href="part0022.html#page_160">160</a></p><p class="indexsub">сканирование (scanning), <a class="calibre6" href="part0022.html#page_160">160</a>–<a class="calibre6" href="part0022.html#page_164">164</a></p><p class="indexmain">сайт Bluetooth SIG, <a class="calibre6" href="part0022.html#page_162">162</a></p><p class="indexmain">стек протоколов BlueZ, <a class="calibre6" href="part0022.html#page_160">160</a>–<a class="calibre6" href="part0022.html#page_161">161</a></p><p class="indexmain">загрузчик (bootloader), <a class="calibre6" href="part0008.html#page_xxxiv">xxxiv</a></p><p class="indexmain"><span class="literal">break</span> команда, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">адрес широковещательной рассылки (broadcast address)</p>
+
+
+
+
+
+
+
+<p class="indexsub">изменение, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexsub">информация, <a class="calibre6" href="part0011.html#page_30">30</a></p><p class="indexmain"><span class="literal">broadcast</span> опция команды, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexmain">BSSID (basic service set identifier) — идентификатор базовой сервисной сети, <a class="calibre6" href="part0022.html#page_154">154</a>, <a class="calibre6" href="part0022.html#page_158">158</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain"><span class="literal">bunzip2</span> команда, <a class="calibre6" href="part0017.html#page_97">97</a></p><p class="indexmain">Butler, Max «Max Vision», <a class="calibre6" href="part0016.html#page_86">86</a>–<a class="calibre6" href="part0016.html#page_87">87</a></p><p class="indexmain"><span class="literal">bzip2</span> команда, <a class="calibre6" href="part0017.html#page_97">97</a></p>
+
+
+
+
+
+
+<h3 class="h1" id="lev249"><strong class="calibre2">C</strong></h3><p class="indexmain">регистрозависимость (case sensitivity), <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexmain">команда <span class="literal">cat</span> (конкатенация), <a class="calibre6" href="part0009.html#page_13">13</a>–<a class="calibre6" href="part0009.html#page_14">14</a>, <a class="calibre6" href="part0010.html#page_22">22</a>, <a class="calibre6" href="part0023.html#page_167">167</a></p><p class="indexmain">команда <span class="literal">cd</span> (смена каталога), <a class="calibre6" href="part0009.html#page_7">7</a></p><p class="indexmain"><span epub:type="pagebreak" id="page_206"></span>каналы (CH), Wi-Fi, <a class="calibre6" href="part0022.html#page_154">154</a>, <a class="calibre6" href="part0022.html#page_158">158</a>, <a class="calibre6" href="part0022.html#page_158">158</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p>
+
+
+
+
+<p class="indexmain">символьные устройства (character devices), <a class="calibre6" href="part0018.html#page_105">105</a></p><p class="indexmain">команда <span class="literal">chgrp</span> (change group), <a class="calibre6" href="part0013.html#page_51">51</a></p><p class="indexmain">команда <span class="literal">chmod</span> (change mode), <a class="calibre6" href="part0013.html#page_52">52</a>–<a class="calibre6" href="part0013.html#page_55">55</a>, <a class="calibre6" href="part0013.html#page_56">56</a>, <a class="calibre6" href="part0013.html#page_58">58</a></p><p class="indexmain">команда <span class="literal">chown</span> (change owner), <a class="calibre6" href="part0013.html#page_50">50</a></p><p class="indexmain">классы и подклассы, <a class="calibre6" href="part0025.html#page_193">193</a>–<a class="calibre6" href="part0025.html#page_194">194</a></p>
+
+
+
+
+<p class="indexmain">командные каталоги, <a class="calibre6" href="part0015.html#page_76">76</a>–<a class="calibre6" href="part0015.html#page_77">77</a></p><p class="indexmain">интерфейс командной строки (CLI), <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexmain">символы комментария, <a class="calibre6" href="part0016.html#page_83">83</a>, <a class="calibre6" href="part0025.html#page_190">190</a></p><p class="indexmain"><span class="literal">compress</span> команда, <a class="calibre6" href="part0017.html#page_97">97</a></p><p class="indexmain">сжатие, <a class="calibre6" href="part0017.html#page_93">93</a>–<a class="calibre6" href="part0017.html#page_94">94</a>, <a class="calibre6" href="part0017.html#page_96">96</a>–<a class="calibre6" href="part0017.html#page_97">97</a></p>
+
+
+
+
+<p class="indexmain">конкатенация, <a class="calibre6" href="part0009.html#page_13">13</a>–<a class="calibre6" href="part0009.html#page_14">14</a>, <a class="calibre6" href="part0010.html#page_22">22</a>, <a class="calibre6" href="part0014.html#page_67">67</a></p><p class="indexmain">конфигурационные файлы, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain"><span class="literal">connect</span> метод, <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_195">195</a></p><p class="indexmain"><span class="literal">continue</span> команда, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">операторы управления, <a class="calibre6" href="part0025.html#page_197">197</a>–<a class="calibre6" href="part0025.html#page_199">199</a></p><p class="indexmain">команды копирования</p>
+
+
+
+
+
+<p class="indexsub">побитово, <a class="calibre6" href="part0017.html#page_98">98</a>–<a class="calibre6" href="part0017.html#page_99">99</a></p><p class="indexsub">файл, <a class="calibre6" href="part0009.html#page_15">15</a></p><p class="indexmain"><span class="literal">cp</span> (команда копирования файла), <a class="calibre6" href="part0009.html#page_15">15</a></p><p class="indexmain">Типы CPU, <a class="calibre6" href="part0008.html#page_xxv">xxv</a></p><p class="indexmain"><span class="literal">createuser</span> команда, <a class="calibre6" href="part0020.html#page_137">137</a></p><p class="indexmain"><span class="literal">cron</span> демон, <a class="calibre6" href="part0024.html#page_174">174</a></p><p class="indexmain"><em class="calibre7">cron</em> таблица, <a class="calibre6" href="part0024.html#page_174">174</a>–<a class="calibre6" href="part0024.html#page_178">178</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">crond</span> команда, <a class="calibre6" href="part0014.html#page_69">69</a>, <a class="calibre6" href="part0024.html#page_174">174</a></p><p class="indexmain"><span class="literal">crontab</span> команда, <a class="calibre6" href="part0024.html#page_175">175</a>–<a class="calibre6" href="part0024.html#page_176">176</a></p><h3 class="h1" id="lev250"><strong class="calibre2">D</strong></h3><p class="indexmain">демоны (daemons), <a class="calibre6" href="part0011.html#page_32">32</a>, <a class="calibre6" href="part0014.html#page_69">69</a></p><p class="indexmain">даркнет (dark web), <a class="calibre6" href="part0021.html#page_142">142</a></p><p class="indexmain">базы данных (databases). <em class="calibre7">См. также</em> базы данных MySQL</p><p class="indexsub">взлом (hacking), <a class="calibre6" href="part0016.html#page_87">87</a>, <a class="calibre6" href="part0020.html#page_130">130</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">db_status</span> команда, <a class="calibre6" href="part0020.html#page_137">137</a></p><p class="indexmain"><span class="literal">dd</span> команда, <a class="calibre6" href="part0017.html#page_98">98</a>–<a class="calibre6" href="part0017.html#page_99">99</a></p><p class="indexmain">Дистрибутив Debian, <a class="calibre6" href="part0008.html#page_xxv">xxv</a></p><p class="indexmain">копирование удаленного файла, <a class="calibre6" href="part0017.html#page_98">98</a>–<a class="calibre6" href="part0017.html#page_99">99</a></p><p class="indexmain">атаки типа «отказ в обслуживании» (DoS), <a class="calibre6" href="part0011.html#page_31">31</a></p><p class="indexmain"><span class="literal">describe</span> команда, <a class="calibre6" href="part0020.html#page_134">134</a></p><p class="indexmain"><em class="calibre7">/dev</em> каталог, <a class="calibre6" href="part0018.html#page_102">102</a>–<a class="calibre6" href="part0018.html#page_106">106</a></p>
+
+
+
+
+
+
+<p class="indexmain">драйверы устройств, как цель для хакинга, <a class="calibre6" href="part0023.html#page_171">171</a></p><p class="indexmain">команда <span class="literal">df</span> (disk free), <a class="calibre6" href="part0018.html#page_107">107</a>–<a class="calibre6" href="part0018.html#page_108">108</a></p><p class="indexmain">команда <span class="literal">dhclient</span>, <a class="calibre6" href="part0011.html#page_33">33</a></p><p class="indexmain">демон <span class="literal">dhcp</span>, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexmain">запрос <span class="literal">DHCPDISCOVER</span>, <a class="calibre6" href="part0011.html#page_33">33</a></p><p class="indexmain">запрос <span class="literal">DHCPOFFER</span>, <a class="calibre6" href="part0011.html#page_33">33</a></p>
+
+
+
+
+
+<p class="indexmain">DHSCP-серверы, <a class="calibre6" href="part0011.html#page_32">32</a>–<a class="calibre6" href="part0011.html#page_33">33</a>, <a class="calibre6" href="part0011.html#page_35">35</a></p><p class="indexmain"><span class="literal">dict</span>-оператор, <a class="calibre6" href="part0025.html#page_197">197</a></p><p class="indexmain">словари, <a class="calibre6" href="part0025.html#page_197">197</a></p><p class="indexmain"><span class="literal">dig</span>-команда, <a class="calibre6" href="part0011.html#page_33">33</a>–<a class="calibre6" href="part0011.html#page_34">34</a></p><p class="indexmain">каталоги. <em class="calibre7">См. также</em> файловые системы</p><p class="indexsub">изменение, <a class="calibre6" href="part0009.html#page_7">7</a></p><p class="indexsub">создание, <a class="calibre6" href="part0009.html#page_15">15</a></p><p class="indexsub">файловая система Linux, <a class="calibre6" href="part0009.html#page_5">5</a></p>
+
+
+
+
+
+
+
+<p class="indexsub">содержание листинга, <a class="calibre6" href="part0009.html#page_7">7</a>–<a class="calibre6" href="part0009.html#page_8">8</a>, <a class="calibre6" href="part0013.html#page_51">51</a>–<a class="calibre6" href="part0013.html#page_52">52</a></p><p class="indexsub">именование, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">и переменная <span class="literal">PATH</span>, <a class="calibre6" href="part0015.html#page_76">76</a>–<a class="calibre6" href="part0015.html#page_77">77</a></p><p class="indexsub">права доступа (permissions), <a class="calibre6" href="part0013.html#page_51">51</a>–<a class="calibre6" href="part0013.html#page_52">52</a></p><p class="indexsub">текущая рабочая директория (present working), <a class="calibre6" href="part0009.html#page_6">6</a></p><p class="indexsub">удаление (removing), <a class="calibre6" href="part0009.html#page_16">16</a></p>
+
+
+
+
+
+<p class="indexsub">поиск, <a class="calibre6" href="part0009.html#page_11">11</a>–<a class="calibre6" href="part0009.html#page_12">12</a></p><p class="indexmain">дисковое пространство, <a class="calibre6" href="part0008.html#page_xxix">xxix</a>, <a class="calibre6" href="part0018.html#page_107">107</a>–<a class="calibre6" href="part0018.html#page_108">108</a></p><p class="indexmain">команда <span class="literal">dmesg</span>, <a class="calibre6" href="part0023.html#page_171">171</a></p><p class="indexmain">DNS (Domain Name System) (Система доменных имен), <a class="calibre6" href="part0011.html#page_33">33</a>–<a class="calibre6" href="part0011.html#page_35">35</a></p><p class="indexsub">смена серверов, <a class="calibre6" href="part0011.html#page_34">34</a>–<a class="calibre6" href="part0011.html#page_35">35</a></p><p class="indexsub">информация, <a class="calibre6" href="part0011.html#page_33">33</a>–<a class="calibre6" href="part0011.html#page_34">34</a></p>
+
+
+
+
+
+<h3 class="h1" id="lev251"><strong class="calibre2">E</strong></h3><p class="indexmain">прослушивание (eavesdropping), <a class="calibre6" href="part0021.html#page_150">150</a>, <a class="calibre6" href="part0023.html#page_166">166</a></p><p class="indexmain">команда <span class="literal">echo</span>, <a class="calibre6" href="part0011.html#page_35">35</a>, <a class="calibre6" href="part0016.html#page_83">83</a>, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">службы шифрования электронной почты (email encryption services), <a class="calibre6" href="part0021.html#page_150">150</a></p><p class="indexmain">шифрование (encryption)</p><p class="indexsub">электронная почта (email), <a class="calibre6" href="part0021.html#page_150">150</a></p><p class="indexsub">с использованием VPN, <a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexsub">беспроводная безопасность (ENC), <a class="calibre6" href="part0022.html#page_158">158</a></p>
+
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">env</span> (environment) команда, <a class="calibre6" href="part0015.html#page_72">72</a></p><p class="indexmain">переменные окружения. <em class="calibre7">См. также</em> переменные оболочки</p><p class="indexsub">изменение значений, <a class="calibre6" href="part0015.html#page_73">73</a>–<a class="calibre6" href="part0015.html#page_74">74</a></p><p class="indexsub">каталоги команд, <a class="calibre6" href="part0015.html#page_76">76</a>–<a class="calibre6" href="part0015.html#page_77">77</a></p><p class="indexsub">концепции, <a class="calibre6" href="part0015.html#page_71">71</a>–<a class="calibre6" href="part0015.html#page_72">72</a></p><p class="indexsub">подсказка оболочки (shell prompt), <a class="calibre6" href="part0015.html#page_75">75</a>–<a class="calibre6" href="part0015.html#page_76">76</a></p><p class="indexsub">определенные пользователем, <a class="calibre6" href="part0015.html#page_77">77</a>–<a class="calibre6" href="part0015.html#page_78">78</a></p>
+
+
+
+
+
+
+<p class="indexsub">просмотр, <a class="calibre6" href="part0015.html#page_72">72</a>–<a class="calibre6" href="part0015.html#page_73">73</a></p><p class="indexmain">шпионаж, <a class="calibre6" href="part0008.html#page_xxiii">xxiii</a>, <a class="calibre6" href="part0021.html#page_141">141</a>, <a class="calibre6" href="part0021.html#page_148">148</a>, <a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexmain">ESSID (extended service set identifier) — идентификатор расширенной сервисной сети, <a class="calibre6" href="part0022.html#page_154">154</a>, <a class="calibre6" href="part0022.html#page_158">158</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain">файл <em class="calibre7">/etc/apt/sources.list</em>, <a class="calibre6" href="part0012.html#page_43">43</a></p><p class="indexmain">файл <em class="calibre7">/etc/crontab</em>, <a class="calibre6" href="part0024.html#page_174">174</a>–<a class="calibre6" href="part0024.html#page_176">176</a></p>
+
+
+
+
+<p class="indexmain"><em class="calibre7">/etc</em> каталог, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain"><em class="calibre7">/etc/fstab</em> файл, <a class="calibre6" href="part0018.html#page_107">107</a></p><p class="indexmain"><em class="calibre7">/etc/hosts</em> файл, <a class="calibre6" href="part0011.html#page_36">36</a></p><p class="indexmain"><em class="calibre7">/etc/init.d/rc</em> файл, <a class="calibre6" href="part0024.html#page_179">179</a></p><p class="indexmain"><em class="calibre7">/etc/logrotate.conf</em> файл, <a class="calibre6" href="part0019.html#page_115">115</a>–<a class="calibre6" href="part0019.html#page_117">117</a></p><p class="indexmain"><em class="calibre7">/etc/proxychains.conf</em> файл, <a class="calibre6" href="part0021.html#page_144">144</a></p>
+
+
+
+
+
+<p class="indexmain"><em class="calibre7">/etc/resolv.conf</em> файл, <a class="calibre6" href="part0011.html#page_34">34</a>–<a class="calibre6" href="part0011.html#page_35">35</a></p><p class="indexmain"><em class="calibre7">/etc/rsyslog.conf</em> файл, <a class="calibre6" href="part0019.html#page_112">112</a>–<a class="calibre6" href="part0019.html#page_115">115</a></p><p class="indexmain"><em class="calibre7">/etc/shadow</em> файл, <a class="calibre6" href="part0013.html#page_57">57</a></p><p class="indexmain"><em class="calibre7">/etc/sysctl.conf</em> файл, <a class="calibre6" href="part0023.html#page_167">167</a>, <a class="calibre6" href="part0023.html#page_168">168</a></p><p class="indexmain"><span class="literal">eth0</span> интерфейс, <a class="calibre6" href="part0011.html#page_30">30</a></p><p class="indexmain">этичный хакинг (ethical hacking), <a class="calibre6" href="part0008.html#page_xxii">xxii</a>–<a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p>
+
+
+
+
+
+<p class="indexmain"><span epub:type="pagebreak" id="page_207"></span><span class="literal">eval</span> (вычисление выражения) команда, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">обработка исключений (exception handling), <a class="calibre6" href="part0025.html#page_201">201</a></p><p class="indexmain"><span class="literal">exec</span> команда, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">права на выполнение (execute permissions), <a class="calibre6" href="part0013.html#page_55">55</a>–<a class="calibre6" href="part0013.html#page_56">56</a>, <a class="calibre6" href="part0013.html#page_57">57</a>–<a class="calibre6" href="part0013.html#page_58">58</a>, <a class="calibre6" href="part0016.html#page_83">83</a>–<a class="calibre6" href="part0016.html#page_84">84</a></p><p class="indexmain"><span class="literal">exit</span> команда, <a class="calibre6" href="part0016.html#page_90">90</a></p>
+
+
+
+
+<p class="indexmain">эксплойты, <a class="calibre6" href="part0025.html#page_196">196</a>–<a class="calibre6" href="part0025.html#page_197">197</a></p><p class="indexmain">команда <span class="literal">export</span>, <a class="calibre6" href="part0015.html#page_74">74</a>, <a class="calibre6" href="part0015.html#page_75">75</a>–<a class="calibre6" href="part0015.html#page_76">76</a>, <a class="calibre6" href="part0016.html#page_90">90</a></p><h3 class="h1" id="lev252"><strong class="calibre2">F</strong></h3><p class="indexmain">утилита <span class="literal">fdisk</span>, <a class="calibre6" href="part0018.html#page_104">104</a></p><p class="indexmain">команда <span class="literal">fg</span> (foreground), <a class="calibre6" href="part0014.html#page_68">68</a>–<a class="calibre6" href="part0014.html#page_69">69</a>, <a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">содержимое файла. <em class="calibre7">См.</em> текст</p>
+
+
+
+
+
+<p class="indexmain">типы файлов, <a class="calibre6" href="part0018.html#page_104">104</a>–<a class="calibre6" href="part0018.html#page_105">105</a></p><p class="indexmain">файлы. <em class="calibre7">См. также</em> лог-файлы; текст</p><p class="indexsub">архивирование, <a class="calibre6" href="part0017.html#page_94">94</a>–<a class="calibre6" href="part0017.html#page_96">96</a></p><p class="indexsub">сжатие, <a class="calibre6" href="part0017.html#page_96">96</a>–<a class="calibre6" href="part0017.html#page_97">97</a></p><p class="indexsub">копирование, <a class="calibre6" href="part0009.html#page_15">15</a>, <a class="calibre6" href="part0017.html#page_97">97</a>–<a class="calibre6" href="part0017.html#page_98">98</a></p><p class="indexsub">создание, <a class="calibre6" href="part0009.html#page_13">13</a>–<a class="calibre6" href="part0009.html#page_15">15</a></p>
+
+
+
+
+
+<p class="indexsub">listing, <a class="calibre6" href="part0009.html#page_7">7</a>–<a class="calibre6" href="part0009.html#page_8">8</a>, <a class="calibre6" href="part0013.html#page_51">51</a>–<a class="calibre6" href="part0013.html#page_52">52</a></p><p class="indexsub">moving, <a class="calibre6" href="part0009.html#page_15">15</a>–<a class="calibre6" href="part0009.html#page_16">16</a></p><p class="indexsub">naming, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">ownership, <a class="calibre6" href="part0013.html#page_50">50</a>–<a class="calibre6" href="part0013.html#page_51">51</a></p><p class="indexsub">removing, <a class="calibre6" href="part0009.html#page_16">16</a></p><p class="indexsub">renaming, <a class="calibre6" href="part0009.html#page_15">15</a>–<a class="calibre6" href="part0009.html#page_16">16</a></p>
+
+
+
+
+
+<p class="indexsub">поиск, <a class="calibre6" href="part0009.html#page_10">10</a>–<a class="calibre6" href="part0009.html#page_12">12</a></p><p class="indexmain">файловые системы</p><p class="indexsub">структура Linux, <a class="calibre6" href="part0009.html#page_4">4</a>–<a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexsub">мониторинг, <a class="calibre6" href="part0018.html#page_107">107</a>–<a class="calibre6" href="part0018.html#page_109">109</a></p><p class="indexsub">навигация, <a class="calibre6" href="part0009.html#page_6">6</a>–<a class="calibre6" href="part0009.html#page_8">8</a></p><p class="indexsub">поиск, <a class="calibre6" href="part0009.html#page_9">9</a>–<a class="calibre6" href="part0009.html#page_12">12</a></p><p class="indexsub">устройства хранения в, <a class="calibre6" href="part0018.html#page_102">102</a>–<a class="calibre6" href="part0018.html#page_106">106</a>, <a class="calibre6" href="part0018.html#page_107">107</a></p>
+
+
+
+
+
+
+<p class="indexmain">фильтрация по ключевым словам, <a class="calibre6" href="part0009.html#page_12">12</a>–<a class="calibre6" href="part0009.html#page_13">13</a>, <a class="calibre6" href="part0010.html#page_22">22</a>–<a class="calibre6" href="part0010.html#page_23">23</a>, <a class="calibre6" href="part0014.html#page_63">63</a>–<a class="calibre6" href="part0014.html#page_64">64</a>, <a class="calibre6" href="part0015.html#page_73">73</a></p><p class="indexmain">команда <span class="literal">find</span>, <a class="calibre6" href="part0009.html#page_11">11</a>–<a class="calibre6" href="part0009.html#page_12">12</a>, <a class="calibre6" href="part0013.html#page_59">59</a></p><p class="indexmain">флеш-накопители (flash drives), <a class="calibre6" href="part0018.html#page_104">104</a>–<a class="calibre6" href="part0018.html#page_105">105</a>, <a class="calibre6" href="part0018.html#page_106">106</a></p>
+
+
+<p class="indexmain"><span class="literal">for</span> цикл, <a class="calibre6" href="part0025.html#page_199">199</a></p><p class="indexmain">частота, Wi-Fi, <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain">команда <span class="literal">fsck</span> (проверка файловой системы), <a class="calibre6" href="part0018.html#page_108">108</a>–<a class="calibre6" href="part0018.html#page_109">109</a></p><p class="indexmain">модуль ftplib, <a class="calibre6" href="part0025.html#page_201">201</a>–<a class="calibre6" href="part0025.html#page_202">202</a></p><h3 class="h1" id="lev253"><strong class="calibre2">G</strong></h3><p class="indexmain">команда <span class="literal">getopts</span>, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain">команда <span class="literal">git clone</span>, <a class="calibre6" href="part0012.html#page_46">46</a>–<a class="calibre6" href="part0012.html#page_47">47</a></p>
+
+
+
+
+
+
+<p class="indexmain">github, <a class="calibre6" href="part0012.html#page_46">46</a></p><p class="indexmain">Отслеживание интернета Google, <a class="calibre6" href="part0021.html#page_140">140</a></p><p class="indexmain">Grand Unified Bootloader (GRUB), <a class="calibre6" href="part0008.html#page_xxxiv">xxxiv</a>–<a class="calibre6" href="part0008.html#page_xxxv">xxxv</a></p><p class="indexmain">хакеры серой шляпы (gray hat hackers), <a class="calibre6" href="part0016.html#page_86">86</a>–<a class="calibre6" href="part0016.html#page_87">87</a></p><p class="indexmain"><span class="literal">grep</span> команда, <a class="calibre6" href="part0009.html#page_12">12</a>–<a class="calibre6" href="part0009.html#page_13">13</a>, <a class="calibre6" href="part0010.html#page_22">22</a>, <a class="calibre6" href="part0010.html#page_24">24</a>, <a class="calibre6" href="part0014.html#page_63">63</a>, <a class="calibre6" href="part0015.html#page_73">73</a></p>
+
+
+
+
+<p class="indexmain">GRUB (Grand Unified Bootloader), <a class="calibre6" href="part0008.html#page_xxxiv">xxxiv</a>–<a class="calibre6" href="part0008.html#page_xxxv">xxxv</a></p><p class="indexmain">команда <span class="literal">gzip</span>, <a class="calibre6" href="part0017.html#page_96">96</a>–<a class="calibre6" href="part0017.html#page_97">97</a></p><h3 class="h1" id="lev254"><strong class="calibre2">H</strong></h3><p class="indexmain">хакинг</p><p class="indexsub">вредоносный (malicious), <a class="calibre6" href="part0016.html#page_86">86</a>–<a class="calibre6" href="part0016.html#page_87">87</a></p><p class="indexsub">как профессия, <a class="calibre6" href="part0008.html#page_xxi">xxi</a>–<a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p><p class="indexsub">и навыки скриптинга, <a class="calibre6" href="part0025.html#page_183">183</a></p><p class="indexmain">разделы жесткого диска (hard drive partitions), <a class="calibre6" href="part0008.html#page_xxxiii">xxxiii</a></p>
+
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">hciconfig</span> команда, <a class="calibre6" href="part0022.html#page_161">161</a></p><p class="indexmain"><span class="literal">hcidump</span> команда, <a class="calibre6" href="part0022.html#page_161">161</a></p><p class="indexmain"><span class="literal">hcitool</span> команда, <a class="calibre6" href="part0022.html#page_161">161</a>–<a class="calibre6" href="part0022.html#page_162">162</a></p><p class="indexmain"><span class="literal">head</span> (просмотр файла) команда, <a class="calibre6" href="part0010.html#page_20">20</a>–<a class="calibre6" href="part0010.html#page_21">21</a>, <a class="calibre6" href="part0010.html#page_23">23</a></p><p class="indexmain">команды help, <a class="calibre6" href="part0009.html#page_8">8</a>–<a class="calibre6" href="part0009.html#page_9">9</a></p><p class="indexmain">переключатель скрытых файлов, <a class="calibre6" href="part0009.html#page_8">8</a></p>
+
+
+
+
+
+<p class="indexmain">размер файла history, <a class="calibre6" href="part0015.html#page_73">73</a>–<a class="calibre6" href="part0015.html#page_74">74</a></p><p class="indexmain">переменная <span class="literal">HISTSIZE</span> (файл истории), <a class="calibre6" href="part0015.html#page_73">73</a></p><p class="indexmain">домашний каталог, <a class="calibre6" href="part0009.html#page_2">2</a>, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain">файл <em class="calibre7">hosts</em>, <a class="calibre6" href="part0011.html#page_36">36</a></p><p class="indexmain">пример HTML-кода, <a class="calibre6" href="part0020.html#page_124">124</a>–<a class="calibre6" href="part0020.html#page_125">125</a></p><p class="indexmain">HTTP против Torrent, <a class="calibre6" href="part0008.html#page_xxv">xxv</a>–<a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexmain"><span class="literal">HWaddr</span>. <em class="calibre7">См.</em> MAC-адрес</p>
+
+
+
+
+
+
+<h3 class="h1" id="lev255"><strong class="calibre2">I</strong></h3><p class="indexmain">IDE (integrated development environments) — интегрированные среды разработки, <a class="calibre6" href="part0025.html#page_187">187</a></p><p class="indexmain">оператор <span class="literal">if</span>, <a class="calibre6" href="part0025.html#page_197">197</a>–<a class="calibre6" href="part0025.html#page_198">198</a></p><p class="indexmain">команда <span class="literal">ifconfig</span>, <a class="calibre6" href="part0011.html#page_29">29</a>–<a class="calibre6" href="part0011.html#page_30">30</a>, <a class="calibre6" href="part0011.html#page_31">31</a>–<a class="calibre6" href="part0011.html#page_32">32</a>, <a class="calibre6" href="part0022.html#page_154">154</a>–<a class="calibre6" href="part0022.html#page_155">155</a></p><p class="indexmain">оператор <span class="literal">if...else</span>, <a class="calibre6" href="part0025.html#page_198">198</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">import</span>-оператор, <a class="calibre6" href="part0025.html#page_192">192</a></p><p class="indexmain"><em class="calibre7">index.html</em> файл, <a class="calibre6" href="part0020.html#page_124">124</a>–<a class="calibre6" href="part0020.html#page_125">125</a></p><p class="indexmain"><span class="literal">init</span>-демон, <a class="calibre6" href="part0024.html#page_179">179</a></p><p class="indexmain"><span class="literal">insmod</span> (insert module) набор, <a class="calibre6" href="part0023.html#page_169">169</a></p><p class="indexmain">Пересылка IP, <a class="calibre6" href="part0023.html#page_168">168</a>–<a class="calibre6" href="part0023.html#page_169">169</a></p><p class="indexmain">Адреса IP (Internet Protocol)</p><p class="indexsub">анализ, <a class="calibre6" href="part0011.html#page_29">29</a>–<a class="calibre6" href="part0011.html#page_30">30</a></p>
+
+
+
+
+
+
+<p class="indexsub">изменение (changing), <a class="calibre6" href="part0011.html#page_31">31</a></p><p class="indexsub">сопоставление доменных имен (domain name mapping), <a class="calibre6" href="part0011.html#page_36">36</a></p><p class="indexsub">запрос нового (requesting new), <a class="calibre6" href="part0011.html#page_32">32</a>–<a class="calibre6" href="part0011.html#page_33">33</a></p><p class="indexsub">скрипт сканирования (scanner script), <a class="calibre6" href="part0016.html#page_87">87</a>–<a class="calibre6" href="part0016.html#page_88">88</a></p><p class="indexsub">отслеживание (tracking), <a class="calibre6" href="part0021.html#page_140">140</a>–<a class="calibre6" href="part0021.html#page_141">141</a></p><p class="indexmain"><em class="calibre7">.iso</em> расширение файла, <a class="calibre6" href="part0008.html#page_xxx">xxx</a></p><p class="indexmain">итерируемые списки (iterable lists), <a class="calibre6" href="part0025.html#page_191">191</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">iwconfig</span> команда, <a class="calibre6" href="part0011.html#page_30">30</a>–<a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0022.html#page_155">155</a>, <a class="calibre6" href="part0022.html#page_157">157</a></p><p class="indexmain"><span class="literal">iwlist</span> команда, <a class="calibre6" href="part0022.html#page_155">155</a>–<a class="calibre6" href="part0022.html#page_156">156</a></p><h3 class="h1" id="lev256"><span class="calibre1" epub:type="pagebreak" id="page_208"></span><strong class="calibre2">J</strong></h3><p class="indexmain">планирование заданий (job scheduling), <a class="calibre6" href="part0024.html#page_173">173</a>–<a class="calibre6" href="part0024.html#page_178">178</a></p><p class="indexmain"><span class="literal">jobs</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><h3 class="h1" id="lev257"><strong class="calibre2">K</strong></h3><p class="indexmain">Kali</p>
+
+
+
+
+
+
+<p class="indexsub">desktop, <a class="calibre6" href="part0009.html#page_3">3</a>–<a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexsub">downloads, <a class="calibre6" href="part0008.html#page_xxv">xxv</a>–<a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexsub">installation, <a class="calibre6" href="part0008.html#page_xxix">xxix</a>–<a class="calibre6" href="part0008.html#page_xxxi">xxxi</a></p><p class="indexsub">login, <a class="calibre6" href="part0008.html#page_xxxv">xxxv</a>–<a class="calibre6" href="part0008.html#page_xxxvi">xxxvi</a></p><p class="indexsub">overview, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">setup, <a class="calibre6" href="part0008.html#page_xxxi">xxxi</a>–<a class="calibre6" href="part0008.html#page_xxxv">xxxv</a></p>
+
+
+
+
+
+<p class="indexmain">kernel, <a class="calibre6" href="part0014.html#page_62">62</a>, <a class="calibre6" href="part0023.html#page_165">165</a>–<a class="calibre6" href="part0023.html#page_166">166</a>, <a class="calibre6" href="part0023.html#page_167">167</a>–<a class="calibre6" href="part0023.html#page_169">169</a></p><p class="indexmain">модули ядра. <em class="calibre7">См. также</em> загружаемые модули ядра, <a class="calibre6" href="part0023.html#page_166">166</a>, <a class="calibre6" href="part0023.html#page_169">169</a>–<a class="calibre6" href="part0023.html#page_171">171</a></p><p class="indexmain"><span class="literal">KEY</span> операторы, <a class="calibre6" href="part0015.html#page_72">72</a></p><p class="indexmain"><span class="literal">kill</span> команда, <a class="calibre6" href="part0014.html#page_67">67</a>–<a class="calibre6" href="part0014.html#page_68">68</a></p><p class="indexmain">сигналы kill, <a class="calibre6" href="part0014.html#page_67">67</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">killall</span> команда, <a class="calibre6" href="part0014.html#page_67">67</a>–<a class="calibre6" href="part0014.html#page_68">68</a></p><h3 class="h1" id="lev258"><strong class="calibre2">L</strong></h3><p class="indexmain"><span class="literal">l2ping</span> команда, <a class="calibre6" href="part0022.html#page_163">163</a>–<a class="calibre6" href="part0022.html#page_164">164</a></p><p class="indexmain">Инструменты LAMP, <a class="calibre6" href="part0020.html#page_123">123</a></p><p class="indexmain"><span class="literal">less</span> команда, <a class="calibre6" href="part0010.html#page_25">25</a>–<a class="calibre6" href="part0010.html#page_26">26</a></p><p class="indexmain">Директория <em class="calibre7">/lib</em>, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain">библиотеки, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain">Linux</p>
+
+
+
+
+
+
+
+<p class="indexsub">преимущества, <a class="calibre6" href="part0008.html#page_xxiv">xxiv</a></p><p class="indexsub">чувствительность к регистру, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">дистрибутивы, <a class="calibre6" href="part0008.html#page_xxv">xxv</a></p><p class="indexsub">уровни выполнения (runlevels), <a class="calibre6" href="part0024.html#page_179">179</a></p><p class="indexmain">LKMs. <em class="calibre7">См.</em> загружаемые модули ядра (LKMs)</p><p class="indexmain"><span class="literal">lo</span> (адрес обратного вызова/петли) информация, <a class="calibre6" href="part0011.html#page_30">30</a></p>
+
+
+
+
+
+<p class="indexmain">загружаемые модули ядра (LKMs). См. также</p><p class="indexmain"><span class="literal">localhost</span>, <a class="calibre6" href="part0011.html#page_30">30</a></p><p class="indexmain">команда <span class="literal">locate</span>, <a class="calibre6" href="part0009.html#page_10">10</a></p><p class="indexmain">файлы журналов (log files), <a class="calibre6" href="part0019.html#page_115">115</a>–<a class="calibre6" href="part0019.html#page_118">118</a></p><p class="indexsub">ротация (rotating), <a class="calibre6" href="part0019.html#page_115">115</a>–<a class="calibre6" href="part0019.html#page_117">117</a></p>
+
+
+
+
+<p class="indexsub">shredding, <a class="calibre6" href="part0019.html#page_117">117</a>–<a class="calibre6" href="part0019.html#page_118">118</a></p><p class="indexmain">системы логирования</p><p class="indexsub">concepts, <a class="calibre6" href="part0019.html#page_111">111</a></p><p class="indexsub">configuration and rules, <a class="calibre6" href="part0019.html#page_112">112</a>–<a class="calibre6" href="part0019.html#page_115">115</a></p><p class="indexsub">disabling, <a class="calibre6" href="part0019.html#page_118">118</a>–<a class="calibre6" href="part0019.html#page_119">119</a></p><p class="indexmain">login checking, <a class="calibre6" href="part0009.html#page_6">6</a></p><p class="indexmain"><span class="literal">logrotate</span> utility, <a class="calibre6" href="part0019.html#page_115">115</a>–<a class="calibre6" href="part0019.html#page_117">117</a></p><p class="indexmain">loopback address, <a class="calibre6" href="part0011.html#page_30">30</a></p>
+
+
+
+
+
+
+
+<p class="indexmain">циклы (loops), <a class="calibre6" href="part0025.html#page_198">198</a>–<a class="calibre6" href="part0025.html#page_199">199</a></p><p class="indexmain">сжатие с потерями (lossy) против сжатия без потерь (lossless), <a class="calibre6" href="part0017.html#page_94">94</a></p><p class="indexmain"><span class="literal">ls</span> (list) команда, <a class="calibre6" href="part0009.html#page_7">7</a>–<a class="calibre6" href="part0009.html#page_8">8</a>, <a class="calibre6" href="part0013.html#page_51">51</a>–<a class="calibre6" href="part0013.html#page_52">52</a></p><p class="indexmain"><span class="literal">lsblk</span> (list block) команда, <a class="calibre6" href="part0018.html#page_105">105</a>–<a class="calibre6" href="part0018.html#page_106">106</a></p><p class="indexmain"><span class="literal">lsmod</span> (list modules) команда, <a class="calibre6" href="part0023.html#page_169">169</a></p><h3 class="h1" id="lev259"><strong class="calibre2">M</strong></h3><p class="indexmain">MAC-адрес</p>
+
+
+
+
+
+
+<p class="indexsub">отображение, <a class="calibre6" href="part0011.html#page_30">30</a>, <a class="calibre6" href="part0022.html#page_156">156</a></p><p class="indexsub">спуфинг, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexmain">атаки типа "человек посередине" (man-in-the-middle, MITM), <a class="calibre6" href="part0023.html#page_166">166</a>, <a class="calibre6" href="part0023.html#page_168">168</a></p><p class="indexmain"><span class="literal">man</span> (ручной) команда, <a class="calibre6" href="part0009.html#page_9">9</a>, <a class="calibre6" href="part0010.html#page_23">23</a></p><p class="indexmain">управляемый режим (managed mode), <a class="calibre6" href="part0011.html#page_31">31</a></p><p class="indexmain">страницы man (manual pages), <a class="calibre6" href="part0009.html#page_9">9</a></p><p class="indexmain"><span class="literal">Mask</span> информация, <a class="calibre6" href="part0011.html#page_30">30</a></p>
+
+
+
+
+
+
+<p class="indexmain">режим master, <a class="calibre6" href="part0022.html#page_155">155</a></p><p class="indexmain">директория <em class="calibre7">/media</em>, <a class="calibre6" href="part0009.html#page_5">5</a>, <a class="calibre6" href="part0018.html#page_106">106</a>–<a class="calibre6" href="part0018.html#page_107">107</a></p><p class="indexmain">логирование сообщений. <em class="calibre7">См.</em> системы логирования</p><p class="indexmain">Metasploit, <a class="calibre6" href="part0014.html#page_63">63</a>, <a class="calibre6" href="part0020.html#page_136">136</a>–<a class="calibre6" href="part0020.html#page_137">137</a></p><p class="indexmain">методы, <a class="calibre6" href="part0025.html#page_193">193</a>–<a class="calibre6" href="part0025.html#page_194">194</a>, <a class="calibre6" href="part0025.html#page_195">195</a></p><p class="indexmain">военный хакинг, <a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p>
+
+
+
+
+
+<p class="indexmain">Атаки MITM (man-in-the-middle), <a class="calibre6" href="part0023.html#page_166">166</a>, <a class="calibre6" href="part0023.html#page_168">168</a></p><p class="indexmain">команда <span class="literal">mkdir</span> (make directory — создать каталог), <a class="calibre6" href="part0009.html#page_15">15</a></p><p class="indexmain">каталог <em class="calibre7">/mnt</em>, <a class="calibre6" href="part0009.html#page_5">5</a>, <a class="calibre6" href="part0018.html#page_106">106</a></p><p class="indexmain">мобильные устройства, <a class="calibre6" href="part0008.html#page_xxiv">xxiv</a>–<a class="calibre6" href="part0008.html#page_xxv">xxv</a>, <a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexmain">команда <span class="literal">modinfo</span>, <a class="calibre6" href="part0023.html#page_170">170</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">modprobe</span> команда, <a class="calibre6" href="part0023.html#page_169">169</a>, <a class="calibre6" href="part0023.html#page_170">170</a>–<a class="calibre6" href="part0023.html#page_171">171</a></p><p class="indexmain">режим мониторинга (monitor mode), <a class="calibre6" href="part0022.html#page_155">155</a>, <a class="calibre6" href="part0022.html#page_157">157</a>–<a class="calibre6" href="part0022.html#page_158">158</a></p><p class="indexmain"><span class="literal">more</span> команда, <a class="calibre6" href="part0010.html#page_25">25</a></p><p class="indexmain">точки монтирования (mount points), <a class="calibre6" href="part0018.html#page_106">106</a></p><p class="indexmain">монтирование/размонтирование устройств (mounting/unmounting devices), <a class="calibre6" href="part0018.html#page_106">106</a>–<a class="calibre6" href="part0018.html#page_107">107</a></p><p class="indexmain"><span class="literal">mv</span> (move/rename) команда для файлов, <a class="calibre6" href="part0009.html#page_16">16</a></p>
+
+
+
+
+
+<p class="indexmain">Базы данных MySQL, <a class="calibre6" href="part0020.html#page_130">130</a>–<a class="calibre6" href="part0020.html#page_135">135</a></p><p class="indexsub">доступ к, <a class="calibre6" href="part0020.html#page_132">132</a>–<a class="calibre6" href="part0020.html#page_133">133</a></p><p class="indexsub">подключение к, <a class="calibre6" href="part0020.html#page_133">133</a>–<a class="calibre6" href="part0020.html#page_134">134</a></p><p class="indexsub">информация, <a class="calibre6" href="part0020.html#page_131">131</a>–<a class="calibre6" href="part0020.html#page_132">132</a></p><p class="indexsub">таблицы, <a class="calibre6" href="part0020.html#page_134">134</a>–<a class="calibre6" href="part0020.html#page_135">135</a></p><p class="indexmain">Скрипт MySQL Scanner</p><p class="indexsub">пример кода, <a class="calibre6" href="part0016.html#page_87">87</a>–<a class="calibre6" href="part0016.html#page_90">90</a></p>
+
+
+
+
+
+
+<p class="indexsub">планирование (scheduling), <a class="calibre6" href="part0024.html#page_177">177</a>–<a class="calibre6" href="part0024.html#page_178">178</a></p><p class="indexmain"><span class="literal">mysql</span> сервис, <a class="calibre6" href="part0020.html#page_130">130</a>–<a class="calibre6" href="part0020.html#page_135">135</a></p><h3 class="h1" id="lev260"><strong class="calibre2">N</strong></h3><p class="indexmain">серверы имен (nameservers), <a class="calibre6" href="part0011.html#page_33">33</a>–<a class="calibre6" href="part0011.html#page_35">35</a></p><p class="indexmain">Национальное агентство безопасности (National Security Agency, NSA), <a class="calibre6" href="part0021.html#page_139">139</a>, <a class="calibre6" href="part0021.html#page_143">143</a></p><p class="indexmain">опция команды <span class="literal">netmask</span>, <a class="calibre6" href="part0011.html#page_32">32</a></p>
+
+
+
+
+
+<p class="indexmain">сетевые карты, <a class="calibre6" href="part0022.html#page_155">155</a>, <a class="calibre6" href="part0022.html#page_157">157</a></p><p class="indexmain"><span epub:type="pagebreak" id="page_209"></span>скрипты сетевого подключения, <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_197">197</a></p><p class="indexmain">система обнаружения сетевых вторжений (NIDS), <a class="calibre6" href="part0010.html#page_19">19</a></p><p class="indexmain">сетевой менеджер, <a class="calibre6" href="part0022.html#page_156">156</a></p><p class="indexmain">маска сети</p><p class="indexsub">изменение, <a class="calibre6" href="part0011.html#page_32">32</a></p><p class="indexsub">отображение, <a class="calibre6" href="part0011.html#page_30">30</a></p><p class="indexmain">сети. <em class="calibre7">См. также</em> сети Wi-Fi</p>
+
+
+
+
+
+
+
+<p class="indexsub">анализ, <a class="calibre6" href="part0011.html#page_29">29</a>–<a class="calibre6" href="part0011.html#page_31">31</a></p><p class="indexsub">изменение информации, <a class="calibre6" href="part0011.html#page_31">31</a>–<a class="calibre6" href="part0011.html#page_33">33</a></p><p class="indexmain"><span class="literal">nfnetlink</span> модуль, <a class="calibre6" href="part0023.html#page_169">169</a></p><p class="indexmain">команда <span class="literal">nice</span> (приоритет процесса), <a class="calibre6" href="part0014.html#page_65">65</a>–<a class="calibre6" href="part0014.html#page_66">66</a></p><p class="indexmain">NIDS (система обнаружения вторжений в сеть), <a class="calibre6" href="part0010.html#page_19">19</a></p><p class="indexmain">команда <span class="literal">nl</span> (номера строк), <a class="calibre6" href="part0010.html#page_22">22</a>, <a class="calibre6" href="part0010.html#page_23">23</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">nmap</span> (network map) команда, <a class="calibre6" href="part0016.html#page_86">86</a>, <a class="calibre6" href="part0016.html#page_87">87</a>–<a class="calibre6" href="part0016.html#page_88">88</a></p><p class="indexmain"><span class="literal">nmcli</span> (network manager command line interface) команда, <a class="calibre6" href="part0022.html#page_156">156</a></p><h3 class="h1" id="lev261"><strong class="calibre2">O</strong></h3><p class="indexmain">объектно-ориентированное программирование (OOP), <a class="calibre6" href="part0025.html#page_192">192</a>–<a class="calibre6" href="part0025.html#page_194">194</a></p><p class="indexmain">объекты, <a class="calibre6" href="part0025.html#page_193">193</a>–<a class="calibre6" href="part0025.html#page_194">194</a>, <a class="calibre6" href="part0025.html#page_195">195</a></p><p class="indexmain">восьмеричные цифры, <a class="calibre6" href="part0013.html#page_53">53</a></p>
+
+
+
+
+
+<p class="indexmain"><em class="calibre7">.onion</em> адреса, <a class="calibre6" href="part0021.html#page_142">142</a></p><p class="indexmain">Система Onion Router, <a class="calibre6" href="part0021.html#page_141">141</a>–<a class="calibre6" href="part0021.html#page_143">143</a></p><p class="indexmain">OOP. <em class="calibre7">См.</em> объектно-ориентированное программирование (OOP)</p><p class="indexmain">открытый исходный код (open source code), <a class="calibre6" href="part0008.html#page_xxiv">xxiv</a>, <a class="calibre6" href="part0008.html#page_xxv">xxv</a></p><p class="indexmain">сервис OpenSSH, <a class="calibre6" href="part0020.html#page_125">125</a>–<a class="calibre6" href="part0020.html#page_126">126</a></p><h3 class="h1" id="lev262"><strong class="calibre2">П</strong></h3><p class="indexmain">пересылка пакетов (packet forwarding), <a class="calibre6" href="part0023.html#page_168">168</a>–<a class="calibre6" href="part0023.html#page_169">169</a></p>
+
+
+
+
+
+
+<p class="indexmain">сопряжение Bluetooth, <a class="calibre6" href="part0022.html#page_160">160</a></p><p class="indexmain">разделы</p><p class="indexsub">определенные, <a class="calibre6" href="part0008.html#page_xxxiii">xxxiii</a></p><p class="indexsub">система именования (labeling system), <a class="calibre6" href="part0018.html#page_103">103</a>–<a class="calibre6" href="part0018.html#page_104">104</a></p><p class="indexmain">команда <span class="literal">passwd</span>, <a class="calibre6" href="part0009.html#page_4">4</a></p><p class="indexmain">пароли</p><p class="indexsub">изменение, <a class="calibre6" href="part0009.html#page_4">4</a></p><p class="indexsub">взлом (cracking), <a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0022.html#page_159">159</a>, <a class="calibre6" href="part0025.html#page_201">201</a>–<a class="calibre6" href="part0025.html#page_203">203</a></p>
+
+
+
+
+
+
+
+<p class="indexsub">пользователь root, <a class="calibre6" href="part0008.html#page_xxxii">xxxii</a>–<a class="calibre6" href="part0008.html#page_xxxiii">xxxiii</a>, <a class="calibre6" href="part0020.html#page_132">132</a>–<a class="calibre6" href="part0020.html#page_133">133</a></p><p class="indexmain"><span class="literal">PATH</span> переменная, <a class="calibre6" href="part0015.html#page_76">76</a>–<a class="calibre6" href="part0015.html#page_77">77</a></p><p class="indexmain">тестирование на проникновение (penetration testing), <a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p><p class="indexmain">права доступа (permissions), <a class="calibre6" href="part0013.html#page_49">49</a>–<a class="calibre6" href="part0013.html#page_59">59</a></p><p class="indexsub">изменение (changing), <a class="calibre6" href="part0013.html#page_52">52</a>–<a class="calibre6" href="part0013.html#page_57">57</a></p>
+
+
+
+
+<p class="indexsub">проверка (checking), <a class="calibre6" href="part0013.html#page_51">51</a>–<a class="calibre6" href="part0013.html#page_52">52</a></p><p class="indexsub">концепции (concepts), <a class="calibre6" href="part0013.html#page_49">49</a>–<a class="calibre6" href="part0013.html#page_50">50</a></p><p class="indexsub">предоставление (granting), <a class="calibre6" href="part0013.html#page_50">50</a>–<a class="calibre6" href="part0013.html#page_51">51</a>, <a class="calibre6" href="part0016.html#page_83">83</a>–<a class="calibre6" href="part0016.html#page_84">84</a></p><p class="indexsub">специальный (special), <a class="calibre6" href="part0013.html#page_57">57</a>–<a class="calibre6" href="part0013.html#page_59">59</a></p><p class="indexmain">PID (process ID) (идентификатор процесса), <a class="calibre6" href="part0014.html#page_62">62</a>, <a class="calibre6" href="part0014.html#page_63">63</a></p>
+
+
+
+
+<p class="indexmain"><em class="calibre7">pip</em> (Pip Installs Packages) — менеджер пакетов, <a class="calibre6" href="part0025.html#page_184">184</a>–<a class="calibre6" href="part0025.html#page_185">185</a></p><p class="indexmain">пайпинг (piping), <a class="calibre6" href="part0009.html#page_12">12</a>–<a class="calibre6" href="part0009.html#page_13">13</a></p><p class="indexmain">порты (ports)</p><p class="indexsub">скрипт захвата баннера (banner-grabbing script), <a class="calibre6" href="part0025.html#page_199">199</a>–<a class="calibre6" href="part0025.html#page_201">201</a></p><p class="indexsub">подключение к (connecting to), <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_195">195</a></p><p class="indexsub">сканирование (scanning), <a class="calibre6" href="part0016.html#page_86">86</a>–<a class="calibre6" href="part0016.html#page_90">90</a></p>
+
+
+
+
+
+<p class="indexmain">Базы данных PostgreSQL (Postgres), <a class="calibre6" href="part0020.html#page_135">135</a>–<a class="calibre6" href="part0020.html#page_137">137</a></p><p class="indexmain">сервис <span class="literal">postgresql</span>, <a class="calibre6" href="part0020.html#page_136">136</a>–<a class="calibre6" href="part0020.html#page_137">137</a></p><p class="indexmain">питание (PWR) и Wi-Fi, <a class="calibre6" href="part0022.html#page_154">154</a>, <a class="calibre6" href="part0022.html#page_158">158</a>, <a class="calibre6" href="part0022.html#page_158">158</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain">приоритет</p><p class="indexsub">логирование сообщений, <a class="calibre6" href="part0019.html#page_114">114</a>–<a class="calibre6" href="part0019.html#page_115">115</a></p><p class="indexsub">процессы, <a class="calibre6" href="part0014.html#page_64">64</a>–<a class="calibre6" href="part0014.html#page_66">66</a></p>
+
+
+
+
+
+<p class="indexmain">повышение привилегий (privilege escalation), <a class="calibre6" href="part0013.html#page_58">58</a></p><p class="indexmain">файл <em class="calibre7">/proc/version</em>, <a class="calibre6" href="part0023.html#page_167">167</a></p><p class="indexmain">идентификатор процесса (process ID, PID), <a class="calibre6" href="part0014.html#page_62">62</a>, <a class="calibre6" href="part0014.html#page_63">63</a></p><p class="indexmain">процессы (processes), <a class="calibre6" href="part0014.html#page_61">6169</a></p><p class="indexsub">фоновый и передний планы (background and foreground), <a class="calibre6" href="part0014.html#page_68">6869</a></p><p class="indexsub">концепции (concepts), <a class="calibre6" href="part0014.html#page_61">6162</a></p>
+
+
+
+
+
+<p class="indexsub">информация о, <a class="calibre6" href="part0009.html#page_12">12</a>–<a class="calibre6" href="part0009.html#page_13">13</a>, <a class="calibre6" href="part0014.html#page_62">62</a>–<a class="calibre6" href="part0014.html#page_64">64</a></p><p class="indexsub">убийство (killing), <a class="calibre6" href="part0014.html#page_66">66</a>–<a class="calibre6" href="part0014.html#page_68">68</a></p><p class="indexsub">управление приоритетом, <a class="calibre6" href="part0014.html#page_64">64</a>–<a class="calibre6" href="part0014.html#page_66">66</a></p><p class="indexsub">планирование (scheduling), <a class="calibre6" href="part0014.html#page_69">69</a></p><p class="indexmain"><em class="calibre7">.profile</em> файл, <a class="calibre6" href="part0013.html#page_57">57</a></p><p class="indexmain">режим широковещательной рассылки (promiscuous mode), <a class="calibre6" href="part0011.html#page_31">31</a></p><p class="indexmain">свойства (properties), <a class="calibre6" href="part0025.html#page_193">193</a></p>
+
+
+
+
+
+
+<p class="indexmain">ProtonMail, <a class="calibre6" href="part0021.html#page_150">150</a></p><p class="indexmain">proxy servers, <a class="calibre6" href="part0021.html#page_143">143</a>–<a class="calibre6" href="part0021.html#page_148">148</a></p><p class="indexsub">choosing, <a class="calibre6" href="part0021.html#page_148">148</a></p><p class="indexsub">concepts, <a class="calibre6" href="part0021.html#page_143">143</a>–<a class="calibre6" href="part0021.html#page_144">144</a></p><p class="indexsub">setting up, <a class="calibre6" href="part0021.html#page_144">144</a>–<a class="calibre6" href="part0021.html#page_148">148</a></p><p class="indexmain"><span class="literal">proxychains</span> command, <a class="calibre6" href="part0021.html#page_143">143</a>–<a class="calibre6" href="part0021.html#page_148">148</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">ps</span> (процессы) команда, <a class="calibre6" href="part0009.html#page_12">12</a>–<a class="calibre6" href="part0009.html#page_13">13</a>, <a class="calibre6" href="part0014.html#page_62">62</a>–<a class="calibre6" href="part0014.html#page_63">63</a></p><p class="indexmain"><span class="literal">PS1</span> (переменная приглашения оболочки) переменная, <a class="calibre6" href="part0015.html#page_75">75</a>–<a class="calibre6" href="part0015.html#page_76">76</a></p><p class="indexmain">PSK (предварительно общий ключ), <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain"><span class="literal">pwd</span> (текущая рабочая директория) команда, <a class="calibre6" href="part0009.html#page_6">6</a></p><p class="indexmain">Язык Python</p><p class="indexsub">комментарии, <a class="calibre6" href="part0025.html#page_190">190</a></p>
+
+
+
+
+
+<p class="indexsub">функции, <a class="calibre6" href="part0025.html#page_190">190</a>–<a class="calibre6" href="part0025.html#page_191">191</a></p><p class="indexsub">установка, <a class="calibre6" href="part0025.html#page_184">184</a>–<a class="calibre6" href="part0025.html#page_186">186</a></p><p class="indexsub">обучение, <a class="calibre6" href="part0025.html#page_183">183</a>–<a class="calibre6" href="part0025.html#page_184">184</a>, <a class="calibre6" href="part0025.html#page_187">187</a>, <a class="calibre6" href="part0025.html#page_203">203</a></p><p class="indexsub">списки, <a class="calibre6" href="part0025.html#page_191">191</a>–<a class="calibre6" href="part0025.html#page_192">192</a></p><p class="indexsub">модули, <a class="calibre6" href="part0025.html#page_192">192</a></p><p class="indexsub">переменные, <a class="calibre6" href="part0025.html#page_187">187</a>–<a class="calibre6" href="part0025.html#page_190">190</a></p>
+
+
+
+
+
+<p class="indexmain">Python Package Index (PyPI), <a class="calibre6" href="part0025.html#page_184">184</a></p><h3 class="h1" id="lev263"><span class="calibre1" epub:type="pagebreak" id="page_210"></span><strong class="calibre2">R</strong></h3><p class="indexmain">Raspberry Pi</p><p class="indexsub">архитектура, <a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexsub">Spy project, <a class="calibre6" href="part0020.html#page_125">125</a>–<a class="calibre6" href="part0020.html#page_129">129</a></p><p class="indexmain">Операционная система Raspbian, <a class="calibre6" href="part0020.html#page_126">126</a>, <a class="calibre6" href="part0020.html#page_129">129</a></p><p class="indexmain"><span class="literal">raspistill</span> приложение, <a class="calibre6" href="part0020.html#page_129">129</a></p>
+
+
+
+
+
+
+<p class="indexmain"><em class="calibre7">rc</em> скрипты, <a class="calibre6" href="part0024.html#page_178">178</a>–<a class="calibre6" href="part0024.html#page_180">180</a></p><p class="indexmain">инструмент rcconf, <a class="calibre6" href="part0024.html#page_180">180</a>–<a class="calibre6" href="part0024.html#page_181">181</a></p><p class="indexmain"><span class="literal">read</span> команда, <a class="calibre6" href="part0016.html#page_85">85</a>, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain"><span class="literal">readonly</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain">разведка (reconnaissance), <a class="calibre6" href="part0022.html#page_160">160</a>–<a class="calibre6" href="part0022.html#page_164">164</a>, <a class="calibre6" href="part0025.html#page_197">197</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">renice</span> команда, <a class="calibre6" href="part0014.html#page_65">65</a>, <a class="calibre6" href="part0014.html#page_66">66</a></p><p class="indexmain">репозитории, <a class="calibre6" href="part0012.html#page_40">40</a>, <a class="calibre6" href="part0012.html#page_43">43</a>–<a class="calibre6" href="part0012.html#page_44">44</a>, <a class="calibre6" href="part0025.html#page_185">185</a></p><p class="indexmain">использование ресурсов, <a class="calibre6" href="part0014.html#page_64">64</a></p><p class="indexmain"><span class="literal">rm</span> (удаление) команда, <a class="calibre6" href="part0009.html#page_16">16</a></p><p class="indexmain"><span class="literal">rmdir</span> (удаление каталога) команда, <a class="calibre6" href="part0009.html#page_16">16</a></p><p class="indexmain"><span class="literal">rmmod</span> (удаление модуля) команда, <a class="calibre6" href="part0023.html#page_169">169</a></p>
+
+
+
+
+
+<p class="indexmain"><em class="calibre7">/root</em> каталог, <a class="calibre6" href="part0009.html#page_5">5</a></p><p class="indexmain">пользователь root</p><p class="indexsub">определен, <a class="calibre6" href="part0009.html#page_2">2</a></p><p class="indexsub">пароли, <a class="calibre6" href="part0008.html#page_xxxii">xxxii</a>–<a class="calibre6" href="part0008.html#page_xxxiii">xxxiii</a>, <a class="calibre6" href="part0020.html#page_130">130</a>–<a class="calibre6" href="part0020.html#page_131">131</a>, <a class="calibre6" href="part0020.html#page_132">132</a></p><p class="indexsub">привилегии, <a class="calibre6" href="part0009.html#page_5">5</a>, <a class="calibre6" href="part0009.html#page_6">6</a>, <a class="calibre6" href="part0013.html#page_50">50</a>, <a class="calibre6" href="part0014.html#page_65">65</a>, <a class="calibre6" href="part0014.html#page_66">66</a></p>
+
+
+
+
+<p class="indexmain">руткиты, <a class="calibre6" href="part0023.html#page_166">166</a>, <a class="calibre6" href="part0023.html#page_171">171</a></p><p class="indexmain">демон <span class="literal">rsyslog</span>, <a class="calibre6" href="part0019.html#page_112">112</a>, <a class="calibre6" href="part0019.html#page_119">119</a></p><p class="indexmain">уровни выполнения (runlevels), <a class="calibre6" href="part0024.html#page_179">179</a></p><h3 class="h1" id="lev264"><strong class="calibre2">S</strong></h3><p class="indexmain">каталоги <em class="calibre7">/sbin</em>, <a class="calibre6" href="part0015.html#page_76">76</a></p><p class="indexmain">планирование (scheduling)</p><p class="indexsub">с помощью <span class="literal">at</span>, <a class="calibre6" href="part0014.html#page_69">69</a></p><p class="indexsub">с помощью <span class="literal">crond</span>, <a class="calibre6" href="part0024.html#page_174">174</a>–<a class="calibre6" href="part0024.html#page_178">178</a></p>
+
+
+
+
+
+
+
+<p class="indexsub">при запуске, <a class="calibre6" href="part0024.html#page_178">178</a>–<a class="calibre6" href="part0024.html#page_181">181</a></p><p class="indexmain">переменные скриптов, <a class="calibre6" href="part0016.html#page_84">84</a>–<a class="calibre6" href="part0016.html#page_85">85</a>, <a class="calibre6" href="part0016.html#page_89">89</a></p><p class="indexmain">скрипты</p><p class="indexsub">концепции, <a class="calibre6" href="part0009.html#page_2">2</a>, <a class="calibre6" href="part0016.html#page_81">81</a></p><p class="indexsub">примеры, <a class="calibre6" href="part0016.html#page_86">86</a>–<a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexsub">выполнение (запуск), <a class="calibre6" href="part0016.html#page_83">83</a>–<a class="calibre6" href="part0016.html#page_84">84</a></p><p class="indexsub">планирование, <a class="calibre6" href="part0024.html#page_174">174</a>–<a class="calibre6" href="part0024.html#page_178">178</a></p>
+
+
+
+
+
+
+<p class="indexsub">запись, <a class="calibre6" href="part0016.html#page_82">82</a>–<a class="calibre6" href="part0016.html#page_85">85</a></p><p class="indexmain">SDP (Service Discovery Protocol) — протокол обнаружения сервисов, <a class="calibre6" href="part0022.html#page_163">163</a></p><p class="indexmain">команда <span class="literal">sdptool</span>, <a class="calibre6" href="part0022.html#page_163">163</a></p><p class="indexmain">безопасность. <em class="calibre7">См. также</em> права доступа (permissions)</p><p class="indexsub">и загружаемые модули ядра, <a class="calibre6" href="part0023.html#page_171">171</a>–<a class="calibre6" href="part0023.html#page_172">172</a></p><p class="indexsub">и видеонаблюдение, <a class="calibre6" href="part0021.html#page_142">142</a>–<a class="calibre6" href="part0021.html#page_143">143</a>, <a class="calibre6" href="part0021.html#page_148">148</a>, <a class="calibre6" href="part0021.html#page_149">149</a></p>
+
+
+
+
+
+<p class="indexsub">Протокол Wi-Fi, <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain"><span class="literal">sed</span> (stream editor) команда, <a class="calibre6" href="part0010.html#page_23">23</a>–<a class="calibre6" href="part0010.html#page_24">24</a></p><p class="indexmain"><span class="literal">SELECT</span> команда, <a class="calibre6" href="part0020.html#page_135">135</a></p><p class="indexmain"><span class="literal">service</span> команда, <a class="calibre6" href="part0019.html#page_119">119</a>, <a class="calibre6" href="part0020.html#page_122">122</a></p><p class="indexmain">Service Discovery Protocol (SDP), <a class="calibre6" href="part0022.html#page_163">163</a></p><p class="indexmain">services</p><p class="indexsub">определенные, <a class="calibre6" href="part0020.html#page_121">121</a></p>
+
+
+
+
+
+
+<p class="indexsub">планирование при запуске, <a class="calibre6" href="part0024.html#page_179">179</a>–<a class="calibre6" href="part0024.html#page_181">181</a></p><p class="indexsub">запуск, остановка, перезапуск, <a class="calibre6" href="part0020.html#page_122">122</a></p><p class="indexmain"><span class="literal">set</span> команда, <a class="calibre6" href="part0015.html#page_72">72</a>–<a class="calibre6" href="part0015.html#page_73">73</a>, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain"><span class="literal">SGID</span> бит, <a class="calibre6" href="part0013.html#page_58">58</a>–<a class="calibre6" href="part0013.html#page_59">59</a></p><p class="indexmain"><em class="calibre7">.sh</em> расширение файла, <a class="calibre6" href="part0016.html#page_85">85</a></p><p class="indexmain">shebang (#!), <a class="calibre6" href="part0016.html#page_82">82</a></p>
+
+
+
+
+
+<p class="indexmain">подсказка командной оболочки (shell prompt), <a class="calibre6" href="part0015.html#page_75">75</a>–<a class="calibre6" href="part0015.html#page_76">76</a></p><p class="indexmain">переменные командной оболочки (shell variables), <a class="calibre6" href="part0015.html#page_71">71</a>–<a class="calibre6" href="part0015.html#page_72">72</a></p><p class="indexmain">оболочки (shells), <a class="calibre6" href="part0009.html#page_2">2</a>, <a class="calibre6" href="part0016.html#page_82">82</a></p><p class="indexmain"><span class="literal">shift</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain"><span class="literal">show</span> команда, <a class="calibre6" href="part0020.html#page_134">134</a></p><p class="indexmain"><span class="literal">shred</span> команда, <a class="calibre6" href="part0019.html#page_117">117</a>–<a class="calibre6" href="part0019.html#page_118">118</a></p>
+
+
+
+
+
+<p class="indexmain">Snort, <a class="calibre6" href="part0010.html#page_19">19</a>–<a class="calibre6" href="part0010.html#page_20">20</a>, <a class="calibre6" href="part0010.html#page_20">20</a></p><p class="indexmain"><span class="literal">socket</span> модуль, <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_196">196</a></p><p class="indexmain">менеджеры и установщики программного обеспечения, <a class="calibre6" href="part0012.html#page_40">40</a>, <a class="calibre6" href="part0012.html#page_45">45</a>–<a class="calibre6" href="part0012.html#page_46">46</a></p><p class="indexmain">пакеты программного обеспечения</p><p class="indexsub">определенные, <a class="calibre6" href="part0012.html#page_39">39</a></p><p class="indexsub">установка, <a class="calibre6" href="part0012.html#page_40">40</a>–<a class="calibre6" href="part0012.html#page_41">41</a></p>
+
+
+
+
+
+<p class="indexsub">удаление, <a class="calibre6" href="part0012.html#page_41">41</a>–<a class="calibre6" href="part0012.html#page_42">42</a></p><p class="indexsub">обновление и апгрейд, <a class="calibre6" href="part0012.html#page_42">42</a>–<a class="calibre6" href="part0012.html#page_43">43</a></p><p class="indexmain">файл <em class="calibre7">sources.list</em>, <a class="calibre6" href="part0012.html#page_43">43</a>–<a class="calibre6" href="part0012.html#page_44">44</a></p><p class="indexmain">проект "шпионская камера" (spy camera project), <a class="calibre6" href="part0020.html#page_125">125</a>–<a class="calibre6" href="part0020.html#page_129">129</a></p><p class="indexmain">команды SQL (Structured Query Language), <a class="calibre6" href="part0020.html#page_131">131</a></p><p class="indexmain">SSH (Secure Shell), <a class="calibre6" href="part0020.html#page_125">125</a>–<a class="calibre6" href="part0020.html#page_126">126</a></p>
+
+
+
+
+
+<p class="indexmain">SSID (service set identifier), <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain">бит разрешения sticky bit, <a class="calibre6" href="part0013.html#page_58">58</a></p><p class="indexmain">устройства хранения данных, <a class="calibre6" href="part0018.html#page_102">102</a>–<a class="calibre6" href="part0018.html#page_109">109</a></p><p class="indexsub">мониторинг и проверка, <a class="calibre6" href="part0018.html#page_107">107</a>–<a class="calibre6" href="part0018.html#page_109">109</a></p><p class="indexsub">монтирование и размонтирование, <a class="calibre6" href="part0018.html#page_106">106</a>–<a class="calibre6" href="part0018.html#page_107">107</a></p><p class="indexsub">представление, <a class="calibre6" href="part0018.html#page_102">102</a>–<a class="calibre6" href="part0018.html#page_106">106</a></p><p class="indexmain"><span class="literal">strip()</span> функция, <a class="calibre6" href="part0025.html#page_202">202</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">su</span> (switch user) команда, <a class="calibre6" href="part0020.html#page_136">136</a></p><p class="indexmain"><span class="literal">SUID</span> бит, <a class="calibre6" href="part0013.html#page_57">57</a>–<a class="calibre6" href="part0013.html#page_59">59</a></p><p class="indexmain">проблемы наблюдения (surveillance concerns), <a class="calibre6" href="part0021.html#page_142">142</a>–<a class="calibre6" href="part0021.html#page_143">143</a>, <a class="calibre6" href="part0021.html#page_148">148</a>, <a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexmain">Synaptic Package Manager, <a class="calibre6" href="part0012.html#page_45">45</a>–<a class="calibre6" href="part0012.html#page_46">46</a></p><p class="indexmain"><span class="literal">sysctl</span> команда, <a class="calibre6" href="part0023.html#page_167">167</a>–<a class="calibre6" href="part0023.html#page_169">169</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">syslogd</span> демон, <a class="calibre6" href="part0019.html#page_112">112</a></p><p class="indexmain">системный администратор. <em class="calibre7">См.</em> пользователь root</p><h3 class="h1" id="lev265"><strong class="calibre2">T</strong></h3><p class="indexmain">команда <span class="literal">tail</span> (просмотр файла), <a class="calibre6" href="part0010.html#page_21">21</a>–<a class="calibre6" href="part0010.html#page_22">22</a>, <a class="calibre6" href="part0010.html#page_23">23</a></p><p class="indexmain">команда <span class="literal">tar</span> (архивирование), <a class="calibre6" href="part0017.html#page_94">94</a>–<a class="calibre6" href="part0017.html#page_96">96</a></p><p class="indexmain"><em class="calibre7">.tar</em> расширение файла, <a class="calibre6" href="part0017.html#page_95">95</a></p><p class="indexmain">tarballs/tar-файлы, <a class="calibre6" href="part0017.html#page_94">94</a>–<a class="calibre6" href="part0017.html#page_96">96</a></p>
+
+
+
+
+
+
+<p class="indexmain">TCP клиентский скрипт, <a class="calibre6" href="part0025.html#page_194">194</a>–<a class="calibre6" href="part0025.html#page_195">195</a></p><p class="indexmain"><span epub:type="pagebreak" id="page_211"></span>TCP сканирование соединения, <a class="calibre6" href="part0016.html#page_86">86</a>, <a class="calibre6" href="part0016.html#page_88">88</a>–<a class="calibre6" href="part0016.html#page_90">90</a></p><p class="indexmain">TCP скрипт прослушивания, <a class="calibre6" href="part0025.html#page_195">195</a>–<a class="calibre6" href="part0025.html#page_197">197</a></p><p class="indexmain">терминалы, <a class="calibre6" href="part0009.html#page_2">2</a>, <a class="calibre6" href="part0009.html#page_4">4</a>, <a class="calibre6" href="part0014.html#page_68">68</a></p><p class="indexmain"><span class="literal">test</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain">текст</p>
+
+
+
+
+
+<p class="indexsub">конкатенация в файл, <a class="calibre6" href="part0009.html#page_13">13</a>–<a class="calibre6" href="part0009.html#page_14">14</a></p><p class="indexsub">отображение, <a class="calibre6" href="part0010.html#page_20">20</a>–<a class="calibre6" href="part0010.html#page_23">23</a>, <a class="calibre6" href="part0010.html#page_24">24</a>–<a class="calibre6" href="part0010.html#page_26">26</a></p><p class="indexsub">поиск и замена (find and replace), <a class="calibre6" href="part0010.html#page_23">23</a>–<a class="calibre6" href="part0010.html#page_24">24</a></p><p class="indexmain">текстовые редакторы, <a class="calibre6" href="part0016.html#page_82">82</a>, <a class="calibre6" href="part0025.html#page_187">187</a></p><p class="indexmain"><em class="calibre7">.tgz</em> расширение файла, <a class="calibre6" href="part0017.html#page_96">96</a></p><p class="indexmain"><span class="literal">times</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">top</span> (использование ресурсов) команда, <a class="calibre6" href="part0014.html#page_64">64</a>, <a class="calibre6" href="part0014.html#page_66">66</a></p><p class="indexmain">Сеть Tor, <a class="calibre6" href="part0021.html#page_141">141</a>–<a class="calibre6" href="part0021.html#page_143">143</a></p><p class="indexmain">torrent-загрузки, <a class="calibre6" href="part0008.html#page_xxv">xxv</a>–<a class="calibre6" href="part0008.html#page_xxvi">xxvi</a></p><p class="indexmain"><span class="literal">touch</span> команда, <a class="calibre6" href="part0009.html#page_14">14</a>–<a class="calibre6" href="part0009.html#page_15">15</a></p><p class="indexmain"><span class="literal">traceroute</span> команда, <a class="calibre6" href="part0021.html#page_140">140</a></p><p class="indexmain"><span class="literal">trap</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">try</span>/<span class="literal">except</span> операторы, <a class="calibre6" href="part0025.html#page_201">201</a>–<a class="calibre6" href="part0025.html#page_202">202</a></p><p class="indexmain"><span class="literal">type</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><h3 class="h1" id="lev266"><strong class="calibre2">U</strong></h3><p class="indexmain">Синтаксис UGO (user, group, and others), <a class="calibre6" href="part0013.html#page_54">54</a>–<a class="calibre6" href="part0013.html#page_55">55</a></p><p class="indexmain"><span class="literal">umask</span> (unmask) значения, <a class="calibre6" href="part0013.html#page_56">56</a>–<a class="calibre6" href="part0013.html#page_57">57</a>, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain"><span class="literal">umount</span> (unmount) команда, <a class="calibre6" href="part0018.html#page_107">107</a></p>
+
+
+
+
+
+<p class="indexmain"><span class="literal">uname</span> команда, <a class="calibre6" href="part0023.html#page_167">167</a></p><p class="indexmain"><span class="literal">uncompress</span> команда, <a class="calibre6" href="part0017.html#page_97">97</a></p><p class="indexmain"><span class="literal">unset</span> команда, <a class="calibre6" href="part0015.html#page_72">72</a>–<a class="calibre6" href="part0015.html#page_73">73</a>, <a class="calibre6" href="part0015.html#page_78">78</a>, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain"><span class="literal">update-rc.d</span> команда, <a class="calibre6" href="part0024.html#page_179">179</a></p><p class="indexmain">USB-флеш-накопители, <a class="calibre6" href="part0018.html#page_104">104</a>–<a class="calibre6" href="part0018.html#page_105">105</a>, <a class="calibre6" href="part0018.html#page_106">106</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">use</span> команда, <a class="calibre6" href="part0020.html#page_134">134</a></p><p class="indexmain">переменные, заданные пользователем, <a class="calibre6" href="part0015.html#page_77">77</a>–<a class="calibre6" href="part0015.html#page_78">78</a></p><p class="indexmain">пользовательский раздел (user land), <a class="calibre6" href="part0023.html#page_165">165</a></p><p class="indexmain">типы пользователей, <a class="calibre6" href="part0013.html#page_50">50</a></p><h3 class="h1" id="lev267"><strong class="calibre2">V</strong></h3><p class="indexmain">переменные. <em class="calibre7">См. также</em> переменные окружения</p><p class="indexsub">Python, <a class="calibre6" href="part0025.html#page_187">187</a>–<a class="calibre6" href="part0025.html#page_190">190</a></p><p class="indexsub">скрипт, <a class="calibre6" href="part0016.html#page_84">84</a>–<a class="calibre6" href="part0016.html#page_85">85</a>, <a class="calibre6" href="part0016.html#page_89">89</a></p>
+
+
+
+
+
+
+
+<p class="indexsub">оболочка (shell), <a class="calibre6" href="part0015.html#page_71">71</a>–<a class="calibre6" href="part0015.html#page_72">72</a></p><p class="indexmain">виртуальные машины, концепции и установка, <a class="calibre6" href="part0008.html#page_xxvi">xxvi</a>–<a class="calibre6" href="part0008.html#page_xxvii">xxvii</a></p><p class="indexmain">виртуальные частные сети (VPN), <a class="calibre6" href="part0021.html#page_148">148</a>–<a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexmain">VirtualBox</p><p class="indexsub">установка и настройка, <a class="calibre6" href="part0008.html#page_xxvi">xxvi</a>–<a class="calibre6" href="part0008.html#page_xxix">xxix</a></p><p class="indexsub">установка Kali, <a class="calibre6" href="part0008.html#page_xxix">xxix</a>–<a class="calibre6" href="part0008.html#page_xxxi">xxxi</a></p><p class="indexmain">программное обеспечение для виртуализации, <a class="calibre6" href="part0008.html#page_xxxi">xxxi</a></p>
+
+
+
+
+
+
+<p class="indexmain">VPN (virtual private networks) — виртуальные частные сети, <a class="calibre6" href="part0021.html#page_148">148</a>–<a class="calibre6" href="part0021.html#page_149">149</a></p><p class="indexmain">vulnerability assessments — оценки уязвимостей, <a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p><h3 class="h1" id="lev268"><strong class="calibre2">W</strong></h3><p class="indexmain"><span class="literal">wait</span> команда, <a class="calibre6" href="part0016.html#page_91">91</a></p><p class="indexmain">web server services — службы веб-сервера, <a class="calibre6" href="part0020.html#page_122">122</a>–<a class="calibre6" href="part0020.html#page_125">125</a></p><p class="indexmain">WEP (Wired Equivalent Privacy) протокол — протокол проводной эквивалентной конфиденциальности, <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain"><span class="literal">wget</span> команда, <a class="calibre6" href="part0025.html#page_185">185</a>–<a class="calibre6" href="part0025.html#page_186">186</a></p>
+
+
+
+
+
+
+<p class="indexmain"><span class="literal">whereis</span> команда, <a class="calibre6" href="part0009.html#page_10">10</a></p><p class="indexmain"><span class="literal">which</span> команда, <a class="calibre6" href="part0009.html#page_10">10</a></p><p class="indexmain"><span class="literal">while</span> циклы, <a class="calibre6" href="part0025.html#page_198">198</a></p><p class="indexmain">белый хакерский хакинг (white hat hacking), <a class="calibre6" href="part0008.html#page_xxiii">xxiii</a></p><p class="indexmain"><span class="literal">whoami</span> команда, <a class="calibre6" href="part0009.html#page_6">6</a></p><p class="indexmain">сети Wi-Fi, <a class="calibre6" href="part0022.html#page_154">154</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexsub">базовые команды, <a class="calibre6" href="part0022.html#page_154">154</a>–<a class="calibre6" href="part0022.html#page_157">157</a></p>
+
+
+
+
+
+
+<p class="indexsub">хакинг, <a class="calibre6" href="part0022.html#page_157">157</a>–<a class="calibre6" href="part0022.html#page_159">159</a></p><p class="indexmain">wildcards, <a class="calibre6" href="part0009.html#page_12">12</a></p><p class="indexmain">Windows vs. Linux, <a class="calibre6" href="part0008.html#page_xxiv">xxiv</a>–<a class="calibre6" href="part0008.html#page_xxv">xxv</a>, <a class="calibre6" href="part0018.html#page_101">101</a></p><p class="indexmain">wireless network devices, <a class="calibre6" href="part0011.html#page_30">30</a>–<a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0022.html#page_153">153</a></p><p class="indexmain">wireless range, <a class="calibre6" href="part0022.html#page_154">154</a></p>
+
+
+
+
+<p class="indexmain"><span class="literal">wlan0</span> интерфейс, <a class="calibre6" href="part0011.html#page_30">30</a>, <a class="calibre6" href="part0011.html#page_31">31</a>, <a class="calibre6" href="part0022.html#page_155">155</a></p><p class="indexmain">списки слов (wordlists), <a class="calibre6" href="part0010.html#page_27">27</a>, <a class="calibre6" href="part0022.html#page_159">159</a>, <a class="calibre6" href="part0025.html#page_202">202</a></p><p class="indexmain">протокол WPA (Wi-Fi Protected Access), <a class="calibre6" href="part0022.html#page_154">154</a></p><p class="indexmain">протокол WPA2-PSK, <a class="calibre6" href="part0022.html#page_154">154</a></p><h3 class="h1" id="lev269"><strong class="calibre2">Z</strong></h3><p class="indexmain">зомби-процессы (zombie processes), <a class="calibre6" href="part0014.html#page_66">66</a>, <a class="calibre6" href="part0014.html#page_67">67</a></p>
+
+
+
+
+
+</body></html>

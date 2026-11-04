@@ -1,0 +1,272 @@
+<!--?xml version='1.0' encoding='utf-8'?--><html lang="en-us" xml:lang="en-us" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xmlns:ns="http://www.w3.org/2001/10/synthesis">
+<head>
+<title>Linux Basics for Hackers: Getting Started with Networking, Scripting, and Security in Kali</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="../stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="../page_styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="calibre" id="5N3C0-28088674fcd74220a78ea60f2ce2c75c">
+<h2 class="h2b" id="toc"><span class="calibre1" epub:type="pagebreak" id="page_xi">СОДЕРЖАНИЕ В ДЕТАЛЯХ</span></h2><p class="tocchap"><a class="calibre6" href="part0007.html#ack"><strong class="calibre4">ПРИЗНАНИЕ УЧАСТНИКОВ (ACKNOWLEDGMENTS)</strong></a></p><p class="tocchap"><a class="calibre6" href="part0008.html#intro"><strong class="calibre4">ВВЕДЕНИЕ (INTRODUCTION)</strong></a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev1">Что в этой книге</a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev2">Что такое этичный хакинг?</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev3">Тестирование на проникновение (Penetration Testing)</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev4">Военное дело и шпионаж</a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev5">Почему хакеры используют Linux</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev6">Linux — это открытый исходный код</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0008.html#lev7">Linux — это прозрачность</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev8">Linux предоставляет гранулярный контроль</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev9">Большинство хакерских инструментов написаны для Linux</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev10">Будущее принадлежит Linux/Unix</a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev11">Загрузка Kali Linux</a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev12">Виртуальные машины</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev13">Установка VirtualBox</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev14">Настройка вашей виртуальной машины</a></p><p class="tocsec1"><a class="calibre6" href="part0008.html#lev15">Установка Kali на ВМ</a></p><p class="tocsec"><a class="calibre6" href="part0008.html#lev16">Настройка Kali</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocchap"><a class="calibre6" href="part0009.html#ch01"><strong class="calibre4">1<br class="calibre5"/>НАЧАЛО РАБОТЫ С ОСНОВАМИ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev17">Вводные термины и концепции</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev18">Обзор Kali</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev19">Терминал</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev20">Файловая система Linux</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev21">Основные команды в Linux</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev22">Определение своего местоположения с помощью pwd</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev23">Проверка своего входа с помощью whoami</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev24">Навигация по файловой системе Linux</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0009.html#lev27">Получение справки</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev28">Обращение к man-страницам с помощью man</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev29">Поиск информации</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev30">Поиск с помощью locate</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev31">Поиск бинарных файлов с помощью whereis</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev32">Поиск бинарных файлов в переменной PATH с помощью which</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev33">Выполнение более мощных поисков с помощью find</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev34">Фильтрация с помощью grep</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev35">Изменение файлов и каталогов</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0009.html#lev36">Создание файлов</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev39">Создание каталога</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev40">Копирование файла</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev41"><span epub:type="pagebreak" id="page_xii"></span>Переименование файла</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev42">Удаление файла</a></p><p class="tocsec1"><a class="calibre6" href="part0009.html#lev43">Удаление каталога</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev44">Начать играть!</a></p><p class="tocsec"><a class="calibre6" href="part0009.html#lev44a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0010.html#ch02"><strong class="calibre4">2<br class="calibre5"/>МАНУПЕРАЦИИ С ТЕКСТОМ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0010.html#lev45">Просмотр файлов</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0010.html#lev46">Извлечение заголовка (Taking the Head)</a></p><p class="tocsec1"><a class="calibre6" href="part0010.html#lev47">Захват хвоста (Grabbing That Tail)</a></p><p class="tocsec1"><a class="calibre6" href="part0010.html#lev48">Нумерация строк</a></p><p class="tocsec"><a class="calibre6" href="part0010.html#lev49">Фильтрация текста с помощью grep</a></p><p class="tocsec1"><a class="calibre6" href="part0010.html#lev50">Задание для хакера: Использование grep, nl, tail и head</a></p><p class="tocsec"><a class="calibre6" href="part0010.html#lev53">Использование sed для поиска и замены</a></p><p class="tocsec"><a class="calibre6" href="part0010.html#lev54">Просмотр файлов с помощью more и less</a></p><p class="tocsec1"><a class="calibre6" href="part0010.html#lev55">Управление отображением с помощью more</a></p><p class="tocsec1"><a class="calibre6" href="part0010.html#lev56">Отображение и фильтрация с помощью less</a></p><p class="tocsec"><a class="calibre6" href="part0010.html#lev57">Резюме</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0010.html#lev57a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0011.html#ch03"><strong class="calibre4">3<br class="calibre5"/>АНАЛИЗ И УПРАВЛЕНИЕ СЕТЯМИ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev58">Анализ сетей с помощью ifconfig</a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev59">Проверка беспроводных сетевых устройств с помощью iwconfig</a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev60">Изменение информации о вашей сети</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev61">Изменение IP-адреса</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev62">Изменение маски подсети и широковещательного адреса</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev63">Подмена (спуфинг) вашего MAC-адреса</a></p>
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0011.html#lev64">Назначение новых IP-адресов от DHCP-сервера</a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev65">Манипулирование системой доменных имен (DNS)</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev66">Просмотр DNS с помощью dig</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev67">Изменение вашего DNS-сервера</a></p><p class="tocsec1"><a class="calibre6" href="part0011.html#lev68">Сопоставление ваших собственных IP-адресов</a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev69">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0011.html#lev69a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0012.html#ch04"><strong class="calibre4">4<br class="calibre5"/>ДОБАВЛЕНИЕ И УДАЛЕНИЕ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev70">Использование apt для управления программным обеспечением</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0012.html#lev71">Поиск пакета</a></p><p class="tocsec1"><a class="calibre6" href="part0012.html#lev72">Добавление программного обеспечения</a></p><p class="tocsec1"><a class="calibre6" href="part0012.html#lev73">Удаление программного обеспечения</a></p><p class="tocsec1"><a class="calibre6" href="part0012.html#lev74">Обновление пакетов</a></p><p class="tocsec1"><a class="calibre6" href="part0012.html#lev75">Обновление (апгрейд) пакетов</a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev76">Добавление репозиториев в файл sources.list</a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev77">Использование установщика на основе GUI</a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev78">Установка программного обеспечения с помощью git</a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev79">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0012.html#lev79a">Упражнения</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocchap"><a class="calibre6" href="part0013.html#ch05"><span epub:type="pagebreak" id="page_xiii"></span><strong class="calibre4">5<br class="calibre5"/>УПРАВЛЕНИЕ ПРАВАМИ ДОСТУПА К ФАЙЛАМ И ДИРЕКТОРИЯМ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev80">Различные типы пользователей</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev81">Предоставление прав доступа</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev82">Передача владения отдельному пользователю</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev83">Передача владения группе</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev84">Проверка прав доступа</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev85">Изменение прав доступа</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev86">Изменение прав доступа с использованием десятичной нотации</a></p>
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0013.html#lev87">Изменение прав доступа с помощью UGO</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev88">Предоставление прав на выполнение (Execute) для root новому инструменту</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev89">Установка более безопасных прав по умолчанию с помощью масок</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev90">Специальные права доступа</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev91">Предоставление временных прав root с помощью SUID</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev92">Предоставление прав группы root с помощью SGID</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev93">Устаревший бит Sticky</a></p><p class="tocsec1"><a class="calibre6" href="part0013.html#lev94">Специальные права доступа, повышение привилегий и хакер</a></p><p class="tocsec"><a class="calibre6" href="part0013.html#lev95">Резюме</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0013.html#lev95a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0014.html#ch06"><strong class="calibre4">6<br class="calibre5"/>УПРАВЛЕНИЕ ПРОЦЕССАМИ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0014.html#lev96">Просмотр процессов</a></p><p class="tocsec1"><a class="calibre6" href="part0014.html#lev97">Фильтрация по имени процесса</a></p><p class="tocsec1"><a class="calibre6" href="part0014.html#lev98">Поиск самых "прожорливых" процессов с помощью top</a></p><p class="tocsec"><a class="calibre6" href="part0014.html#lev99">Управление процессами</a></p><p class="tocsec1"><a class="calibre6" href="part0014.html#lev100">Изменение приоритета процесса с помощью nice</a></p><p class="tocsec1"><a class="calibre6" href="part0014.html#lev103">Завершение процессов</a></p><p class="tocsec1"><a class="calibre6" href="part0014.html#lev104">Запуск процессов в фоновом режиме</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0014.html#lev105">Перемещение процесса на передний план</a></p><p class="tocsec"><a class="calibre6" href="part0014.html#lev106">Планирование процессов</a></p><p class="tocsec"><a class="calibre6" href="part0014.html#lev107">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0014.html#lev107a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0015.html#ch07"><strong class="calibre4">7<br class="calibre5"/>УПРАВЛЕНИЕ ПЕРЕМЕННЫМИ ОКРУЖАЮЩЕЙ СРЕДЫ ПОЛЬЗОВАТЕЛЯ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev108">Просмотр и изменение переменных окружения</a></p><p class="tocsec1"><a class="calibre6" href="part0015.html#lev109">Просмотр всех переменных окружения</a></p><p class="tocsec1"><a class="calibre6" href="part0015.html#lev110">Фильтрация по определенным переменным</a></p><p class="tocsec1"><a class="calibre6" href="part0015.html#lev111">Изменение значений переменных для сессии</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0015.html#lev112">Постоянное изменение значений переменных</a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev113">Изменение приглашения (prompt) вашей оболочки</a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev114">Изменение переменной PATH</a></p><p class="tocsec1"><a class="calibre6" href="part0015.html#lev115">Добавление в переменную PATH</a></p><p class="tocsec1"><a class="calibre6" href="part0015.html#lev116">Как НЕ следует добавлять в переменную PATH</a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev117">Создание пользовательской переменной</a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev118">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0015.html#lev118a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0016.html#ch08"><span epub:type="pagebreak" id="page_xiv"></span><strong class="calibre4">8<br class="calibre5"/>СКРИПТЫ BASH</strong></a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0016.html#lev119">Курс по Bash для начинающих</a></p><p class="tocsec"><a class="calibre6" href="part0016.html#lev120">Ваш первый скрипт: «Привет, хакеры-возникайте!»</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev121">Установка прав на выполнение</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev122">Запуск HelloHackersArise</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev123">Добавление функциональности с помощью переменных и ввода пользователя</a></p><p class="tocsec"><a class="calibre6" href="part0016.html#lev124">Ваш самый первый хакерский скрипт: Сканирование открытых портов</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev125">Наше задание</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev126">Простой сканер</a></p><p class="tocsec1"><a class="calibre6" href="part0016.html#lev127">Улучшение сканера MySQL</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0016.html#lev130">Общие встроенные команды Bash</a></p><p class="tocsec"><a class="calibre6" href="part0016.html#lev131">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0016.html#lev131a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0017.html#ch09"><strong class="calibre4">9<br class="calibre5"/>СЖАТИЕ И АРХИВИРОВАНИЕ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0017.html#lev132">Что такое сжатие?</a></p><p class="tocsec"><a class="calibre6" href="part0017.html#lev133">Объединение файлов в tar</a></p><p class="tocsec"><a class="calibre6" href="part0017.html#lev134">Сжатие файлов</a></p><p class="tocsec1"><a class="calibre6" href="part0017.html#lev135">Сжатие с помощью gzip</a></p><p class="tocsec1"><a class="calibre6" href="part0017.html#lev136">Сжатие с помощью bzip2</a></p><p class="tocsec1"><a class="calibre6" href="part0017.html#lev137">Сжатие с помощью compress</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0017.html#lev138">Создание побитовых или физических копий устройств хранения</a></p><p class="tocsec"><a class="calibre6" href="part0017.html#lev139">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0017.html#lev139a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0018.html#ch10"><strong class="calibre4">10<br class="calibre5"/>УПРАВЛЕНИЕ ФАЙЛОВОЙ СИСТЕМОЙ И УСТРОЙСТВАМИ ХРАНЕНИЯ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0018.html#lev140">Директория устройств /dev</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev141">Как Linux представляет устройства хранения</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev142">Разделы дисков</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev143">Символьные и блочные устройства</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev144">Вывод списка блочных устройств и информации с помощью lsblk</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0018.html#lev145">Монтирование и размонтирование</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev146">Монтирование устройств хранения самостоятельно</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev147">Размонтирование с помощью umount</a></p><p class="tocsec"><a class="calibre6" href="part0018.html#lev148">Мониторинг файловых систем</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev149">Получение информации о смонтированных дисках</a></p><p class="tocsec1"><a class="calibre6" href="part0018.html#lev150">Проверка на ошибки</a></p><p class="tocsec"><a class="calibre6" href="part0018.html#lev151">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0018.html#lev151a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0019.html#ch11"><strong class="calibre4">11<br class="calibre5"/>СИСТЕМА ЖУРНАЛИРОВАНИЯ</strong></a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0019.html#lev152">Демон логирования rsyslog</a></p><p class="tocsec1"><a class="calibre6" href="part0019.html#lev153">Файл конфигурации rsyslog</a></p><p class="tocsec1"><a class="calibre6" href="part0019.html#lev154">Правила логирования rsyslog</a></p><p class="tocsec"><a class="calibre6" href="part0019.html#lev155"><span epub:type="pagebreak" id="page_xv"></span>Автоматическая очистка логов с помощью logrotate</a></p><p class="tocsec"><a class="calibre6" href="part0019.html#lev156">Оставаясь незаметным</a></p><p class="tocsec1"><a class="calibre6" href="part0019.html#lev157">Удаление следов</a></p><p class="tocsec1"><a class="calibre6" href="part0019.html#lev158">Отключение логирования</a></p><p class="tocsec"><a class="calibre6" href="part0019.html#lev159">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0019.html#lev159a">Упражнения</a></p>
+
+
+
+
+
+
+
+
+<p class="tocchap"><a class="calibre6" href="part0020.html#ch12"><strong class="calibre4">12<br class="calibre5"/>ИСПОЛЬЗОВАНИЕ И ЗЛОУПОТРЕБЛЕНИЕ СЕРВИСАМИ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev160">Запуск, остановка и перезапуск сервисов</a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev161">Создание HTTP веб-сервера с помощью Apache Web Server</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev162">Начало работы с Apache</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev163">Редактирование файла index.html</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev164">Добавление HTML</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev165">Проверка результата</a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev166">OpenSSH и Raspberry Pi</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev167">Настройка Raspberry Pi</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0020.html#lev168">Сборка Raspberry Spy Pi</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev169">Настройка камеры</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev170">Начало слежки</a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev171">Извлечение информации из MySQL</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev172">Запуск MySQL</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev173">Взаимодействие с MySQL</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev174">Установка пароля MySQL</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev175">Доступ к удаленной базе данных</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev176">Подключение к базе данных</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev177">Таблицы базы данных</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0020.html#lev178">Анализ данных</a></p><p class="tocsec1"><a class="calibre6" href="part0020.html#lev179">PostgreSQL с Metasploit</a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev180">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0020.html#lev180a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0021.html#ch13"><strong class="calibre4">13<br class="calibre5"/>СТАНОВЛЕНИЕ БЕЗОПАСНЫМ И АНОНИМНЫМ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev181">Как Интернет выдает нас</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev182">Система Onion Router</a></p><p class="tocsec1"><a class="calibre6" href="part0021.html#lev183">Как работает Tor</a></p><p class="tocsec1"><a class="calibre6" href="part0021.html#lev184">Вопросы безопасности</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev185">Прокси-серверы</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0021.html#lev186">Настройка прокси в конфигурационном файле</a></p><p class="tocsec1"><a class="calibre6" href="part0021.html#lev187">Некоторые другие интересные опции</a></p><p class="tocsec1"><a class="calibre6" href="part0021.html#lev191">Вопросы безопасности</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev192">Виртуальные частные сети</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev193">Зашифрованная почта</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev194">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0021.html#lev194a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0022.html#ch14"><span epub:type="pagebreak" id="page_xvi"></span><strong class="calibre4">14<br class="calibre5"/>ПОНИМАНИЕ И ИНСПЕКЦИЯ БЕСПРОВОДНЫХ СЕТЕЙ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0022.html#lev195">Сети Wi-Fi</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec1"><a class="calibre6" href="part0022.html#lev196">Базовые беспроводные команды</a></p><p class="tocsec1"><a class="calibre6" href="part0022.html#lev197">Радиочастотная разведка Wi-Fi с помощью aircrack-ng</a></p><p class="tocsec"><a class="calibre6" href="part0022.html#lev198">Обнаружение и подключение к Bluetooth</a></p><p class="tocsec1"><a class="calibre6" href="part0022.html#lev199">Как работает Bluetooth</a></p><p class="tocsec1"><a class="calibre6" href="part0022.html#lev200">Сканирование и разведка Bluetooth</a></p><p class="tocsec"><a class="calibre6" href="part0022.html#lev204">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0022.html#lev204a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0023.html#ch15"><strong class="calibre4">15<br class="calibre5"/>УПРАВЛЕНИЕ ЯДРОМ LINUX И МОДУЛЯМИ ЯДРА (LOADABLE KERNEL MODULES)</strong></a></p><p class="tocsec"><a class="calibre6" href="part0023.html#lev205">Что такое модуль ядра?</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0023.html#lev206">Проверка версии ядра</a></p><p class="tocsec"><a class="calibre6" href="part0023.html#lev207">Настройка ядра с помощью sysctl</a></p><p class="tocsec"><a class="calibre6" href="part0023.html#lev208">Управление модулями ядра</a></p><p class="tocsec1"><a class="calibre6" href="part0023.html#lev209">Поиск дополнительной информации с помощью modinfo</a></p><p class="tocsec1"><a class="calibre6" href="part0023.html#lev210">Добавление и удаление модулей с помощью modprobe</a></p><p class="tocsec1"><a class="calibre6" href="part0023.html#lev211">Загрузка и выгрузка модуля ядра</a></p><p class="tocsec"><a class="calibre6" href="part0023.html#lev212">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0023.html#lev212a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0024.html#ch16"><strong class="calibre4">16<br class="calibre5"/>АВТОМАТИЗАЦИЯ ЗАДАЧ С ПОМОЩЬЮ ШЕДУЛИНГА (JOB SCHEDULING)</strong></a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0024.html#lev213">Планирование события или задания для автоматического запуска</a></p><p class="tocsec1"><a class="calibre6" href="part0024.html#lev214">Планирование задачи резервного копирования</a></p><p class="tocsec1"><a class="calibre6" href="part0024.html#lev215">Использование crontab для планирования вашего MySQLscanner</a></p><p class="tocsec1"><a class="calibre6" href="part0024.html#lev216">Сокращения crontab</a></p><p class="tocsec"><a class="calibre6" href="part0024.html#lev217">Использование rc-скриптов для запуска заданий при старте</a></p><p class="tocsec1"><a class="calibre6" href="part0024.html#lev218">Уровни запуска Linux (Linux Runlevels)</a></p><p class="tocsec1"><a class="calibre6" href="part0024.html#lev219">Добавление служб в rc.d</a></p><p class="tocsec"><a class="calibre6" href="part0024.html#lev220">Добавление служб в автозагрузку через графический интерфейс (GUI)</a></p><p class="tocsec"><a class="calibre6" href="part0024.html#lev221">Резюме</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0024.html#lev221a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0025.html#ch17"><strong class="calibre4">17<br class="calibre5"/>ОСНОВЫ PYTHON-СКРИПТИРОВАНИЯ ДЛЯ ХАКЕРОВ</strong></a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev222">Добавление модулей Python</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev223">Использование pip</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev224">Установка сторонних модулей</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev225">Начало скриптинга на Python</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev226">Переменные</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev227">Комментарии</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev228">Функции</a></p>
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0025.html#lev229"><span epub:type="pagebreak" id="page_xvii"></span>Списки</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev230">Модули</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev231">Объектно-ориентированное программирование (ООП)</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev232">Сетевые коммуникации в Python</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev233">Создание TCP-клиента</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev234">Создание TCP-слушателя</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev235">Словари, циклы и операторы управления</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev236">Словари</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev237">Операторы управления</a></p><p class="tocsec1"><a class="calibre6" href="part0025.html#lev240">Циклы</a></p>
+
+
+
+
+
+
+
+
+
+<p class="tocsec"><a class="calibre6" href="part0025.html#lev243">Улучшение наших скриптов для хакинга</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev244">Исключения и пароль-кракеры</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev245">Резюме</a></p><p class="tocsec"><a class="calibre6" href="part0025.html#lev245a">Упражнения</a></p><p class="tocchap"><a class="calibre6" href="part0026.html#index"><strong class="calibre4">Индекс</strong><span epub:type="pagebreak" id="page_xviii"></span></a></p>
+
+
+
+
+</body></html>
